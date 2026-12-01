@@ -2,24 +2,31 @@
 import SimulatorLayout from '../../layouts/SimulatorLayout.astro';
 import MuscleSim from '../../simulators/muscle/MuscleSim.astro';
 import { muscleQuiz } from '../../data/quizzes/muscle';
+import { MUSCLE_COUNT } from '../../simulators/muscle/data';
 
 const toc = [
   { id: 'what', label: 'What muscles do' },
   { id: 'types', label: 'Three types of muscle' },
-  { id: 'major', label: 'Major skeletal muscles' },
+  { id: 'attach', label: 'How muscles attach and get their names' },
+  { id: 'major', label: 'A tour of the muscles' },
   { id: 'structure', label: 'From muscle to sarcomere' },
   { id: 'sliding', label: 'How a fibre contracts' },
   { id: 'control', label: 'Controlling force' },
-  { id: 'levers', label: 'Muscles, bones and joints' },
+  { id: 'teamwork', label: 'How muscles work together' },
+  { id: 'levers', label: 'Muscles and levers' },
   { id: 'relevance', label: 'Muscles and health' },
   { id: 'terms', label: 'Key terms' },
   { id: 'misconceptions', label: 'Common misconceptions' },
+  { id: 'model', label: 'About the 3D model' },
   { id: 'takeaways', label: 'Key takeaways' },
 ];
 
 const references = [
-  { text: 'Betts, J. G., et al. (2022). Anatomy and Physiology 2e, Chapter 10: Muscle Tissue and Chapter 11: The Muscular System. OpenStax.', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/10-introduction' },
-  { text: 'Huxley, H. E., & Hanson, J. (1954). Changes in the cross-striations of muscle during contraction and stretch and their structural interpretation. Nature, 173, 973–976.' },
+  { text: 'Betts, J. G., et al. (2022). Anatomy and Physiology 2e, Chapter 10: Muscle Tissue. OpenStax.', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/10-introduction' },
+  { text: 'Betts, J. G., et al. (2022). Anatomy and Physiology 2e, Chapter 11: The Muscular System. OpenStax.', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction' },
+  { text: 'Standring, S. (Ed.). (2020). Gray’s Anatomy: The Anatomical Basis of Clinical Practice (42nd ed.). Elsevier.' },
+  { text: 'Mitsuhashi, N., et al. (2009). BodyParts3D: 3D structure database for anatomical concepts. Nucleic Acids Research, 37, D782–D785.', url: 'https://doi.org/10.1093/nar/gkn613' },
+  { text: 'Huxley, H., & Hanson, J. (1954). Changes in the cross-striations of muscle during contraction and stretch and their structural interpretation. Nature, 173, 973–976.' },
   { text: 'Huxley, A. F., & Niedergerke, R. (1954). Structural changes in muscle during contraction. Nature, 173, 971–973.' },
   { text: 'Hall, J. E., & Hall, M. E. (2020). Guyton and Hall Textbook of Medical Physiology (14th ed.), Chapters 6–8. Elsevier.' },
 ];
@@ -28,16 +35,16 @@ const references = [
 <SimulatorLayout
   branch="anatomy-physiology"
   topic="muscular-system"
-  description="Interactive muscular system simulator: explore major skeletal muscles in 3D, watch actin and myosin slide inside a sarcomere, move the arm with the biceps and triceps, and compare skeletal, cardiac and smooth muscle."
+  description={`Explore ${MUSCLE_COUNT} muscles and muscle groups on a detailed 3D body. See where they attach, watch them move the joints, and look inside a muscle fibre as it contracts.`}
   toc={toc}
   quiz={muscleQuiz}
   references={references}
 >
   <Fragment slot="intro">
     <p>
-      Every movement you make, from blinking to sprinting, is powered by muscles pulling on bones. Explore the major
-      muscles on a 3D figure, zoom inside a muscle fibre to watch the molecular motors that make it contract, and see how
-      muscles, bones and joints work together as levers.
+      Every movement you make, from blinking to sprinting, is powered by muscles that pull. Explore {MUSCLE_COUNT} muscles
+      and muscle groups on a detailed 3D body built from anatomical models. Remove the surface layer, watch muscles move
+      the joints, and look inside a muscle fibre to see how it contracts.
     </p>
   </Fragment>
 
@@ -45,18 +52,20 @@ const references = [
 
   <Fragment slot="instructions">
     <ol>
-      <li><strong>3D muscles:</strong> drag to rotate, then click a muscle or choose one from the list. Press <strong>Start</strong> or move the <strong>contraction</strong> slider to watch it shorten and move its joint while its antagonist is stretched.</li>
-      <li><strong>Inside a fibre:</strong> press <strong>Single stimulus</strong> to see one twitch. Turn on <strong>repeated stimulation</strong> and raise the rate to see summation and tetanus on the graph. Change the <strong>strength</strong>, press <strong>Relax</strong>, or switch off <strong>ATP</strong>.</li>
-      <li><strong>Bones &amp; joints:</strong> bend the elbow and change the weight. Compare the biceps force with the load.</li>
-      <li><strong>Muscle types:</strong> compare skeletal, cardiac and smooth muscle under the microscope.</li>
+      <li><strong>Explore:</strong> drag to rotate, then click a muscle or choose one from the list. You’ll see where it attaches, what it does and which nerve controls it. <strong>Isolate</strong> shows it with just the bones, and <strong>Hide</strong> removes it. Use <strong>Layers</strong> to remove the surface muscles.</li>
+      <li><strong>Movements:</strong> choose a joint, then press <strong>Start</strong> or move the slider. Change direction to see the working and opposing muscles swap roles. For the elbow, change the weight and compare it with the pull that the muscles need.</li>
+      <li><strong>Inside a fibre:</strong> press <strong>Single stimulus</strong> to see one twitch. Turn on <strong>repeated stimulation</strong> and raise the rate to see summation and tetanus. You can also change the contraction strength or turn off <strong>ATP</strong>.</li>
+      <li><strong>Muscle types:</strong> compare skeletal, cardiac and smooth muscle.</li>
+      <li><strong>Find it:</strong> use the clue to find the named muscle, then click it.</li>
     </ol>
   </Fragment>
 
   <h2 id="what">What muscles do</h2>
   <p>
-    Muscle tissue has one special ability: it can <strong>contract</strong>, getting shorter and pulling on whatever it
-    is attached to. The human body has more than 600 skeletal muscles, which make up about 40% of body mass. They move the
-    skeleton, hold your posture, keep joints stable and produce heat.
+    Muscle tissue can <strong>contract</strong>, which means it produces a pulling force. Often it gets shorter, but it can
+    also pull while staying the same length or even while being stretched. The human body has more than 600 skeletal
+    muscles. They often make up around 30–40% of an adult’s body mass, although this varies a lot from person to person.
+    They move the body, hold your posture, steady your joints and produce heat.
   </p>
 
   <h2 id="types">Three types of muscle</h2>
@@ -64,123 +73,247 @@ const references = [
     <table>
       <thead><tr><th></th><th>Skeletal</th><th>Cardiac</th><th>Smooth</th></tr></thead>
       <tbody>
-        <tr><td>Where</td><td>Attached to bones</td><td>Wall of the heart</td><td>Walls of the gut, blood vessels, bladder, airways, uterus</td></tr>
-        <tr><td>Control</td><td>Voluntary</td><td>Involuntary</td><td>Involuntary</td></tr>
-        <tr><td>Appearance</td><td>Striated; long cells with many nuclei</td><td>Striated; branched cells, one nucleus, intercalated discs</td><td>Not striated; spindle-shaped cells, one nucleus</td></tr>
-        <tr><td>Speed and fatigue</td><td>Fast, powerful, tires quickly</td><td>Rhythmic, does not tire</td><td>Slow, sustained</td></tr>
+        <tr><td>Where</td><td>Mostly attached to bones; some attach to skin or other tissues</td><td>Wall of the heart</td><td>Walls of hollow organs such as the gut, blood vessels, bladder, airways and uterus; also inside the eye and in the skin</td></tr>
+        <tr><td>Control</td><td>Mostly voluntary, but also used in reflexes and automatic breathing</td><td>Involuntary</td><td>Involuntary</td></tr>
+        <tr><td>Appearance</td><td>Striated; long cells with many nuclei</td><td>Striated; branched cells, usually with one or two nuclei, joined by intercalated discs</td><td>Not striated; spindle-shaped cells with one nucleus</td></tr>
+        <tr><td>Speed and fatigue</td><td>Slow fibres resist fatigue; the fastest fibres tire more quickly</td><td>Beats rhythmically and resists fatigue</td><td>Slow, and can stay contracted for a long time</td></tr>
       </tbody>
     </table>
   </div>
   <p>
-    The 3D, fibre and lever views focus on <strong>skeletal muscle</strong>; the last view compares all three.
+    The <strong>Muscle types</strong> view compares all three. The other views focus on <strong>skeletal muscle</strong>.
   </p>
 
-  <h2 id="major">Major skeletal muscles</h2>
+  <h2 id="attach">How muscles attach and get their names</h2>
   <p>
-    Each muscle starts at an <strong>origin</strong> on a bone that stays fairly still and ends at an
-    <strong>insertion</strong> on the bone it moves. The <strong>biceps</strong> bends the elbow and the
-    <strong>triceps</strong> straightens it. The <strong>deltoid</strong> lifts the arm sideways, the
-    <strong>pectoralis major</strong> pulls it across the chest and the <strong>latissimus dorsi</strong> pulls it down
-    and back. In the leg, the <strong>quadriceps</strong> straightens the knee, the <strong>hamstrings</strong> bend it,
-    the <strong>gluteus maximus</strong> straightens the hip and the <strong>gastrocnemius</strong> (calf) lifts the heel.
-    The <strong>rectus abdominis</strong> and <strong>obliques</strong> bend and twist the trunk.
+    <strong>Tendons</strong> join most skeletal muscles to bone. Flat muscles often have a wide, sheet-like tendon called
+    an <strong>aponeurosis</strong>. By tradition, the attachment that usually moves less is called the
+    <strong>origin</strong>, and the one that usually moves more is the <strong>insertion</strong>. These roles can swap.
+    In a pull-up, for example, the latissimus dorsi pulls your trunk up towards your arms.
+  </p>
+  <p>Many muscle names describe the muscle. They can tell you about its:</p>
+  <ul>
+    <li><strong>Location:</strong> the tibialis anterior is at the front of the tibia.</li>
+    <li><strong>Shape:</strong> the deltoid is roughly triangular, and the trapezius on both sides together makes a kite shape.</li>
+    <li><strong>Size:</strong> maximus means largest, and minimus means smallest.</li>
+    <li><strong>Number of heads:</strong> biceps means two heads, triceps means three and quadriceps means four.</li>
+    <li><strong>Fibre direction:</strong> rectus means straight, and oblique means slanted.</li>
+    <li><strong>Action:</strong> flexors bend a joint, extensors straighten it and adductors pull towards the midline.</li>
+    <li><strong>Attachments:</strong> the sternocleidomastoid attaches to the sternum, clavicle and mastoid process.</li>
+  </ul>
+
+  <h2 id="major">A tour of the muscles</h2>
+  <p>
+    <strong>Head and neck:</strong> the muscles of facial expression attach to the skin, so they can move your face. The
+    orbicularis oculi closes the eyes, and the zygomaticus major pulls the corners of the mouth up in a smile. The masseter
+    and temporalis close the jaw. Six small muscles move each eye. The sternocleidomastoid turns the face to the opposite
+    side.
+  </p>
+  <p>
+    <strong>Trunk:</strong> the <strong>diaphragm</strong> is the main breathing muscle, and the external intercostals help
+    by lifting the ribs. The abdominal wall has three flat layers at each side: the external oblique, internal oblique and
+    transversus abdominis. The rectus abdominis runs down the front. In the back, the erector spinae straightens the spine,
+    and small, deep muscles such as the multifidus steady the joints between the vertebrae.
+  </p>
+  <p>
+    <strong>Shoulder and arm:</strong> the trapezius and serratus anterior move the shoulder blade. The four
+    <strong>rotator cuff</strong> muscles (supraspinatus, infraspinatus, teres minor and subscapularis) help keep the head
+    of the humerus centred in its shallow socket. The deltoid raises the arm. The pectoralis major and latissimus dorsi
+    both pull it towards the body and turn it inwards. The biceps and brachialis bend the elbow, and the triceps
+    straightens it.
+  </p>
+  <p>
+    <strong>Forearm and hand:</strong> many of the muscles that move the fingers have their bellies in the forearm, with
+    long tendons that reach into the hand. Smaller muscles within the hand help make precise movements, such as bringing
+    the thumb and fingers together.
+  </p>
+  <p>
+    <strong>Hip and leg:</strong> the iliopsoas (psoas major and iliacus) bends the hip, and the gluteus maximus straightens
+    it. The gluteus medius and minimus keep the pelvis level when you walk. The four <strong>quadriceps</strong> muscles
+    straighten the knee, and the three <strong>hamstrings</strong> bend it. The gastrocnemius and soleus point the foot
+    down by pulling on the <strong>Achilles tendon</strong>, and the tibialis anterior lifts it.
   </p>
 
   <h2 id="structure">From muscle to sarcomere</h2>
   <p>
-    A muscle is made of bundles called <strong>fascicles</strong>, each containing many <strong>muscle fibres</strong>.
-    A fibre is a single, very long cell with many nuclei. Inside it are hundreds of <strong>myofibrils</strong>, rods made
-    of repeating units called <strong>sarcomeres</strong>, each about 2.5 µm long. A sarcomere runs from one
-    <strong>Z-disc</strong> to the next. Thin filaments of <strong>actin</strong> are anchored to the Z-discs, and thick
-    filaments of <strong>myosin</strong> sit in the middle, overlapping them. The regular overlap of dark and light bands
-    is what makes skeletal muscle look striped.
+    A muscle is made of bundles called <strong>fascicles</strong>, and each fascicle contains many <strong>muscle
+    fibres</strong>. A skeletal muscle fibre is a single, long cell with many nuclei. Inside are hundreds to thousands of
+    <strong>myofibrils</strong>, which are made of repeating units called <strong>sarcomeres</strong>. Their length
+    changes as the muscle moves, and they are often about 2–3 µm long. A sarcomere runs from one <strong>Z-disc</strong> to
+    the next.
   </p>
+  <p>
+    Thin filaments, made mainly of <strong>actin</strong>, are anchored to the Z-discs. Thick filaments of
+    <strong>myosin</strong> lie in the middle and partly overlap them. A springy protein called <strong>titin</strong>
+    links the thick filaments to the Z-discs, and helps the sarcomere return to its usual length after it is stretched.
+    This regular pattern gives skeletal muscle its stripes:
+  </p>
+  <ul>
+    <li>The dark <strong>A band</strong> is as long as the thick filaments. Its length does not change.</li>
+    <li>The light <strong>I band</strong> has thin filaments but no thick ones. It gets narrower when the sarcomere shortens.</li>
+    <li>The <strong>H zone</strong>, in the middle of the A band, has thick filaments but no thin ones. It also gets narrower.</li>
+  </ul>
 
   <h2 id="sliding">How a fibre contracts</h2>
   <p>
-    When a nerve impulse reaches a fibre, it releases <strong>calcium ions</strong> from stores inside the cell. Calcium
-    binds to troponin, which moves the protein <strong>tropomyosin</strong> away from binding sites on actin. Now the
+    A motor neuron meets a muscle fibre at the <strong>neuromuscular junction</strong>, where it releases
+    <strong>acetylcholine</strong>. This starts an electrical signal that spreads along the fibre and into it, which makes
+    the <strong>sarcoplasmic reticulum</strong> release <strong>calcium ions</strong>. Calcium binds to
+    <strong>troponin</strong>, which moves <strong>tropomyosin</strong> away from the binding sites on actin. Now the
     <strong>cross-bridge cycle</strong> can run:
   </p>
   <ol>
     <li>An energised myosin head attaches to actin, forming a cross-bridge.</li>
-    <li>The head tilts in the <strong>power stroke</strong>, pulling the actin filament towards the centre of the sarcomere.</li>
-    <li>A new <strong>ATP</strong> molecule binds and the head lets go.</li>
-    <li>Splitting the ATP re-cocks the head, ready to attach again further along.</li>
+    <li>The head tilts in the <strong>power stroke</strong>, pulling the thin filament towards the middle of the sarcomere.</li>
+    <li>A new <strong>ATP</strong> molecule binds, and the head lets go.</li>
+    <li>The head splits the ATP and resets, ready to attach again.</li>
   </ol>
   <p>
-    Millions of heads repeat this cycle, so actin slides past myosin and every sarcomere shortens. The filaments do not
-    shrink; they overlap more. This is the <strong>sliding filament model</strong>. When nerve impulses stop, calcium is
-    pumped back into its stores (which also uses ATP), tropomyosin covers the binding sites again and the fibre relaxes.
+    Many heads repeat this cycle at different times. If the muscle can shorten, the thin filaments slide past the thick
+    ones and the sarcomeres get shorter. The filaments themselves stay almost the same length. This is the
+    <strong>sliding filament model</strong>. When the signals stop, pumps that use ATP move calcium back into its store.
+    Tropomyosin covers the binding sites again, and the fibre relaxes.
   </p>
 
   <h2 id="control">Controlling force</h2>
   <p>
-    A single fibre contracts fully or not at all. Each motor neuron controls a group of fibres called a <strong>motor
-    unit</strong>, and the nervous system grades force in two ways. It <strong>recruits</strong> more motor units for a
-    bigger effort, and it sends impulses <strong>faster</strong>. One impulse gives a brief <strong>twitch</strong>; if
-    the next arrives before the fibre has relaxed, the twitches add together (<strong>summation</strong>). At high rates
-    they fuse into a smooth, maximal contraction called <strong>tetanus</strong>.
+    One motor neuron and all the muscle fibres it controls form a <strong>motor unit</strong>. When the neuron fires, all
+    of its fibres normally respond. However, each fibre does not always produce the same force. The force also depends on
+    how often it is stimulated, its length, how fast it is moving and whether it is tired. The nervous system controls the
+    force of the whole muscle in two main ways:
+  </p>
+  <ul>
+    <li><strong>Recruitment:</strong> using more motor units. Small units are usually used first, and larger ones are added for harder tasks.</li>
+    <li><strong>Firing rate:</strong> sending signals more often. One signal causes a brief <strong>twitch</strong>. If the next one arrives before the fibre has relaxed, the twitches add together (<strong>summation</strong>). At high rates, they join into a smooth, strong contraction called <strong>fused tetanus</strong>.</li>
+  </ul>
+  <p>
+    This kind of tetanus is not the same as the disease called tetanus, which is caused by a bacterial toxin.
   </p>
 
-  <h2 id="levers">Muscles, bones and joints</h2>
+  <h2 id="teamwork">How muscles work together</h2>
   <p>
-    Muscles can only pull, so they are arranged in <strong>antagonistic pairs</strong>: while one contracts, the other
-    relaxes and is stretched. Muscles are joined to bones by <strong>tendons</strong>, and bones are held together at
-    joints by <strong>ligaments</strong>. Together they form levers. The elbow is a <strong>hinge joint</strong> acting as
-    the fulcrum; the biceps pulls on the radius just 4 cm away, while the hand is about 33 cm away. Because moments must
-    balance, the biceps must pull with several times the force of the load. In return, a small shortening of the muscle
-    moves the hand a long way, quickly.
+    Muscles pull but cannot push, so different muscles are needed to move a joint in opposite directions. A muscle that
+    produces a movement is an <strong>agonist</strong>. A main one is also called a prime mover. A muscle that produces
+    the opposite movement is an <strong>antagonist</strong>. <strong>Synergists</strong> help the agonist or hold other
+    bones steady. These roles depend on the movement. Antagonists often relax, but they can also contract at the same time
+    to steady the joint.
+  </p>
+  <ul>
+    <li><strong>Concentric:</strong> the muscle pulls while it shortens, like the elbow flexors as you lift a book.</li>
+    <li><strong>Eccentric:</strong> the muscle pulls while it gets longer, like the elbow flexors as you slowly lower the book.</li>
+    <li><strong>Isometric:</strong> the muscle pulls while the joint stays still, like the elbow flexors as you hold the book in place.</li>
+  </ul>
+  <p>
+    In the <strong>Movements</strong> view, red muscles power the movement against resistance. Gravity can change this. When
+    you slowly lower a weight, the elbow straightens, but the elbow flexors control the movement rather than the triceps.
+  </p>
+
+  <h2 id="levers">Muscles and levers</h2>
+  <p>
+    Bones act as levers, and joints act as turning points called <strong>fulcrums</strong>. When the biceps bends the elbow,
+    the forearm is a <strong>third-class lever</strong>, because the muscle pulls between the joint and the weight. With the
+    elbow bent to 90°, the simulator’s flexors pull about 4 cm from the joint, but the weight is 33 cm away. To hold a 5 kg
+    weight (49 N), they must pull with about 455 N. That is about nine times the weight, because they also hold up the
+    forearm and hand. In return, a small change in muscle length moves the hand a long way.
+  </p>
+  <p>
+    The simulator combines all the elbow flexors into one pull. In a real arm, the brachialis, biceps and brachioradialis
+    share the work, and their leverage changes as the elbow bends.
   </p>
 
   <h2 id="relevance">Muscles and health</h2>
   <p>
-    Regular exercise makes muscle fibres thicker and improves their blood supply, while disuse makes them waste away.
-    Muscle <strong>fatigue</strong> happens when fibres cannot keep up with demand during intense activity. After death, ATP runs out, myosin heads cannot detach and the body stiffens: this is
-    <strong>rigor mortis</strong>.
+    Over time, strength training usually makes muscle fibres thicker, and endurance training improves their blood supply
+    and use of oxygen. Long periods without use make muscles smaller. <strong>Muscle fatigue</strong> is a temporary drop
+    in the force a muscle can produce, and it has several causes.
+  </p>
+  <p>
+    After death, muscles run out of ATP. Myosin heads can no longer let go of actin, so the muscles become stiff. This is
+    called <strong>rigor mortis</strong>. The stiffness fades later as the muscle proteins break down.
   </p>
 
   <h2 id="terms">Key terms</h2>
   <dl>
+    <dt>Origin and insertion</dt>
+    <dd>The attachment that usually moves less (origin) and the one that usually moves more (insertion).</dd>
+    <dt>Aponeurosis</dt>
+    <dd>A wide, flat tendon.</dd>
     <dt>Sarcomere</dt>
-    <dd>The repeating contractile unit of a myofibril, from one Z-disc to the next.</dd>
+    <dd>The repeating unit of a myofibril that contracts, from one Z-disc to the next.</dd>
     <dt>Cross-bridge</dt>
     <dd>The link formed when a myosin head binds to actin.</dd>
     <dt>Motor unit</dt>
     <dd>One motor neuron and all the muscle fibres it controls.</dd>
-    <dt>Tetanus</dt>
-    <dd>A smooth, sustained contraction caused by rapid repeated stimulation.</dd>
-    <dt>Antagonistic pair</dt>
-    <dd>Two muscles that move a joint in opposite directions.</dd>
+    <dt>Fused tetanus</dt>
+    <dd>A smooth, strong contraction caused by rapid, repeated stimulation.</dd>
+    <dt>Agonist and antagonist</dt>
+    <dd>A muscle that produces a movement (agonist) and one that produces the opposite movement (antagonist).</dd>
   </dl>
 
   <h2 id="misconceptions">Common misconceptions</h2>
   <ul>
-    <li><strong>“Muscles push bones.”</strong> Muscles can only pull; movement in the opposite direction needs another muscle.</li>
-    <li><strong>“The filaments shorten when a muscle contracts.”</strong> Actin and myosin keep their length and slide past each other.</li>
-    <li><strong>“Relaxing needs no energy.”</strong> ATP is needed for myosin to let go and to pump calcium away.</li>
+    <li><strong>“Muscles push bones.”</strong> Muscles only pull. To move a joint the other way, another muscle or a force such as gravity is needed.</li>
+    <li><strong>“The filaments shorten when a muscle shortens.”</strong> They stay almost the same length and slide past each other.</li>
+    <li><strong>“A contracting muscle always shortens.”</strong> It can also stay the same length or get longer while it pulls.</li>
+    <li><strong>“Relaxing needs no energy.”</strong> ATP is needed for myosin to let go and for pumping calcium back into its store.</li>
+    <li><strong>“The biceps is the only muscle that bends the elbow.”</strong> The brachialis, which lies under the biceps, is a major elbow flexor, and the brachioradialis helps.</li>
   </ul>
 
   <div class="callout callout-warn">
     <p>
-      <strong>Educational model only.</strong> This simulator uses simplified shapes and a simple contraction model with
-      illustrative values. It is not a medical or training tool and must not be used to diagnose or treat muscle injuries
-      or conditions, or to plan exercise or rehabilitation. Always seek advice from a qualified healthcare professional.
-      See our <a href="/disclaimer/">educational and medical disclaimer</a>.
+      <strong>Educational model only.</strong> This simulator is for learning anatomy and physiology. It uses simplified
+      movements and forces, with illustrative values. It is not a medical or training tool, and must not be used to diagnose
+      or treat an injury or condition, or to plan exercise, surgery or rehabilitation. Always seek advice from a qualified
+      healthcare professional. See our <a href="/disclaimer/">educational and medical disclaimer</a>.
     </p>
   </div>
 
+  <h2 id="model">About the 3D model</h2>
+  <p>The 3D body is made from two open anatomical models, which were adapted for this page:</p>
+  <ul>
+    <li>
+      <strong>BodyParts3D:</strong> the skeleton, most of the muscles, several connective tissues, the larynx cartilages
+      and the eyes are from
+      <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html" rel="noopener">BodyParts3D</a>, © The Database
+      Center for Life Science, licensed under
+      <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC Attribution 4.0 International</a>. The
+      models were simplified, and duplicate muscles were left out. Two muscles with swapped left and right labels were
+      corrected. The source only has the left longus colli, so the right one is a mirror image.
+    </li>
+    <li>
+      <strong>Z-Anatomy:</strong> the facial and chewing muscles, latissimus dorsi, multifidus, quadratus lumborum, rectus
+      abdominis, pyramidalis, internal oblique, transversus abdominis, two sets of foot muscles (extensor digitorum brevis
+      and the dorsal interossei) and the tendon sheet over the skull are adapted from
+      <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" rel="noopener">Z-Anatomy, the libre 3D atlas of anatomy</a>,
+      which is based on BodyParts3D. They are licensed under
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener">CC Attribution-ShareAlike 4.0
+      International</a>. They were simplified, and reshaped to fit the BodyParts3D skeleton by matching bones and some muscles
+      found in both models. The adapted model file (<a href="/models/muscles-zanatomy.bin" download>muscles-zanatomy.bin</a>)
+      is shared under the same license.
+    </li>
+  </ul>
+  <p>
+    The colours and movements were also added for this page. Neither source has endorsed it. The
+    <a href="https://github.com/kyzzxle/Veylora/tree/main/tools/anatomy" rel="noopener">code used to adapt the models</a> is
+    also available.
+  </p>
+  <p>The model has some limits:</p>
+  <ul>
+    <li>Real bodies vary. Some people do not have certain muscles, such as palmaris longus, and textbooks sometimes describe attachments and nerves slightly differently.</li>
+    <li>The {MUSCLE_COUNT} entries do not include every muscle. Some entries are groups of small muscles. The small muscles of the tongue, throat, larynx and middle ear are not included, and neither are some other small muscles, such as palmaris brevis, psoas minor and the sphincter muscles.</li>
+    <li>The pale parts of the long limb muscles show tendons. They were estimated from how thin each part of the muscle is, so their edges are approximate.</li>
+    <li>The <strong>Movements</strong> view shows selected muscles for each joint on the right side only. The muscles follow the nearest bones and change shape slightly. This does not calculate real muscle forces or exact shapes, and the angles do not show a person’s full range of movement.</li>
+    <li>The elbow force assumes that the upper arm hangs down, the arm is still, and one pull represents all the elbow flexors. It starts 30 cm above the joint and attaches to the forearm 4 cm from the joint. The forearm and hand together are treated as 1.5 kg, with their weight acting 15 cm from the joint.</li>
+    <li>The fibre view is a simple model with example values, shown five times slower than real time. Not every part is drawn to scale.</li>
+  </ul>
+
   <h2 id="takeaways">Key takeaways</h2>
   <ul>
-    <li>There are three types of muscle: skeletal (voluntary), cardiac and smooth (both involuntary).</li>
-    <li>Muscle → fascicle → fibre → myofibril → sarcomere, built of actin and myosin filaments.</li>
-    <li>Calcium triggers contraction; ATP powers the cross-bridge cycle and relaxation.</li>
-    <li>Force is graded by recruiting motor units and by faster stimulation (summation and tetanus).</li>
-    <li>Muscles pull on bones through tendons and work in antagonistic pairs across joints that act as levers.</li>
+    <li>The three types of muscle are skeletal, cardiac and smooth. All three contract using actin and myosin.</li>
+    <li>Muscle → fascicle → fibre → myofibril → sarcomere.</li>
+    <li>In skeletal muscle, calcium starts contraction. ATP powers the cross-bridge cycle and is also needed for the muscle to relax.</li>
+    <li>When a sarcomere shortens, its I bands and H zone get narrower, but its A band stays the same length.</li>
+    <li>The body increases force by recruiting more motor units and making them fire more often.</li>
+    <li>Muscles pull on bones through tendons and work in teams. A muscle’s role depends on the movement.</li>
   </ul>
-  <p class="muted">
-    Model note: the 3D figure is built from simple shapes and shows muscle positions approximately. Fibre timings are
-    based on a fast-twitch human fibre and shown five times slower than real time. Lever forces use typical adult
-    forearm distances and ignore other elbow flexors.
-  </p>
 </SimulatorLayout>

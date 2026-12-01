@@ -1,0 +1,64 @@
+3D ANATOMY MODELS USED ON VEYLORA
+=================================
+
+These three files are gzip files in a custom format. See the notes in
+https://github.com/kyzzxle/Veylora/tree/main/tools/anatomy
+
+Neither source project has endorsed Veylora. The models are provided as they
+are, without any warranty. They are for education only and are not medical
+tools.
+
+
+1. skeleton.bin and muscles.bin
+-------------------------------
+Credit:  BodyParts3D, (c) The Database Center for Life Science
+         licensed under CC Attribution 4.0 International
+Source:  BodyParts3D 4.0 (isa_BP3D_4.0_obj_99.zip)
+         https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html
+License: https://creativecommons.org/licenses/by/4.0/
+
+Changes to both files:
+- simplified so that they load faster
+- changed to metres, with Y pointing up
+- saved in a smaller format
+
+Changes to skeleton.bin:
+- the coccyx was separated from the sacrum
+- the three parts of the sternum were grouped
+- a duplicate hyoid bone was left out
+- joint centres and axes were estimated from the bones and added
+
+Changes to muscles.bin:
+- duplicates of some parts were left out
+- the swapped left and right labels of one head of flexor pollicis brevis were
+  corrected
+- the right longus colli was made by mirroring the left one
+- values showing which parts look like tendons were estimated from how thin the
+  muscles are, and added
+
+
+2. muscles-zanatomy.bin
+-----------------------
+Credit:  Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0
+         Z-Anatomy is based on BodyParts3D, (c) The Database Center for Life
+         Science. Z-Anatomy's license file credits it under CC-BY-SA 2.1
+         Japan. BodyParts3D is now licensed under CC Attribution 4.0
+         International.
+Source:  Z-Anatomy.zip (Startup.blend)
+         https://github.com/Z-Anatomy/Models-of-human-anatomy
+License: https://creativecommons.org/licenses/by-sa/4.0/
+
+This adapted file is shared under the same license, Creative Commons
+Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). If you share it or a
+changed version, give credit, say what you changed, and use the same license.
+
+Changes:
+- only selected muscles and the epicranial aponeurosis were used
+- simplified so that they load faster
+- changed to metres, with Y pointing up
+- reshaped to fit the BodyParts3D skeleton, by matching bones and some muscles
+  found in both models
+- saved in a smaller format
+
+Z-Anatomy's inner ear and kidney models were not used. Parts of them are
+credited to sources with non-commercial licenses.

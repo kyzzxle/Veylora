@@ -5,23 +5,32 @@ import ChoiceControl from '../../components/sim/ChoiceControl.astro';
 import ToggleControl from '../../components/sim/ToggleControl.astro';
 import Readout from '../../components/sim/Readout.astro';
 import GraphPanel from '../../components/sim/GraphPanel.astro';
-import { MUSCLES } from './data';
+import SimKey from '../../components/sim/SimKey.astro';
+import { MOVES, MUSCLES, OPPOSING, REGIONS, REGION_COLOUR, WORKING, type Region } from './data';
 
-const regions = [
-  ['head', 'Head and neck'],
-  ['arm', 'Arms and shoulders'],
-  ['trunk', 'Chest, back and abdomen'],
-  ['leg', 'Hips and legs'],
+const zooms = [
+  ['all', 'Whole body'],
+  ['back', 'Back'],
+  ['head', 'Head'],
+  ['neck', 'Neck'],
+  ['trunk', 'Trunk'],
+  ['shoulder', 'Shoulder'],
+  ['arm', 'Upper arm'],
+  ['forearm', 'Forearm and hand'],
+  ['hip', 'Hip'],
+  ['thigh', 'Thigh'],
+  ['leg', 'Lower leg'],
+  ['foot', 'Foot'],
 ] as const;
 ---
 
 <SimShell
   id="muscle-sim"
-  label="A 3D figure with clickable skeletal muscles, an animated sarcomere showing actin and myosin, an arm moved by the biceps and triceps, or a comparison of skeletal, cardiac and smooth muscle."
+  label="A detailed 3D human body with clickable muscles, muscles moving the joints, an animated sarcomere showing actin and myosin, or a comparison of skeletal, cardiac and smooth muscle."
   hint="Drag to rotate · click a muscle"
-  loadingText="Loading 3D muscles…"
-  badge="Biceps brachii"
-  aspect="16 / 10"
+  loadingText="Loading the 3D muscles…"
+  badge="3D muscles"
+  aspect="1 / 1"
 >
   <Fragment slot="stage">
     <div class="sim-3d" data-three></div>
@@ -33,55 +42,119 @@ const regions = [
     label="View"
     value="atlas"
     options={[
-      { value: 'atlas', label: '3D muscles' },
+      { value: 'atlas', label: 'Explore' },
+      { value: 'move', label: 'Movements' },
       { value: 'fibre', label: 'Inside a fibre' },
-      { value: 'lever', label: 'Bones & joints' },
       { value: 'types', label: 'Muscle types' },
+      { value: 'find', label: 'Find it' },
     ]}
   />
   <p class="mu-note" data-note aria-live="polite"></p>
 
+  <div data-only="atlas find" class="preset-row" role="group" aria-label="Zoom to a part of the body">
+    {zooms.map(([id, label]) => <button type="button" class="preset" data-focus={id}>{label}</button>)}
+  </div>
+
+  <div data-only="find" class="mu-group" hidden>
+    <div class="mu-info" aria-live="polite">
+      <strong data-quest>Find the muscle</strong>
+      <p data-quest-msg></p>
+    </div>
+    <div class="preset-row">
+      <button type="button" class="btn btn-sm btn-primary" data-next>Next muscle</button>
+      <button type="button" class="btn btn-sm" data-show>Show me</button>
+    </div>
+  </div>
+
   <div data-only="atlas" class="mu-group">
+    <div class="mu-info mu-tall" aria-live="polite" data-info>
+      <strong>Click a muscle</strong>
+    </div>
     <div class="ctrl">
-      <label class="ctrl-label" for="mu-pick">Muscle (or click one)</label>
+      <label class="ctrl-label" for="mu-pick">Choose a muscle</label>
       <select id="mu-pick" class="select" data-pick>
+        <option value="">— Choose —</option>
         {
-          regions.map(([r, label]) => (
+          Object.entries(REGIONS).map(([r, label]) => (
             <optgroup label={label}>
               {Object.entries(MUSCLES)
                 .filter(([, m]) => m.region === r)
                 .map(([id, m]) => (
-                  <option value={id} selected={id === 'biceps'}>
-                    {m.name}
-                  </option>
+                  <option value={id}>{m.name}</option>
                 ))}
             </optgroup>
           ))
         }
       </select>
     </div>
-    <div class="mu-info" aria-live="polite">
-      <strong data-info-title>Biceps brachii</strong>
-      <p data-info-text></p>
+    <div class="preset-row">
+      <button type="button" class="btn btn-sm" data-isolate aria-pressed="false">Isolate</button>
+      <button type="button" class="btn btn-sm" data-hide>Hide</button>
+      <button type="button" class="btn btn-sm" data-showall>Show all</button>
     </div>
-    <SliderControl name="mu-contract" label="Contract the selected muscle" min={0} max={100} step={5} value={0} help="Start makes it contract and relax repeatedly; moving the slider pauses it." />
+    <ChoiceControl
+      name="mu-layer"
+      label="Layers"
+      value="1"
+      options={[
+        { value: '1', label: 'All' },
+        { value: '2', label: 'No surface layer' },
+        { value: '3', label: 'Deep only' },
+      ]}
+    />
+    <ChoiceControl
+      name="mu-colour"
+      label="Colour the muscles"
+      value="plain"
+      options={[
+        { value: 'plain', label: 'Natural' },
+        { value: 'region', label: 'By region' },
+      ]}
+    />
+    <div data-key="region" hidden>
+      <SimKey title="Body regions" items={(Object.keys(REGIONS) as Region[]).map((r) => ({ label: REGIONS[r], color: REGION_COLOUR[r], shape: 'square' as const }))} />
+    </div>
+    <ToggleControl name="mu-bones" label="Show bones" checked />
   </div>
 
-  <div data-only="fibre" class="mu-group">
+  <div data-only="move" class="mu-group" hidden>
+    <div class="ctrl">
+      <label class="ctrl-label" for="mu-move">Choose a joint</label>
+      <select id="mu-move" class="select" data-move>
+        {Object.entries(MOVES).map(([id, m]) => <option value={id}>{m.label}</option>)}
+      </select>
+    </div>
+    <SliderControl name="mu-angle" label="Move the joint" min={0} max={130} step={1} value={0} help="Start moves the joint back and forth. Moving the slider pauses it. Change direction to see the muscles swap roles." />
+    <div class="mu-info"><p data-move-info></p></div>
+    <SimKey
+      title="Muscles"
+      items={[
+        { label: 'Working: power this movement', color: WORKING, shape: 'square' },
+        { label: 'Opposing: produce the opposite movement', color: OPPOSING, shape: 'square' },
+      ]}
+    />
+    <div data-elbow class="mu-group">
+      <SliderControl name="mu-load" label="Weight in the hand" min={0} max={10} step={1} value={5} />
+      <ToggleControl name="mu-forces" label="Show force arrows" checked />
+      <SimKey
+        title="Forces (arrow lengths are not to scale)"
+        items={[
+          { label: 'Flexor pull needed to hold still', color: '#1fa46a' },
+          { label: 'Weight in the hand', color: '#e39b1f' },
+        ]}
+      />
+    </div>
+  </div>
+
+  <div data-only="fibre" class="mu-group" hidden>
     <div class="preset-row" role="group" aria-label="Stimulation">
       <button type="button" class="preset" data-twitch>⚡ Single stimulus</button>
       <button type="button" class="preset" data-relax>Relax</button>
     </div>
     <ToggleControl name="mu-repeat" label="Repeated stimulation (nerve impulses)" />
     <SliderControl name="mu-freq" label="Stimulation rate" min={1} max={50} step={1} value={20} help="Faster impulses add twitches together (summation) until the force is smooth and maximal (tetanus)." />
-    <SliderControl name="mu-recruit" label="Contraction strength" min={10} max={100} step={10} value={60} help="More force comes from recruiting more motor units. Each fibre contracts fully or not at all." />
+    <SliderControl name="mu-recruit" label="Contraction strength" min={10} max={100} step={10} value={60} help="Recruiting more motor units gives more force. When a motor neuron fires, all the fibres in its motor unit normally respond." />
     <ToggleControl name="mu-atp" label="ATP available" checked />
-  </div>
-
-  <div data-only="lever" class="mu-group">
-    <SliderControl name="mu-angle" label="Elbow bend" min={0} max={145} step={1} value={30} help="Start bends and straightens the arm repeatedly; moving the slider pauses it." />
-    <SliderControl name="mu-load" label="Weight in the hand" min={0} max={10} step={1} value={5} />
-    <ToggleControl name="mu-forces" label="Show lever forces" checked />
   </div>
 
   <Fragment slot="readouts">
@@ -102,6 +175,11 @@ const regions = [
     display: grid;
     gap: var(--sim-gap, 14px);
   }
+  [data-only][hidden],
+  [data-elbow][hidden],
+  [data-key][hidden] {
+    display: none;
+  }
   .mu-note {
     margin: 0;
     padding: 12px 14px;
@@ -116,9 +194,34 @@ const regions = [
     background: var(--surface-2);
     font-size: 0.92rem;
   }
-  .mu-info p {
+  .mu-tall {
+    min-height: 15em;
+  }
+  .mu-info p,
+  .mu-info :global(p) {
     margin: 4px 0 0;
     color: var(--text-muted);
+  }
+  .mu-info p:first-child {
+    margin: 0;
+  }
+  .mu-info :global(dl) {
+    display: grid;
+    gap: 6px;
+    margin: 8px 0 0;
+  }
+  .mu-info :global(dt) {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-faint);
+  }
+  .mu-info :global(dd) {
+    margin: -5px 0 0;
+    color: var(--text-muted);
+  }
+  [data-isolate][aria-pressed='true'] {
+    border-color: var(--accent);
+    color: var(--accent);
   }
   :global(#muscle-sim) {
     --stage-aspect-mobile: 3 / 4;
@@ -126,6 +229,12 @@ const regions = [
   :global(.mu-flat .sim-3d-tools),
   :global(.mu-flat .sim-3d-activate) {
     display: none !important;
+  }
+  /* The 3D buttons need this space on phones */
+  @media (max-width: 640px) {
+    :global(#muscle-sim [data-stage]:not(.mu-flat) [data-badge]) {
+      display: none;
+    }
   }
 </style>
 

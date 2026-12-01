@@ -329,8 +329,8 @@ export const branches: Branch[] = [
       {
         slug: 'skeletal-system',
         title: 'Human Skeletal System',
-        summary: 'Rotate a 3D skeleton, select bones and explore the joints that connect them.',
-        keywords: ['skeleton', 'bones', 'joints', 'femur', 'skull', 'cartilage'],
+        summary: 'Explore a detailed 3D skeleton bone by bone, compare its joints, bend them to see how the bones move, and test yourself.',
+        keywords: ['skeleton', 'bones', 'joints', 'femur', 'skull', 'spine', 'vertebrae', 'carpals', 'anatomy', 'cartilage'],
         level: 'Beginner',
         kind: '3D',
         status: 'live',
@@ -406,8 +406,8 @@ export const branches: Branch[] = [
       {
         slug: 'muscular-system',
         title: 'Muscular System and Muscle Contraction',
-        summary: 'Explore major skeletal muscles in 3D, watch actin and myosin slide inside a sarcomere, move the arm with an antagonistic pair and compare the three muscle types.',
-        keywords: ['muscle', 'muscular', 'contraction', 'sarcomere', 'actin', 'myosin', 'biceps', 'tendon', 'antagonistic', 'skeletal muscle', 'smooth muscle', 'cardiac muscle'],
+        summary: 'Explore a detailed 3D body with over 170 muscles and groups, peel away its layers, watch muscles move the joints and see how actin and myosin make a fibre contract.',
+        keywords: ['muscle', 'muscular', 'anatomy', 'rotator cuff', 'quadriceps', 'hamstrings', 'contraction', 'sarcomere', 'actin', 'myosin', 'biceps', 'tendon', 'antagonistic', 'skeletal muscle', 'smooth muscle', 'cardiac muscle'],
         level: 'Intermediate',
         kind: 'Experiment',
         status: 'live',

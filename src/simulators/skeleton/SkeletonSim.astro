@@ -5,71 +5,181 @@ import ChoiceControl from '../../components/sim/ChoiceControl.astro';
 import ToggleControl from '../../components/sim/ToggleControl.astro';
 import Readout from '../../components/sim/Readout.astro';
 import SimKey from '../../components/sim/SimKey.astro';
-import { BONES, BONE_TYPE, JOINT_TYPE } from './data';
+import { BONES, BONE_TYPE, DIVISION, JOINTS, JOINT_TYPE, REGIONS } from './data';
+
+const views = [
+  ['all', 'Whole body'],
+  ['back', 'Back'],
+  ['skull', 'Skull'],
+  ['spine', 'Spine'],
+  ['chest', 'Ribs'],
+  ['arm', 'Arm'],
+  ['hand', 'Hand'],
+  ['pelvis', 'Pelvis'],
+  ['leg', 'Leg'],
+  ['foot', 'Foot'],
+] as const;
 ---
 
 <SimShell
   id="skeleton-sim"
-  label="A 3D human skeleton that you can rotate, with clickable bones and joints."
+  label="A detailed 3D human skeleton made from anatomical models. You can rotate it, click single bones, study the joints and move them."
   playable={false}
-  loadingText="Loading 3D skeleton…"
+  loadingText="Loading the 3D skeleton…"
   hint="Drag to rotate · click a bone"
   aspect="1 / 1"
   badge="206 bones"
 >
   <div slot="stage" class="sim-3d" data-three></div>
 
-  <div class="ctrl">
-    <label class="ctrl-label" for="sk-pick">Highlight a bone</label>
-    <select id="sk-pick" class="select" data-pick>
-      <option value="">— Choose —</option>
-      {Object.entries(BONES).map(([id, b]) => <option value={id}>{b.name}</option>)}
-    </select>
+  <ChoiceControl
+    name="sk-mode"
+    label="Activity"
+    value="explore"
+    options={[
+      { value: 'explore', label: 'Explore' },
+      { value: 'joints', label: 'Joints' },
+      { value: 'move', label: 'Move' },
+      { value: 'find', label: 'Find it' },
+    ]}
+  />
+  <div class="preset-row" role="group" aria-label="Zoom to a part of the skeleton">
+    {views.map(([id, label]) => <button type="button" class="preset" data-focus={id}>{label}</button>)}
   </div>
-  <div class="sk-info" aria-live="polite">
+
+  <div data-mode="find" class="sk-group" hidden>
+    <div class="sk-info sk-quest" aria-live="polite">
+      <strong data-quest>Find the bone</strong>
+      <p data-quest-msg></p>
+    </div>
+    <div class="preset-row">
+      <button type="button" class="btn btn-sm btn-primary" data-next>Next bone</button>
+      <button type="button" class="btn btn-sm" data-show>Show me</button>
+    </div>
+  </div>
+
+  <div data-mode="explore joints" class="sk-info" aria-live="polite">
     <strong data-info-title>Click a bone</strong>
     <p data-info-text></p>
   </div>
-  <ChoiceControl name="sk-colour" label="Colour the bones" value="plain" options={[{ value: 'plain', label: 'Natural' }, { value: 'type', label: 'By bone type' }]} />
-  <div data-type-key>
-    <SimKey title="Bone types" items={Object.values(BONE_TYPE).map((t) => ({ label: t.name, color: t.colour, shape: 'square' as const }))} />
-  </div>
-  <ToggleControl name="sk-joints" label="Show joints" />
-  <div data-joint-key>
-    <SimKey title="Joint types" items={Object.values(JOINT_TYPE).map((t) => ({ label: t.name, color: t.colour }))} />
+
+  <div data-mode="explore" class="sk-group">
+    <div class="ctrl">
+      <label class="ctrl-label" for="sk-pick">Choose a bone</label>
+      <select id="sk-pick" class="select" data-pick>
+        <option value="">— Choose —</option>
+        {
+          Object.entries(REGIONS).map(([r, label]) => (
+            <optgroup label={label}>
+              {Object.entries(BONES)
+                .filter(([, b]) => b.region === r)
+                .map(([id, b]) => (
+                  <option value={id}>
+                    {b.name}
+                    {b.hidden ? ' (not in the model)' : ''}
+                  </option>
+                ))}
+            </optgroup>
+          ))
+        }
+      </select>
+    </div>
+    <div class="preset-row">
+      <button type="button" class="btn btn-sm" data-isolate aria-pressed="false">Isolate</button>
+      <button type="button" class="btn btn-sm" data-hide>Hide</button>
+      <button type="button" class="btn btn-sm" data-showall>Show all</button>
+    </div>
+    <ChoiceControl
+      name="sk-colour"
+      label="Colour the bones"
+      value="plain"
+      options={[
+        { value: 'plain', label: 'Natural' },
+        { value: 'type', label: 'By type' },
+        { value: 'division', label: 'By division' },
+      ]}
+    />
+    <div data-key="type" hidden>
+      <SimKey title="Bone types" items={Object.values(BONE_TYPE).map((t) => ({ label: t.name, color: t.colour, shape: 'square' as const }))} />
+    </div>
+    <div data-key="division" hidden>
+      <SimKey title="Divisions" items={Object.values(DIVISION).map((t) => ({ label: t.name, color: t.colour, shape: 'square' as const }))} />
+    </div>
+    <ToggleControl name="sk-soft" label="Show cartilage and discs" checked />
+    <ToggleControl name="sk-teeth" label="Show teeth" checked />
   </div>
 
-  <h3 class="sk-h">Move the joints</h3>
-  <SliderControl name="sk-head" label="Turn head (pivot joint)" min={-70} max={70} step={5} value={0} />
-  <SliderControl name="sk-arms" label="Raise arms (ball-and-socket)" min={0} max={170} step={5} value={0} />
-  <SliderControl name="sk-elbows" label="Bend elbows (hinge)" min={0} max={145} step={5} value={0} />
-  <SliderControl name="sk-hip" label="Lift right leg (ball-and-socket)" min={0} max={110} step={5} value={0} />
-  <SliderControl name="sk-knee" label="Bend right knee (hinge)" min={0} max={135} step={5} value={0} help="Ranges are typical for a healthy adult." />
+  <div data-mode="joints" class="sk-group" hidden>
+    <div class="ctrl">
+      <label class="ctrl-label" for="sk-joint">Choose a joint</label>
+      <select id="sk-joint" class="select" data-joint-pick>
+        <option value="">— Choose —</option>
+        {Object.entries(JOINTS).map(([id, j]) => <option value={id}>{j.name}</option>)}
+      </select>
+    </div>
+    <SimKey title="Types of joint" items={Object.values(JOINT_TYPE).map((t) => ({ label: t.name, color: t.colour }))} />
+  </div>
+
+  <div data-mode="move" class="sk-group" hidden>
+    <SliderControl name="sk-head" label="Turn the head" min={-70} max={70} step={5} value={0} help="The atlas pivots on the axis. The neck joints below add the rest." />
+    <SliderControl name="sk-jaw" label="Open the jaw" min={0} max={28} step={1} value={0} />
+    <SliderControl name="sk-raise" label="Raise the right arm" min={0} max={140} step={5} value={0} help="Watch the shoulder blade turn too. Angles are measured from the starting position." />
+    <SliderControl name="sk-elbow" label="Bend the elbow" min={0} max={140} step={5} value={0} />
+    <SliderControl name="sk-pronate" label="Turn the palm" min={0} max={150} step={5} value={0} help="The radius crosses over the ulna." />
+    <SliderControl name="sk-fist" label="Curl the fingers" min={0} max={100} step={5} value={0} />
+    <SliderControl name="sk-hip" label="Lift the right thigh" min={0} max={110} step={5} value={0} />
+    <SliderControl name="sk-knee" label="Bend the knee" min={0} max={135} step={5} value={0} />
+    <SliderControl name="sk-ankle" label="Move the foot" min={-20} max={45} step={5} value={0} />
+    <button type="button" class="btn btn-sm" data-stand>Back to the starting position</button>
+  </div>
   <ToggleControl name="sk-spin" label="Slowly rotate" />
 
   <Fragment slot="readouts">
     <Readout name="selected" label="Selected" key />
     <Readout name="type" label="Type" />
-    <Readout name="count" label="Number in the body" />
+    <Readout name="part" label="Division" />
+    <Readout name="count" label="Number in an adult" />
     <Readout name="explored" label="Explored" />
-    <Readout name="total" label="Bones in an adult" />
+    <Readout name="score" label="“Find it” score" />
   </Fragment>
 </SimShell>
 
 <style>
+  .sk-group {
+    display: grid;
+    gap: 16px;
+  }
+  .sk-group[hidden],
+  [data-mode][hidden],
+  [data-key][hidden] {
+    display: none;
+  }
   .sk-info {
     padding: 14px;
     border-radius: var(--radius);
     background: var(--surface-2);
     font-size: 0.92rem;
+    min-height: 7.5em;
   }
   .sk-info p {
     margin: 4px 0 0;
     color: var(--text-muted);
   }
-  .sk-h {
-    margin: 8px 0 0;
-    font-size: 0.95rem;
+  .sk-quest strong {
+    font-size: 1.05rem;
+  }
+  [data-isolate][aria-pressed='true'] {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  :global(#skeleton-sim) {
+    --stage-aspect-mobile: 3 / 4;
+  }
+  /* The 3D buttons need this space on phones */
+  @media (max-width: 640px) {
+    :global(#skeleton-sim [data-badge]) {
+      display: none;
+    }
   }
 </style>
 

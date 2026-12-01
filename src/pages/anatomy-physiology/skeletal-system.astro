@@ -6,12 +6,15 @@ import { skeletonQuiz } from '../../data/quizzes/skeleton';
 const toc = [
   { id: 'functions', label: 'What the skeleton does' },
   { id: 'divisions', label: 'Axial and appendicular skeleton' },
+  { id: 'regions', label: 'A tour of the skeleton' },
   { id: 'types', label: 'Types of bone' },
   { id: 'inside', label: 'Inside a bone' },
   { id: 'joints', label: 'Joints' },
+  { id: 'movement', label: 'How the joints move' },
   { id: 'growth', label: 'Growth and repair' },
   { id: 'terms', label: 'Key terms' },
   { id: 'misconceptions', label: 'Common misconceptions' },
+  { id: 'model', label: 'About the 3D model' },
   { id: 'takeaways', label: 'Key takeaways' },
 ];
 
@@ -19,6 +22,8 @@ const references = [
   { text: 'Betts, J. G., et al. (2022). Anatomy and Physiology 2e, Chapter 6: Bone Tissue and the Skeletal System. OpenStax.', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/6-introduction' },
   { text: 'Betts, J. G., et al. (2022). Anatomy and Physiology 2e, Section 9.1: Classification of Joints. OpenStax.', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/9-1-classification-of-joints' },
   { text: 'Betts, J. G., et al. (2022). Anatomy and Physiology 2e, Section 9.5: Types of Body Movements. OpenStax.', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements' },
+  { text: 'Betts, J. G., et al. (2022). Anatomy and Physiology 2e, Chapter 7: Axial Skeleton and Chapter 8: The Appendicular Skeleton. OpenStax.', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/7-introduction' },
+  { text: 'Mitsuhashi, N., et al. (2009). BodyParts3D: 3D structure database for anatomical concepts. Nucleic Acids Research, 37, D782–D785.', url: 'https://doi.org/10.1093/nar/gkn613' },
   { text: 'Standring, S. (Ed.). (2020). Gray’s Anatomy: The Anatomical Basis of Clinical Practice (42nd ed.). Elsevier.' },
 ];
 ---
@@ -26,16 +31,16 @@ const references = [
 <SimulatorLayout
   branch="anatomy-physiology"
   topic="skeletal-system"
-  description="Interactive 3D skeleton: rotate the human skeleton, click bones to learn their names and types, explore joint types and move the shoulder, elbow, hip, knee and neck."
+  description="Explore an accurate 3D human skeleton made from anatomical models: select 200 separate bones, isolate them, compare joint types, move the joints and test yourself."
   toc={toc}
   quiz={skeletonQuiz}
   references={references}
 >
   <Fragment slot="intro">
     <p>
-      Your skeleton is a living framework of 206 bones that holds you up, protects your organs and, with your muscles,
-      lets you move. Rotate it, click any bone, colour the bones by type, and move the joints to see why a knee bends
-      differently from a shoulder.
+      Your skeleton is a living framework that holds you up, protects your organs and, together with your muscles, lets
+      you move. Explore a detailed 3D skeleton built from real anatomical models. You can pick out a single wrist bone,
+      see how the skull fits together, move the joints and then test yourself.
     </p>
   </Fragment>
 
@@ -43,11 +48,11 @@ const references = [
 
   <Fragment slot="instructions">
     <ol>
-      <li><strong>Drag</strong> to rotate the skeleton; scroll or pinch to zoom (on touch screens, tap the view first).</li>
-      <li><strong>Click any bone</strong>, or choose one from the list, to see its name, type and how many there are.</li>
-      <li>Set <strong>Colour the bones</strong> to <strong>By bone type</strong> to see long, short, flat, irregular and sesamoid bones.</li>
-      <li>Turn on <strong>Show joints</strong> and click the coloured markers to learn each joint type.</li>
-      <li>Use the <strong>Move the joints</strong> sliders to compare a hinge (elbow, knee), a ball-and-socket (shoulder, hip) and a pivot (neck).</li>
+      <li><strong>Drag</strong> to rotate the skeleton. To zoom, click the model and scroll, or use the + and − buttons. On a touch screen, tap the model first, then use one finger to rotate and two to zoom. The <strong>Skull, Spine, Hand</strong> and other buttons jump to that part.</li>
+      <li><strong>Explore:</strong> click any bone, or choose one from the list, to read about it. <strong>Isolate</strong> fades the other bones and <strong>Hide</strong> removes the selected one, so you can see what is behind it. You can colour the bones by type or by division.</li>
+      <li><strong>Joints:</strong> click a coloured marker to see how that joint is built and how it moves.</li>
+      <li><strong>Move:</strong> use the sliders. Watch the shoulder blade turn as the arm rises, the radius cross the ulna as the palm turns, and the kneecap glide as the knee bends.</li>
+      <li><strong>Find it:</strong> read the name and click the right bone. You get a point for finding it on your first try.</li>
     </ol>
   </Fragment>
 
@@ -68,13 +73,54 @@ const references = [
     are in your hands and feet.
   </p>
 
+  <h2 id="regions">A tour of the skeleton</h2>
+  <h3>Skull (22 bones), ear bones and hyoid</h3>
+  <p>
+    Eight <strong>cranial bones</strong> surround the brain: the frontal, two parietal, two temporal, occipital,
+    sphenoid and ethmoid bones. Fourteen <strong>facial bones</strong> form the face: two each of the maxillae,
+    zygomatic, nasal, lacrimal and palatine bones and inferior nasal conchae, plus a single vomer and mandible. Each
+    middle ear contains three tiny <strong>ossicles</strong> (the malleus, incus and stapes) that pass on sound
+    vibrations. The <strong>hyoid</strong> in the throat anchors the tongue and forms no joint with another bone.
+  </p>
+  <h3>Spine (26 bones in an adult)</h3>
+  <p>
+    The spine has 7 <strong>cervical</strong>, 12 <strong>thoracic</strong> and 5 <strong>lumbar</strong> vertebrae,
+    plus the <strong>sacrum</strong> and <strong>coccyx</strong>, which each form from several vertebrae. The vertebrae
+    get larger lower down because they carry more weight. Seen from the side, the spine has four gentle curves that
+    help it absorb shock. There are 23 <strong>intervertebral discs</strong>, but none between the skull, atlas and
+    axis.
+  </p>
+  <h3>Ribs and sternum (25 bones)</h3>
+  <p>
+    All 12 pairs of ribs join the thoracic vertebrae. Pairs 1–7 are <strong>true ribs</strong>, and each has its own
+    costal cartilage that reaches the sternum. Pairs 8–12 are <strong>false ribs</strong>. The cartilages of pairs 8–10
+    usually join the cartilage above. Pairs 11 and 12 are also called <strong>floating ribs</strong> because their
+    front ends are not joined to the sternum.
+  </p>
+  <h3>Shoulders, arms and hands (64 bones)</h3>
+  <p>
+    On each side, the clavicle and scapula form the shoulder girdle. The humerus is in the upper arm, and the radius
+    (thumb side) and ulna are in the forearm. Each wrist has 8 <strong>carpals</strong> in two rows. From the thumb side,
+    the row nearest the forearm has the scaphoid, lunate, triquetral and pisiform. The row nearest the hand has the
+    trapezium, trapezoid, capitate and hamate. Each hand also has 5 <strong>metacarpals</strong> and 14
+    <strong>phalanges</strong>: three in each finger and two in the thumb.
+  </p>
+  <h3>Hips, legs and feet (62 bones)</h3>
+  <p>
+    Each hip bone forms from three bones: the <strong>ilium</strong>, <strong>ischium</strong> and
+    <strong>pubis</strong>. They fuse during the teenage years and meet in the hip socket. Each leg has a femur,
+    patella, tibia and fibula. Each foot has 7 <strong>tarsals</strong> (the talus, calcaneus, navicular, cuboid and
+    three cuneiforms), 5 <strong>metatarsals</strong> and 14 <strong>phalanges</strong>. The arches of the foot act like
+    springs as you walk and run.
+  </p>
+
   <h2 id="types">Types of bone</h2>
   <ul>
     <li><strong>Long bones</strong> (femur, humerus, finger bones) are longer than they are wide and act as levers.</li>
-    <li><strong>Short bones</strong> (carpals, tarsals) are roughly cube-shaped and give stability with some movement.</li>
-    <li><strong>Flat bones</strong> (skull, ribs, sternum, scapula) are thin and protect organs or anchor muscles.</li>
-    <li><strong>Irregular bones</strong> (vertebrae, pelvis, mandible) have complex shapes suited to their jobs.</li>
-    <li><strong>Sesamoid bones</strong> (the patella) develop inside tendons.</li>
+    <li><strong>Short bones</strong> (most carpals, and the tarsals) are roughly cube-shaped and give stability with some movement.</li>
+    <li><strong>Flat bones</strong> (the frontal and parietal bones, ribs, sternum and scapula) are thin and often curved. They protect organs or give muscles a wide surface to attach to.</li>
+    <li><strong>Irregular bones</strong> (vertebrae, hip bones and many bones of the face) have complex shapes that do not fit the other groups. Textbooks classify a few bones differently.</li>
+    <li><strong>Sesamoid bones</strong> (such as the patella and the pisiform) form inside tendons. The pisiform is also one of the eight carpals, so many textbooks list it as a short bone. Small extra sesamoids, such as the two under each big toe, are not included in the 206.</li>
   </ul>
 
   <h2 id="inside">Inside a bone</h2>
@@ -88,20 +134,22 @@ const references = [
 
   <h2 id="joints">Joints</h2>
   <p>
-    A joint is where two or more bones meet. <strong>Fixed (fibrous) joints</strong>, such as the sutures of the skull,
-    allow no movement. <strong>Cartilaginous joints</strong>, such as those between vertebrae, allow a little. Most joints
-    in the limbs are <strong>synovial joints</strong>, with a fluid-filled capsule that lets them move freely. Their shape
-    decides the movement:
+    A joint is where two or more bones meet. In <strong>fibrous joints</strong>, strong fibres hold the bones together,
+    so they move very little or, like the sutures of an adult skull, hardly at all. In <strong>cartilaginous
+    joints</strong>, such as the discs between vertebrae and the pubic symphysis, cartilage joins the bones and allows
+    slight movement. Most joints in the limbs are <strong>synovial joints</strong>. These have a fluid-filled cavity
+    inside a capsule, which lets them move much more freely. There are six types:
   </p>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Synovial joint</th><th>Movement</th><th>Examples</th></tr></thead>
       <tbody>
-        <tr><td>Ball-and-socket</td><td>In all directions, including rotation</td><td>Shoulder, hip</td></tr>
-        <tr><td>Hinge</td><td>Bending and straightening in one plane</td><td>Elbow, knee, fingers</td></tr>
-        <tr><td>Pivot</td><td>Rotation around an axis</td><td>Atlas–axis (neck), radius–ulna</td></tr>
-        <tr><td>Gliding (plane)</td><td>Small sliding movements</td><td>Between carpals and tarsals</td></tr>
-        <tr><td>Saddle</td><td>Two directions, like a rider on a saddle</td><td>Base of the thumb</td></tr>
+        <tr><td>Ball-and-socket</td><td>In many directions, including rotation</td><td>Shoulder, hip</td></tr>
+        <tr><td>Hinge</td><td>Mainly bending and straightening</td><td>Elbow, ankle, middle and end joints of the fingers. The knee is a modified hinge that also rotates a little when bent.</td></tr>
+        <tr><td>Pivot</td><td>Rotation around one axis</td><td>Atlas and axis, radius and ulna</td></tr>
+        <tr><td>Condyloid (ellipsoid)</td><td>Bending, straightening and side-to-side movement</td><td>Wrist (radius to carpals), knuckles</td></tr>
+        <tr><td>Saddle</td><td>Two main directions, with slight rotation</td><td>Base of the thumb</td></tr>
+        <tr><td>Plane (gliding)</td><td>Small sliding movements</td><td>Between many of the carpals and tarsals</td></tr>
       </tbody>
     </table>
   </div>
@@ -109,18 +157,28 @@ const references = [
     <strong>Ligaments</strong> join bone to bone and hold joints together; <strong>tendons</strong> join muscle to bone.
   </p>
 
+  <h2 id="movement">How the joints move</h2>
+  <p>Many everyday movements use several joints at once. You can see these in the simulator’s <strong>Move</strong> activity:</p>
+  <ul>
+    <li><strong>Raising your arm</strong> moves more than the shoulder joint. After about the first 30°, the shoulder blade turns roughly 1° for every 2° at the shoulder joint. This pattern is called <strong>scapulohumeral rhythm</strong>.</li>
+    <li><strong>Turning your palm</strong> happens mostly in the forearm. With the palm facing forwards (supination), the radius and ulna lie side by side. As the palm turns to face backwards (pronation), the lower end of the radius crosses over the ulna.</li>
+    <li><strong>Turning your head</strong> depends mainly on the atlas pivoting around the dens of the axis, which provides about half of the rotation. The other neck joints add most of the rest.</li>
+    <li><strong>Opening your mouth</strong> first rotates the mandible, then slides it forwards.</li>
+    <li><strong>Bending your knee</strong> makes the patella glide over the front of the femur. It holds the quadriceps tendon further from the joint, which gives the muscle better leverage.</li>
+  </ul>
+
   <h2 id="growth">Growth and repair</h2>
   <p>
-    A newborn has around 300 bones, many partly made of cartilage. As a child grows, cartilage is replaced by bone and
+    A newborn has around 270 to 300 bones, depending on how they are counted, and many are partly cartilage. As a child grows, cartilage is replaced by bone and
     several bones fuse, such as the vertebrae of the sacrum and the three parts of each hip bone. Long bones lengthen at
-    <strong>growth plates</strong> near their ends, which close in the late teens. Bone is constantly remodelled throughout
+    <strong>growth plates</strong> near their ends. Most of these close during the teens or early twenties. Bone is constantly remodelled throughout
     life: cells called osteoclasts remove old bone and osteoblasts build new bone, which is how broken bones heal.
   </p>
 
   <h2 id="terms">Key terms</h2>
   <dl>
     <dt>Vertebral column</dt>
-    <dd>The spine: 33 vertebrae, some fused, protecting the spinal cord.</dd>
+    <dd>The spine, which protects the spinal cord. It usually begins as 33 vertebrae. Some of these fuse, leaving 26 bones in an adult.</dd>
     <dt>Synovial joint</dt>
     <dd>A freely movable joint with a capsule of lubricating fluid.</dd>
     <dt>Ligament / tendon</dt>
@@ -138,19 +196,35 @@ const references = [
 
   <div class="callout callout-warn">
     <p>
-      <strong>Educational model only.</strong> This 3D skeleton is simplified and not anatomically exact, and the joint
-      ranges are typical values. It cannot be used to assess injuries or medical conditions and is not medical advice. If
+      <strong>Educational model only.</strong> This 3D skeleton shows one adult male, but real bones vary from person to
+      person. The joint movements are simplified, and their ranges are illustrative. It cannot be used to assess injuries or medical conditions and is not medical advice. If
       you think you have a bone or joint injury, see a qualified healthcare professional. See our
       <a href="/disclaimer/">educational and medical disclaimer</a>.
     </p>
   </div>
+
+  <h2 id="model">About the 3D model</h2>
+  <p>
+    The bones, rib cartilages, discs and teeth come from
+    <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html" rel="noopener">BodyParts3D</a>, © The Database
+    Center for Life Science, licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC Attribution 4.0 International</a>.
+    It is a whole-body model of an adult man. For this page, the models were simplified so they load faster (each
+    simplified surface stays within about 0.3 mm of the original), and the coccyx was separated from the sacrum. Colours
+    and movements were also added.
+  </p>
+  <p>
+    You can select 200 bones. The other six, the ear ossicles, are too small to be in the model, but you can read about
+    them in the list. The joint centres and axes were estimated from the shapes of the bones. In real joints, the
+    centre of movement can shift slightly as the joint moves. Ligaments and joint cartilage are not shown. In the
+    <strong>Move</strong> activity, only the right arm and leg move.
+  </p>
 
   <h2 id="takeaways">Key takeaways</h2>
   <ul>
     <li>The adult skeleton has 206 bones, split into the axial and appendicular skeletons.</li>
     <li>It supports, protects, enables movement, stores minerals and makes blood cells.</li>
     <li>Bones are classified as long, short, flat, irregular or sesamoid.</li>
-    <li>Joint shape decides movement: hinge, ball-and-socket, pivot, gliding or saddle.</li>
+    <li>Joints are fibrous, cartilaginous or synovial. The six types of synovial joint are ball-and-socket, hinge, pivot, condyloid, saddle and plane.</li>
   </ul>
-  <p class="muted">Model note: bones are built from simple shapes to keep the page fast. Small bones are grouped (for example, all eight carpals of a wrist highlight together).</p>
 </SimulatorLayout>

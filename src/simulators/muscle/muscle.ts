@@ -1,12 +1,11 @@
 /**
- * Muscular system: four views in one simulator.
- *   atlas  – 3D figure with clickable major skeletal muscles; a muscle
- *            contracts (shortens, thickens) and moves its joint while its
- *            antagonist relaxes and is stretched
- *   fibre  – muscle → fascicle → fibre → myofibril → sarcomere, with an
- *            animated actin–myosin cross-bridge cycle driven by stimulation
- *   lever  – biceps and triceps moving the forearm as a third-class lever
- *   types  – skeletal, cardiac and smooth muscle compared
+ * Muscular system: five views in one simulator.
+ *   atlas – a detailed 3D body with clickable muscles (views3d.ts)
+ *   move  – the muscles that move each joint (views3d.ts)
+ *   fibre – muscle → fascicle → fibre → myofibril → sarcomere, with an
+ *           animated actin–myosin cross-bridge cycle driven by stimulation
+ *   types – skeletal, cardiac and smooth muscle compared
+ *   find  – a game: click the named muscle (views3d.ts)
  *
  * Fibre model (model time in ms; drawn 5× slower than real time):
  *   each stimulus releases calcium:  a ← a + 0.9·(1 − a)
@@ -19,38 +18,30 @@
 import { clamp, fitCanvas, readPalette } from '../shared';
 import { createSimController } from '../shared/controller';
 import { controls } from '../shared/controls';
-import { arrow, font } from '../shared/draw';
+import { arrow, font, withAlpha } from '../shared/draw';
 import { LineGraph, type Point } from '../shared/graph';
-import { createThreeScene, type ThreeScene } from '../shared/three';
-import { buildAtlas } from './atlas';
-import { MUSCLES } from './data';
+import { create3dViews, is3d, type View3d } from './views3d';
 
 const COLORS = ['sim-bg', 'sim-text', 'text-faint', 'bg-elev', 'border', 'accent', 'warning', 'danger', 'success'] as const;
-type View = 'atlas' | 'fibre' | 'lever' | 'types';
+type View = View3d | 'fibre' | 'types';
 type Fs = (px: number, w?: number) => string;
 
 const SLOW = 5;
 const RED = '#c9473f';
-const RESTING = '#9a5f58';
-const CONTRACT = '#e8584c';
-const STRETCH = '#5b8fd6';
 const ACTIN = '#e0a43a';
 const MYOSIN = '#8e6bd8';
 const HEAD_ON = '#d64fb0';
 const CALCIUM = '#33b8d6';
+const TITIN = '#4fa36b';
+const TROPONIN = '#4a86c8';
 const BONE = '#ece3cf';
 
 const DEF = {
   view: 'atlas' as View,
-  muscle: 'biceps',
-  contract: 0,
   repeat: false,
   freq: 20,
   recruit: 60,
   atp: true,
-  angle: 30,
-  load: 5,
-  forces: true,
 };
 
 export async function initMuscle(root: HTMLElement) {
@@ -59,9 +50,6 @@ export async function initMuscle(root: HTMLElement) {
   const stageEl = root.querySelector<HTMLElement>('[data-stage]')!;
   const hint = root.querySelector<HTMLElement>('[data-hint]');
   const noteEl = root.querySelector<HTMLElement>('[data-note]')!;
-  const pick = root.querySelector<HTMLSelectElement>('[data-pick]')!;
-  const infoTitle = root.querySelector<HTMLElement>('[data-info-title]')!;
-  const infoText = root.querySelector<HTMLElement>('[data-info-text]')!;
   const graphPanel = root.querySelector<HTMLElement>('[data-graph-panel]')!;
   const { ctx, size } = fitCanvas(canvas, () => sim.requestRender());
   let pal = readPalette(COLORS);
@@ -112,35 +100,17 @@ export async function initMuscle(root: HTMLElement) {
     }
   }
 
-  /* ---------- Lever ---------- */
-  let moving = 0; // +1 bending, −1 straightening, 0 still
-
-  /* ---------- 3D atlas ---------- */
-  let three: ThreeScene | null = null;
-  let atlas: ReturnType<typeof buildAtlas> | null = null;
-  let no3d = false;
-
   function step(dt: number) {
     anim += dt;
-    if (st.view === 'atlas') {
-      st.contract = 0.5 - 0.5 * Math.cos(anim * 2.2);
-      contractCtl.set(Math.round(st.contract * 100), false);
-    } else if (st.view === 'fibre') {
-      stepFibre(dt);
-    } else if (st.view === 'lever') {
-      const next = 75 + 65 * Math.sin(anim * 1.3);
-      moving = Math.sign(next - st.angle);
-      st.angle = next;
-      angleCtl.set(Math.round(next), false);
-    }
+    if (is3d(st.view)) views.step(dt);
+    else if (st.view === 'fibre') stepFibre(dt);
   }
 
   /* ---------- Layout helpers ---------- */
   const portrait = () => size.h > size.w;
   const box = (): [number, number, number, number] => {
     const tall = portrait();
-    if (st.view === 'fibre') return tall ? [100, 60, 800, 740] : [0, 0, 1000, 605];
-    if (st.view === 'lever') return tall ? [150, 20, 520, 740] : [0, 0, 1000, 600];
+    if (st.view === 'fibre') return tall ? [100, 60, 800, 800] : [0, 0, 1000, 645];
     // On phones the muscle-types panels stack; their height depends on how
     // the text wraps, so it is measured while drawing (typesH)
     if (st.view === 'types') return tall ? [0, 0, 700, typesH] : [0, 0, 1000, 580];
@@ -307,8 +277,9 @@ export async function initMuscle(root: HTMLElement) {
     const zr = 500 + L / 2;
     const AL = 300;
     const top = 198;
-    const rows = [0, 1, 2, 3, 4, 5].map((i) => top + 20 + i * 52);
-    const bottom = rows[5] + 20;
+    const GAP = 46;
+    const rows = [0, 1, 2, 3, 4, 5].map((i) => top + 18 + i * GAP);
+    const bottom = rows[5] + 18;
 
     // A band shading
     ctx.fillStyle = 'rgba(142, 107, 216, 0.08)';
@@ -339,23 +310,44 @@ export async function initMuscle(root: HTMLElement) {
           ctx.arc(x, y, 4.5, 0, Math.PI * 2);
           ctx.fill();
         }
+        // Tropomyosin moves off the binding sites when calcium binds to troponin
+        const ty = y - 4 * clamp(act * 3, 0, 1);
         ctx.strokeStyle = '#6b4a12';
         ctx.lineWidth = 1.6;
         ctx.beginPath();
-        ctx.moveTo(from, y - (act > 0.1 ? 4 : 0));
-        ctx.lineTo(to, y - (act > 0.1 ? 4 : 0));
+        ctx.moveTo(from, ty);
+        ctx.lineTo(to, ty);
+        ctx.stroke();
+        ctx.fillStyle = TROPONIN;
+        for (let x = from + 22; x < to - 4; x += 36) {
+          ctx.beginPath();
+          ctx.arc(x, ty, 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+    // Titin: springs from the Z-discs to the thick filaments
+    ctx.strokeStyle = TITIN;
+    ctx.lineWidth = 1.5;
+    for (let r = 0; r < 5; r++) {
+      const ym = (rows[r] + rows[r + 1]) / 2;
+      for (const [from, to] of [[zl, 265], [zr, 735]]) {
+        ctx.beginPath();
+        ctx.moveTo(from, ym);
+        for (let i = 1; i < 16; i++) ctx.lineTo(from + ((to - from) * i) / 16, ym + (i % 2 ? -3.5 : 3.5));
+        ctx.lineTo(to, ym);
         ctx.stroke();
       }
     }
-    // Myosin with heads
+    // Myosin with heads. There are none in the bare zone, the middle 0.2 µm or so
     attached = 0;
     totalHeads = 0;
     let idx = 0;
     for (let r = 0; r < 5; r++) {
       const ym = (rows[r] + rows[r + 1]) / 2;
       for (const dir of [-1, 1]) {
-        for (let j = 0; j < 7; j++) {
-          const xb = 500 + dir * (62 + j * 28);
+        for (let j = 0; j < 9; j++) {
+          const xb = 500 + dir * (30 + j * 25);
           const overlap = dir < 0 ? xb > zl && xb < zl + AL : xb < zr && xb > zr - AL;
           for (const ud of [-1, 1]) {
             idx++;
@@ -373,7 +365,7 @@ export async function initMuscle(root: HTMLElement) {
               else tilt = lerp(-10, 40, (p - 0.62) / 0.38);
             }
             if (on) attached++;
-            const len = on ? 21 : 13;
+            const len = on ? 17 : 11;
             const t = (tilt * Math.PI) / 180;
             const bx = xb;
             const by = ym + ud * 5;
@@ -411,8 +403,36 @@ export async function initMuscle(root: HTMLElement) {
     tag('Z-disc', tall ? Math.max(zl, 100 + 28 / k) : zl, top - 14 / k, fs, k);
     tag('Z-disc', tall ? Math.min(zr, 900 - 28 / k) : zr, top - 14 / k, fs, k);
     tag('M-line', 500, top - 14 / k, fs, k);
+    // Bands: the A band keeps its length; the I band and H zone narrow
+    const bandY = bottom + 13;
+    const al = zl + AL;
+    const ar = zr - AL;
+    const band = (from: number, to: number, label: string, y: number) => {
+      ctx.strokeStyle = pal.accent;
+      ctx.lineWidth = 2 / k;
+      ctx.beginPath();
+      ctx.moveTo(from, y - 4);
+      ctx.lineTo(from, y + 4);
+      ctx.moveTo(from, y);
+      ctx.lineTo(to, y);
+      ctx.moveTo(to, y - 4);
+      ctx.lineTo(to, y + 4);
+      ctx.stroke();
+      tag(label, (from + to) / 2, y, fs, k);
+    };
+    band(265, 735, 'A band (myosin)', bandY);
+    if (265 - zl > 4) {
+      band(zl, 265, tall ? '½ I' : '½ I band', bandY);
+      band(735, zr, tall ? '½ I' : '½ I band', bandY);
+    }
+    if (ar - al > 4) {
+      // The H zone is the gap between the ends of the actin filaments
+      ctx.fillStyle = withAlpha(pal.accent, 0.1);
+      ctx.fillRect(al, top, ar - al, bottom - top);
+      tag(tall ? 'H' : 'H zone', 500, top + 8 + 10 / k, fs, k);
+    }
     // Sarcomere length bracket
-    const by = bottom + 14;
+    const by = bandY + 26 / k;
     ctx.strokeStyle = pal['text-faint'];
     ctx.lineWidth = 1.5 / k;
     ctx.beginPath();
@@ -434,8 +454,10 @@ export async function initMuscle(root: HTMLElement) {
       [MYOSIN, '● Myosin (thick filament)'],
       [HEAD_ON, '● Myosin head attached (cross-bridge)'],
       [CALCIUM, '● Calcium ions (Ca²⁺)'],
+      [TROPONIN, '● Troponin (on tropomyosin)'],
+      [TITIN, '● Titin (elastic)'],
     ];
-    const ly = by + 32 / k;
+    const ly = by + 28 / k;
     const lx = tall ? 120 : 40;
     if (tall) {
       items.forEach(([c, t], i) => {
@@ -443,14 +465,12 @@ export async function initMuscle(root: HTMLElement) {
         ctx.fillText(t, lx, ly + (i * 18) / k);
       });
     } else {
-      let x = lx;
-      for (const [c, t] of items) {
+      items.forEach(([c, t], i) => {
         ctx.fillStyle = c;
-        ctx.fillText(t, x, ly);
-        x += ctx.measureText(t).width + 18 / k;
-      }
+        ctx.fillText(t, lx + (i % 3) * 310, ly + (Math.floor(i / 3) * 17) / k);
+      });
     }
-    const my = tall ? ly + (4 * 18 + 8) / k : ly + 22 / k;
+    const my = tall ? ly + (6 * 18 + 8) / k : ly + 38 / k;
     const nUnits = Math.round(st.recruit / 10);
     const flash = tm - lastStim < 25;
     ctx.fillStyle = pal['sim-text'];
@@ -467,191 +487,12 @@ export async function initMuscle(root: HTMLElement) {
     ctx.textBaseline = 'alphabetic';
   }
 
-  /* ---------- Lever view ---------- */
-  function spindle(o: [number, number], ins: [number, number], w: number, colour: string) {
-    const dx = ins[0] - o[0];
-    const dy = ins[1] - o[1];
-    const L = Math.hypot(dx, dy);
-    const ux = dx / L;
-    const uy = dy / L;
-    const p1: [number, number] = [o[0] + ux * L * 0.16, o[1] + uy * L * 0.16];
-    const p2: [number, number] = [o[0] + ux * L * 0.8, o[1] + uy * L * 0.8];
-    const mx = (p1[0] + p2[0]) / 2;
-    const my = (p1[1] + p2[1]) / 2;
-    // tendons
-    ctx.strokeStyle = '#f4efe6';
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(o[0], o[1]);
-    ctx.lineTo(p1[0], p1[1]);
-    ctx.moveTo(p2[0], p2[1]);
-    ctx.lineTo(ins[0], ins[1]);
-    ctx.stroke();
-    // belly
-    ctx.fillStyle = colour;
-    ctx.beginPath();
-    ctx.moveTo(p1[0], p1[1]);
-    ctx.quadraticCurveTo(mx - uy * w * 1.3, my + ux * w * 1.3, p2[0], p2[1]);
-    ctx.quadraticCurveTo(mx + uy * w * 1.3, my - ux * w * 1.3, p1[0], p1[1]);
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(0,0,0,0.25)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    return L;
-  }
-  function bone(a: [number, number], b: [number, number], w: number) {
-    ctx.lineCap = 'round';
-    ctx.strokeStyle = '#b9ad94';
-    ctx.lineWidth = w + 3;
-    ctx.beginPath();
-    ctx.moveTo(a[0], a[1]);
-    ctx.lineTo(b[0], b[1]);
-    ctx.stroke();
-    ctx.strokeStyle = BONE;
-    ctx.lineWidth = w;
-    ctx.stroke();
-    ctx.lineCap = 'butt';
-  }
-  /** Lever geometry for the current elbow angle. */
-  function leverGeom() {
-    const th = (st.angle * Math.PI) / 180;
-    const S: [number, number] = [330, 70];
-    const E: [number, number] = [330, 300];
-    const d = [Math.sin(th), Math.cos(th)];
-    const n = [Math.cos(th), -Math.sin(th)];
-    const H: [number, number] = [E[0] + 210 * d[0], E[1] + 210 * d[1]];
-    const Ib: [number, number] = [E[0] + 26 * d[0] + 8 * n[0], E[1] + 26 * d[1] + 8 * n[1]];
-    const Ob: [number, number] = [348, 83];
-    const It: [number, number] = [E[0] - 22 * n[0] - 4 * d[0], E[1] - 22 * n[1] - 4 * d[1]];
-    const Ot: [number, number] = [312, 83];
-    // Moment of the load and forearm about the elbow, and the biceps force needed
-    const moment = (st.load * 0.33 + 1.5 * 0.15) * 9.81 * Math.sin(th);
-    const bx = Ob[0] - Ib[0];
-    const byy = Ob[1] - Ib[1];
-    const sinB = Math.abs(d[0] * byy - d[1] * bx) / Math.hypot(bx, byy);
-    const Fb = moment / (0.04 * Math.max(sinB, 0.05));
-    return { S, E, H, d, n, Ib, Ob, It, Ot, Fb };
-  }
-  function drawLever(fs: Fs, k: number) {
-    const tall = portrait();
-    const g = leverGeom();
-    const hold = st.load > 0 && st.angle > 5;
-    const bicepsOn = moving > 0 || (moving === 0 && hold);
-    const tricepsOn = moving < 0;
-    // scapula and humerus
-    ctx.fillStyle = BONE;
-    ctx.beginPath();
-    ctx.moveTo(300, 45);
-    ctx.lineTo(352, 67);
-    ctx.lineTo(318, 135);
-    ctx.closePath();
-    ctx.fill();
-    bone(g.S, g.E, 18);
-    // forearm and olecranon
-    bone(g.E, g.H, 14);
-    bone([g.E[0] - 18 * g.n[0], g.E[1] - 18 * g.n[1]], [g.E[0] + 20 * g.d[0], g.E[1] + 20 * g.d[1]], 12);
-    ctx.fillStyle = '#d9c8b5';
-    ctx.beginPath();
-    ctx.arc(g.H[0] + 10 * g.d[0], g.H[1] + 10 * g.d[1], 16, 0, Math.PI * 2);
-    ctx.fill();
-    // muscles: length decides thickness (volume stays the same)
-    const lb = Math.hypot(g.Ob[0] - g.Ib[0], g.Ob[1] - g.Ib[1]);
-    const lt = Math.hypot(g.Ot[0] - g.It[0], g.Ot[1] - g.It[1]);
-    spindle(g.Ot, g.It, 17 * Math.sqrt(225 / lt), tricepsOn ? CONTRACT : bicepsOn ? STRETCH : RESTING);
-    spindle(g.Ob, g.Ib, 15 * Math.sqrt(245 / lb), bicepsOn ? CONTRACT : tricepsOn ? STRETCH : RESTING);
-    // elbow joint (fulcrum)
-    ctx.fillStyle = pal['bg-elev'];
-    ctx.strokeStyle = pal['sim-text'];
-    ctx.lineWidth = 2 / k;
-    ctx.beginPath();
-    ctx.arc(g.E[0], g.E[1], 9, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    // load
-    if (st.load > 0) {
-      const wx = g.H[0] + 10 * g.d[0];
-      const wy = g.H[1] + 10 * g.d[1];
-      const s = 30 + st.load * 2.4;
-      ctx.fillStyle = '#5d6b7a';
-      ctx.beginPath();
-      ctx.roundRect(wx - s / 2, wy + 8, s, s * 0.8, 4);
-      ctx.fill();
-      ctx.strokeStyle = '#5d6b7a';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(wx, wy);
-      ctx.lineTo(wx, wy + 8);
-      ctx.stroke();
-      ctx.font = fs(10, 800);
-      ctx.fillStyle = '#ffffff';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(`${st.load} kg`, wx, wy + 8 + s * 0.4);
-      ctx.textBaseline = 'alphabetic';
-      if (st.forces) arrow(ctx, wx + s / 2 + 12, wy + 10, wx + s / 2 + 12, wy + 26 + st.load * 6, pal.warning, 3 / k, 10 / k);
-    }
-    if (st.forces && st.angle > 5) {
-      const ux = g.Ob[0] - g.Ib[0];
-      const uy = g.Ob[1] - g.Ib[1];
-      const ul = Math.hypot(ux, uy);
-      const len = clamp(30 + g.Fb / 9, 30, 140);
-      arrow(ctx, g.Ib[0], g.Ib[1], g.Ib[0] + (ux / ul) * len, g.Ib[1] + (uy / ul) * len, pal.success, 3.5 / k, 11 / k);
-      // fulcrum marker
-      ctx.fillStyle = pal.accent;
-      ctx.beginPath();
-      ctx.moveTo(g.E[0], g.E[1] + 12);
-      ctx.lineTo(g.E[0] - 12, g.E[1] + 32);
-      ctx.lineTo(g.E[0] + 12, g.E[1] + 32);
-      ctx.closePath();
-      ctx.fill();
-    }
-    // labels
-    tag('Humerus', 235, 235, fs, k);
-    tag('Elbow (hinge joint)', g.E[0] - 95, g.E[1] + 6, fs, k);
-    const mid = (a: [number, number], b: [number, number], t: number) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
-    const [bxl, byl] = mid(g.Ob, g.Ib, 0.45);
-    tag('Biceps', bxl + 70, byl - 10, fs, k);
-    const tyl = mid(g.Ot, g.It, 0.4)[1];
-    tag('Triceps', 240, Math.min(tyl, 180) - 40, fs, k);
-    const fx = g.E[0] + 125 * g.d[0] - 26 * g.n[0];
-    const fy = g.E[1] + 125 * g.d[1] - 26 * g.n[1];
-    tag('Radius and ulna', fx, fy, fs, k);
-
-    // explanation panel
-    const px = tall ? 160 : 640;
-    let py = tall ? 600 : 115;
-    const pw = tall ? 500 : 330;
-    ctx.textAlign = 'left';
-    ctx.font = fs(12, 800);
-    ctx.fillStyle = pal['sim-text'];
-    ctx.fillText('Muscles, bones and joints', px, py);
-    py += 22 / k;
-    ctx.font = fs(11, 600);
-    const lines = [
-      [CONTRACT, '■ Contracting: shortens and pulls'],
-      [STRETCH, '■ Relaxing: stretched by its partner'],
-      [pal.success, '→ Effort: biceps pull on the radius'],
-      [pal.warning, '↓ Load: weight in the hand'],
-      [pal.accent, '▲ Fulcrum: the elbow joint'],
-    ];
-    for (const [c, t] of lines) {
-      ctx.fillStyle = c;
-      ctx.fillText(t, px, py);
-      py += 18 / k;
-    }
-    if (!tall) {
-      py += 8 / k;
-      ctx.fillStyle = pal['text-faint'];
-      py = wrap('Muscles can only pull. The biceps bends the elbow and the triceps straightens it, so they work as an antagonistic pair. Tendons join muscles to bones; ligaments hold the bones of the joint together.', px, py, pw, 17 / k);
-    }
-  }
-
   /* ---------- Muscle types view ---------- */
   function drawTypes(fs: Fs, k: number) {
     const tall = portrait();
     const types = [
-      { name: 'Skeletal muscle', facts: ['Attached to bones by tendons', 'Voluntary: you decide when it contracts', 'Striated (striped)', 'Long cylindrical cells with many nuclei', 'Fast and powerful, but tires quickly'] },
-      { name: 'Cardiac muscle', facts: ['Found only in the wall of the heart', 'Involuntary: beats on its own', 'Striated, with branched cells', 'One nucleus; cells joined by intercalated discs', 'Works all your life without tiring'] },
+      { name: 'Skeletal muscle', facts: ['Mostly attached to bones by tendons', 'Mostly voluntary: you can choose to move it', 'Striated (striped)', 'Long cylindrical cells with many nuclei', 'Slow fibres resist fatigue; fast ones tire sooner'] },
+      { name: 'Cardiac muscle', facts: ['Found in the wall of the heart', 'Involuntary: beats on its own', 'Striated, with branched cells', 'Usually one or two nuclei; joined by intercalated discs', 'Beats rhythmically and resists fatigue'] },
       { name: 'Smooth muscle', facts: ['Walls of the gut, blood vessels, bladder and airways', 'Involuntary', 'Not striated', 'Spindle-shaped cells with one nucleus', 'Slow, long-lasting contractions'] },
     ];
     let cursor = 20;
@@ -795,16 +636,15 @@ export async function initMuscle(root: HTMLElement) {
     ctx.fillStyle = pal['sim-text'];
     ctx.font = font(14, 700);
     ctx.textAlign = 'center';
-    ctx.fillText('3D graphics (WebGL) are not available in this browser.', w / 2, h / 2 - 10);
+    const below = 14 + wrap(views.problem, w / 2, h / 2 - 30, w - 40, 19);
     ctx.font = font(12, 500);
     ctx.fillStyle = pal['text-faint'];
-    ctx.fillText('Choose a muscle from the list to read about it, or try the other views.', w / 2, h / 2 + 14);
+    wrap('You can still choose a muscle from the list to read about it, or try the other views.', w / 2, below, w - 40, 17);
   }
 
   function render() {
-    if (st.view === 'atlas') {
-      if (no3d) drawFallback();
-      else atlas?.update(st.muscle, st.contract, three!.cssColor('accent'));
+    if (is3d(st.view)) {
+      if (views.problem) drawFallback();
     } else {
       const { w, h } = size;
       ctx.fillStyle = pal['sim-bg'];
@@ -815,7 +655,6 @@ export async function initMuscle(root: HTMLElement) {
       ctx.scale(k, k);
       const fs: Fs = (px, wt = 650) => font(px / k, wt);
       if (st.view === 'fibre') drawFibre(fs, k);
-      else if (st.view === 'lever') drawLever(fs, k);
       else drawTypes(fs, k);
       ctx.restore();
     }
@@ -829,16 +668,9 @@ export async function initMuscle(root: HTMLElement) {
       const dt = root.querySelector(`[data-readout="${name}"]`)?.closest('div')?.querySelector('dt');
       if (dt && dt.textContent !== label) dt.textContent = label;
     };
-    if (st.view === 'atlas') {
-      const m = MUSCLES[st.muscle];
-      const ant = m.antagonist ? MUSCLES[m.antagonist].name : 'None shown in this model';
-      r('r1', 'Selected muscle', m.name);
-      r('r2', 'Contraction', st.contract < 0.03 ? 'Relaxed' : `${Math.round(st.contract * 100)}%: shorter and thicker`);
-      r('r3', 'What it does', m.action);
-      r('r4', 'Antagonist (relaxes and lengthens)', ant);
-      r('r5', 'Muscle type', 'Skeletal muscle (voluntary)');
-      sim.setBadge(m.name);
-      noteEl.textContent = 'Click any muscle or choose one from the list, then press Start or move the contraction slider. The muscle (red) shortens, thickens and pulls on a bone; its antagonist (blue) relaxes and is stretched.';
+    if (is3d(st.view)) {
+      views.readouts(r);
+      noteEl.textContent = views.note();
     } else if (st.view === 'fibre') {
       const Fn = fibreForce();
       const L = 760 - 140 * Fn;
@@ -863,25 +695,14 @@ export async function initMuscle(root: HTMLElement) {
       sim.setBadge(`${SLOW}× slower`);
       noteEl.textContent = !st.atp
         ? 'Without ATP, myosin heads cannot let go of actin and calcium cannot be pumped away, so the fibre stays locked. This is what causes rigor mortis after death. Turn ATP back on.'
-        : 'A nerve impulse releases calcium inside the fibre. Calcium moves tropomyosin off the binding sites on actin, so myosin heads attach, pull (the power stroke) and let go using ATP. Actin slides towards the M-line and the sarcomere shortens.';
-    } else if (st.view === 'lever') {
-      const g = leverGeom();
-      const on = moving > 0 ? 'Biceps (triceps relaxes)' : moving < 0 ? 'Triceps (biceps relaxes)' : st.load > 0 && st.angle > 5 ? 'Biceps, holding the load' : 'Neither (arm hanging)';
-      r('r1', 'Elbow bend', `${Math.round(st.angle)}°`);
-      r('r2', 'Contracting', on);
-      const load = st.load * 9.81;
-      r('r3', 'Biceps force needed', st.angle > 5 ? `${Math.round(g.Fb)} N${st.load > 0 ? ` (${(g.Fb / load).toFixed(1)} × the load)` : ''}` : 'Almost none', g.Fb > 900 ? 'warn' : null);
-      r('r4', 'Load in the hand', `${st.load} kg = ${Math.round(load)} N`);
-      r('r5', 'Lever type', 'Third class: effort between fulcrum and load');
-      sim.setBadge('Antagonistic pair');
-      noteEl.textContent = 'Press Start to watch the arm bend and straighten, or drag the elbow slider. The biceps is attached only 4 cm from the elbow but the load is 33 cm away, so the muscle must pull many times harder than the weight. In return, the hand moves far and fast.';
+        : 'A nerve impulse releases calcium inside the fibre. Calcium binds to troponin, which moves tropomyosin off the binding sites on actin. Myosin heads then attach and pull (the power stroke). They let go when a new ATP molecule binds. Actin slides towards the M-line, so the I bands and H zone narrow, while the A band stays the same length.';
     } else {
-      r('r1', 'Skeletal', 'Voluntary · striated · many nuclei per cell');
-      r('r2', 'Cardiac', 'Involuntary · striated · branched · 1 nucleus');
+      r('r1', 'Skeletal', 'Mostly voluntary · striated · many nuclei per cell');
+      r('r2', 'Cardiac', 'Involuntary · striated · branched · usually 1–2 nuclei');
       r('r3', 'Smooth', 'Involuntary · not striated · spindle cells');
-      r('r4', 'This simulator models', 'Skeletal muscle (atlas, fibre and lever views)');
+      r('r4', 'This simulator models', 'Skeletal muscle (all the other views)');
       r('r5', 'All three', 'Contract using actin and myosin');
-      sim.setBadge('Three muscle types');
+      sim.setBadge('Three types');
       noteEl.textContent = 'All muscle contracts by sliding actin and myosin filaments, but the three types differ in where they are, how they look and how they are controlled. Press Start to see each one contract.';
     }
   }
@@ -899,38 +720,27 @@ export async function initMuscle(root: HTMLElement) {
 
   /* ---------- Controls ---------- */
   const ui = controls(root);
-  function select(id: string) {
-    if (!MUSCLES[id]) return;
-    st.muscle = id;
-    pick.value = id;
-    const m = MUSCLES[id];
-    infoTitle.textContent = m.name;
-    infoText.textContent = `${m.location} ${m.action}`;
-    sim.requestRender();
-  }
-  pick.addEventListener('change', () => select(pick.value));
-
+  const views = create3dViews(root, ui, () => sim);
   function applyView() {
-    const is3d = st.view === 'atlas' && !no3d;
-    container.style.display = is3d ? '' : 'none';
-    canvas.style.display = is3d ? 'none' : '';
-    stageEl.classList.toggle('mu-flat', !is3d);
-    if (hint) hint.style.display = is3d ? '' : 'none';
+    const in3d = is3d(st.view);
+    const show3d = in3d && !views.problem;
+    container.style.display = show3d ? '' : 'none';
+    canvas.style.display = show3d ? 'none' : '';
+    stageEl.classList.toggle('mu-flat', !show3d);
+    // The 3D views are square; the drawings are wider (phones use --stage-aspect-mobile)
+    root.style.setProperty('--stage-aspect', in3d ? '1 / 1' : '1000 / 640');
+    if (hint) hint.style.display = show3d ? '' : 'none';
     graphPanel.hidden = st.view !== 'fibre';
-    for (const v of ['atlas', 'fibre', 'lever'] as const) ui.showWhen(`[data-only="${v}"]`, st.view === v);
-    sim.setLoading(st.view === 'atlas' && !three && !no3d ? 'Loading 3D muscles…' : null);
+    root.querySelectorAll<HTMLElement>('[data-only]').forEach((g) => (g.hidden = !g.dataset.only!.split(' ').includes(st.view)));
+    sim.setLoading(show3d && !views.ready ? 'Loading the 3D muscles…' : null);
     sim.hideTooltip();
     sim.requestRender();
   }
   const viewCtl = ui.choice<View>('mu-view', (v) => {
     st.view = v;
-    moving = 0;
-    applyView();
-  });
-  const contractCtl = ui.range('mu-contract', (v) => (v === 0 ? 'Relaxed' : `${v}%`), (v) => {
-    st.contract = v / 100;
     if (sim.running) sim.pause();
-    sim.requestRender();
+    if (is3d(v)) views.setView(v);
+    applyView();
   });
   root.querySelector('[data-twitch]')!.addEventListener('click', () => {
     stimulate();
@@ -954,67 +764,32 @@ export async function initMuscle(root: HTMLElement) {
     st.atp = v;
     sim.requestRender();
   });
-  const angleCtl = ui.range('mu-angle', (v) => `${v}°`, (v) => {
-    moving = Math.sign(v - st.angle);
-    st.angle = v;
-    if (sim.running) sim.pause();
-    sim.requestRender();
-  });
-  const loadCtl = ui.range('mu-load', (v) => `${v} kg`, (v) => ((st.load = v), sim.requestRender()));
-  const forcesCtl = ui.toggle('mu-forces', (v) => ((st.forces = v), sim.requestRender()));
-
   const sim = createSimController(root, {
     step,
     render,
+    // The first view is a 3D body to explore, so it starts still
+    autoplay: false,
     onPlayChange: (on) => {
-      if (!on) moving = 0;
+      if (on && st.view === 'move') views.onPlay();
     },
     reset() {
+      if (sim.running) sim.pause();
       Object.assign(st, DEF);
       viewCtl.set('atlas', false);
-      contractCtl.set(0, false);
       repeatCtl.set(false, false);
       freqCtl.set(DEF.freq, false);
       recruitCtl.set(DEF.recruit, false);
       atpCtl.set(true, false);
-      angleCtl.set(DEF.angle, false);
-      loadCtl.set(DEF.load, false);
-      forcesCtl.set(true, false);
       tm = ca = F = cyc = anim = 0;
       lastStim = -1e9;
-      moving = 0;
       hist = { f: [], c: [] };
-      select('biceps');
+      views.reset();
       applyView();
-      three?.resetView();
     },
   });
 
-  select('biceps');
   applyView();
-
-  /* ---------- 3D (loaded last so the 2D views work straight away) ---------- */
-  try {
-    three = await createThreeScene(container, {
-      label: 'A 3D human figure showing major skeletal muscles. Click a muscle to learn about it.',
-      camera: { position: [0.75, 1.05, 2.45], target: [0, 0.92, 0] },
-      minDistance: 0.6,
-      maxDistance: 6,
-    });
-  } catch {
-    no3d = true;
-    applyView();
-    return;
-  }
-  atlas = buildAtlas(three);
-  three.onPick(
-    () => [atlas!.body],
-    (hit, at) => {
-      const id = hit?.object.userData.muscle as string | undefined;
-      if (!id) return sim.hideTooltip();
-      select(id);
-      sim.showTooltip(at.x, at.y, MUSCLES[id].name, MUSCLES[id].action);
-    },
-  );
+  // The 3D body loads last, so the 2D views work straight away
+  await views.load();
   applyView();
 }
