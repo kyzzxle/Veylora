@@ -721,6 +721,11 @@ export async function initMuscle(root: HTMLElement) {
   /* ---------- Controls ---------- */
   const ui = controls(root);
   const views = create3dViews(root, ui, () => sim);
+  let percent = 0;
+  function showLoading() {
+    const loading = is3d(st.view) && !views.problem && !views.ready;
+    sim.setLoading(loading ? `Loading the 3D muscles…${percent ? ` ${percent}%` : ''}` : null);
+  }
   function applyView() {
     const in3d = is3d(st.view);
     const show3d = in3d && !views.problem;
@@ -732,7 +737,7 @@ export async function initMuscle(root: HTMLElement) {
     if (hint) hint.style.display = show3d ? '' : 'none';
     graphPanel.hidden = st.view !== 'fibre';
     root.querySelectorAll<HTMLElement>('[data-only]').forEach((g) => (g.hidden = !g.dataset.only!.split(' ').includes(st.view)));
-    sim.setLoading(show3d && !views.ready ? 'Loading the 3D muscles…' : null);
+    showLoading();
     sim.hideTooltip();
     sim.requestRender();
   }
@@ -790,6 +795,10 @@ export async function initMuscle(root: HTMLElement) {
 
   applyView();
   // The 3D body loads last, so the 2D views work straight away
-  await views.load();
+  await views.load((p) => {
+    if (p === percent) return;
+    percent = p;
+    showLoading();
+  });
   applyView();
 }

@@ -36,11 +36,23 @@ export interface Model {
   parts: ModelPart[];
 }
 
-export async function loadModel(url: string): Promise<Model> {
+/** Reports how much of a file has arrived. `total` is 0 if the server does not say. */
+export type OnBytes = (got: number, total: number) => void;
+
+export async function loadModel(url: string, onBytes?: OnBytes): Promise<Model> {
   if (typeof DecompressionStream === 'undefined') throw new Error('This browser is too old to open the 3D model.');
   const res = await fetch(url);
   if (!res.ok || !res.body) throw new Error(`Could not download ${url} (${res.status})`);
-  const buf = await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const total = Number(res.headers.get('content-length')) || 0;
+  let got = 0;
+  const counter = new TransformStream<Uint8Array<ArrayBuffer>, Uint8Array<ArrayBuffer>>({
+    transform(chunk, out) {
+      got += chunk.byteLength;
+      onBytes?.(got, total);
+      out.enqueue(chunk);
+    },
+  });
+  const buf = await new Response(res.body.pipeThrough(counter).pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 
   const headLen = new DataView(buf).getUint32(0, true);
   const head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, headLen))) as {

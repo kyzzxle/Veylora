@@ -52,8 +52,16 @@ interface Skin {
   swell: Float32Array;
 }
 
-export async function loadBody(THREE: typeof T) {
-  const [skeleton, ...muscleModels] = await Promise.all(URLS.map(loadModel));
+export async function loadBody(THREE: typeof T, onProgress: (percent: number) => void) {
+  const files = URLS.map(() => [0, 0]);
+  const progress = (i: number) => (got: number, total: number) => {
+    files[i] = [got, total];
+    // Wait until the size of every file is known, so the percentage never goes backwards
+    if (!files.every((f) => f[1])) return;
+    const sum = (k: number) => files.reduce((s, f) => s + f[k], 0);
+    onProgress(Math.min(100, Math.floor((sum(0) / sum(1)) * 100)));
+  };
+  const [skeleton, ...muscleModels] = await Promise.all(URLS.map((url, i) => loadModel(url, progress(i))));
   const rig = buildRig(
     THREE,
     skeleton,

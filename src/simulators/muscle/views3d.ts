@@ -392,7 +392,7 @@ export function create3dViews(
   }
 
   /* ---------- 3D ---------- */
-  async function load() {
+  async function load(onProgress: (percent: number) => void) {
     try {
       three = await createThreeScene(container, {
         label: 'A detailed 3D human body showing the skeletal muscles and bones. Click a muscle to learn about it.',
@@ -410,7 +410,7 @@ export function create3dViews(
     const { THREE, scene } = scene3d;
     addHeadlight(scene3d);
     try {
-      body = await loadBody(THREE);
+      body = await loadBody(THREE, onProgress);
     } catch (err) {
       console.error(err);
       problem = 'The 3D muscles could not be loaded. Check your connection, or update your browser.';
