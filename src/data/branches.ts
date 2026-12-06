@@ -99,7 +99,7 @@ export const branches: Branch[] = [
         summary: 'Step through helicase, primase and DNA polymerase as a double helix copies itself.',
         keywords: ['dna', 'replication', 'helicase', 'polymerase', 'okazaki', 'base pairing', 'leading strand'],
         level: 'Intermediate',
-        kind: '3D',
+        kind: 'Experiment',
         status: 'live',
         minutes: 15,
         related: ['biology/cell-structure', 'biology/natural-selection', 'mathematics/probability', 'biology/photosynthesis'],

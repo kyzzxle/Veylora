@@ -72,4 +72,28 @@ export const dnaQuiz: QuizQuestion[] = [
     explanation: 'One hybrid band ruled out the conservative model. After a second round, half the DNA was hybrid and half light, which only the semi-conservative model predicts.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'Why does replication need topoisomerase ahead of the fork?',
+    options: [
+      'To add the RNA primers',
+      'To join Okazaki fragments',
+      'To relieve the twisting (supercoiling) that builds up as the helix is unwound',
+      'To check the new strand for errors',
+    ],
+    answer: 2,
+    explanation: 'Unwinding the double helix twists the DNA ahead of the fork more tightly. Topoisomerase cuts the DNA, lets it untwist and rejoins it, so the fork can keep moving.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'What is the job of the sliding clamp?',
+    options: [
+      'It holds DNA polymerase on the template so it can copy thousands of bases without falling off',
+      'It cuts the DNA at the origin',
+      'It seals nicks between fragments',
+      'It stops the two strands separating',
+    ],
+    answer: 0,
+    explanation: 'The sliding clamp is a protein ring around the DNA (the β clamp in bacteria, PCNA in human cells). It keeps DNA polymerase attached, so it can add many bases in a row.',
+    difficulty: 'Advanced',
+  },
 ];

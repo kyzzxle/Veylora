@@ -7,7 +7,7 @@ import type * as T from 'three';
 import { createSimController, prefersReducedMotion } from '../shared/controller';
 import { controls } from '../shared/controls';
 import { createThreeScene, WebGLUnavailableError } from '../shared/three';
-import { ORGANELLES, ORGANELLE_LIST, type CellKind } from './data';
+import { CELL_SIZE, ORGANELLES, ORGANELLE_LIST, type CellKind } from './data';
 
 /** Deterministic pseudo-random numbers so the cell looks the same every visit. */
 function rng(seed: number) {
@@ -20,7 +20,9 @@ export async function initCell3D(root: HTMLElement, kind: CellKind) {
   const infoTitle = root.querySelector<HTMLElement>('[data-info-title]')!;
   const infoText = root.querySelector<HTMLElement>('[data-info-text]')!;
   const ui = controls(root);
-  const st = { selected: '', cut: true, labels: false, explored: new Set<string>() };
+  const st = { selected: '', cut: true, labels: false, explored: new Set<string>(), mode: 'explore' as 'explore' | 'find', target: '', tries: 0, score: 0, asked: 0 };
+  const quest = root.querySelector<HTMLElement>('[data-quest]');
+  const questMsg = root.querySelector<HTMLElement>('[data-quest-msg]');
 
   let view: Awaited<ReturnType<typeof createThreeScene>> | null = null;
   let applyCut = () => {};
@@ -54,10 +56,47 @@ export async function initCell3D(root: HTMLElement, kind: CellKind) {
       ui.readout('found', '—');
     }
     ui.readout('count', `${st.explored.size} of ${ORGANELLE_LIST[kind].length}`);
+    ui.readout('size', st.asked ? `Find it: ${st.score} of ${st.asked}` : CELL_SIZE[kind]);
     highlight(id);
     positionLabels();
   }
   pick.addEventListener('change', () => select(pick.value));
+
+  /* ---------- "Find it" game: click the named organelle ---------- */
+  const findable = () => ORGANELLE_LIST[kind].filter((id) => groups[id]);
+  function nextQuestion() {
+    let id = st.target;
+    const pool = findable();
+    while (id === st.target) id = pool[Math.floor(Math.random() * pool.length)];
+    Object.assign(st, { target: id, tries: 0 });
+    if (quest) quest.textContent = `Find: ${ORGANELLES[id].name}`;
+    if (questMsg) questMsg.textContent = `Clue: ${ORGANELLES[id].job} Click it on the cell. You get a point for finding it on the first try.`;
+    sim.hideTooltip();
+    highlight('');
+  }
+  function guess(id: string) {
+    if (!st.target) return;
+    if (!st.tries) st.asked++;
+    if (id === st.target) {
+      if (!st.tries) st.score++;
+      if (questMsg) questMsg.textContent = `Correct! ${ORGANELLES[id].detail}`;
+      highlight(id);
+      st.target = '';
+    } else {
+      st.tries++;
+      if (questMsg) questMsg.textContent = `Not quite. That is the ${ORGANELLES[id].name.toLowerCase()}. Try again.`;
+    }
+    ui.readout('size', `Find it: ${st.score} of ${st.asked}`);
+  }
+  root.querySelector('[data-next]')?.addEventListener('click', nextQuestion);
+  ui.choice<'explore' | 'find'>(`${kind}-mode`, (v) => {
+    st.mode = v;
+    ui.showWhen('[data-only="explore"]', v === 'explore');
+    ui.showWhen('[data-only="find"]', v === 'find');
+    st.labels = false;
+    select('');
+    if (v === 'find') nextQuestion();
+  });
   const cutCtl = ui.toggle(`${kind}-cut`, (v) => ((st.cut = v), applyCut()));
   const spinCtl = ui.toggle(`${kind}-spin`, (v) => view?.setAnimating(v && !prefersReducedMotion()));
   ui.toggle(`${kind}-labels`, (v) => ((st.labels = v), positionLabels()));
@@ -177,13 +216,13 @@ export async function initCell3D(root: HTMLElement, kind: CellKind) {
   }
   add('ribosomes', ribs);
 
-  // Smooth ER (animal cell): tubes
-  if (!isPlant) {
-    for (let i = 0; i < 3; i++) {
-      const pts = Array.from({ length: 5 }, (_, k) => new THREE.Vector3(-0.2 + k * 0.18 - i * 0.2, -0.9 + Math.sin(k + i) * 0.15, 0.4 + i * 0.25));
-      const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.04, 8), mat(ORGANELLES.ser.colour));
-      add('ser', tube);
-    }
+  // Smooth ER: tubes (plant cells have it too)
+  for (let i = 0; i < 3; i++) {
+    const pts = isPlant
+      ? Array.from({ length: 5 }, (_, k) => new THREE.Vector3(-1.4 + k * 0.12, 0.55 - i * 0.18 + Math.sin(k + i) * 0.06, -0.85 + i * 0.12))
+      : Array.from({ length: 5 }, (_, k) => new THREE.Vector3(-0.2 + k * 0.18 - i * 0.2, -0.9 + Math.sin(k + i) * 0.15, 0.4 + i * 0.25));
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, isPlant ? 0.03 : 0.04, 8), mat(ORGANELLES.ser.colour));
+    add('ser', tube);
   }
 
   // Golgi apparatus: stacked curved sacs
@@ -224,6 +263,62 @@ export async function initCell3D(root: HTMLElement, kind: CellKind) {
     cen.add(c1, c2);
     cen.position.copy(nucleusPos).add(new THREE.Vector3(0.75, 0.55, 0.1));
     add('centrioles', cen);
+  }
+
+  // Peroxisomes and vesicles
+  const vacuoleAvoid = isPlant ? [{ p: new THREE.Vector3(0.35, -0.05, 0.1), r: 0.95 }] : [];
+  for (let i = 0; i < 4; i++) {
+    const px = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 12), mat(ORGANELLES.peroxisomes.colour));
+    const pos = isPlant ? placeInside(0.1, [...occupied, ...vacuoleAvoid], [1.4, 0.9, 0.9]) : placeInside(0.1, occupied);
+    px.position.copy(pos);
+    occupied.push({ p: pos, r: 0.1 });
+    add('peroxisomes', px);
+  }
+  for (let i = 0; i < 7; i++) {
+    const v = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 8), mat(ORGANELLES.vesicles.colour));
+    // Most vesicles sit near the Golgi apparatus, the rest on their way to the membrane
+    const pos = i < 4 ? golgiPos.clone().add(new THREE.Vector3((rand() - 0.5) * 0.7, 0.2 + rand() * 0.35, (rand() - 0.5) * 0.5)) : isPlant ? placeInside(0.06, [...occupied, ...vacuoleAvoid], [1.45, 0.95, 0.95]) : placeInside(0.06, occupied);
+    v.position.copy(pos);
+    add('vesicles', v);
+  }
+
+  // Cytoskeleton: thin fibres running through the cytoplasm
+  const fibreMat = mat(ORGANELLES.cytoskeleton.colour, { transparent: true, opacity: 0.85 });
+  const hub = isPlant ? nucleusPos.clone() : nucleusPos.clone().add(new THREE.Vector3(0.75, 0.55, 0.1));
+  // Fibres start beside the nucleus and must not pass through it
+  const start = hub.clone().add(hub.clone().sub(nucleusPos).setLength(isPlant ? nR + 0.08 : 0.05));
+  let made = 0;
+  for (let tries = 0; made < 9 && tries < 200; tries++) {
+    const a = rand() * Math.PI * 2;
+    const b = (rand() - 0.5) * 1.6;
+    const dir = new THREE.Vector3(Math.cos(a) * Math.cos(b), Math.sin(b), Math.sin(a) * Math.cos(b));
+    const end = isPlant ? new THREE.Vector3(dir.x * 1.5, dir.y * 1.0, dir.z * 1.0) : dir.clone().multiplyScalar(1.7);
+    const mid = start.clone().lerp(end, 0.5).add(new THREE.Vector3((rand() - 0.5) * 0.3, (rand() - 0.5) * 0.3, (rand() - 0.5) * 0.3));
+    const curve = new THREE.CatmullRomCurve3([start.clone(), mid, end]);
+    const clear = curve.getPoints(24).every((pt) => pt.distanceTo(nucleusPos) > nR + 0.06);
+    if (!clear) continue;
+    add('cytoskeleton', new THREE.Mesh(new THREE.TubeGeometry(curve, 20, 0.012, 5), fibreMat));
+    made++;
+  }
+
+  // Plasmodesmata: channels through the cell wall
+  if (isPlant) {
+    const pdMat = mat(ORGANELLES.plasmodesmata.colour);
+    const spots: [number, number, number, 'x' | 'y' | 'z'][] = [
+      [-1.65, 0.4, -0.5, 'x'],
+      [-1.65, -0.5, -0.7, 'x'],
+      [-0.6, 1.15, -0.6, 'y'],
+      [0.2, 1.15, -0.8, 'y'],
+      [-1.0, -1.15, -0.3, 'y'],
+      [-0.4, 0.3, -1.15, 'z'],
+    ];
+    for (const [x, y, z, axis] of spots) {
+      const pd = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.22, 10), pdMat);
+      pd.position.set(x, y, z);
+      if (axis === 'x') pd.rotation.z = Math.PI / 2;
+      if (axis === 'z') pd.rotation.x = Math.PI / 2;
+      add('plasmodesmata', pd);
+    }
   }
 
   /* ---------- Selection highlight ---------- */
@@ -286,6 +381,7 @@ export async function initCell3D(root: HTMLElement, kind: CellKind) {
     (hit, at) => {
       const id = hit?.object.userData.organelle as string | undefined;
       if (!id) return;
+      if (st.mode === 'find') return guess(id);
       select(id);
       sim.showTooltip(at.x, at.y, ORGANELLES[id].name, ORGANELLES[id].job);
       positionLabels();

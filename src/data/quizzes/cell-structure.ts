@@ -60,6 +60,37 @@ export const cellStructureQuiz: QuizQuestion[] = [
     explanation: 'After engulfing a bacterium, the cell fuses lysosomes with the vesicle so their enzymes can digest it — structure matches function.',
     difficulty: 'Intermediate',
   },
+  {
+    question: 'Which structure gives an animal cell its shape and acts as tracks for moving vesicles around?',
+    options: ['The cell wall', 'The cytoskeleton', 'The nucleolus', 'The Golgi apparatus'],
+    answer: 1,
+    explanation: 'The cytoskeleton is a network of protein fibres (microtubules, actin filaments and intermediate filaments). Motor proteins carry vesicles along microtubules. Animal cells have no cell wall.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'Peroxisomes produce hydrogen peroxide when they break down fatty acids. Why does this not harm the cell?',
+    options: [
+      'The peroxide leaves the cell straight away',
+      'Lysosomes digest it',
+      'An enzyme called catalase quickly breaks it down into water and oxygen',
+      'Hydrogen peroxide is harmless',
+    ],
+    answer: 2,
+    explanation: 'Peroxisomes contain catalase, which breaks hydrogen peroxide down into water and oxygen before it can damage the cell.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'How do proteins made for export leave the cell?',
+    options: [
+      'They pass straight through the membrane',
+      'They are carried in vesicles that fuse with the cell membrane (exocytosis)',
+      'They are pumped out by the mitochondria',
+      'The nucleus releases them',
+    ],
+    answer: 1,
+    explanation: 'The Golgi apparatus packages the proteins into vesicles. The vesicles move to the cell membrane and fuse with it, releasing their contents outside the cell.',
+    difficulty: 'Intermediate',
+  },
 ];
 
 export const plantCellQuiz: QuizQuestion[] = [

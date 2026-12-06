@@ -107,6 +107,46 @@ export const ORGANELLES: Record<string, Organelle> = {
     foundIn: 'Plant cells only',
     colour: '#3f9e4a',
   },
+  cytoplasm: {
+    id: 'cytoplasm',
+    name: 'Cytoplasm',
+    job: 'Holds the organelles and is where many chemical reactions happen.',
+    detail: 'Everything inside the membrane except the nucleus. Its watery gel (the cytosol) contains dissolved nutrients, salts and enzymes, and is where glycolysis happens. It is not shown as a separate shape here.',
+    foundIn: 'Animal and plant cells',
+    colour: '#c9d6e3',
+  },
+  cytoskeleton: {
+    id: 'cytoskeleton',
+    name: 'Cytoskeleton',
+    job: 'Gives the cell its shape and moves things around inside it.',
+    detail: 'A network of protein fibres: microtubules, actin filaments and intermediate filaments. Motor proteins carry vesicles along microtubules, and microtubules form the spindle during cell division.',
+    foundIn: 'Animal and plant cells',
+    colour: '#a58bd1',
+  },
+  vesicles: {
+    id: 'vesicles',
+    name: 'Vesicles',
+    job: 'Carry substances around the cell and to the membrane.',
+    detail: 'Small membrane bubbles that bud off the ER and Golgi apparatus. Some fuse with the cell membrane to release their contents outside the cell (exocytosis).',
+    foundIn: 'Animal and plant cells',
+    colour: '#f5d58a',
+  },
+  peroxisomes: {
+    id: 'peroxisomes',
+    name: 'Peroxisomes',
+    job: 'Break down fatty acids and some toxic substances.',
+    detail: 'Small membrane-bound compartments. Their reactions make hydrogen peroxide, which the enzyme catalase quickly breaks down into water and oxygen.',
+    foundIn: 'Animal and plant cells',
+    colour: '#b5838d',
+  },
+  plasmodesmata: {
+    id: 'plasmodesmata',
+    name: 'Plasmodesmata',
+    job: 'Connect neighbouring plant cells.',
+    detail: 'Narrow channels through the cell wall, lined with membrane. Water, nutrients and signalling molecules can pass directly from one cell to the next.',
+    foundIn: 'Plant cells only',
+    colour: '#4f7a32',
+  },
   vacuole: {
     id: 'vacuole',
     name: 'Large central vacuole',
@@ -118,6 +158,12 @@ export const ORGANELLES: Record<string, Organelle> = {
 };
 
 export const ORGANELLE_LIST: Record<CellKind, string[]> = {
-  animal: ['membrane', 'nucleus', 'nucleolus', 'mitochondria', 'rer', 'ser', 'golgi', 'ribosomes', 'lysosomes', 'centrioles'],
-  plant: ['wall', 'membrane', 'vacuole', 'chloroplasts', 'nucleus', 'nucleolus', 'mitochondria', 'rer', 'golgi', 'ribosomes'],
+  animal: ['membrane', 'cytoplasm', 'nucleus', 'nucleolus', 'mitochondria', 'rer', 'ser', 'golgi', 'vesicles', 'ribosomes', 'lysosomes', 'peroxisomes', 'cytoskeleton', 'centrioles'],
+  plant: ['wall', 'plasmodesmata', 'membrane', 'cytoplasm', 'vacuole', 'chloroplasts', 'nucleus', 'nucleolus', 'mitochondria', 'rer', 'ser', 'golgi', 'vesicles', 'ribosomes', 'peroxisomes', 'cytoskeleton'],
+};
+
+/** Real sizes, for the scale note. */
+export const CELL_SIZE: Record<CellKind, string> = {
+  animal: 'A typical animal cell is about 10–30 µm across, too small to see without a microscope. Not to scale: a real cell has hundreds of mitochondria and millions of ribosomes.',
+  plant: 'A typical plant cell is about 10–100 µm long. Not to scale: a real cell has many more chloroplasts, mitochondria and ribosomes than shown.',
 };

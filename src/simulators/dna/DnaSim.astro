@@ -4,10 +4,41 @@ import SliderControl from '../../components/sim/SliderControl.astro';
 import ToggleControl from '../../components/sim/ToggleControl.astro';
 import Readout from '../../components/sim/Readout.astro';
 import SimKey from '../../components/sim/SimKey.astro';
+import ChoiceControl from '../../components/sim/ChoiceControl.astro';
 ---
 
 <SimShell id="dna-sim" label="A DNA double helix being unzipped and copied at a replication fork." showTime hint="Click a base or an enzyme" badge="Replicating">
-  <SliderControl name="dn-speed" label="Speed" min={0.5} max={3} step={0.25} value={1} scale={['Slow', 'Fast']} help="How fast the fork moves. Real forks copy about 50 bases per second in human cells." />
+  <ChoiceControl
+    name="dn-view"
+    label="View"
+    value="fork"
+    options={[
+      { value: 'fork', label: 'Replication fork' },
+      { value: 'ms', label: 'Meselson–Stahl experiment' },
+    ]}
+  />
+  <div data-only="ms" class="dn-group" hidden>
+    <SliderControl name="dn-gen" label="Generations in light nitrogen (¹⁴N)" min={0} max={4} step={1} value={1} help="The bacteria start with only heavy nitrogen (¹⁵N) in their DNA, then grow in light nitrogen (¹⁴N). Each generation copies the DNA once." />
+    <ChoiceControl
+      name="dn-model"
+      label="Hypothesis to test"
+      value="semi"
+      options={[
+        { value: 'semi', label: 'Semi-conservative' },
+        { value: 'conservative', label: 'Conservative' },
+        { value: 'dispersive', label: 'Dispersive' },
+      ]}
+    />
+    <SimKey
+      items={[
+        { label: 'Heavy (¹⁵N) DNA strand', color: '#2f4f8f', shape: 'line' },
+        { label: 'Light (¹⁴N) DNA strand', color: '#f08a4b', shape: 'line' },
+        { label: 'Hybrid band (one of each)', color: '#9a6bb0', shape: 'square' },
+      ]}
+    />
+  </div>
+  <div data-only="fork" class="dn-group">
+  <SliderControl name="dn-speed" label="Speed" min={0.5} max={3} step={0.25} value={1} scale={['Slow', 'Fast']} help="How fast the fork moves. Real forks copy about 50 bases per second in human cells, and about 1,000 per second in bacteria." />
   <ToggleControl name="dn-letters" label="Show base letters" checked />
   <ToggleControl name="dn-enzymes" label="Label enzymes" checked />
   <SimKey
@@ -19,8 +50,11 @@ import SimKey from '../../components/sim/SimKey.astro';
       { label: 'T (thymine) / U (uracil in RNA)', color: '#e0605a', shape: 'square' },
       { label: 'G (guanine)', color: '#f2c14e', shape: 'square' },
       { label: 'C (cytosine)', color: '#7a8cf0', shape: 'square' },
+      { label: 'Single-strand binding protein', color: '#7aa36b', shape: 'square' },
+      { label: 'Sliding clamp (ring)', color: '#5b6b7a', shape: 'line' },
     ]}
   />
+  </div>
 
   <Fragment slot="readouts">
     <Readout name="step" label="What is happening" key />
@@ -29,6 +63,16 @@ import SimKey from '../../components/sim/SimKey.astro';
     <Readout name="frags" label="Okazaki fragments joined" />
   </Fragment>
 </SimShell>
+
+<style>
+  .dn-group {
+    display: grid;
+    gap: var(--sim-gap, 14px);
+  }
+  .dn-group[hidden] {
+    display: none;
+  }
+</style>
 
 <script>
   import { mountSim } from '../shared/controller';

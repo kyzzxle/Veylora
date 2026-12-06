@@ -46,7 +46,9 @@ const references = [
       <li>Follow the <strong>leading strand</strong> (bottom): it is built continuously, right behind the fork.</li>
       <li>Follow the <strong>lagging strand</strong> (top): primase lays a pink RNA primer, DNA polymerase builds a fragment backwards, then the primer is swapped for DNA and <strong>ligase</strong> seals the gap.</li>
       <li><strong>Click any base</strong> to see its name, its partner and which strand it belongs to. <strong>Click an enzyme</strong> to learn its job.</li>
+      <li>Look for the helpers: <strong>topoisomerase</strong> ahead of the fork, green <strong>single-strand binding proteins</strong> on the open template, and the <strong>sliding clamp</strong> ring around each DNA polymerase.</li>
       <li>Slow it down with <strong>Speed</strong> to watch each step. <strong>Reset</strong> starts again with a new random sequence.</li>
+      <li>Choose the <strong>Meselson–Stahl experiment</strong> view. Pick a hypothesis and change the number of generations to see which one matches the real results.</li>
     </ol>
   </Fragment>
 
@@ -75,8 +77,16 @@ const references = [
     <li><strong>Joining:</strong> DNA ligase seals the remaining nicks in the backbone, producing continuous strands.</li>
   </ol>
   <p>
-    Other proteins help too: single-strand binding proteins stop the separated strands from re-pairing, and topoisomerase
-    relieves the twisting that builds up ahead of the fork. They are left out of the model to keep it clear.
+    Other proteins help too, and the simulator shows them. <strong>Topoisomerase</strong> works ahead of the fork: unwinding
+    the helix twists the DNA ahead more tightly, so topoisomerase cuts it, lets it untwist and rejoins it.
+    <strong>Single-strand binding proteins</strong> stop the separated strands from re-pairing before they are copied. A
+    ring-shaped <strong>sliding clamp</strong> holds each DNA polymerase on the template, so it can copy thousands of bases
+    without falling off.
+  </p>
+  <p>
+    The enzyme names used here (DNA polymerase III and I) are those of bacteria such as <em>E. coli</em>. Human cells use
+    different polymerases for the same jobs: DNA polymerase ε copies the leading strand, DNA polymerase δ copies the
+    lagging strand, and other enzymes remove the primers. Their sliding clamp is called PCNA.
   </p>
 
   <h2 id="leading-lagging">Leading and lagging strands</h2>
@@ -94,6 +104,14 @@ const references = [
     <strong>new strand</strong> (orange). This is called <strong>semi-conservative</strong> replication. Matthew Meselson and
     Franklin Stahl proved it in 1958 by growing bacteria in heavy nitrogen, moving them to normal nitrogen, and measuring the
     density of the DNA after each generation.
+  </p>
+  <p>
+    They spun the DNA in a caesium chloride solution, where it settles at a level that depends on its density. After one
+    generation there was a single <strong>hybrid</strong> band, halfway between heavy and light. That ruled out
+    <strong>conservative</strong> copying, which would have given separate heavy and light bands. After two generations
+    there were two bands, hybrid and light. That ruled out <strong>dispersive</strong> copying, which would have given a
+    single band that moved gradually towards light. Only <strong>semi-conservative</strong> copying fits both results. You
+    can test all three hypotheses in the simulator’s second view.
   </p>
 
   <h2 id="accuracy">Speed and accuracy</h2>

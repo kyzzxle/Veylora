@@ -3,6 +3,7 @@
 import SimShell from '../../components/sim/SimShell.astro';
 import ToggleControl from '../../components/sim/ToggleControl.astro';
 import Readout from '../../components/sim/Readout.astro';
+import ChoiceControl from '../../components/sim/ChoiceControl.astro';
 import { ORGANELLES, ORGANELLE_LIST, type CellKind } from './data';
 
 interface Props {
@@ -23,6 +24,23 @@ const id = `cell3d-${kind}`;
 >
   <div slot="stage" class="sim-3d" data-three data-kind={kind}></div>
 
+  <ChoiceControl
+    name={`${kind}-mode`}
+    label="Activity"
+    value="explore"
+    options={[
+      { value: 'explore', label: 'Explore' },
+      { value: 'find', label: 'Find it' },
+    ]}
+  />
+  <div data-only="find" class="cell-group" hidden>
+    <div class="cell-info" aria-live="polite">
+      <strong data-quest>Find the organelle</strong>
+      <p data-quest-msg></p>
+    </div>
+    <button type="button" class="btn btn-sm btn-primary" data-next>Next organelle</button>
+  </div>
+  <div data-only="explore" class="cell-group">
   <div class="ctrl">
     <label class="ctrl-label" for={`${id}-pick`}>Highlight an organelle</label>
     <select id={`${id}-pick`} class="select" data-pick>
@@ -36,12 +54,14 @@ const id = `cell3d-${kind}`;
   </div>
   <ToggleControl name={`${kind}-cut`} label="Cut away part of the cell" checked />
   <ToggleControl name={`${kind}-labels`} label="Label every organelle" />
+  </div>
   <ToggleControl name={`${kind}-spin`} label="Slowly rotate" />
 
   <Fragment slot="readouts">
     <Readout name="selected" label="Selected" key />
     <Readout name="found" label="Found in" />
     <Readout name="count" label="Organelles explored" />
+    <Readout name="size" label="Real size" />
   </Fragment>
 </SimShell>
 
@@ -51,6 +71,13 @@ const id = `cell3d-${kind}`;
     border-radius: var(--radius);
     background: var(--surface-2);
     font-size: 0.92rem;
+  }
+  .cell-group {
+    display: grid;
+    gap: var(--sim-gap, 14px);
+  }
+  .cell-group[hidden] {
+    display: none;
   }
   .cell-info p {
     margin: 4px 0 0;

@@ -92,4 +92,40 @@ export const selectionQuiz: QuizQuestion[] = [
       'Mutations arise randomly, not because they are needed. Genetic studies (van’t Hof et al., 2016) traced the carbonaria mutation to a single event in the early 1800s. Selection then made the existing variant common.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'In “Be the bird” mode on light bark, you catch more dark moths than light ones. What happens to the next generation?',
+    options: [
+      'Dark moths become more common, because they reproduce faster',
+      'The share of dark moths falls, because fewer of them survive to breed',
+      'Nothing changes, because the moths do not choose their colour',
+      'Every moth becomes light at once',
+    ],
+    answer: 1,
+    explanation: 'The moths that survive pass on their alleles. If more dark moths are caught, a smaller share of the next generation inherits the dark allele.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'The dark allele is dominant. Why does the light allele not disappear completely, even in a polluted forest?',
+    options: [
+      'Light moths are always better camouflaged',
+      'Birds cannot see light moths',
+      'It is hidden in heterozygous dark moths (Dd), which are not selected against',
+      'Mutation turns all dark alleles back into light ones',
+    ],
+    answer: 2,
+    explanation: 'A Dd moth looks dark, so it is protected on dark bark, but it still carries the light allele. When the light allele is rare, most copies are hidden in heterozygotes, so selection removes them only slowly.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'What is the main role of mutation in evolution?',
+    options: [
+      'It creates new variation, which selection can then act on',
+      'It always makes organisms better adapted',
+      'It happens because the organism needs a new trait',
+      'It removes harmful alleles',
+    ],
+    answer: 0,
+    explanation: 'Mutations are random changes in DNA. They create new alleles, and natural selection then favours or removes them depending on the environment. The dark peppered moth allele came from a single mutation.',
+    difficulty: 'Intermediate',
+  },
 ];

@@ -11,6 +11,13 @@
  * Each lagging fragment goes through: wait for the fork → primase lays an RNA
  * primer → DNA polymerase III extends it away from the fork → DNA polymerase I
  * replaces the previous fragment's primer with DNA → DNA ligase seals the nick.
+ * Topoisomerase works ahead of the fork, single-strand binding proteins coat
+ * the exposed template, and a sliding clamp holds each polymerase on. The enzyme
+ * names are the bacterial (E. coli) ones; the info boxes give the human ones.
+ *
+ * A second view shows the Meselson–Stahl experiment (1958): the density bands
+ * that semi-conservative, conservative and dispersive copying would give after
+ * each generation in ¹⁴N, compared with what was observed.
  */
 import { clamp, fitCanvas, readPalette } from '../shared';
 import { createSimController } from '../shared/controller';
@@ -47,13 +54,55 @@ interface Enzyme {
 }
 
 const ENZYMES = {
+  topo: {
+    name: 'Topoisomerase',
+    about: 'Works ahead of the fork. Unwinding the helix twists the DNA ahead more tightly (supercoiling). Topoisomerase cuts the DNA, lets it untwist and rejoins it, so the fork can keep moving. In bacteria it is called DNA gyrase.',
+    colour: '#6c8ebf',
+  },
   helicase: { name: 'Helicase', about: 'Unzips the double helix by breaking the hydrogen bonds between base pairs, opening the replication fork.', colour: '#8e6bd8' },
+  ssb: {
+    name: 'Single-strand binding proteins',
+    about: 'Coat the separated template strands, so they do not pair up again or fold back on themselves before they are copied.',
+    colour: '#7aa36b',
+  },
   primase: { name: 'Primase', about: 'Lays a short RNA primer. DNA polymerase cannot start a strand from nothing, so it needs this starting point.', colour: '#d64fb0' },
-  polLead: { name: 'DNA polymerase III (leading strand)', about: 'Adds nucleotides continuously in the 5′→3′ direction, following the fork.', colour: '#2a9d8f' },
-  polLag: { name: 'DNA polymerase III (lagging strand)', about: 'Can only build 5′→3′, so on this strand it works away from the fork, one Okazaki fragment at a time.', colour: '#2a9d8f' },
-  pol1: { name: 'DNA polymerase I', about: 'Removes an RNA primer and replaces it with DNA.', colour: '#c9a227' },
+  polLead: {
+    name: 'DNA polymerase III (leading strand)',
+    about: 'Adds nucleotides continuously in the 5′→3′ direction, following the fork. It also proofreads, removing most wrongly paired bases. This is the bacterial enzyme; in human cells, DNA polymerase ε copies the leading strand.',
+    colour: '#2a9d8f',
+  },
+  polLag: {
+    name: 'DNA polymerase III (lagging strand)',
+    about: 'Can only build 5′→3′, so on this strand it works away from the fork, one Okazaki fragment at a time. This is the bacterial enzyme; in human cells, DNA polymerase δ copies the lagging strand.',
+    colour: '#2a9d8f',
+  },
+  clamp: {
+    name: 'Sliding clamp',
+    about: 'A ring of protein around the DNA that holds DNA polymerase on, so it can add thousands of bases without falling off. It is called the β clamp in bacteria and PCNA in human cells.',
+    colour: '#5b6b7a',
+  },
+  pol1: {
+    name: 'DNA polymerase I',
+    about: 'Removes an RNA primer and replaces it with DNA. This is the bacterial enzyme; in human cells, other enzymes (RNase H and FEN1) remove primers and DNA polymerase δ fills the gap.',
+    colour: '#c9a227',
+  },
   ligase: { name: 'DNA ligase', about: 'Seals the nick between neighbouring fragments, joining the sugar-phosphate backbone.', colour: '#e76f51' },
 } as const;
+
+/* ---------- Meselson–Stahl ---------- */
+type Model = 'semi' | 'conservative' | 'dispersive';
+const HEAVY = '#2f4f8f';
+const LIGHT = '#f08a4b';
+/** Buoyant densities in caesium chloride, g/mL. */
+const DENSITY = { light: 1.71, hybrid: 1.717, heavy: 1.724 };
+/** Bands for a model after g generations in ¹⁴N: [density, share of the DNA]. */
+function bands(model: Model, g: number): [number, number][] {
+  if (g === 0) return [[DENSITY.heavy, 1]];
+  const old = 1 / 2 ** g;
+  if (model === 'semi') return [[DENSITY.hybrid, 2 * old], [DENSITY.light, 1 - 2 * old]].filter(([, f]) => f > 0) as [number, number][];
+  if (model === 'conservative') return [[DENSITY.heavy, old], [DENSITY.light, 1 - old]];
+  return [[DENSITY.light + (DENSITY.heavy - DENSITY.light) * old, 1]];
+}
 
 export function initDna(root: HTMLElement) {
   const canvas = root.querySelector<HTMLCanvasElement>('[data-canvas]')!;
@@ -62,6 +111,7 @@ export function initDna(root: HTMLElement) {
   window.addEventListener('themechange', () => (pal = readPalette(COLORS)));
 
   const opt = { speed: 1, letters: true, enzymes: true };
+  const ms = { view: 'fork' as 'fork' | 'ms', gen: 1, model: 'semi' as Model };
   let seq: string[] = [];
   let top: Fill[] = []; // new strand paired with the top template (lagging)
   let bot: Fill[] = []; // new strand paired with the bottom template (leading)
@@ -87,7 +137,7 @@ export function initDna(root: HTMLElement) {
 
   /* ---------- Model ---------- */
   function step(dt: number) {
-    if (finished) return;
+    if (finished || ms.view === 'ms') return;
     const sp = opt.speed;
     time += dt;
     // The fork runs a few bases past the end so the last pairs fully separate
@@ -202,6 +252,7 @@ export function initDna(root: HTMLElement) {
     const { w, h } = size;
     ctx.fillStyle = pal['sim-bg'];
     ctx.fillRect(0, 0, w, h);
+    if (ms.view === 'ms') return drawMeselson();
     const L = layout();
     const { dx, g } = L;
     const stubW = Math.max(2, dx * 0.45);
@@ -259,7 +310,27 @@ export function initDna(root: HTMLElement) {
     enzymes = [];
     const r = clamp(dx * 1.1, 9, 16);
     const fx = L.x(Math.min(N - 1, fork - 0.5));
+    if (fork < N - 6) enzymes.push({ id: 'topo', x: L.x(Math.min(N - 1, fork + 5.5)), y: L.cy, r: r * 0.95 });
     if (fork < N) enzymes.push({ id: 'helicase', x: fx + dx * 0.4, y: L.cy, r: r * 1.15 });
+    // Single-strand binding proteins on template that is unzipped but not yet copied
+    const ssbAt: { x: number; y: number }[] = [];
+    for (let i = 0; i < N; i++) {
+      if (open(i) < 0.7) continue;
+      const y = ys(i);
+      if (!top[i] && i % 2 === 0) ssbAt.push({ x: L.x(i), y: y.tt + g * 0.55 });
+      if (!bot[i] && i % 2 === 1) ssbAt.push({ x: L.x(i), y: y.bt - g * 0.55 });
+    }
+    ctx.fillStyle = ENZYMES.ssb.colour;
+    ctx.globalAlpha = 0.9;
+    for (const p of ssbAt) {
+      ctx.beginPath();
+      ctx.ellipse(p.x, p.y, Math.max(3, dx * 0.55), Math.max(2.5, g * 0.45), 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    // One clickable, labelled SSB stands for all of them
+    const firstSsb = ssbAt.find((p) => p.y < L.cy) ?? ssbAt[0];
+    if (firstSsb) enzymes.push({ id: 'ssb', x: firstSsb.x, y: firstSsb.y, r: Math.max(4, dx * 0.6) });
     if (lead.phase === 'priming') enzymes.push({ id: 'primase', x: L.x(1), y: ys(1).bn - r * 0.5, r: r * 0.8 });
     if (lead.phase === 'extending') {
       const i = clamp(lead.pos, 0, N - 1);
@@ -281,7 +352,16 @@ export function initDna(root: HTMLElement) {
         enzymes.push({ id: 'ligase', x: L.x(i) - dx / 2, y: ys(i).tn + r * 0.5, r: r * 0.8 * pulse });
       }
     }
+    // A sliding clamp ring around each DNA polymerase III
+    for (const e of enzymes.filter((z) => z.id === 'polLead' || z.id === 'polLag')) {
+      ctx.strokeStyle = ENZYMES.clamp.colour;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(e.x, e.y, e.r * 1.4, e.r * 1.2, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
     for (const e of enzymes) {
+      if (e.id === 'ssb') continue;
       const info = ENZYMES[e.id];
       ctx.globalAlpha = 0.85;
       ctx.fillStyle = info.colour;
@@ -332,6 +412,95 @@ export function initDna(root: HTMLElement) {
     sim.setTime(time);
   }
 
+  /* ---------- Meselson–Stahl view ---------- */
+  function drawMeselson() {
+    const { w, h } = size;
+    const narrow = w < 560;
+    ctx.textBaseline = 'middle';
+    // Left: the DNA molecules in this generation (at most 8 drawn)
+    const count = 2 ** ms.gen;
+    const shown = Math.min(8, count);
+    const lw = narrow ? w : w * 0.5;
+    const top0 = 40;
+    const rowH = Math.min(36, (narrow ? h * 0.42 : h - 90) / shown);
+    ctx.font = font(12, 700);
+    ctx.fillStyle = pal['sim-text'];
+    ctx.textAlign = 'left';
+    ctx.fillText(`Generation ${ms.gen}: ${count} DNA molecule${count > 1 ? 's' : ''}${count > shown ? ` (${shown} shown)` : ''}`, 16, 20);
+    const old = 1 / 2 ** ms.gen;
+    for (let k = 0; k < shown; k++) {
+      const y = top0 + k * rowH + rowH / 2;
+      const x0 = 24;
+      const x1 = lw - 24;
+      for (const [dy, strandNo] of [[-5, 0], [5, 1]] as const) {
+        // Which parts of this strand are old (heavy) DNA
+        const segs = 12;
+        for (let sgi = 0; sgi < segs; sgi++) {
+          let heavy = false;
+          if (ms.gen === 0) heavy = true;
+          else if (ms.model === 'semi') heavy = k < 2 && strandNo === (k === 0 ? 0 : 1);
+          else if (ms.model === 'conservative') heavy = k === 0;
+          else heavy = (sgi * 7 + k * 3 + strandNo * 5) % Math.round(1 / old) === 0;
+          ctx.strokeStyle = heavy ? HEAVY : LIGHT;
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(x0 + ((x1 - x0) * sgi) / segs, y + dy);
+          ctx.lineTo(x0 + ((x1 - x0) * (sgi + 1)) / segs - 1, y + dy);
+          ctx.stroke();
+        }
+      }
+    }
+    // Right (or below): two centrifuge tubes
+    const tubes: [string, [number, number][]][] = [
+      ['Your hypothesis predicts', bands(ms.model, ms.gen)],
+      ['Meselson & Stahl observed', bands('semi', ms.gen)],
+    ];
+    const tx0 = narrow ? 0 : lw;
+    const ty0 = narrow ? top0 + shown * rowH + 30 : 40;
+    const tw = (narrow ? w : w - lw) / 2;
+    const th = Math.max(120, h - ty0 - 50);
+    const yOf = (d: number) => ty0 + 20 + ((d - 1.705) / (1.729 - 1.705)) * (th - 40);
+    tubes.forEach(([title, list], t) => {
+      const cx = tx0 + tw * t + tw / 2;
+      const tubeW = Math.min(46, tw * 0.3);
+      ctx.fillStyle = pal['bg-elev'];
+      ctx.strokeStyle = pal['text-faint'];
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(cx - tubeW / 2, ty0, tubeW, th, [4, 4, tubeW / 2, tubeW / 2]);
+      ctx.fill();
+      ctx.stroke();
+      for (const [d, f] of list) {
+        ctx.globalAlpha = 0.25 + 0.75 * Math.sqrt(f);
+        ctx.fillStyle = d > 1.72 ? HEAVY : d < 1.712 ? LIGHT : '#9a6bb0';
+        ctx.fillRect(cx - tubeW / 2 + 3, yOf(d) - 4, tubeW - 6, 8);
+        ctx.globalAlpha = 1;
+      }
+      ctx.font = font(11, 700);
+      ctx.fillStyle = pal['sim-text'];
+      ctx.textAlign = 'center';
+      ctx.fillText(title, cx, ty0 + th + 16);
+    });
+    // Band labels between the tubes
+    ctx.font = font(10, 600);
+    ctx.fillStyle = pal['text-faint'];
+    ctx.textAlign = 'center';
+    const mid = tx0 + tw;
+    ctx.fillText('Light (¹⁴N)', mid, yOf(DENSITY.light));
+    ctx.fillText('Hybrid', mid, yOf(DENSITY.hybrid));
+    ctx.fillText('Heavy (¹⁵N)', mid, yOf(DENSITY.heavy));
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+
+    const match = JSON.stringify(bands(ms.model, ms.gen)) === JSON.stringify(bands('semi', ms.gen));
+    const name = { semi: 'Semi-conservative', conservative: 'Conservative', dispersive: 'Dispersive' }[ms.model];
+    ui.readout('step', match ? `${name}: matches the observed bands` : `${name}: does not match the observed bands`, match ? 'ok' : 'bad');
+    ui.readout('fork', `Generation ${ms.gen} in light nitrogen (¹⁴N)`);
+    ui.readout('copied', bands('semi', ms.gen).map(([d, f]) => `${d > 1.72 ? 'heavy' : d > 1.714 ? 'hybrid' : 'light'} ${Math.round(f * 100)}%`).join(', '));
+    ui.readout('frags', ms.model === 'semi' ? 'Each new molecule keeps one old strand' : ms.model === 'conservative' ? 'The old molecule stays whole' : 'Old DNA is scattered in pieces');
+    sim.setBadge('Meselson–Stahl experiment');
+  }
+
   function updateReadouts() {
     const active = frags.find((f) => f.phase === 'ligating')
       ? 'DNA ligase is sealing a nick between two fragments.'
@@ -360,6 +529,9 @@ export function initDna(root: HTMLElement) {
     const rect = canvas.getBoundingClientRect();
     const px = e.clientX - rect.left;
     const py = e.clientY - rect.top;
+    if (ms.view === 'ms') return;
+    const clamped = enzymes.find((z) => (z.id === 'polLead' || z.id === 'polLag') && Math.abs(Math.hypot(px - z.x, py - z.y) - z.r * 1.3) < 4);
+    if (clamped) return sim.showTooltip(px, py, ENZYMES.clamp.name, ENZYMES.clamp.about);
     const enz = enzymes.find((z) => Math.hypot(px - z.x, py - z.y) <= z.r + 4);
     if (enz) {
       const info = ENZYMES[enz.id];
@@ -388,6 +560,17 @@ export function initDna(root: HTMLElement) {
   const speed = ui.range('dn-speed', (v) => `${v}×`, (v) => (opt.speed = v));
   const lettersCtl = ui.toggle('dn-letters', (v) => ((opt.letters = v), sim.requestRender()));
   const enzCtl = ui.toggle('dn-enzymes', (v) => ((opt.enzymes = v), sim.requestRender()));
+  const genCtl = ui.range('dn-gen', (v) => String(v), (v) => ((ms.gen = v), sim.requestRender()));
+  const modelCtl = ui.choice<Model>('dn-model', (v) => ((ms.model = v), sim.requestRender()));
+  const viewCtl = ui.choice<'fork' | 'ms'>('dn-view', (v) => {
+    ms.view = v;
+    ui.showWhen('[data-only="fork"]', v === 'fork');
+    ui.showWhen('[data-only="ms"]', v === 'ms');
+    if (v === 'ms') sim.pause();
+    else sim.setBadge(finished ? 'Complete' : 'Replicating');
+    sim.hideTooltip();
+    sim.requestRender();
+  });
 
   restart();
   const sim = createSimController(root, {
@@ -397,6 +580,9 @@ export function initDna(root: HTMLElement) {
       speed.set(1);
       lettersCtl.set(true);
       enzCtl.set(true);
+      genCtl.set(1);
+      modelCtl.set('semi');
+      viewCtl.set('fork');
       restart();
       sim.setBadge('Replicating');
     },
