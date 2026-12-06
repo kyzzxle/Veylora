@@ -50,6 +50,7 @@ const jsonLd = {
   isAccessibleForFree: true,
   inLanguage: 'en',
   about: topic.keywords,
+  author: { '@type': 'Person', name: site.creator.name, url: `${site.url}/about/` },
   publisher: { '@type': 'Organization', name: site.name },
 };
 ---
@@ -68,6 +69,10 @@ const jsonLd = {
       <div class="sh-intro lead">
         <slot name="intro" />
       </div>
+      <p class="sh-byline">
+        Written and built by <a href="/about/">{site.creator.name}</a>{' · '}Sources are listed in the{' '}
+        <a href="#references">references</a>{' · '}<a href="/about/#how-built">How the simulators are made</a>
+      </p>
     </div>
   </section>
 
@@ -198,6 +203,11 @@ const jsonLd = {
     font-weight: 600;
     font-size: 0.85rem;
     text-decoration: none;
+  }
+  .sh-byline {
+    margin: 14px 0 0;
+    font-size: 0.88rem;
+    color: var(--text-muted);
   }
   .sh-intro {
     max-width: 75ch;

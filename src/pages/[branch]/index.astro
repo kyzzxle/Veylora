@@ -3,7 +3,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import TopicCard from '../../components/TopicCard.astro';
 import Icon from '../../components/Icon.astro';
-import { branches, branchUrl, type Branch } from '../../data/branches';
+import { branches, branchUrl, topicUrl, type Branch } from '../../data/branches';
+import { branchGuides } from '../../data/branch-guides';
 
 export function getStaticPaths() {
   return branches.map((branch) => ({ params: { branch: branch.slug }, props: { branch } }));
@@ -18,6 +19,12 @@ const idx = branches.findIndex((b) => b.slug === branch.slug);
 const prev = branches[(idx - 1 + branches.length) % branches.length];
 const next = branches[(idx + 1) % branches.length];
 const isMedical = branch.slug === 'anatomy-physiology';
+const guide = branchGuides[branch.slug];
+const topicOf = (slug: string) => {
+  const t = branch.topics.find((x) => x.slug === slug);
+  if (!t) throw new Error(`No topic ${slug} in ${branch.slug}`);
+  return t;
+};
 ---
 
 <BaseLayout title={`${branch.name} Simulations`} description={`${branch.tagline} ${branch.description}`}>
@@ -60,6 +67,32 @@ const isMedical = branch.slug === 'anatomy-physiology';
     </div>
   </section>
 
+  {
+    guide && (
+      <section class="section-tight branch-guide">
+        <div class="container prose">
+          <h2>About {branch.name}</h2>
+          {guide.intro.map((p) => <p>{p}</p>)}
+          <h2>A good order to explore</h2>
+          <p>You can open any topic on its own, but if you are new to this subject, this order builds each idea on the one before it:</p>
+          <ol>
+            {guide.path.map(({ slug, why }) => (
+              <li>
+                <a href={topicUrl(branch, topicOf(slug))}>{topicOf(slug).title}</a>: {why}
+              </li>
+            ))}
+          </ol>
+          <h2>Skills you will practise</h2>
+          <ul>
+            {guide.skills.map((s) => <li>{s}</li>)}
+          </ul>
+          <h2>How it connects to other branches</h2>
+          <p>{guide.connections}</p>
+        </div>
+      </section>
+    )
+  }
+
   <nav class="section-tight branch-nav" aria-label="Other branches">
     <div class="container bn-inner">
       <a class="bn-link" href={branchUrl(prev)}>
@@ -90,6 +123,12 @@ const isMedical = branch.slug === 'anatomy-physiology';
   .note {
     margin-top: 28px;
     font-size: 0.92rem;
+  }
+  .branch-guide {
+    border-top: 1px solid var(--border);
+  }
+  .branch-guide .prose {
+    max-width: 760px;
   }
   .branch-nav {
     border-top: 1px solid var(--border);
