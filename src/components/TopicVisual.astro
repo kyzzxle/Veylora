@@ -1,10 +1,15 @@
 ---
 /**
- * Thumbnail art for topic cards. Topics with a finished simulator get a
- * hand-drawn illustration of what the simulator shows; others get a branch-
- * themed visual generated from the topic name so every card looks distinct.
+ * Thumbnail for topic cards: a real picture of the simulator, made by
+ * tools/previews/capture.mjs, in light and dark versions. If a topic also
+ * has a short looping preview (a strip of frames), it plays while the card
+ * is hovered or, on touch screens, while it is in view.
+ * Topics without a picture get a branch-themed drawing instead.
  */
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import Icon from './Icon.astro';
+import { LOOP_FRAMES } from '../data/previews';
 import type { Branch, Topic } from '../data/branches';
 
 interface Props {
@@ -25,11 +30,26 @@ const dots = Array.from({ length: 14 }, () => ({
 const rings = Array.from({ length: 3 }, (_, i) => ({ r: 40 + i * 22 + rand() * 8, rot: rand() * 180 }));
 
 const custom = `${branch.slug}/${topic.slug}`;
+const base = `/previews/${custom}`;
+const has = (file: string) => existsSync(join(process.cwd(), 'public', `${base}-${file}`));
+const preview = has('light.webp') && has('dark.webp');
+const loop = preview && has('light-loop.webp') && has('dark-loop.webp');
 ---
 
-<div class="topic-visual hue" style={`--hue:${branch.hue}`} aria-hidden="true">
+<div
+  class:list={['topic-visual hue', preview && 'has-preview']}
+  style={`--hue:${branch.hue}; --frames:${LOOP_FRAMES}`}
+  aria-hidden="true"
+  data-loop={loop ? base : undefined}
+>
   {
-    custom === 'biology/osmosis' ? (
+    preview ? (
+      <>
+        <img class="tv-img tv-light" src={`${base}-light.webp`} alt="" loading="lazy" decoding="async" width="640" height="400" />
+        <img class="tv-img tv-dark" src={`${base}-dark.webp`} alt="" loading="lazy" decoding="async" width="640" height="400" />
+        {loop && <span class="tv-loop" />}
+      </>
+    ) : custom === 'biology/osmosis' ? (
       <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice">
         <rect width="320" height="160" fill="var(--branch-soft)" />
         <g opacity=".5">
@@ -64,7 +84,7 @@ const custom = `${branch.slug}/${topic.slug}`;
     )
   }
   {
-    custom !== 'biology/osmosis' && (
+    !preview && custom !== 'biology/osmosis' && (
       <span class="tv-icon">
         <Icon name={branch.icon} size={40} />
       </span>
@@ -89,6 +109,48 @@ const custom = `${branch.slug}/${topic.slug}`;
   :global(.card:hover) .topic-visual svg {
     transform: scale(1.06);
   }
+  .has-preview {
+    background: var(--sim-bg);
+  }
+  .tv-img,
+  .tv-loop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 700ms var(--ease);
+  }
+  /* Show the picture that matches the colour theme. Hidden images are not downloaded. */
+  .tv-dark,
+  :global([data-theme='dark']) .tv-light {
+    display: none;
+  }
+  :global([data-theme='dark']) .tv-dark {
+    display: block;
+  }
+  :global(.card:hover) .tv-img {
+    transform: scale(1.04);
+  }
+  /* The looping preview: a strip of frames, shown one at a time */
+  .tv-loop {
+    opacity: 0;
+    background-size: calc(var(--frames) * 100%) 100%;
+    background-repeat: no-repeat;
+    transition: opacity 250ms var(--ease);
+  }
+  .topic-visual.playing .tv-loop {
+    opacity: 1;
+    animation: tv-play calc(var(--frames) * 0.35s) steps(var(--frames), jump-none) infinite;
+  }
+  @keyframes tv-play {
+    from {
+      background-position: 0% 0;
+    }
+    to {
+      background-position: 100% 0;
+    }
+  }
   .tv-icon {
     position: absolute;
     inset: 0;
@@ -105,3 +167,35 @@ const custom = `${branch.slug}/${topic.slug}`;
     box-shadow: var(--shadow);
   }
 </style>
+
+<script>
+  // Load and play a topic's looping preview only when someone is looking at it
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const touch = window.matchMedia('(hover: none)').matches;
+  const cards = [...document.querySelectorAll<HTMLElement>('.topic-visual[data-loop]')];
+  const start = (el: HTMLElement) => {
+    const loop = el.querySelector<HTMLElement>('.tv-loop');
+    if (!loop) return;
+    const dark = document.documentElement.dataset.theme === 'dark';
+    loop.style.backgroundImage = `url(${el.dataset.loop}-${dark ? 'dark' : 'light'}-loop.webp)`;
+    el.classList.add('playing');
+  };
+  const stop = (el: HTMLElement) => el.classList.remove('playing');
+  if (!reduce) {
+    if (touch) {
+      const seen = new IntersectionObserver(
+        (entries) => entries.forEach((e) => (e.intersectionRatio > 0.6 ? start(e.target as HTMLElement) : stop(e.target as HTMLElement))),
+        { threshold: [0, 0.6] },
+      );
+      cards.forEach((el) => seen.observe(el));
+    } else {
+      cards.forEach((el) => {
+        const card = el.closest('.card') ?? el;
+        card.addEventListener('pointerenter', () => start(el));
+        card.addEventListener('pointerleave', () => stop(el));
+        card.addEventListener('focusin', () => start(el));
+        card.addEventListener('focusout', () => stop(el));
+      });
+    }
+  }
+</script>
