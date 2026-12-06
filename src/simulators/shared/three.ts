@@ -42,6 +42,8 @@ export interface ThreeSceneOptions {
   onFrame?: (dt: number, elapsed: number) => void;
   /** Called after the theme changes, to recolour materials. */
   onTheme?: () => void;
+  /** Called just before each frame is drawn (for example to move HTML labels with the camera). */
+  onRender?: () => void;
 }
 
 export async function createThreeScene(container: HTMLElement, opts: ThreeSceneOptions) {
@@ -113,6 +115,7 @@ export async function createThreeScene(container: HTMLElement, opts: ThreeSceneO
     if (controls.update()) needsRender = true;
     if (needsRender) {
       needsRender = false;
+      opts.onRender?.();
       renderer.render(scene, camera);
     }
   }, container);

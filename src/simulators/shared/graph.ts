@@ -61,6 +61,8 @@ export interface GraphOptions {
   x: AxisX;
   y: AxisY;
   refs?: RefLine[];
+  /** Extra drawing on top of the series, in data coordinates via X() and Y(). */
+  overlay?: (g: CanvasRenderingContext2D, X: (v: number) => number, Y: (v: number) => number, area: { l: number; t: number; w: number; h: number }) => void;
 }
 
 const cssColor = (token: string, cs: CSSStyleDeclaration) =>
@@ -170,12 +172,18 @@ export class LineGraph {
     }
     g.textAlign = 'left';
 
-    // Zero line, if inside the range
+    // Zero lines (the axes), if inside the range
+    g.strokeStyle = col('border-strong');
     if (ay.min < 0 && ay.max > 0) {
-      g.strokeStyle = col('border-strong');
       g.beginPath();
       g.moveTo(pad.l, Y(0));
       g.lineTo(w - pad.r, Y(0));
+      g.stroke();
+    }
+    if (x0 < 0 && x1 > 0) {
+      g.beginPath();
+      g.moveTo(X(0), pad.t);
+      g.lineTo(X(0), pad.t + ph);
       g.stroke();
     }
 
@@ -225,6 +233,11 @@ export class LineGraph {
       s.points.forEach((p, i) => (i ? g.lineTo(X(p.x), Y(p.y)) : g.moveTo(X(p.x), Y(p.y))));
       g.stroke();
       g.setLineDash([]);
+    }
+    if (this.opts.overlay) {
+      g.save();
+      this.opts.overlay(g, X, Y, { l: pad.l, t: pad.t, w: pw, h: ph });
+      g.restore();
     }
     g.restore();
     for (const s of this.series.values()) {

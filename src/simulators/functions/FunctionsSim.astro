@@ -8,10 +8,12 @@ import Icon from '../../components/Icon.astro';
 const families = [
   { value: 'linear', label: 'Linear  f(x) = x' },
   { value: 'quad', label: 'Quadratic  f(x) = x²' },
+  { value: 'cubic', label: 'Cubic  f(x) = x³' },
   { value: 'abs', label: 'Absolute value  f(x) = |x|' },
   { value: 'sqrt', label: 'Square root  f(x) = √x' },
   { value: 'sin', label: 'Sine  f(x) = sin x' },
   { value: 'exp', label: 'Exponential  f(x) = 2ˣ' },
+  { value: 'log', label: 'Logarithm  f(x) = log₂x' },
   { value: 'recip', label: 'Reciprocal  f(x) = 1/x' },
 ];
 ---
@@ -39,6 +41,7 @@ const families = [
   <Fragment slot="readouts">
     <Readout name="eq" label="Equation" key />
     <Readout name="point" label="Trace point" />
+    <Readout name="slope" label="Slope at the trace point (tangent)" />
     <Readout name="yint" label="y-intercept" />
     <Readout name="xint" label="x-intercept(s)" />
     <Readout name="feature" label="Key feature" />

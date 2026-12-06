@@ -1,6 +1,8 @@
 /**
  * Vector addition and subtraction on a grid. R = A + B (or A − B),
  * computed by adding components: Rx = Ax + Bx, Ry = Ay + By.
+ * The view zooms out so the whole diagram always fits (|R| can reach 16).
+ * Dot product A·B = AxBx + AyBy = |A||B|cos θ, and |A + B|² = |A|² + |B|² + 2A·B.
  */
 import { clamp, fitCanvas, readPalette } from '../shared';
 import { createSimController } from '../shared/controller';
@@ -9,7 +11,7 @@ import { enableDrag } from '../shared/drag';
 import { arrow, font, pill } from '../shared/draw';
 
 const COLORS = ['sim-bg', 'sim-grid', 'sim-text', 'accent', 'accent-2', 'sim-solute', 'text-faint', 'bg-elev', 'border-strong'] as const;
-const R = 10;
+const R0 = 10;
 type Mode = 'tip' | 'para' | 'sub';
 const DEF = { am: 5, aa: 30, bm: 4, ba: 120 };
 
@@ -34,6 +36,13 @@ export function initVectors(root: HTMLElement) {
   const dir = (v: { x: number; y: number }) => ((Math.atan2(v.y, v.x) * 180) / Math.PI + 360) % 360;
   const res = () => (p.mode === 'sub' ? { x: A.x - B.x, y: A.y - B.y } : { x: A.x + B.x, y: A.y + B.y });
 
+  /** Half-width of the view in grid units: at least 10, more when the diagram is bigger. */
+  let R = R0;
+  const fitView = () => {
+    const pts = [A, res(), { x: bStart().x + bVec().x, y: bStart().y + bVec().y }, B];
+    const ext = Math.max(...pts.map((q) => Math.max(Math.abs(q.x), Math.abs(q.y))));
+    R = Math.max(R0, Math.ceil(ext + 1.5));
+  };
   const scale = () => (Math.min(size.w, size.h) * 0.47) / R;
   const P = (x: number, y: number) => ({ x: size.w / 2 + x * scale(), y: size.h / 2 - y * scale() });
   const U = (px: number, py: number) => ({ x: (px - size.w / 2) / scale(), y: (size.h / 2 - py) / scale() });
@@ -47,9 +56,12 @@ export function initVectors(root: HTMLElement) {
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = pal['sim-bg'];
     ctx.fillRect(0, 0, w, h);
+    fitView();
 
-    // Grid
+    // Grid (1 unit apart; 2 units when zoomed out)
+    const gs = R > 12 ? 2 : 1;
     for (let i = -R; i <= R; i++) {
+      if (i % gs) continue;
       const a = P(i, -R);
       const b = P(i, R);
       const c = P(-R, i);
@@ -65,7 +77,15 @@ export function initVectors(root: HTMLElement) {
     }
     ctx.fillStyle = pal['text-faint'];
     ctx.font = font(10, 500, 'mono');
-    for (let i = -R; i <= R; i += 2) if (i) ctx.fillText(String(i), P(i, 0).x - 4, P(i, 0).y + 14);
+    const ls = R > 12 ? 4 : 2;
+    for (let i = -R; i <= R; i++) {
+      if (!i || i % ls) continue;
+      ctx.textAlign = 'center';
+      ctx.fillText(String(i), P(i, 0).x, P(i, 0).y + 14);
+      ctx.textAlign = 'right';
+      ctx.fillText(String(i), P(0, i).x - 5, P(0, i).y + 3);
+    }
+    ctx.textAlign = 'left';
 
     const O = P(0, 0);
     const Ae = P(A.x, A.y);
@@ -114,6 +134,33 @@ export function initVectors(root: HTMLElement) {
       }
     }
 
+    // Shade the triangle (tip-to-tail) or parallelogram
+    if (p.mode !== 'sub') {
+      ctx.fillStyle = pal['sim-solute'];
+      ctx.globalAlpha = 0.08;
+      ctx.beginPath();
+      ctx.moveTo(O.x, O.y);
+      ctx.lineTo(Ae.x, Ae.y);
+      ctx.lineTo(Re.x, Re.y);
+      if (p.mode === 'para') ctx.lineTo(P(B.x, B.y).x, P(B.x, B.y).y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    // Direction of R: an arc from the positive x-axis
+    if (mag(r) > 0.5) {
+      const th = (dir(r) * Math.PI) / 180;
+      const ar = Math.min(34, mag(r) * scale() * 0.45);
+      ctx.strokeStyle = pal['sim-solute'];
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(O.x, O.y, ar, 0, -th, true);
+      ctx.stroke();
+      ctx.fillStyle = pal['sim-solute'];
+      ctx.font = font(11, 650);
+      const mid = -th / 2;
+      ctx.fillText(`${dir(r).toFixed(0)}°`, O.x + Math.cos(mid) * (ar + 6) + 2, O.y + Math.sin(mid) * (ar + 6) + 4);
+    }
     arrow(ctx, O.x, O.y, Re.x, Re.y, pal['sim-solute'], 4, 14);
     arrow(ctx, O.x, O.y, Ae.x, Ae.y, pal.accent, 3.5, 13);
     arrow(ctx, Bs.x, Bs.y, Be.x, Be.y, pal['accent-2'], 3.5, 13);
@@ -132,9 +179,18 @@ export function initVectors(root: HTMLElement) {
       ctx.stroke();
     }
     const lbl = { bg: pal['bg-elev'], fg: pal['sim-text'] };
-    pill(ctx, 'A', (O.x + Ae.x) / 2 - 14, (O.y + Ae.y) / 2 - 10, lbl, size);
-    pill(ctx, p.mode === 'sub' ? '−B' : 'B', (Bs.x + Be.x) / 2 + 14, (Bs.y + Be.y) / 2 - 10, lbl, size);
-    pill(ctx, p.mode === 'sub' ? 'R = A − B' : 'R = A + B', (O.x + Re.x) / 2 + 20, (O.y + Re.y) / 2 + 14, lbl, size);
+    // Labels sit beside each arrow, on the side away from the other arrows
+    const side = A.x * r.y - A.y * r.x >= 0 ? 1 : -1; // is R anticlockwise of A?
+    const beside = (x1: number, y1: number, x2: number, y2: number, s: number, d = 18) => {
+      const L = Math.hypot(x2 - x1, y2 - y1) || 1;
+      return { x: (x1 + x2) / 2 + ((y2 - y1) / L) * d * s, y: (y1 + y2) / 2 - ((x2 - x1) / L) * d * s };
+    };
+    const la = beside(O.x, O.y, Ae.x, Ae.y, -side);
+    const lb = beside(Bs.x, Bs.y, Be.x, Be.y, -side);
+    const lr = beside(O.x, O.y, Re.x, Re.y, side, 22);
+    pill(ctx, 'A', la.x, la.y, lbl, size);
+    pill(ctx, p.mode === 'sub' ? '−B' : 'B', lb.x, lb.y, lbl, size);
+    pill(ctx, p.mode === 'sub' ? 'R = A − B' : 'R = A + B', lr.x, lr.y, lbl, size);
 
     // Readouts
     const between = Math.abs(((dir(A) - dir(B) + 540) % 360) - 180);
@@ -144,6 +200,8 @@ export function initVectors(root: HTMLElement) {
     ui.readout('a', `(${f2(A.x)}, ${f2(A.y)})`);
     ui.readout('b', `(${f2(B.x)}, ${f2(B.y)})`);
     ui.readout('between', mag(A) && mag(B) ? `${between.toFixed(1)}°` : '—');
+    const dot = A.x * B.x + A.y * B.y;
+    ui.readout('dot', `${f2(dot)}${Math.abs(dot) < 0.005 && mag(A) && mag(B) ? ' (perpendicular)' : ''}`);
     canvas.setAttribute(
       'aria-label',
       `Vector A has magnitude ${mag(A).toFixed(1)} at ${dir(A).toFixed(0)} degrees. Vector B has magnitude ${mag(B).toFixed(1)} at ${dir(B).toFixed(0)} degrees. ` +
@@ -193,7 +251,7 @@ export function initVectors(root: HTMLElement) {
     },
     move: (id, x, y) => {
       const u = U(x, y);
-      const snap = (v: number) => clamp(p.snap ? Math.round(v * 2) / 2 : v, -R, R);
+      const snap = (v: number) => clamp(p.snap ? Math.round(v * 2) / 2 : v, -R0, R0);
       if (id === 'A') {
         A.x = snap(u.x);
         A.y = snap(u.y);

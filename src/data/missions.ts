@@ -1118,4 +1118,264 @@ export const missions: Record<string, Mission[]> = {
         'The star gets brighter, not dimmer: about 1.34 times brighter when it is at the Einstein radius and much more when it is almost exactly behind. Lensing focuses extra light toward us. As a dark object drifts past, a background star brightens and fades in a smooth, symmetric curve. This “microlensing” has revealed lone black holes and planets that give off no light.',
     },
   ],
+  'mathematics/graphing-functions': [
+    {
+      title: 'Move the vertex',
+      predict: 'In y = (x − 2)² − 3, where will the lowest point (the vertex) of the parabola be?',
+      steps: ['Choose the quadratic parent function.', 'Set h = 2 and k = −3 and read the key feature, intercepts and equation.', 'Follow the dashed arrow from the parent’s vertex to the new one.'],
+      explain: 'Why does “x − 2” move the graph to the right, not the left?',
+      answer:
+        'The vertex moves from (0, 0) to (2, −3), the graph now crosses the y-axis at (0, 1) and the x-axis at about 0.27 and 3.73 (2 ± √3). Inside the brackets, x has to be 2 bigger to give the same value as before, so every point slides 2 to the right. k is added outside, so it moves the graph straight down by 3.',
+    },
+    {
+      title: 'Slopes of a parabola',
+      predict: 'For y = x², is the slope the same everywhere, or does it change as x grows?',
+      steps: ['Reset, then set the trace point to x = 1, 2 and 3 in turn.', 'Read the slope at the trace point each time and look at the orange tangent line.', 'Try x = −2 as well.'],
+      explain: 'What rule links the slope to x?',
+      answer:
+        'The slopes are 2, 4 and 6, and −4 at x = −2: the slope is always 2x. The tangent gets steeper as you move away from the vertex, where it is flat (slope 0). This rule, “the derivative of x² is 2x”, is the starting point of calculus.',
+    },
+    {
+      title: 'Growth that feeds on itself',
+      predict: 'For y = 2ˣ, how does the steepness change as the graph climbs?',
+      steps: ['Choose the exponential parent function.', 'Set the trace point to x = 1, then 2, then 3, reading the y-value and the slope each time.', 'Divide each slope by its y-value.'],
+      explain: 'What is special about exponential growth?',
+      answer:
+        'At x = 1, 2 and 3 the heights are 2, 4 and 8 and the slopes are about 1.39, 2.77 and 5.55. The slope divided by the height is always about 0.69 (the natural log of 2): the bigger it gets, the faster it grows. That is why savings with compound interest, and populations with plenty of food, grow faster and faster.',
+    },
+  ],
+  'mathematics/probability': [
+    {
+      title: 'Luck evens out (slowly)',
+      predict: 'If you flip a fair coin 10 times, will you always get 5 heads? What about 1,000 flips?',
+      steps: ['Reset, then press +10 and read the experimental probability.', 'Press +1000 and read it again.', 'Look at the running proportion graph and the dotted band.'],
+      explain: 'What happens to the gap between experiment and theory as the trials pile up?',
+      answer:
+        'After 10 flips the proportion of heads is often far from 0.5 (0.3 or 0.7 are common). After 1,000 flips it is usually within about 0.03 of 0.5. The band shows where 95% of runs land: its width shrinks like 1/√n, so 100 times more trials makes the typical error 10 times smaller. This is the law of large numbers.',
+    },
+    {
+      title: 'Why 7 is lucky',
+      predict: 'When you roll two dice, are all the totals from 2 to 12 equally likely?',
+      steps: ['Choose “Roll two dice” and track the sum 7. Look at the grid of 36 pairs.', 'Press +1000 and compare the bar for 7 with the bars for 2 and 12.', 'Change the sum to track to 2 and read the theoretical probability.'],
+      explain: 'Why is 7 the most common total?',
+      answer:
+        'Six of the 36 equally likely pairs add to 7 (1+6, 2+5, 3+4, 4+3, 5+2, 6+1), so P(7) = 6/36 ≈ 0.167. Only one pair (1+1) gives 2, so P(2) = 1/36 ≈ 0.028. Each die is fair, but the totals are not: the middle totals can be made in more ways. Board games are designed around this.',
+    },
+    {
+      title: 'Spot the unfair coin',
+      predict: 'A coin lands heads 70% of the time. After 1,000 flips, how many heads would you expect?',
+      steps: ['Choose “Flip a coin” and set the chance of heads to 0.70.', 'Press +1000 and read the expected count, the tracked outcome and the band on the graph.'],
+      explain: 'How could you tell a biased coin from a fair one?',
+      answer:
+        'You expect about 700 heads; most runs give between about 670 and 730. A fair coin would give 470 to 530 almost every time, so 700 heads in 1,000 flips is overwhelming evidence of bias. With only 10 flips, 7 or more heads happens with a fair coin about 1 time in 6, so you could not tell. More data makes the decision clear.',
+    },
+  ],
+  'mathematics/vector-addition': [
+    {
+      title: 'The 3-4-5 walk',
+      predict: 'Walk 3 units east and then 4 units north. How far are you from the start: 7 units or less?',
+      steps: ['Set A to magnitude 3, direction 0°, and B to magnitude 4, direction 90°.', 'Read the resultant, its direction and the dot product.'],
+      explain: 'Why is the answer not 3 + 4?',
+      answer:
+        'The resultant is 5 units at about 53°. The two walks are at right angles, so they form a right triangle and Pythagoras applies: √(3² + 4²) = 5. Magnitudes only add up directly when the vectors point the same way. The dot product is 0, which is the sign of two perpendicular vectors.',
+    },
+    {
+      title: 'Same, opposite, sideways',
+      predict: 'Two forces of 5 N and 4 N act on a box. What is the largest and smallest total force possible?',
+      steps: ['Set A to magnitude 5 and B to magnitude 4.', 'Press “Same direction”, then “Opposite”, then “Perpendicular”, reading |R| each time.'],
+      explain: 'What range of totals is possible, and why?',
+      answer:
+        'Same direction gives 9, opposite gives 1 and perpendicular gives √41 ≈ 6.40. Any angle gives a total between 1 and 9. The total is |A|² + |B|² + 2A·B under a square root, and the dot product A·B goes from +20 (same way) to −20 (opposite), so the angle between the forces decides how much they help or cancel.',
+    },
+    {
+      title: 'Subtracting a vector',
+      predict: 'For the starting vectors (A = 5 at 30°, B = 4 at 120°), is A − B longer or shorter than A + B?',
+      steps: ['Press Reset and read |R| for A + B.', 'Switch the method to A − B and read |R| again, watching the faint original B.'],
+      explain: 'What does subtracting B actually do?',
+      answer:
+        'Both have length about 6.40, but they point in different directions (about 69° for A + B and about 351°, which is the same as −9°, for A − B). Subtracting B means adding −B, the same arrow turned round. Here A and B are at right angles, so A + B and A − B are the two diagonals of a rectangle, which are always equal in length.',
+    },
+  ],
+  'mathematics/geometry-3d': [
+    {
+      title: 'Three cones fill a cylinder',
+      predict: 'A cone and a cylinder have the same radius and height. How many cones of water would fill the cylinder?',
+      steps: ['Choose the cylinder, set r = 3 cm and h = 6 cm and read the volume.', 'Choose the cone with the same r and h and read its volume.'],
+      explain: 'What is the ratio, and where does it appear in the formulas?',
+      answer:
+        'The cylinder holds about 169.6 cm³ and the cone about 56.5 cm³, exactly one third. It takes 3 cones to fill the cylinder, which is the ⅓ in V = ⅓πr²h. The same ⅓ appears for every pyramid compared with the prism it fits in, because the cross-sections shrink steadily to a point.',
+    },
+    {
+      title: 'Euler’s magic number',
+      predict: 'For a cube, work out faces − edges + vertices. Will a pyramid give the same answer?',
+      steps: ['Choose the cube and read the faces, edges and vertices readout.', 'Do the same for the square-based pyramid, the triangular prism and the tetrahedron.'],
+      explain: 'What do you notice?',
+      answer:
+        'Every one gives F − E + V = 2: cube 6 − 12 + 8, pyramid 5 − 8 + 5, prism 5 − 9 + 6, tetrahedron 4 − 6 + 4. Leonhard Euler showed this holds for every polyhedron without holes. Curved shapes such as spheres and cylinders are not polyhedra, so the rule does not apply to them in the same way.',
+    },
+    {
+      title: 'Double the size',
+      predict: 'If you double the side of a cube, does its volume double?',
+      steps: ['Choose the cube and set a = 2 cm. Read the volume, surface area and surface per volume.', 'Set a = 4 cm and read them again.'],
+      explain: 'Why do big animals and small animals need different body shapes?',
+      answer:
+        'The volume goes from 8 to 64 cm³ (8 times) and the surface area from 24 to 96 cm² (4 times), so the surface per volume halves from 3 to 1.5. Volume grows as length³ but area only as length². Small animals lose heat fast through their large surface for their size, and elephants need big ears to get rid of heat.',
+    },
+  ],
+  'mathematics/data-visualization': [
+    {
+      title: 'Pick the right chart',
+      predict: 'For monthly rainfall, which chart will show the pattern through the year best: pie, histogram or line?',
+      steps: ['Choose the monthly rainfall dataset.', 'Try the pie, histogram and line charts in turn and read the verdict each time.'],
+      explain: 'What makes a chart right for a dataset?',
+      answer:
+        'The line graph (and the bar chart) work; the pie and histogram do not. Rainfall is a sequence over time, so the chart must keep the months in order: a line shows the wet winter and drier summer at a glance. Pies are only for parts of a whole, and histograms throw away the order. Match the chart to the kind of data.',
+    },
+    {
+      title: 'One strange value',
+      predict: 'One student scores 3 out of 100. Will the mean or the median change more?',
+      steps: ['Choose the test scores dataset and the histogram. Read the average and range.', 'Switch on “Add an unusual value (outlier)” and read them again.'],
+      explain: 'Which average is more trustworthy when there are outliers?',
+      answer:
+        'The mean drops by about 2 marks and the range jumps, but the median hardly moves. The mean uses the size of every value, so one extreme value pulls it; the median only depends on the middle value. That is why house prices and incomes are usually reported as medians.',
+    },
+    {
+      title: 'How to lie with a chart',
+      predict: 'Can the same data be made to look dramatic just by changing the axis?',
+      steps: ['Choose the monthly rainfall dataset with a bar chart.', 'Switch “Start the y-axis at zero” off and on, comparing the bars for the wettest and driest months.'],
+      explain: 'Why does cutting off the bottom of the axis mislead?',
+      answer:
+        'With the axis starting above zero, the wettest month can look many times wetter than the driest, even though the real difference is only about double. The length of a bar is what our eyes compare, so bar charts must start at zero. Always check the axis before believing a dramatic chart.',
+    },
+  ],
+  'mathematics/calculus': [
+    {
+      title: 'From secant to tangent',
+      predict: 'For f(x) = x³ − 3x, what is the slope of the curve at x = 2?',
+      steps: ['Choose the Derivative view with the cubic x³ − a·x and a = 3.', 'Put P at x = 2 and switch on the secant line.', 'Shrink the secant gap h from 1 towards 0 and watch the secant slope.'],
+      explain: 'What does the derivative really measure?',
+      answer:
+        'The secant slope gets closer and closer to 9 as h shrinks (it is 13 at h = 1). The derivative f′(x) = 3x² − 3 gives f′(2) = 9 exactly. A derivative is the limit of the slope between two points as they move together: the slope of the tangent, or the rate of change at one instant.',
+    },
+    {
+      title: 'Rectangles under a curve',
+      predict: 'Using rectangles to estimate the area under y = x² from 0 to 3, which is closer: left ends, right ends or midpoints?',
+      steps: ['Choose the Integral view with the quadratic (a = 1, b = 0). Set the bounds to a = 0 and b = 3.', 'With n = 4, try the left end, right end and midpoint rules and read the sums.', 'Increase n to 50.'],
+      explain: 'How does the estimate approach the exact area?',
+      answer:
+        'With 4 rectangles the left sum is about 5.91 (too small), the right sum about 12.66 (too big) and the midpoint sum about 8.86, close to the exact area of 9. As n grows, all three approach 9. The integral is the limit of these sums; here ∫₀³ x² dx = 3³/3 = 9.',
+    },
+    {
+      title: 'A hole in the graph',
+      predict: 'f(x) = (x² − 1)/(x − 1) cannot be calculated at x = 1 (it would be 0/0). Does it still have a limit there?',
+      steps: ['Choose the Limits view and the removable hole function.', 'Set the target to x = 1 and shrink the distance h, watching the values from the left and from the right.'],
+      explain: 'What is the difference between a limit and a value?',
+      answer:
+        'From both sides the values approach 2, so the limit is 2 even though f(1) is undefined. Away from x = 1 the function equals x + 1, with a single missing point. A limit describes where a function is heading, not what happens exactly at the point, which is the key idea behind derivatives.',
+    },
+  ],
+  'mathematics/differential-equations': [
+    {
+      title: 'Doubling time',
+      predict: 'A population grows with k = 0.1 per year. How long until it doubles?',
+      steps: ['Choose exponential growth and set N₀ = 10 and k = 0.1.', 'Run it and find when N reaches 20, then when it reaches 40.'],
+      explain: 'Why is the doubling time always the same?',
+      answer:
+        'It doubles about every 6.9 years: 10 → 20 at t ≈ 6.9 and 20 → 40 at t ≈ 13.9. The solution is N = N₀e^(kt), so doubling needs e^(kt) = 2, t = ln 2 ÷ k ≈ 0.693 ÷ 0.1. Because the growth rate is proportional to the amount, every doubling takes the same time. The slope field shows the steepness growing with N.',
+    },
+    {
+      title: 'The best shock absorber',
+      predict: 'A car’s suspension is a damped spring. Which settles fastest without bouncing: light, medium or heavy damping?',
+      steps: ['Choose the damped spring.', 'Press Underdamped, then Critically damped, then Overdamped, and watch each graph return to zero.'],
+      explain: 'Why do engineers aim for critical damping?',
+      answer:
+        'Underdamped springs overshoot and bounce several times; overdamped ones creep back slowly. Critical damping (b² = 4mk) returns to rest fastest without overshooting. Car shock absorbers and door closers are tuned close to it, slightly underdamped for comfort.',
+    },
+    {
+      title: 'Smaller steps, smaller errors',
+      predict: 'Euler’s method follows the slope in small straight steps. If you halve the step size, what happens to the error?',
+      steps: ['Choose “Euler’s method and step size” and the decay equation.', 'Set h = 0.5 and read the error at the end, then h = 0.25, then h = 0.1.'],
+      explain: 'Why do computers use better methods than Euler’s?',
+      answer:
+        'Halving h roughly halves the error: Euler’s method is “first order”. Each straight step misses the curve a little, and the misses add up. To get 10 times more accuracy you need 10 times more steps. The other views use RK4, which is fourth order: halving h makes its error about 16 times smaller.',
+    },
+  ],
+  'mathematics/fractals': [
+    {
+      title: 'Infinite coastline, finite area',
+      predict: 'Each step of the Koch snowflake adds more bumps. Will its perimeter and its area both grow for ever?',
+      steps: ['Choose the Koch snowflake and set the iteration n from 0 up to 7, reading the perimeter and area each time.', 'Switch on “Mark the bumps added in the last step”.'],
+      explain: 'How can a shape have a finite area but an infinite edge?',
+      answer:
+        'Each step multiplies the perimeter by 4/3, so after 7 steps it is about 7.5 times longer and it grows without limit. The area only adds smaller and smaller triangles and settles at 8/5 of the starting triangle. Real coastlines behave like this: the more finely you measure, the longer they get.',
+    },
+    {
+      title: 'Order from chaos',
+      predict: 'Jump halfway towards a randomly chosen corner of a triangle, over and over. Will the dots make a random mess?',
+      steps: ['Choose the Sierpinski triangle with the Recursion method and note its shape.', 'Switch to the Chaos game and let the points build up.'],
+      explain: 'Why does randomness give the same perfect pattern?',
+      answer:
+        'The chaos game draws exactly the same Sierpinski triangle. Each jump shrinks the picture by half towards a corner, and those three shrinking maps have only one shape that stays unchanged under all of them. At recursion depth n the triangle has 3ⁿ small triangles covering (3/4)ⁿ of the original area, which tends to zero.',
+    },
+    {
+      title: 'Connected or dust',
+      predict: 'Julia sets come from z → z² + c. Will every choice of c give one connected shape?',
+      steps: ['Choose Julia sets and try the Rabbit, Dendrite and San Marco presets, looking at the small Mandelbrot map.', 'Try the Dust preset.'],
+      explain: 'What does the Mandelbrot set tell you about Julia sets?',
+      answer:
+        'When c lies inside the Mandelbrot set, the Julia set is one connected piece (Rabbit, San Marco, Dendrite). When c lies outside it, the Julia set shatters into disconnected “dust”. The Mandelbrot set is a map of all the Julia sets: it is exactly the set of c values whose Julia set is connected.',
+    },
+  ],
+  'mathematics/matrices': [
+    {
+      title: 'Area and the determinant',
+      predict: 'A matrix stretches the unit square. Can you predict the new area from the four numbers?',
+      steps: ['Open the Area view with the default matrix and read the area and determinant.', 'Set a = 1, b = 2, c = 1.5, d = 3 and watch the square.'],
+      explain: 'What does the determinant measure?',
+      answer:
+        'The default matrix (2, 1; 0, 1.5) has determinant 2 × 1.5 − 1 × 0 = 3, and the square’s area becomes 3. With (1, 2; 1.5, 3) the determinant is 3 − 3 = 0: the square collapses onto a line with no area, and the matrix has no inverse. The determinant is the area scale factor; a negative one also flips the shape over.',
+    },
+    {
+      title: 'Order matters',
+      predict: 'Rotating then reflecting a shape: is it the same as reflecting then rotating?',
+      steps: ['Open the 2D view and choose a rotation for T₁ and a reflection for T₂.', 'Switch the order between “T₁ first” and “T₂ first” and compare the results.'],
+      explain: 'What does this say about multiplying matrices?',
+      answer:
+        'The two orders usually give different final positions. Applying T₁ then T₂ means multiplying T₂ × T₁, and matrix multiplication is not commutative: AB is usually not equal to BA. In computer graphics and robotics, getting the order of transformations right is essential.',
+    },
+    {
+      title: 'Vectors that keep their direction',
+      predict: 'Most vectors change direction when multiplied by a matrix. Are there any that do not?',
+      steps: ['Open the Eigen view and set the matrix to a = 2, b = 1, c = 1, d = 2.', 'Move the test vector around and look for directions where it stays on its own line.'],
+      explain: 'What are eigenvectors and eigenvalues?',
+      answer:
+        'Vectors along the line y = x are stretched by 3, and vectors along y = −x keep their length (factor 1); all others are turned. These special directions are the eigenvectors and the stretch factors 3 and 1 are the eigenvalues. Google’s original PageRank, vibration analysis and quantum mechanics all rely on them.',
+    },
+  ],
+  'mathematics/optimization': [
+    {
+      title: 'The best corner',
+      predict: 'In the textbook example, will the best value of Z = 3x + 2y be found inside the shaded region, on an edge, or at a corner?',
+      steps: ['Choose the Linear programming lab and press “Textbook example”.', 'Press Start to sweep the level line, or check the corners one by one.'],
+      explain: 'Why do linear programs always have a best corner?',
+      answer:
+        'The best value is Z = 10 at the corner (2, 2); the other corners give 0, 6, 9 and 6. Z grows steadily in one direction, so the last point the sliding level line touches is a corner of the region. That is why only the corners need to be checked: the corner-point method.',
+    },
+    {
+      title: 'What is one more worth?',
+      predict: 'If the limit in x + y ≤ 4 is raised to 5, how much does the best Z increase?',
+      steps: ['Open “Sensitivity and binding constraints” with the textbook example.', 'Select C1 and raise its limit from 4 to 5, reading the best Z.', 'Try raising C3 (y ≤ 3) instead.'],
+      explain: 'What is a shadow price?',
+      answer:
+        'Raising C1 to 5 moves the best corner to (2, 3) and Z rises from 10 to 12: each extra unit of that resource is worth 2. This is its shadow price. C3 is not binding at the best corner (y = 2 < 3), so loosening it adds nothing: its shadow price is 0. Businesses use this to decide which resources are worth buying more of.',
+    },
+    {
+      title: 'The biggest field',
+      predict: 'With 40 m of fence, which rectangle encloses the most area?',
+      steps: ['Choose “Fenced field” in the geometric optimization view, with P = 40 m.', 'Move the width x and watch the area graph, or let the search find the top.'],
+      explain: 'How does calculus find the answer?',
+      answer:
+        'The best field is a 10 m × 10 m square with 100 m²; a 5 m × 15 m field only gives 75 m². The area is A = x(20 − x), and its derivative 20 − 2x is zero at x = 10, the top of the curve. A can of fixed volume works the same way: the least metal is used when its height equals its diameter.',
+    },
+  ],
 };

@@ -42,7 +42,7 @@ import GraphPanel from '../../components/sim/GraphPanel.astro';
     <Readout name="expected" label="Expected count" />
   </Fragment>
 
-  <GraphPanel slot="below" id="pr-graph" title="Running proportion of the tracked outcome" desc="The fraction of trials that gave the tracked outcome, plotted against the number of trials, with the theoretical probability shown as a dashed line." />
+  <GraphPanel slot="below" id="pr-graph" title="Running proportion of the tracked outcome" desc="The fraction of trials that gave the tracked outcome, plotted against the number of trials, with the theoretical probability shown as a dashed line and a band showing where 95% of runs of that many trials would be." />
 </SimShell>
 
 <script>

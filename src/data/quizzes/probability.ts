@@ -65,4 +65,28 @@ export const probabilityQuiz: QuizQuestion[] = [
       'Expected count = probability × number of trials = 0.7 × 1,000 = 700. Actual results will vary a little around this value — typically within about ±30.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'What is the probability of rolling a sum of 7 with two fair dice?',
+    options: ['1/12', '1/6', '7/36', '1/11'],
+    answer: 1,
+    explanation:
+      'Six of the 36 equally likely pairs add to 7: (1,6), (2,5), (3,4), (4,3), (5,2) and (6,1). 6/36 = 1/6. The pairs grid in the simulator highlights them.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Why does the shaded band on the probability graph get narrower as the number of trials grows?',
+    options: ['The coin becomes fairer', 'Random wobbles average out, so the proportion settles near the true probability', 'The simulator slows down', 'Fewer outcomes are possible'],
+    answer: 1,
+    explanation:
+      'The band is p ± 1.96√(p(1 − p)/n). As n grows, the spread shrinks with 1/√n: one hundred times more trials makes the band ten times narrower.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'Two events are independent. P(A) = 0.5 and P(B) = 1/6. What is P(A and B)?',
+    options: ['2/3', '1/12', '1/3', '1/6'],
+    answer: 1,
+    explanation:
+      'For independent events, multiply: 0.5 × 1/6 = 1/12. For example, a head on a coin and a 6 on a die happen together about once in every 12 tries.',
+    difficulty: 'Advanced',
+  },
 ];

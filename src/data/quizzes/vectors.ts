@@ -56,4 +56,28 @@ export const vectorsQuiz: QuizQuestion[] = [
       'A − B = A + (−B). Geometrically it is the arrow that goes from B’s tip to A’s tip, because B + (A − B) = A. In physics this is how you find relative velocity or displacement between two positions.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'What is the magnitude of the vector (6, 8)?',
+    options: ['14', '10', '48', '2'],
+    answer: 1,
+    explanation:
+      'Use Pythagoras: √(6² + 8²) = √100 = 10. A vector’s magnitude is the length of the arrow, not the sum of its parts.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'The dot product A · B is zero. What does that tell you?',
+    options: ['A and B are the same length', 'A and B are perpendicular', 'A and B point the same way', 'One of them is longer'],
+    answer: 1,
+    explanation:
+      'A · B = |A||B|cos θ, and cos 90° = 0. Set B at right angles to A in the simulator and the dot product readout drops to 0.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'A plane flies north at 200 km/h while the wind blows east at 50 km/h. Roughly how fast does it move over the ground?',
+    options: ['250 km/h', '150 km/h', '206 km/h', '200 km/h'],
+    answer: 2,
+    explanation:
+      'The two velocities are perpendicular, so the ground speed is √(200² + 50²) ≈ 206 km/h, pointing a little east of north. The parallelogram in the simulator shows this sum.',
+    difficulty: 'Advanced',
+  },
 ];

@@ -2,6 +2,8 @@
  * Probability experiments: coin (optionally biased), one die, two dice.
  * Experimental probability = count / trials; it approaches the theoretical
  * probability as trials increase (law of large numbers).
+ * The shaded band on the running graph is p ± 1.96·√(p(1 − p)/n): about 95%
+ * of runs of n trials land inside it, so it narrows as 1/√n.
  */
 import { fitCanvas, readPalette } from '../shared';
 import { createSimController } from '../shared/controller';
@@ -23,6 +25,7 @@ export function initProbability(root: HTMLElement) {
   let trials = 0;
   let last: number[] = [];
   let running: Point[] = [];
+  let history: number[] = [];
   let carry = 0;
 
   const outcomes = () => (p.exp === 'coin' ? ['Heads', 'Tails'] : p.exp === 'die' ? ['1', '2', '3', '4', '5', '6'] : Array.from({ length: 11 }, (_, i) => String(i + 2)));
@@ -35,6 +38,7 @@ export function initProbability(root: HTMLElement) {
     trials = 0;
     last = [];
     running = [];
+    history = [];
     carry = 0;
   }
 
@@ -54,6 +58,8 @@ export function initProbability(root: HTMLElement) {
     }
     counts[idx]++;
     trials++;
+    history.push(p.exp === 'coin' ? idx : p.exp === 'die' ? idx + 1 : idx + 2);
+    if (history.length > 24) history.shift();
     // Keep the running-proportion series to a manageable size
     const every = trials <= 500 ? 1 : trials <= 5000 ? 10 : 100;
     if (trials % every === 0) running.push({ x: trials, y: counts[trackedIndex()] / trials });
@@ -102,26 +108,86 @@ export function initProbability(root: HTMLElement) {
     ctx.fillRect(0, 0, w, h);
 
     // Last outcome
-    const topH = h * 0.3;
+    const topH = h * 0.34;
+    // Two dice: the 36 equally likely pairs, with the ones giving the tracked sum highlighted
+    if (p.exp === 'dice') {
+      const small = w < 420;
+      const cell = Math.min(small ? 10 : 15, (topH - 34) / 6);
+      const gx = small ? 8 : 16;
+      const gy = 22;
+      ctx.font = font(9, 600, 'mono');
+      ctx.textAlign = 'center';
+      let hits = 0;
+      for (let i = 1; i <= 6; i++)
+        for (let j = 1; j <= 6; j++) {
+          const on = i + j === p.sum;
+          if (on) hits++;
+          ctx.fillStyle = on ? pal['sim-solute'] : pal['bg-elev'];
+          ctx.strokeStyle = pal['sim-grid'];
+          ctx.fillRect(gx + (j - 1) * cell, gy + (i - 1) * cell, cell - 1, cell - 1);
+          ctx.strokeRect(gx + (j - 1) * cell + 0.5, gy + (i - 1) * cell + 0.5, cell - 2, cell - 2);
+          ctx.fillStyle = on ? '#fff' : pal['text-faint'];
+          if (cell >= 13) ctx.fillText(String(i + j), gx + (j - 0.5) * cell, gy + (i - 0.5) * cell + 3);
+        }
+      ctx.fillStyle = pal['text-faint'];
+      ctx.font = font(10, 600);
+      ctx.textAlign = 'left';
+      ctx.fillText(small ? `${hits}/36 give ${p.sum}` : `${hits} of 36 pairs give ${p.sum}`, gx, gy + cell * 6 + 12);
+      ctx.fillText(small ? '36 pairs' : 'All 36 pairs', gx, gy - 6);
+      ctx.textAlign = 'left';
+    }
+    // History strip: the last 24 results
+    if (history.length && p.exp !== 'dice') {
+      const chip = Math.min(18, (w - 40) / 26);
+      const y0 = topH - chip / 2 - 2;
+      const x0 = w / 2 - (history.length * (chip + 3)) / 2;
+      ctx.font = font(Math.round(chip * 0.55), 700);
+      ctx.textAlign = 'center';
+      history.forEach((v, i) => {
+        const tracked = p.exp === 'coin' ? v === 0 : v === p.face;
+        ctx.fillStyle = tracked ? pal['sim-solute'] : pal['bg-elev'];
+        ctx.beginPath();
+        ctx.roundRect(x0 + i * (chip + 3), y0 - chip / 2, chip, chip, 4);
+        ctx.fill();
+        ctx.strokeStyle = pal['border-strong'];
+        ctx.lineWidth = 1;
+        if (!tracked) ctx.stroke();
+        ctx.fillStyle = tracked ? '#fff' : pal['text-faint'];
+        ctx.fillText(p.exp === 'coin' ? (v === 0 ? 'H' : 'T') : String(v), x0 + i * (chip + 3) + chip / 2, y0 + chip * 0.2);
+      });
+      ctx.textAlign = 'left';
+    }
     if (last.length) {
-      const s = Math.min(topH * 0.62, 70);
+      // On narrow screens the dice sit a little lower and smaller so the trials badge never covers them
+      const tight = p.exp === 'dice' && w < 420;
+      const s = Math.min(topH * (p.exp === 'dice' && !tight ? 0.62 : 0.5), 64);
       if (p.exp === 'coin') {
         const heads = last[0] === 0;
-        ctx.fillStyle = heads ? pal.warning : pal['border-strong'];
+        const cy = topH / 2 - 8;
+        const cg = ctx.createRadialGradient(w / 2 - s * 0.15, cy - s * 0.18, s * 0.05, w / 2, cy, s / 2);
+        cg.addColorStop(0, heads ? '#ffe7a3' : '#e8e8ea');
+        cg.addColorStop(1, heads ? '#c48a1c' : '#8d929c');
+        ctx.fillStyle = cg;
         ctx.beginPath();
-        ctx.arc(w / 2, topH / 2 + 6, s / 2, 0, Math.PI * 2);
+        ctx.arc(w / 2, cy, s / 2, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = pal['sim-text'];
+        ctx.strokeStyle = 'rgba(0,0,0,0.25)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(w / 2, cy, s / 2 - 4, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(40, 30, 10, 0.8)';
         ctx.font = font(Math.round(s * 0.42), 700);
         ctx.textAlign = 'center';
-        ctx.fillText(heads ? 'H' : 'T', w / 2, topH / 2 + 6 + s * 0.15);
+        ctx.fillText(heads ? 'H' : 'T', w / 2, cy + s * 0.15);
       } else {
-        last.forEach((n, i) => drawDie(w / 2 + (i - (last.length - 1) / 2) * s * 1.3, topH / 2 + 6, s, n));
+        const dy = p.exp === 'dice' ? topH / 2 + (tight ? 14 : 6) : topH / 2 - 8;
+        last.forEach((n, i) => drawDie(w / 2 + (i - (last.length - 1) / 2) * s * 1.3, dy, s, n));
         if (p.exp === 'dice') {
           ctx.fillStyle = pal['sim-text'];
           ctx.font = font(14, 650);
           ctx.textAlign = 'left';
-          ctx.fillText(`= ${last[0] + last[1]}`, w / 2 + s * 1.35, topH / 2 + 11);
+          ctx.fillText(`= ${last[0] + last[1]}`, w / 2 + s * 1.35, dy + 5);
         }
       }
       ctx.textAlign = 'left';
@@ -129,7 +195,7 @@ export function initProbability(root: HTMLElement) {
       ctx.fillStyle = pal['text-faint'];
       ctx.font = font(14, 600);
       ctx.textAlign = 'center';
-      ctx.fillText('Press Start or a +1 / +10 / +100 / +1000 button to run trials', w / 2, topH / 2 + 6);
+      ctx.fillText(w < 520 ? 'Press Start or a + button to run trials' : 'Press Start or a +1 / +10 / +100 / +1000 button to run trials', w / 2, topH / 2 + 6);
       ctx.textAlign = 'left';
     }
 
@@ -202,8 +268,21 @@ export function initProbability(root: HTMLElement) {
 
     graph.opts.x = { min: 0, span: 50, step: trials > 5000 ? 5000 : trials > 500 ? 500 : 50, format: (v) => `${v}` };
     graph.opts.refs = [{ value: theo, label: `theoretical ${theo.toFixed(3)}`, color: 'accent-2' }];
-    graph.set('run', { label: 'Running proportion', color: 'sim-solute', points: running, legend: false });
+    // Expected spread: after n trials, 95% of runs are inside p ± 1.96√(p(1 − p)/n)
+    const hi: Point[] = [];
+    const lo: Point[] = [];
+    const nMax = Math.max(50, trials);
+    for (let k = 0; k <= 120; k++) {
+      const n = Math.max(1, Math.round(1 + (nMax - 1) * (k / 120) ** 2));
+      const sd = 1.96 * Math.sqrt((theo * (1 - theo)) / n);
+      hi.push({ x: n, y: Math.min(1, theo + sd) });
+      lo.push({ x: n, y: Math.max(0, theo - sd) });
+    }
+    graph.set('hi', { label: 'Where 95% of runs would be', color: 'text-faint', points: hi, width: 1.5, dash: [3, 4] });
+    graph.set('lo', { label: '', color: 'text-faint', points: lo, width: 1.5, dash: [3, 4], legend: false });
+    graph.set('run', { label: 'Running proportion', color: 'sim-solute', points: running });
     graph.draw();
+    graph.renderLegend(root.querySelector('[data-legend="pr-graph"]'));
   }
 
   /* ---------- Controls ---------- */

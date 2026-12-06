@@ -82,4 +82,20 @@ export const dataVizQuiz: QuizQuestion[] = [
     explanation: 'Try 5 days instead of 200 in the simulator: the trend and correlation jump around much more with fewer data points.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'The data 2, 3, 3, 5, 12: what are the median and the mean?',
+    options: ['Median 3, mean 5', 'Median 5, mean 3', 'Median 3, mean 3', 'Median 5, mean 5'],
+    answer: 0,
+    explanation:
+      'Sorted, the middle value is 3. The mean is (2 + 3 + 3 + 5 + 12) ÷ 5 = 25 ÷ 5 = 5. The one large value pulls the mean up but barely moves the median.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Which chart suits “share of the class’s votes for each fruit” best?',
+    options: ['Line graph', 'Scatter plot', 'Pie chart or bar chart', 'Histogram'],
+    answer: 2,
+    explanation:
+      'Each vote belongs to one fruit and the shares add up to the whole class, so a pie chart works, and a bar chart makes the counts easier to compare. A line graph would suggest an order that is not there.',
+    difficulty: 'Intermediate',
+  },
 ];

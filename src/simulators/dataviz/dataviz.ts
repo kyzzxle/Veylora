@@ -117,10 +117,13 @@ export function initDataViz(root: HTMLElement) {
     }
     // categories: counts from n people choosing a fruit
     const counts = FRUITS.map(() => 0);
+    // More noise: more people pick a fruit at random instead of following the usual shares
+    const mix = clamp((st.noise - 0.5) * 0.25, 0, 0.6);
     for (let i = 0; i < st.n; i++) {
-      let u = r() * (1 + (st.noise - 1) * 0.3);
+      let u = r();
       let k = 0;
-      while (k < FRUITS.length - 1 && u > FRUIT_SHARE[k]) u -= FRUIT_SHARE[k++];
+      if (r() < mix) k = Math.floor(u * FRUITS.length);
+      else while (k < FRUITS.length - 1 && u > FRUIT_SHARE[k]) u -= FRUIT_SHARE[k++];
       counts[k]++;
     }
     if (st.outlier) counts[3] += Math.round(st.n * 0.5); // a mango-farm class visits

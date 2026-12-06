@@ -62,4 +62,20 @@ export const geometry3dQuiz: QuizQuestion[] = [
     explanation: 'Surface area grows as length² but volume as length³, so the ratio falls as size increases. This principle applies to cells, animals and buildings.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'A cylinder has radius 2 cm and height 5 cm. What is its volume (to the nearest whole number)?',
+    options: ['31 cm³', '63 cm³', '20 cm³', '126 cm³'],
+    answer: 1,
+    explanation:
+      'V = πr²h = π × 4 × 5 = 20π ≈ 63 cm³. Turn on “Show measurements” to see the radius and height marked on the shape.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'How does the volume of a sphere compare with the cylinder that just fits around it?',
+    options: ['Half as much', 'Two-thirds as much', 'The same', 'One-third as much'],
+    answer: 1,
+    explanation:
+      'The cylinder has volume πr² × 2r = 2πr³, and the sphere 4/3πr³. Their ratio is 2/3, a result Archimedes was so proud of he wanted it on his tomb.',
+    difficulty: 'Advanced',
+  },
 ];
