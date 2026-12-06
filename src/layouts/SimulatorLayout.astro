@@ -13,11 +13,13 @@ import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import AdSlot from '../components/AdSlot.astro';
 import Quiz from '../components/Quiz.astro';
+import ClassKit from '../components/ClassKit.astro';
 import TopicCard from '../components/TopicCard.astro';
 import Icon from '../components/Icon.astro';
 import { branchUrl, getTopic, relatedTopics } from '../data/branches';
 import type { QuizQuestion } from '../data/quiz-types';
 import { site } from '../data/site';
+import { missions } from '../data/missions';
 
 export interface Reference {
   text: string;
@@ -84,6 +86,8 @@ const jsonLd = {
         <h2><Icon name="info" /> How to use this simulator</h2>
         <slot name="instructions" />
       </div>
+
+      <ClassKit branch={branch} topic={topic} quiz={quiz} />
     </div>
   </section>
 
@@ -101,6 +105,7 @@ const jsonLd = {
           <p class="toc-title">On this page</p>
           <ol>
             <li><a href="#how-to-use">How to use the simulator</a></li>
+            {missions[`${branch.slug}/${topic.slug}`] && <li><a href="#missions">Missions</a></li>}
             {toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}
             <li><a href="#quiz">Quiz</a></li>
             <li><a href="#references">References</a></li>

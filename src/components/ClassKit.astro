@@ -1,0 +1,633 @@
+---
+/**
+ * Class tools under each simulator:
+ *  - missions (predict, test, explain), ticked off and saved on this device
+ *  - "Use in class": share to Google Classroom or Teams, copy the link, show
+ *    a QR code, and print a worksheet or its answer key
+ *  - a result card students can copy into an assignment
+ * The worksheet is ordinary page text, hidden on screen and shown only when
+ * printed.
+ */
+import Icon from './Icon.astro';
+import type { Branch, Topic } from '../data/branches';
+import type { QuizQuestion } from '../data/quiz-types';
+import { missions as allMissions } from '../data/missions';
+import { site } from '../data/site';
+
+interface Props {
+  branch: Branch;
+  topic: Topic;
+  quiz: QuizQuestion[];
+}
+const { branch, topic, quiz } = Astro.props;
+const key = `${branch.slug}/${topic.slug}`;
+const missions = allMissions[key] ?? [];
+const url = `${site.url}/${key}/`;
+const shareText = `${topic.title}: interactive simulation on ${site.name}`;
+const classroom = `https://classroom.google.com/share?url=${encodeURIComponent(url)}&title=${encodeURIComponent(shareText)}`;
+const teams = `https://teams.microsoft.com/share?href=${encodeURIComponent(url)}&msgText=${encodeURIComponent(shareText)}`;
+const LETTERS = 'ABCDEFGH';
+---
+
+<section class="class-kit" data-class-kit data-topic={key} data-title={topic.title} data-url={url} data-missions={missions.length} aria-label="Missions and class tools">
+  {
+    missions.length > 0 && (
+      <div class="card ck-missions" id="missions">
+        <div class="ck-head">
+          <h2>
+            <Icon name="check" /> Missions
+          </h2>
+          <p class="muted">
+            Predict what will happen, test it with the simulator, then explain what you saw. Your ticks are saved on this
+            device.
+          </p>
+          <div class="ck-progress">
+            <div class="ck-bar" aria-hidden="true">
+              <span data-bar />
+            </div>
+            <span class="ck-count" data-count aria-live="polite">
+              0 of {missions.length} done
+            </span>
+          </div>
+        </div>
+        <ol class="ck-list">
+          {missions.map((m, i) => (
+            <li class="ck-mission" data-mission={i}>
+              <details>
+                <summary>
+                  <span class="ck-num" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <span class="ck-title">{m.title}</span>
+                  <span class="ck-tick" aria-hidden="true">
+                    <Icon name="check" size={16} />
+                  </span>
+                </summary>
+                <div class="ck-body">
+                  <p>
+                    <strong>Predict:</strong> {m.predict}
+                  </p>
+                  <p class="ck-label">
+                    <strong>Try it:</strong>
+                  </p>
+                  <ol>
+                    {m.steps.map((s) => (
+                      <li>{s}</li>
+                    ))}
+                  </ol>
+                  <p>
+                    <strong>Explain:</strong> {m.explain}
+                  </p>
+                  <label class="ck-done">
+                    <input type="checkbox" data-done={i} /> I’ve finished this mission
+                  </label>
+                </div>
+              </details>
+            </li>
+          ))}
+        </ol>
+      </div>
+    )
+  }
+
+  <div class="card ck-class">
+    <div class="ck-cols">
+      <div>
+        <h2>
+          <Icon name="share" /> Use in class
+        </h2>
+        <p class="muted">
+          Share this simulator with your class, show a QR code on the board, or print a worksheet{missions.length > 0 && ' with an answer key'}.
+          No sign-up needed.
+        </p>
+        <div class="ck-buttons">
+          <a class="btn btn-sm" href={classroom} target="_blank" rel="noopener">Google Classroom</a>
+          <a class="btn btn-sm" href={teams} target="_blank" rel="noopener">Microsoft Teams</a>
+          <button type="button" class="btn btn-sm" data-copy-link>Copy link</button>
+          <button type="button" class="btn btn-sm" data-qr-toggle aria-expanded="false">QR code</button>
+          <button type="button" class="btn btn-sm" data-print="worksheet">Print worksheet</button>
+          {missions.length > 0 && <button type="button" class="btn btn-sm" data-print="key">Print answer key</button>}
+        </div>
+        <div class="ck-qr" data-qr hidden>
+          <div class="ck-qr-code" data-qr-code></div>
+          <p>Students can scan this to open the simulator.</p>
+        </div>
+      </div>
+      <div class="ck-result">
+        <h3>Students: finished?</h3>
+        <p class="muted">Make a result card to paste into your assignment.</p>
+        <label class="ck-name">
+          <span>Your name</span>
+          <input class="input" data-name maxlength="60" autocomplete="name" />
+        </label>
+        <button type="button" class="btn btn-primary btn-sm" data-make-card>Make my result card</button>
+        <div class="ck-card" data-card hidden>
+          <pre data-card-text></pre>
+          <button type="button" class="btn btn-sm" data-copy-card>Copy result card</button>
+        </div>
+        <p class="ck-note">
+          Result cards are made on your own device from the missions you ticked and your best quiz score. They show
+          practice, not a checked test result.
+        </p>
+      </div>
+    </div>
+    <p class="ck-status" role="status" data-status></p>
+  </div>
+
+  <!-- Printable worksheet: hidden on screen -->
+  <div class="worksheet" data-worksheet hidden>
+    <header class="ws-head">
+      <p class="ws-site">{site.name} worksheet · {branch.name}</p>
+      <h1>{topic.title}</h1>
+      <p class="ws-lines">Name: ____________________________ Class: ____________ Date: ____________</p>
+      <p>Open the simulator at <strong>{url}</strong></p>
+    </header>
+    {
+      missions.length > 0 && (
+        <section>
+          <h2>Part A: Missions</h2>
+          <p>For each mission, write your prediction first. Then test it with the simulator and explain what happened.</p>
+          {missions.map((m, i) => (
+            <div class="ws-mission">
+              <h3>
+                {i + 1}. {m.title}
+              </h3>
+              <p>
+                <strong>Predict:</strong> {m.predict}
+              </p>
+              <div class="ws-write">{Array.from({ length: 2 }, () => <span class="ws-line" />)}</div>
+              <p>
+                <strong>Try it:</strong> {m.steps.join(' ')}
+              </p>
+              <p>
+                <strong>Explain:</strong> {m.explain}
+              </p>
+              <div class="ws-write">{Array.from({ length: 3 }, () => <span class="ws-line" />)}</div>
+            </div>
+          ))}
+        </section>
+      )
+    }
+    <section>
+      <h2>{missions.length > 0 ? 'Part B: ' : ''}Check your understanding</h2>
+      <p>Circle the best answer.</p>
+      <ol class="ws-quiz">
+        {
+          quiz.map((q) => (
+            <li>
+              <p>{q.question}</p>
+              <ol class="ws-options">
+                {q.options.map((o, j) => (
+                  <li>
+                    <strong>{LETTERS[j]}.</strong> {o}
+                  </li>
+                ))}
+              </ol>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+    <section class="ws-key">
+      <h2>Answer key</h2>
+      {
+        missions.length > 0 && (
+          <>
+            <h3>Missions (model answers)</h3>
+            <ol>
+              {missions.map((m) => (
+                <li>
+                  <strong>{m.title}:</strong> {m.answer}
+                </li>
+              ))}
+            </ol>
+          </>
+        )
+      }
+      <h3>Check your understanding</h3>
+      <ol>
+        {
+          quiz.map((q) => (
+            <li>
+              <strong>{LETTERS[q.answer]}.</strong> {q.explanation}
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+    <p class="ws-foot">From {site.name}, a free interactive science lab · {site.url.replace('https://', '')}</p>
+  </div>
+</section>
+
+<style>
+  .class-kit {
+    display: grid;
+    gap: 20px;
+    margin-top: 24px;
+    /* Keeps the next advert well away from these buttons */
+    margin-bottom: 40px;
+  }
+  .class-kit h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.3rem;
+    margin-bottom: 6px;
+  }
+  .ck-head p {
+    margin-bottom: 12px;
+  }
+  .ck-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .ck-bar {
+    flex: 1;
+    max-width: 260px;
+    height: 8px;
+    border-radius: 99px;
+    background: var(--surface-3);
+    overflow: hidden;
+  }
+  .ck-bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--accent);
+    transition: width 300ms var(--ease);
+  }
+  .ck-count {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+  .ck-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .ck-mission details {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elev);
+  }
+  .ck-mission summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+  }
+  .ck-mission summary::-webkit-details-marker {
+    display: none;
+  }
+  .ck-num {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.9rem;
+  }
+  .ck-title {
+    flex: 1;
+  }
+  .ck-tick {
+    visibility: hidden;
+    color: var(--success);
+  }
+  .ck-mission.done .ck-tick {
+    visibility: visible;
+  }
+  .ck-mission.done .ck-num {
+    background: var(--success-soft);
+    color: var(--success);
+  }
+  .ck-body {
+    padding: 0 16px 16px 54px;
+  }
+  .ck-body ol {
+    margin: 0 0 12px;
+    padding-left: 1.2em;
+  }
+  .ck-label {
+    margin-bottom: 4px;
+  }
+  .ck-done {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ck-done input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+  }
+  .ck-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 32px;
+  }
+  .ck-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ck-qr {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .ck-qr-code {
+    width: 180px;
+    padding: 10px;
+    border-radius: var(--radius);
+    background: #fff;
+  }
+  .ck-qr-code :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .ck-qr p {
+    margin: 0;
+    color: var(--text-muted);
+  }
+  .ck-result h3 {
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+  }
+  .ck-name {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .ck-card {
+    margin-top: 12px;
+  }
+  .ck-card pre {
+    margin: 0 0 8px;
+    padding: 12px 14px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    white-space: pre-wrap;
+  }
+  .ck-note {
+    margin: 12px 0 0;
+    font-size: 0.82rem;
+    color: var(--text-faint);
+  }
+  .ck-status {
+    margin: 12px 0 0;
+    min-height: 1.4em;
+    font-size: 0.9rem;
+    color: var(--success);
+  }
+  @media (max-width: 860px) {
+    .ck-cols {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+  }
+  @media (max-width: 520px) {
+    .ck-body {
+      padding-left: 16px;
+    }
+    .ck-qr {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  /* ---------- Printing ---------- */
+  .worksheet {
+    display: none;
+  }
+  @media print {
+    :global(body.printing) > :global(*:not(.print-root)) {
+      display: none !important;
+    }
+    :global(.print-root) {
+      display: block !important;
+      color: #000;
+      background: #fff;
+      font: 11.5pt/1.45 'Inter Variable', Arial, sans-serif;
+    }
+    :global(.print-root h1) {
+      font-size: 20pt;
+      margin: 4pt 0 8pt;
+    }
+    :global(.print-root h2) {
+      font-size: 14pt;
+      margin: 16pt 0 6pt;
+      break-after: avoid;
+    }
+    :global(.print-root h3) {
+      font-size: 12pt;
+      margin: 10pt 0 4pt;
+      break-after: avoid;
+    }
+    :global(.print-root p) {
+      margin: 0 0 6pt;
+    }
+    :global(.print-root .ws-site) {
+      font-size: 9pt;
+      color: #444;
+    }
+    :global(.print-root .ws-lines) {
+      margin: 10pt 0;
+    }
+    :global(.print-root .ws-mission),
+    :global(.print-root .ws-quiz > li) {
+      break-inside: avoid;
+    }
+    :global(.print-root .ws-write) {
+      margin-bottom: 8pt;
+    }
+    :global(.print-root .ws-line) {
+      display: block;
+      height: 24pt;
+      border-bottom: 1px solid #888;
+    }
+    :global(.print-root .ws-options) {
+      list-style: none;
+      padding-left: 12pt;
+    }
+    :global(.print-root .ws-key) {
+      display: none;
+    }
+    :global(.print-root.with-key .ws-key) {
+      display: block;
+      break-before: page;
+    }
+    :global(.print-root.key-only) > :global(:not(.ws-key):not(.ws-head):not(.ws-foot)) {
+      display: none;
+    }
+    :global(.print-root.key-only .ws-key) {
+      break-before: auto;
+    }
+    :global(.print-root .ws-foot) {
+      margin-top: 16pt;
+      font-size: 9pt;
+      color: #444;
+    }
+  }
+</style>
+
+<script>
+  import { loadProgress, updateTopic } from '../scripts/progress';
+
+  for (const kit of document.querySelectorAll<HTMLElement>('[data-class-kit]')) {
+    const key = kit.dataset.topic!;
+    const title = kit.dataset.title!;
+    const url = kit.dataset.url!;
+    const total = Number(kit.dataset.missions);
+    const $ = <E extends HTMLElement>(sel: string) => kit.querySelector<E>(sel);
+    const status = $('[data-status]');
+    const say = (text: string) => {
+      if (status) status.textContent = text;
+    };
+
+    /* Remember the visit */
+    updateTopic(key, (t) => (t.seen = Date.now()));
+
+    /* Missions */
+    const boxes = [...kit.querySelectorAll<HTMLInputElement>('[data-done]')];
+    const showMissions = () => {
+      const done = loadProgress().topics[key]?.missions ?? [];
+      boxes.forEach((b) => {
+        const i = Number(b.dataset.done);
+        b.checked = done.includes(i);
+        b.closest('.ck-mission')?.classList.toggle('done', b.checked);
+      });
+      const bar = $('[data-bar]');
+      if (bar) bar.style.width = `${(done.length / Math.max(1, total)) * 100}%`;
+      const count = $('[data-count]');
+      if (count) count.textContent = `${done.length} of ${total} done`;
+    };
+    boxes.forEach((b) =>
+      b.addEventListener('change', () => {
+        const i = Number(b.dataset.done);
+        updateTopic(key, (t) => {
+          const set = new Set(t.missions ?? []);
+          if (b.checked) set.add(i);
+          else set.delete(i);
+          t.missions = [...set].sort((x, y) => x - y);
+        });
+        showMissions();
+      }),
+    );
+    showMissions();
+
+    /* Best quiz score */
+    document.addEventListener('quizcomplete', (e) => {
+      const { correct, total: n } = (e as CustomEvent<{ correct: number; total: number }>).detail;
+      updateTopic(key, (t) => {
+        if (!t.quiz || correct / n > t.quiz.correct / t.quiz.total) t.quiz = { correct, total: n };
+      });
+    });
+
+    /* Copy link */
+    const copy = async (text: string, done: string) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        say(done);
+      } catch {
+        say('Copying is blocked in this browser. Select the text and copy it instead.');
+      }
+    };
+    $('[data-copy-link]')?.addEventListener('click', () => copy(url, 'Link copied.'));
+
+    /* QR code, made in the browser when first needed */
+    const qrBtn = $<HTMLButtonElement>('[data-qr-toggle]');
+    const qrBox = $('[data-qr]');
+    qrBtn?.addEventListener('click', async () => {
+      const open = qrBox!.hidden;
+      qrBox!.hidden = !open;
+      qrBtn.setAttribute('aria-expanded', String(open));
+      const holder = $('[data-qr-code]')!;
+      if (open && !holder.childElementCount) {
+        const { default: qrcode } = await import('qrcode-generator');
+        const qr = qrcode(0, 'M');
+        qr.addData(url);
+        qr.make();
+        holder.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+        holder.firstElementChild?.setAttribute('role', 'img');
+        holder.firstElementChild?.setAttribute('aria-label', `QR code for ${url}`);
+      }
+    });
+
+    /* Printing */
+    kit.querySelectorAll<HTMLButtonElement>('[data-print]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const sheet = $('[data-worksheet]')!;
+        const root = sheet.cloneNode(true) as HTMLElement;
+        root.hidden = false;
+        root.classList.add('print-root', btn.dataset.print === 'key' ? 'key-only' : 'no-key');
+        if (btn.dataset.print === 'key') root.classList.add('with-key');
+        document.body.append(root);
+        document.body.classList.add('printing');
+        const tidy = () => {
+          root.remove();
+          document.body.classList.remove('printing');
+          window.removeEventListener('afterprint', tidy);
+        };
+        window.addEventListener('afterprint', tidy);
+        window.print();
+        // Some browsers do not fire afterprint; tidy up anyway
+        setTimeout(() => {
+          if (!matchMedia('print').matches && root.isConnected) tidy();
+        }, 1000);
+      }),
+    );
+
+    /* Result card */
+    const nameInput = $<HTMLInputElement>('[data-name]');
+    try {
+      nameInput!.value = localStorage.getItem('veylora-name') ?? '';
+    } catch {}
+    $('[data-make-card]')?.addEventListener('click', () => {
+      const name = nameInput!.value.trim();
+      if (!name) {
+        say('Type your name first.');
+        nameInput!.focus();
+        return;
+      }
+      try {
+        localStorage.setItem('veylora-name', name);
+      } catch {}
+      const t = loadProgress().topics[key];
+      const done = t?.missions?.length ?? 0;
+      const date = new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+      const lines = [
+        `Veylora result card`,
+        `Name: ${name}`,
+        `Topic: ${title}`,
+        ...(total ? [`Missions finished: ${done} of ${total}`] : []),
+        `Best quiz score: ${t?.quiz ? `${t.quiz.correct} of ${t.quiz.total}` : 'quiz not finished yet'}`,
+        `Date: ${date}`,
+        `Link: ${url}`,
+      ];
+      $('[data-card-text]')!.textContent = lines.join('\n');
+      $('[data-card]')!.hidden = false;
+      say('Your result card is ready. Copy it into your assignment.');
+    });
+    $('[data-copy-card]')?.addEventListener('click', () => copy($('[data-card-text]')!.textContent ?? '', 'Result card copied.'));
+  }
+</script>

@@ -187,6 +187,13 @@ const jsonLd = {
 
   <section class="starters" aria-label="Good places to start">
     <div class="container">
+      <div class="continue" data-continue data-titles={JSON.stringify(Object.fromEntries(liveTopics.map(({ branch, topic }) => [`${branch.slug}/${topic.slug}`, topic.title])))} hidden>
+        <p class="sc-title">Continue where you left off</p>
+        <div class="continue-row">
+          <a class="btn btn-primary btn-sm" data-continue-link href="/simulations/"></a>
+          <a class="continue-all" href="/progress/">See my progress</a>
+        </div>
+      </div>
       <div class="start-card">
           <p class="sc-title">Good places to start</p>
           <ul class="sc-list">
@@ -411,6 +418,18 @@ const jsonLd = {
 
 <script>
   import '../scripts/home';
+  import { loadProgress } from '../scripts/progress';
+
+  // "Continue where you left off", from progress saved on this device
+  const box = document.querySelector<HTMLElement>('[data-continue]');
+  const last = Object.entries(loadProgress().topics).sort((a, b) => b[1].seen - a[1].seen)[0];
+  const link = box?.querySelector<HTMLAnchorElement>('[data-continue-link]');
+  const titles = JSON.parse(box?.dataset.titles ?? '{}') as Record<string, string>;
+  if (box && link && last && titles[last[0]]) {
+    link.href = `/${last[0]}/`;
+    link.textContent = titles[last[0]];
+    box.hidden = false;
+  }
 </script>
 
 <style>
@@ -683,6 +702,19 @@ const jsonLd = {
 
   .starters {
     padding: 28px 0 0;
+  }
+  .continue {
+    margin-bottom: 16px;
+    padding: 16px 20px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .continue-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
   }
   .start-card {
     padding: 20px;

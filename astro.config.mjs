@@ -8,7 +8,7 @@ const SITE_URL = process.env.SITE_URL || 'https://veyloralab.tech';
 export default defineConfig({
   site: SITE_URL,
   trailingSlash: 'ignore',
-  // The search page is not indexed (see robots.txt), so it is left out of the sitemap.
-  integrations: [sitemap({ filter: (page) => !page.includes('/search/') })],
+  // The search and progress pages are not indexed, so they are left out of the sitemap.
+  integrations: [sitemap({ filter: (page) => !page.includes('/search/') && !page.includes('/progress/') })],
   build: { format: 'directory' },
 });

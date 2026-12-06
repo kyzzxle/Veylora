@@ -11,7 +11,7 @@ const form = !!site.contactEndpoint;
   eyebrow="Legal"
   lead={`How ${site.name} handles information when you use the site.`}
   description={`The ${site.name} privacy policy: what information is collected, how it is used and the choices you have.`}
-  updated={site.legalUpdated}
+  updated="December 6, 2026"
 >
   <div class="callout">
     <p>
@@ -19,7 +19,7 @@ const form = !!site.contactEndpoint;
         ads
           ? 'We show ads from Google, which uses cookies as described below.'
           : 'We do not currently use analytics, advertising or tracking cookies.'
-      } The only thing the site stores on your device is your light or dark theme choice.
+      } The site stores your theme choice and your learning progress only on your own device, and never sends them to us.
     </p>
   </div>
 
@@ -33,6 +33,18 @@ const form = !!site.contactEndpoint;
     {site.name} saves your theme preference (light or dark) in your browser’s <em>local storage</em> under the key
     <code>veylora-theme</code>, so the site looks the way you chose on your next visit. This value never leaves your
     device and is not sent to us. You can remove it at any time by clearing your browser’s site data.
+  </p>
+  <p>
+    If you use the missions, quizzes or result cards, {site.name} also saves your progress in local storage, under the
+    keys <code>veylora-progress</code> and <code>veylora-name</code>. This includes the simulators you have opened, the
+    missions you have ticked, your best quiz scores and, if you make a result card, the name you typed. This
+    information stays in your browser, is not sent to us or anyone else, and is used only to show your progress on the
+    <a href="/progress/">My progress</a> page and on result cards. You can delete it with the
+    <strong>Clear my progress</strong> button on that page, or by clearing your browser’s site data.
+  </p>
+  <p>
+    The <strong>Google Classroom</strong> and <strong>Microsoft Teams</strong> buttons on simulator pages are ordinary
+    links. Nothing is sent to those services unless you click one, and then their own privacy policies apply.
   </p>
   {
     !ads && (

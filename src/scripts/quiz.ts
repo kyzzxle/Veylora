@@ -33,6 +33,8 @@ function initQuiz(quiz: HTMLElement) {
         resultTitle.textContent =
           pct === 100 ? 'Perfect score!' : pct >= 80 ? 'Excellent work' : pct >= 50 ? 'Good effort' : 'Keep experimenting';
       }
+      // Let other parts of the page (such as saved progress) know the score
+      quiz.dispatchEvent(new CustomEvent('quizcomplete', { bubbles: true, detail: { correct, total } }));
       if (resultMsg) {
         resultMsg.textContent =
           pct === 100

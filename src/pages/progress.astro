@@ -1,0 +1,208 @@
+---
+/**
+ * My progress: the topics this browser has opened, missions ticked off and
+ * best quiz scores. Everything is read from this device only, so the page is
+ * personal and is not indexed by search engines.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { branches, liveTopics, stats } from '../data/branches';
+import { missions } from '../data/missions';
+
+const topics = Object.fromEntries(
+  liveTopics.map(({ branch, topic, url }) => [
+    `${branch.slug}/${topic.slug}`,
+    { title: topic.title, url, branch: branch.slug, missions: missions[`${branch.slug}/${topic.slug}`]?.length ?? 0 },
+  ]),
+);
+const branchList = branches.map((b) => ({ slug: b.slug, name: b.name, total: b.topics.filter((t) => t.status === 'live').length }));
+---
+
+<BaseLayout title="My progress" description="The simulators you have explored, the missions you have finished and your best quiz scores, saved on this device." ads={false} noindex>
+  <PageHero
+    title="My progress"
+    lead="The simulators you have opened, the missions you have finished and your best quiz scores. They are saved only in this browser on this device."
+    crumbs={[{ label: 'My progress' }]}
+  />
+  <section class="section-tight">
+    <div class="container progress-page" data-progress-page data-topics={JSON.stringify(topics)} data-branches={JSON.stringify(branchList)}>
+      <div class="pp-summary" data-summary>
+        <div class="card pp-stat"><span data-stat="topics">0</span> of {stats.live} simulators explored</div>
+        <div class="card pp-stat"><span data-stat="missions">0</span> missions finished</div>
+        <div class="card pp-stat"><span data-stat="quizzes">0</span> quizzes finished</div>
+      </div>
+
+      <p class="pp-empty card" data-empty>
+        Nothing here yet. Open any simulator, try its missions and take the quiz, and your progress will appear here.
+        <a href="/simulations/">Browse the simulations</a>.
+      </p>
+
+      <h2 data-recent-title hidden>Recently explored</h2>
+      <ol class="pp-list" data-recent></ol>
+
+      <h2 data-branch-title hidden>By branch</h2>
+      <div class="pp-branches" data-branch-list></div>
+
+      <div class="pp-foot">
+        <p class="muted">
+          Your progress is not sent anywhere and has no account. It stays in this browser until you clear it, and it
+          won’t appear on other devices. See the <a href="/privacy/">privacy policy</a>.
+        </p>
+        <button type="button" class="btn btn-sm" data-clear>Clear my progress</button>
+        <p class="pp-status" role="status" data-status></p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .progress-page {
+    max-width: 900px;
+  }
+  .pp-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .pp-stat {
+    padding: 18px 20px;
+    color: var(--text-muted);
+  }
+  .pp-stat span {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .pp-empty {
+    padding: 20px;
+  }
+  .pp-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 32px;
+    display: grid;
+    gap: 8px;
+  }
+  .pp-list :global(li) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .pp-list :global(a) {
+    font-weight: 650;
+    flex: 1 1 220px;
+  }
+  .pp-list :global(.pp-meta) {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+  .pp-branches {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+  .pp-branches :global(.pp-branch) {
+    display: grid;
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.95rem;
+  }
+  .pp-branches :global(.pp-track) {
+    height: 8px;
+    border-radius: 99px;
+    background: var(--surface-3);
+    overflow: hidden;
+  }
+  .pp-branches :global(.pp-fill) {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+  }
+  .pp-foot {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+  }
+  .pp-status {
+    margin-top: 8px;
+    min-height: 1.4em;
+    color: var(--success);
+  }
+  @media (max-width: 560px) {
+    .pp-branches :global(.pp-branch) {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .pp-branches :global(.pp-track) {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+  }
+</style>
+
+<script>
+  import { clearProgress, loadProgress } from '../scripts/progress';
+
+  const page = document.querySelector<HTMLElement>('[data-progress-page]')!;
+  const topics = JSON.parse(page.dataset.topics!) as Record<string, { title: string; url: string; branch: string; missions: number }>;
+  const branchList = JSON.parse(page.dataset.branches!) as { slug: string; name: string; total: number }[];
+  const $ = (sel: string) => page.querySelector<HTMLElement>(sel)!;
+  const el = (tag: string, cls = '', text = '') => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  };
+
+  function render() {
+    const seen = Object.entries(loadProgress().topics)
+      .filter(([k]) => topics[k])
+      .sort((a, b) => b[1].seen - a[1].seen);
+    $('[data-stat="topics"]').textContent = String(seen.length);
+    $('[data-stat="missions"]').textContent = String(seen.reduce((n, [, t]) => n + (t.missions?.length ?? 0), 0));
+    $('[data-stat="quizzes"]').textContent = String(seen.filter(([, t]) => t.quiz).length);
+    $('[data-empty]').hidden = seen.length > 0;
+    $('[data-recent-title]').hidden = $('[data-branch-title]').hidden = seen.length === 0;
+
+    const list = $('[data-recent]');
+    list.replaceChildren();
+    for (const [k, t] of seen) {
+      const info = topics[k];
+      const li = el('li');
+      const a = el('a', '', info.title) as HTMLAnchorElement;
+      a.href = info.url;
+      const parts = [new Date(t.seen).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })];
+      if (info.missions) parts.push(`missions ${t.missions?.length ?? 0} of ${info.missions}`);
+      parts.push(t.quiz ? `best quiz score ${t.quiz.correct} of ${t.quiz.total}` : 'quiz not finished');
+      li.append(a, el('span', 'pp-meta', parts.join(' · ')));
+      list.append(li);
+    }
+
+    const branchesEl = $('[data-branch-list]');
+    branchesEl.replaceChildren();
+    for (const b of branchList) {
+      const n = seen.filter(([k]) => topics[k].branch === b.slug).length;
+      const row = el('div', 'pp-branch');
+      const track = el('div', 'pp-track');
+      const fill = el('span', 'pp-fill');
+      fill.style.width = `${(n / b.total) * 100}%`;
+      track.append(fill);
+      row.append(el('span', '', b.name), track, el('span', 'pp-meta', `${n} of ${b.total}`));
+      branchesEl.append(row);
+    }
+  }
+
+  $('[data-clear]').addEventListener('click', () => {
+    if (!confirm('Clear your saved progress on this device? This cannot be undone.')) return;
+    clearProgress();
+    render();
+    $('[data-status]').textContent = 'Your progress has been cleared.';
+  });
+  render();
+</script>
