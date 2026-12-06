@@ -1,6 +1,5 @@
 ---
-import '@fontsource-variable/space-grotesk';
-import '@fontsource-variable/ibm-plex-sans';
+import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
@@ -33,8 +32,8 @@ const loadAds = ads && !!site.adsenseClient;
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#060a13" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />

@@ -19,7 +19,7 @@ const url = topicUrl(branch, topic);
 const Heading = headingLevel;
 ---
 
-<article class:list={['card topic-card hue', live && 'card-interactive card-glow']} style={`--hue:${branch.hue}`}>
+<article class:list={['card topic-card hue', live && 'card-interactive']} style={`--hue:${branch.hue}`}>
   <TopicVisual branch={branch} topic={topic} />
   <div class="tc-meta">
     {showBranch && <span class="tc-branch">{branch.shortName}</span>}
@@ -59,8 +59,7 @@ const Heading = headingLevel;
     padding-inline: 6px;
   }
   .tc-branch {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     font-weight: 600;
     color: var(--branch);
     margin-right: 4px;

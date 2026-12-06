@@ -110,8 +110,7 @@
   top: 12px;
   padding: 6px 12px;
   border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 600;
   background: color-mix(in srgb, var(--bg-elev) 88%, transparent);
   border: 1px solid var(--border);
@@ -218,12 +217,9 @@
   align-self: start;
 }
 .sim-panel h3 {
-  font-size: 0.78rem;
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--text-faint);
-  font-weight: 500;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-weight: 650;
   margin: 0 0 8px;
 }
 .ctrl {
@@ -336,11 +332,9 @@
   border: 1px solid var(--border);
 }
 .readout dt {
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   color: var(--text-faint);
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-weight: 550;
 }
 .readout dd {
   margin: 2px 0 0;

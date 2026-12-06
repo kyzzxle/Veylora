@@ -438,7 +438,7 @@ export function initOsmosis(root: HTMLElement) {
     ctx.lineTo(lx, ly);
     ctx.stroke();
     ctx.globalAlpha = 1;
-    ctx.font = '600 12px "IBM Plex Sans Variable", system-ui, sans-serif';
+    ctx.font = '600 12px "Inter Variable", system-ui, sans-serif';
     const tw = ctx.measureText(text).width;
     const bx = clamp(lx - tw / 2 - 8, 4, size.w - tw - 20);
     const by = clamp(ly - 11, 4, size.h - 26);

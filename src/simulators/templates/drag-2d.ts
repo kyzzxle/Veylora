@@ -78,7 +78,7 @@ export function initDragTemplate(root: HTMLElement) {
       ctx.arc(p.x, p.y, name === 'B' ? 11 : 8, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = pal['sim-text'];
-      ctx.font = '600 13px "IBM Plex Sans Variable", system-ui, sans-serif';
+      ctx.font = '600 13px "Inter Variable", system-ui, sans-serif';
       ctx.fillText(name, p.x + 14, p.y - 12);
     }
 

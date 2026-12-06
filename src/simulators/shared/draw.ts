@@ -43,7 +43,7 @@ export function pill(
   align: 'center' | 'left' = 'center',
 ) {
   ctx.save();
-  ctx.font = '600 12px "IBM Plex Sans Variable", system-ui, sans-serif';
+  ctx.font = '600 12px "Inter Variable", system-ui, sans-serif';
   const tw = ctx.measureText(text).width;
   let bx = align === 'center' ? x - tw / 2 - 8 : x;
   let by = y - 11;
@@ -82,4 +82,4 @@ export function withAlpha(color: string, a: number) {
 }
 
 export const font = (size: number, weight = 600, family: 'body' | 'mono' = 'body') =>
-  `${weight} ${size}px ${family === 'mono' ? '"JetBrains Mono Variable", ui-monospace, monospace' : '"IBM Plex Sans Variable", system-ui, sans-serif'}`;
+  `${weight} ${size}px ${family === 'mono' ? '"JetBrains Mono Variable", ui-monospace, monospace' : '"Inter Variable", system-ui, sans-serif'}`;

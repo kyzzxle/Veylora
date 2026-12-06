@@ -20,6 +20,12 @@ const helix = Array.from({ length: 22 }, (_, i) => {
 const strandA = helix.map((p, i) => `${i ? 'L' : 'M'}${p.x1.toFixed(1)} ${p.y}`).join(' ');
 const strandB = helix.map((p, i) => `${i ? 'L' : 'M'}${p.x2.toFixed(1)} ${p.y}`).join(' ');
 
+// A few beginner-friendly simulators from different branches, shown beside the hero
+const starters = ['biology/osmosis', 'physics/projectile-motion', 'anatomy-physiology/skeletal-system', 'astronomy/moon-phases', 'chemistry/states-of-matter'].map((s) => {
+  const [b, t] = s.split('/');
+  return getTopic(b, t)!;
+});
+
 const paths = [
   {
     title: 'Life at the cellular level',
@@ -103,12 +109,11 @@ const jsonLd = {
 
 <BaseLayout title={site.name} jsonLd={jsonLd}>
   <!-- ===================== HERO ===================== -->
-  <section class="hero lab-grid" aria-labelledby="hero-title">
-    <div class="hero-glow g1" data-parallax="0.25" aria-hidden="true"></div>
-    <div class="hero-glow g2" data-parallax="0.12" aria-hidden="true"></div>
+  <section class="hero" aria-labelledby="hero-title">
     <div class="particles" data-parallax="0.4" aria-hidden="true">
       {Array.from({ length: 18 }, (_, i) => <span style={`--i:${i}; --m3:${(i % 3) - 1}; left:${(i * 5.6).toFixed(1)}%; top:${(i * 37) % 100}%; width:${3 + (i % 4) * 1.5}px; animation-duration:${9 + (i % 5) * 2}s`} />)}
     </div>
+
 
     <div class="container hero-inner">
       <div class="hero-copy">
@@ -180,6 +185,32 @@ const jsonLd = {
     </div>
   </section>
 
+  <section class="starters" aria-label="Good places to start">
+    <div class="container">
+      <div class="start-card">
+          <p class="sc-title">Good places to start</p>
+          <ul class="sc-list">
+            {
+              starters.map(({ branch, topic, url }) => (
+                <li>
+                  <a href={url} class="sc-item hue" style={`--hue:${branch.hue}`}>
+                    <span class="sc-icon" aria-hidden="true">
+                      <Icon name={branch.icon} size={20} />
+                    </span>
+                    <span class="sc-text">
+                      <strong>{topic.title}</strong>
+                      <span>
+                        {branch.shortName} · {topic.level}
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+    </div>
+  </section>
   <!-- ===================== FEATURED ===================== -->
   <section class="section" aria-labelledby="featured-title">
     <div class="container">
@@ -390,26 +421,6 @@ const jsonLd = {
     padding: clamp(48px, 8vw, 110px) 0 clamp(64px, 9vw, 120px);
     border-bottom: 1px solid var(--border);
   }
-  .hero-glow {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(70px);
-    pointer-events: none;
-  }
-  .g1 {
-    width: 560px;
-    height: 560px;
-    right: -120px;
-    top: -140px;
-    background: radial-gradient(circle, var(--glow), transparent 70%);
-  }
-  .g2 {
-    width: 480px;
-    height: 480px;
-    left: -180px;
-    bottom: -220px;
-    background: radial-gradient(circle, var(--accent-2-soft), transparent 70%);
-  }
   .particles {
     position: absolute;
     inset: 0;
@@ -443,10 +454,7 @@ const jsonLd = {
     margin-bottom: 20px;
   }
   .grad {
-    background: linear-gradient(100deg, var(--accent), var(--accent-2));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--accent);
   }
   .hero-ctas {
     display: flex;
@@ -671,6 +679,67 @@ const jsonLd = {
     to {
       rotate: 360deg;
     }
+  }
+
+  .starters {
+    padding: 28px 0 0;
+  }
+  .start-card {
+    padding: 20px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  .sc-title {
+    margin: 0 0 10px 4px;
+    font-weight: 650;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+  .sc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 4px;
+  }
+  .sc-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px;
+    border-radius: var(--radius);
+    color: var(--text);
+    text-decoration: none;
+    transition: background-color var(--dur) var(--ease);
+  }
+  .sc-item:hover {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .sc-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--branch-soft);
+    color: var(--branch);
+  }
+  .sc-text {
+    display: grid;
+    min-width: 0;
+    line-height: 1.35;
+  }
+  .sc-text strong {
+    font-weight: 650;
+  }
+  .sc-text span {
+    font-size: 0.85rem;
+    color: var(--text-faint);
   }
 
   /* ---------- Featured ---------- */
