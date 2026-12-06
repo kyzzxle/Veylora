@@ -338,4 +338,264 @@ export const missions: Record<string, Mission[]> = {
         'Carbon is recycled. Plants take CO₂ from the air in photosynthesis, and respiration by all organisms, including decomposers, returns it to the air. Energy flows only one way and leaves as heat. Without decomposers, carbon builds up in dead matter instead of returning to the air.',
     },
   ],
+  'chemistry/atomic-structure': [
+    {
+      title: 'What decides the element?',
+      predict: 'You start with a carbon atom (6 protons, 6 neutrons, 6 electrons). Which particle would you change to turn it into a different element: protons, neutrons or electrons?',
+      steps: ['Press the Carbon-12 preset.', 'Add one neutron and watch the element tile, then remove it.', 'Add one electron and watch the tile, then remove it.', 'Add one proton and watch the tile.'],
+      explain: 'Which change made a new element, and what did the other two changes make instead?',
+      answer:
+        'Only adding a proton changed the element: 7 protons is nitrogen. Adding a neutron kept it carbon but made a different isotope (carbon-13, mass number 13). Adding an electron kept it carbon but gave it a charge of −1, making a negative ion. The number of protons (the atomic number) decides the element.',
+    },
+    {
+      title: 'Isotopes of carbon',
+      predict: 'Carbon-12 and carbon-14 are both carbon. What do you think is different about them, and will both be stable?',
+      steps: ['Press the Carbon-12 preset and read the Nucleus and Mass number readouts.', 'Press the Carbon-14 preset and read the same readouts.'],
+      explain: 'Compare the two atoms. What is the same, what is different, and what does this tell you about isotopes?',
+      answer:
+        'Both have 6 protons and 6 electrons, so both are carbon and behave the same in chemical reactions. Carbon-12 has 6 neutrons and is stable. Carbon-14 has 8 neutrons, mass number 14, and is radioactive. Isotopes are atoms of the same element with different numbers of neutrons; too many or too few neutrons makes a nucleus unstable.',
+    },
+    {
+      title: 'Making ions',
+      predict: 'Sodium has 1 electron in its outer shell and chlorine has 7. Will sodium gain or lose electrons to get a full outer shell? What about chlorine?',
+      steps: ['Build sodium: 11 protons, 12 neutrons, 11 electrons. Note the electron shells and subshells.', 'Press the Sodium ion Na⁺ preset and compare.', 'Press the Chloride ion Cl⁻ preset and read the shells and charge.'],
+      explain: 'Explain why sodium forms a 1+ ion and chlorine forms a 1− ion, using the shell readouts.',
+      answer:
+        'A sodium atom has shells 2, 8, 1 (1s² 2s² 2p⁶ 3s¹). Losing its single outer electron leaves 2, 8, a full outer shell, with 11 protons and 10 electrons: charge +1. A chlorine atom has 2, 8, 7. Gaining one electron gives 2, 8, 8, a full outer shell, with 17 protons and 18 electrons: charge −1.',
+    },
+  ],
+  'chemistry/acids-and-bases': [
+    {
+      title: 'Strong acid or weak acid?',
+      predict: 'Stomach acid (a strong acid) and vinegar (a weak acid) are each diluted 100 times. Which one will change pH more?',
+      steps: ['Choose Stomach acid and note the pH.', 'Move Dilute with water to 100× and note the new pH.', 'Repeat with Vinegar.'],
+      explain: 'How much did each pH rise? Explain the difference.',
+      answer:
+        'Stomach acid rose from pH 1.5 to 3.5, exactly 2 units for a 100× dilution, because a strong acid is fully ionized and [H₃O⁺] simply falls 100 times. Vinegar rose only about 1 unit, from 2.4 to about 3.4. Acetic acid is a weak acid: as it is diluted, a bigger share of its molecules ionize, which partly replaces the lost H₃O⁺.',
+    },
+    {
+      title: 'Buffers resist change',
+      predict: 'Blood and black coffee are both diluted 1,000 times. Which one do you think will hold its pH better?',
+      steps: ['Choose Blood and dilute it 1,000×. Note the pH change shown in the Neutralization readout.', 'Do the same for Black coffee.', 'Try Baking soda solution as well.'],
+      explain: 'Which solutions barely changed? What is a buffer, and why is it important in blood?',
+      answer:
+        'Blood barely moved (about 7.40 to 7.34) and baking soda solution also stayed close to 8.3, while coffee rose from 5.0 to about 6.3. Blood is buffered by carbonic acid and hydrogencarbonate ions: a weak acid and its conjugate base that mop up added H⁺ or OH⁻. This keeps blood between pH 7.35 and 7.45, which your enzymes and proteins need.',
+    },
+    {
+      title: 'Choosing an indicator for a titration',
+      predict: 'You titrate ethanoic acid with sodium hydroxide. Will the equivalence point be at pH 7, below 7 or above 7?',
+      steps: ['Switch to Titration and choose Ethanoic (acetic) acid.', 'Add NaOH to 12.5 mL and read the pH.', 'Add NaOH up to 25.0 mL and read the pH.', 'Compare the jump with the HCl titration, then try methyl orange and phenolphthalein near 25 mL.'],
+      explain: 'What was the pH half-way and at equivalence? Which indicator should you use, and why?',
+      answer:
+        'Half-way (12.5 mL) the pH was 4.74, equal to the pKa of ethanoic acid. At equivalence (25.0 mL) it was about 8.7, above 7, because the ethanoate ions left behind are slightly basic. Phenolphthalein changes colour at pH 8.2–10, inside the jump, so it marks the end point. Methyl orange changes at 3.1–4.4, long before equivalence, so it would give a wrong result.',
+    },
+  ],
+  'chemistry/balancing-equations': [
+    {
+      title: 'Why not change the formula?',
+      predict: 'To balance H₂ + O₂ → H₂O, a student writes H₂O₂ on the right. Why is this wrong?',
+      steps: ['Choose Making water.', 'Use the + and − buttons to change only the coefficients until every bar matches.', 'Look at the molecules drawn on each side.'],
+      explain: 'Write the balanced equation and explain why you may change coefficients but not subscripts.',
+      answer:
+        '2H₂ + O₂ → 2H₂O. Changing a subscript makes a different substance: H₂O₂ is hydrogen peroxide, not water. Coefficients only change how many molecules there are, so the substances stay the same while the atom counts on both sides become equal (4 H and 2 O on each side).',
+    },
+    {
+      title: 'Burning propane',
+      predict: 'Propane (C₃H₈) burns in oxygen to make carbon dioxide and water. Which element should you balance first, and which last?',
+      steps: ['Choose Burning propane.', 'Balance carbon first, then hydrogen, then oxygen, checking the bars after each change.', 'Use Hint if you get stuck.'],
+      explain: 'Write the balanced equation and explain why oxygen is best left until last.',
+      answer:
+        'C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. Carbon and hydrogen each appear in only one substance on each side, so they set the coefficients of CO₂ (3) and H₂O (4). Oxygen appears in both products and on its own as O₂, so it is balanced last: 3 × 2 + 4 × 1 = 10 oxygen atoms, which needs 5 O₂.',
+    },
+    {
+      title: 'The odd-oxygen problem',
+      predict: 'Ethane (C₂H₆) burns to CO₂ and H₂O. If you balance C and H first, how many oxygen atoms will the right side need, and can O₂ provide that number?',
+      steps: ['Choose Burning ethane (challenge).', 'Balance carbon and hydrogen with 1 C₂H₆ and count the oxygen atoms on the right.', 'Find whole-number coefficients that balance everything.'],
+      explain: 'What problem did you meet with oxygen, and how did you solve it?',
+      answer:
+        'With 1 C₂H₆ you need 2CO₂ + 3H₂O, which has 7 oxygen atoms. O₂ comes in pairs, so you would need 3½ O₂, which is not a whole number. Doubling everything fixes it: 2C₂H₆ + 7O₂ → 4CO₂ + 6H₂O, with 4 C, 12 H and 14 O on each side.',
+    },
+  ],
+  'chemistry/chemical-bonding': [
+    {
+      title: 'Polar bonds, polar molecules',
+      predict: 'Water (H₂O) and carbon dioxide (CO₂) both contain polar bonds to oxygen. Will both molecules be polar?',
+      steps: ['Choose Water and read the shape, bond angle and polarity.', 'Turn on Show charges and rotate the model.', 'Choose Carbon dioxide and compare.'],
+      explain: 'Why is water polar but carbon dioxide non-polar?',
+      answer:
+        'Water is bent (104.5°) because of the two lone pairs on oxygen, so its two polar O–H bonds do not cancel: the oxygen end is δ− and the hydrogen side is δ+. Carbon dioxide is linear (180°), so its two polar C=O bonds point in opposite directions and cancel out, giving a non-polar molecule.',
+    },
+    {
+      title: 'Lone pairs change the shape',
+      predict: 'Methane (CH₄), ammonia (NH₃) and water (H₂O) each have four pairs of electrons around the central atom. Will they all have the same bond angle?',
+      steps: ['Choose Methane, then Ammonia, then Water.', 'For each, read the shape and angle readout and count the lone pairs.'],
+      explain: 'How does the number of lone pairs affect the bond angle? Explain why.',
+      answer:
+        'Methane has 0 lone pairs and is tetrahedral (109.5°), ammonia has 1 lone pair and is trigonal pyramidal (107°), and water has 2 lone pairs and is bent (104.5°). Lone pairs repel more strongly than bonding pairs, so each extra lone pair squeezes the bonds a little closer together.',
+    },
+    {
+      title: 'Three kinds of giant structure',
+      predict: 'Sodium chloride, diamond and copper are all giant structures. Which do you think conducts electricity as a solid?',
+      steps: ['Choose Sodium chloride and read the bonds readout.', 'Choose Diamond and read the bonds readout.', 'Choose Copper and watch the blue particles. Click one.'],
+      explain: 'Describe the bonding in each and explain why only copper conducts as a solid.',
+      answer:
+        'Sodium chloride is ionic: Na⁺ and Cl⁻ ions held by electrostatic attraction. Diamond is giant covalent: every carbon shares electrons in 4 strong covalent bonds. Copper is metallic: positive ions in a sea of delocalised electrons. Only copper has charged particles free to move through the solid, so only copper conducts. Sodium chloride conducts only when melted or dissolved, when its ions can move.',
+    },
+  ],
+  'chemistry/reaction-rates': [
+    {
+      title: 'Hotter means faster, but why?',
+      predict: 'If you raise the temperature from 300 K to 400 K, do you think the rate will go up a little or a lot?',
+      steps: ['Press Reset and Start at 300 K. Let the run finish, then press Save run & restart.', 'Set the Temperature to 400 K and run again.', 'Watch the Energy of particles graph and the percentage at the top left as you change the temperature.'],
+      explain: 'Use the energy graph to explain why the rate increased.',
+      answer:
+        'The reaction was much faster at 400 K. At 300 K only about 10% of particles have energy above the activation energy; at 400 K about 20% do. Particles also collide more often because they move faster, but the main reason is that a much larger share of collisions have enough energy to react: the shaded tail of the energy curve beyond Eₐ grows.',
+    },
+    {
+      title: 'Lump or powder?',
+      predict: 'The same mass of solid is used as one lump or as a powder. Which will react faster?',
+      steps: ['Choose One lump and run to the end. Save the run.', 'Choose Powder and run again.', 'Compare the Exposed solid atoms readout and the two curves on the graph.'],
+      explain: 'Explain the difference using collision theory.',
+      answer:
+        'The powder reacted much faster. Breaking the solid into small pieces exposes many more atoms on the surface, so acid particles hit reactive atoms more often. Only surface atoms can be reached, so more surface area means more collisions per second and a higher rate. The total amount of product is the same in both runs.',
+    },
+    {
+      title: 'What a catalyst does',
+      predict: 'A catalyst speeds up a reaction without being used up. Will it make the particles faster?',
+      steps: ['At 300 K, read the percentage of particles with enough energy and look at the Eₐ line on the energy graph.', 'Turn on Add a catalyst and look again.', 'Run with and without the catalyst and compare.'],
+      explain: 'How did the catalyst change the energy graph, and why did that speed up the reaction?',
+      answer:
+        'The catalyst did not change the particles’ speeds: the energy curve stayed the same. It moved the activation energy line to a lower energy, so the share of particles with enough energy rose from about 10% to about 38%. More collisions succeed, so the rate increases, and the catalyst itself is not used up.',
+    },
+  ],
+  'chemistry/states-of-matter': [
+    {
+      title: 'Melting from the inside',
+      predict: 'As a solid is heated, what happens to its particles before it melts? Do they speed up, move apart, or both?',
+      steps: ['Press the Solid preset.', 'Press Melting and watch the particles, the thermometer and the energy bars.', 'Note the Close neighbours per particle readout before and after melting.'],
+      explain: 'Describe what happens to the particles as the solid melts.',
+      answer:
+        'At first the particles vibrate faster about fixed positions in the lattice. At the melting point they gain enough energy to break out of fixed positions, but they still touch: the number of close neighbours falls only a little. The liquid particles slide past each other, so a liquid flows but has almost the same density as the solid.',
+    },
+    {
+      title: 'Evaporation and boiling',
+      predict: 'Evaporation and boiling both turn liquid into gas. What do you think is different about them?',
+      steps: ['Press the Liquid preset.', 'Press Evaporation and watch which particles escape.', 'Press the Liquid preset again, then press Boiling and compare.'],
+      explain: 'Explain the difference between evaporation and boiling in terms of particles.',
+      answer:
+        'In evaporation, only the fastest particles at the surface escape, at any temperature below the boiling point, so the liquid slowly turns to gas. In boiling, the whole liquid is hot enough that particles throughout it break free from their neighbours, so it turns to gas quickly at a fixed temperature.',
+    },
+    {
+      title: 'Where does the energy go?',
+      predict: 'While a substance is melting or boiling, does its temperature keep rising?',
+      steps: ['Press Solid, then Melting. Watch the Motion energy and Separation energy bars.', 'Repeat with Liquid, then Boiling.'],
+      explain: 'Which energy bar changes during the change of state? What does this tell you about the temperature?',
+      answer:
+        'During melting and boiling the energy goes mainly into separating the particles (the separation energy bar grows) rather than making them move faster, so the temperature stays nearly constant until the change of state is complete. This energy is called latent heat.',
+    },
+  ],
+  'chemistry/gas-laws': [
+    {
+      title: 'Squeezing a gas (Boyle’s law)',
+      predict: 'If you halve the volume of a gas at constant temperature, what will happen to its pressure?',
+      steps: ['Choose Boyle.', 'Set Volume to 2.5 L and record a point.', 'Set Volume to 1.25 L (as close as you can) and record another point.'],
+      explain: 'How did the pressure change? Explain using the particles.',
+      answer:
+        'The pressure doubled, from about 200 kPa to about 400 kPa, so P × V stayed constant. With half the volume, the same number of particles hit each part of the wall twice as often, so the force on the walls per unit area doubles.',
+    },
+    {
+      title: 'Heating a gas in a fixed container',
+      predict: 'A sealed, rigid container of gas is heated from 300 K to 600 K. What will happen to the pressure?',
+      steps: ['Choose P–T.', 'Record a point at 300 K.', 'Raise the heater to 600 K, wait for the gas temperature to reach it, and record another point.'],
+      explain: 'How did pressure depend on the kelvin temperature? Why must you use kelvin, not °C?',
+      answer:
+        'The pressure doubled when the kelvin temperature doubled, because the particles move faster and hit the walls harder and more often. Pressure is proportional to absolute temperature, which starts at absolute zero (0 K). In °C the numbers would go from 27 to 327, which is not a doubling, so the law only works in kelvin.',
+    },
+    {
+      title: 'Adding more gas',
+      predict: 'If you pump in twice as much gas at the same volume and temperature, what happens to the pressure?',
+      steps: ['Choose Explore. Set Volume 2.5 L and Temperature 300 K.', 'Set Amount of gas to 0.20 mol and read the pressure.', 'Set Amount of gas to 0.40 mol and read the pressure again.'],
+      explain: 'Use PV = nRT to explain your result.',
+      answer:
+        'The pressure doubled, from about 200 kPa to about 400 kPa. With V and T fixed, PV = nRT means P is proportional to n. Twice as many particles hit the walls twice as often. Check: P = 0.40 × 8.314 × 300 / 2.5 ≈ 399 kPa.',
+    },
+  ],
+  'chemistry/solutions-and-solubility': [
+    {
+      title: 'Does temperature always help?',
+      predict: 'Will heating the water let much more table salt dissolve, as it does for potassium nitrate?',
+      steps: ['Choose Potassium nitrate and read the solubility at 20 °C and at 80 °C.', 'Choose Table salt and read its solubility at 20 °C and at 80 °C.', 'Look at the solubility curve for each.'],
+      explain: 'Compare the two salts. What does a solubility curve tell you?',
+      answer:
+        'Potassium nitrate rises steeply, from about 32 g to about 169 g per 100 g of water between 20 °C and 80 °C. Table salt barely changes, from about 36 g to 38 g. A solubility curve shows the most solute that can dissolve at each temperature; each substance has its own curve, so heating helps some solutes a lot and others hardly at all.',
+    },
+    {
+      title: 'Growing crystals by cooling',
+      predict: 'A hot saturated solution of potassium nitrate is cooled from 70 °C to 20 °C. What will happen?',
+      steps: ['Choose Potassium nitrate and press Hot saturated solution (70 °C).', 'Lower the Temperature slowly to 20 °C and watch the saturation meter.', 'If no crystals form, press Drop in a seed crystal.'],
+      explain: 'Explain what happened, and estimate how much solid came out of the solution.',
+      answer:
+        'As it cooled, the solubility fell below the amount dissolved, so the solution became supersaturated and then crystals formed. About 138 g dissolves at 70 °C but only about 32 g at 20 °C, so roughly 106 g of crystals came out. Without a seed crystal a clean solution can stay supersaturated for a while, until something starts crystallization.',
+    },
+    {
+      title: 'Concentration and dilution',
+      predict: 'If you add more water to a solution without adding solute, what happens to its concentration?',
+      steps: ['Choose Table salt at 20 °C with 100 mL of water and add 10 g. Read the concentration readouts.', 'Increase the Water (solvent) to 200 mL and read them again.'],
+      explain: 'How did the concentration change, and what stayed the same?',
+      answer:
+        'The concentration halved, from about 100 g/L to about 50 g/L, because the same 10 g of salt is spread through twice as much water. The amount of dissolved salt stayed the same; only the volume changed.',
+    },
+  ],
+  'chemistry/redox-reactions': [
+    {
+      title: 'Zinc in copper(II) sulfate',
+      predict: 'Zinc metal is placed in blue copper(II) sulfate solution. Which substance will lose electrons and which will gain them?',
+      steps: ['Choose Zinc in copper(II) sulfate.', 'Step through 1 Reactants, 2 Electron transfer and 3 Products.', 'Read the oxidation states and the half-equations.'],
+      explain: 'Which species was oxidized and which was reduced? What did the sulfate ions do?',
+      answer:
+        'Zinc atoms lost two electrons each (oxidation state 0 → +2), so zinc was oxidized and is the reducing agent. Copper(II) ions gained those electrons (+2 → 0), so they were reduced and Cu²⁺ is the oxidizing agent. The sulfate ions did not change: they are spectator ions. Remember OIL RIG: Oxidation Is Loss, Reduction Is Gain.',
+    },
+    {
+      title: 'Halogen displacement',
+      predict: 'Chlorine water is added to potassium bromide solution. Will chlorine take electrons from bromide ions?',
+      steps: ['Choose Chlorine and potassium bromide.', 'Step through the three stages.', 'Turn on Test yourself and answer all four questions, then press Check.'],
+      explain: 'Explain which element was oxidized and why this reaction happens.',
+      answer:
+        'Bromide ions were oxidized (−1 → 0) to bromine, and chlorine was reduced (0 → −1) to chloride ions. Chlorine is the oxidizing agent. It happens because chlorine is more reactive than bromine: it attracts electrons more strongly, so it pulls them from bromide ions. Potassium ions are spectators.',
+    },
+    {
+      title: 'Redox without ions',
+      predict: 'When hydrogen burns in oxygen to form water, are electrons fully transferred from one atom to another?',
+      steps: ['Choose Hydrogen burning in oxygen.', 'Step through the stages and watch the shared electrons.', 'Read the oxidation states of H and O before and after.'],
+      explain: 'Is this a redox reaction? Explain using oxidation states.',
+      answer:
+        'Yes. No ions form and no electrons fully jump; instead the shared electrons in the O–H bonds are pulled towards the more electronegative oxygen. Oxidation states treat this as if they were transferred: hydrogen goes from 0 to +1 (oxidized) and oxygen from 0 to −2 (reduced). Oxidation states are a bookkeeping tool that lets us spot redox even in covalent reactions.',
+    },
+  ],
+  'chemistry/electrochemistry': [
+    {
+      title: 'Building a battery',
+      predict: 'A zinc half-cell and a copper half-cell are joined. Which metal will be the negative electrode (anode), and what voltage do you expect?',
+      steps: ['Choose Galvanic with zinc on the left and copper on the right, both solutions at 1 mol/L.', 'Read the voltmeter and the anode and cathode labels.', 'Watch which way the electrons move in the wire.'],
+      explain: 'Explain which metal is the anode, and how the cell voltage is calculated.',
+      answer:
+        'Zinc is the anode, the negative electrode, because it has the more negative reduction potential (−0.76 V) and is oxidized: Zn → Zn²⁺ + 2e⁻. Electrons flow through the wire to copper, the cathode, where Cu²⁺ + 2e⁻ → Cu. The cell voltage is E(cathode) − E(anode) = 0.34 − (−0.76) = 1.10 V.',
+    },
+    {
+      title: 'Picking the best pair',
+      predict: 'Which pair of metals from the list will give the largest voltage?',
+      steps: ['Try several pairs of metals in the galvanic cell, keeping both solutions at 1 mol/L.', 'Record the voltage for each pair.'],
+      explain: 'Which pair gave the largest voltage, and what rule did you find?',
+      answer:
+        'Magnesium and silver gave the largest voltage: 0.80 − (−2.37) = 3.17 V. The further apart two metals are in the reactivity series (the bigger the difference in their reduction potentials), the larger the voltage. The more reactive metal is always the anode.',
+    },
+    {
+      title: 'Electrolysis of water',
+      predict: 'If you pass electricity through water with a little sulfuric acid, which gases form, and in what ratio?',
+      steps: ['Choose Electrolytic and Water (with dilute sulfuric acid).', 'Set the Power supply voltage to 1.0 V and watch, then raise it to 4 V.', 'Compare the amounts of gas at each electrode.'],
+      explain: 'Why did nothing happen at low voltage? Which gas formed at each electrode and in what ratio?',
+      answer:
+        'The reaction is not spontaneous: it needs at least 1.23 V in theory, and in practice extra voltage (about 1.7 V in total in this model) before current flows. So at 1.0 V nothing happened. At 4 V, hydrogen formed at the negative electrode (cathode) and oxygen at the positive electrode (anode), with twice as much hydrogen as oxygen by volume, matching 2H₂O → 2H₂ + O₂.',
+    },
+  ],
 };

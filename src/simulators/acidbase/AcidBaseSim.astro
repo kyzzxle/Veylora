@@ -4,7 +4,7 @@ import SliderControl from '../../components/sim/SliderControl.astro';
 import ChoiceControl from '../../components/sim/ChoiceControl.astro';
 import Readout from '../../components/sim/Readout.astro';
 import GraphPanel from '../../components/sim/GraphPanel.astro';
-import { SUBSTANCES } from './data';
+import { SUBSTANCES, TITRANTS } from './data';
 ---
 
 <SimShell id="acidbase-sim" label="A beaker of solution with a pH scale." hint={false} badge="pH 7.0">
@@ -30,8 +30,14 @@ import { SUBSTANCES } from './data';
   <div data-mode-only="explore">
     <SliderControl name="ab-dilute" label="Dilute with water" min={0} max={4} step={1} value={0} help="Each step dilutes the solution 10 times." />
   </div>
+  <div class="ctrl" data-mode-only="titrate" hidden>
+    <label class="ctrl-label" for="ab-acid">Acid in the flask</label>
+    <select id="ab-acid" class="select" data-acid>
+      {Object.entries(TITRANTS).map(([id, t]) => <option value={id}>{t.name}: {t.Ka ? 'weak' : 'strong'}</option>)}
+    </select>
+  </div>
   <div data-mode-only="titrate" hidden>
-    <SliderControl name="ab-vol" label="NaOH added from the burette" min={0} max={50} step={0.1} value={0} help="Flask: 25.0 mL of 0.100 M HCl. Burette: 0.100 M NaOH. Use the buttons or press Start to add drops." />
+    <SliderControl name="ab-vol" label="NaOH added from the burette" min={0} max={50} step={0.1} value={0} help="Flask: 25.0 mL of 0.100 M acid. Burette: 0.100 M NaOH. Use the buttons or press Start to add drops." />
   </div>
   <div class="ctrl">
     <label class="ctrl-label" for="ab-indicator">Indicator</label>
@@ -53,7 +59,7 @@ import { SUBSTANCES } from './data';
     <Readout name="extra" label="Neutralization" />
   </Fragment>
 
-  <GraphPanel slot="below" id="ab-graph" title="Titration curve: pH vs. volume of NaOH added" desc="pH of the solution in the flask plotted against millilitres of sodium hydroxide added. The steep jump happens at the equivalence point, 25 mL." />
+  <GraphPanel slot="below" id="ab-graph" title="Titration curve: pH vs. volume of NaOH added" desc="pH of the solution in the flask plotted against millilitres of sodium hydroxide added. The steep jump happens at the equivalence point, 25 mL. With the weak acid the curve starts higher, has a flat buffer region and jumps around pH 8.7." />
 </SimShell>
 
 <script>

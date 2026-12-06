@@ -6,6 +6,7 @@ import { ratesQuiz } from '../../data/quizzes/rates';
 const toc = [
   { id: 'rate', label: 'What is a reaction rate?' },
   { id: 'collision', label: 'Collision theory' },
+  { id: 'energy', label: 'The spread of particle energies' },
   { id: 'factors', label: 'Four factors that change the rate' },
   { id: 'graph', label: 'Reading the rate graph' },
   { id: 'formulas', label: 'Formulas' },
@@ -48,6 +49,7 @@ const references = [
       <li>Watch for <strong>yellow flashes</strong>: successful collisions that turn an acid particle green (product).</li>
       <li>Change one factor at a time — <strong>temperature</strong>, <strong>concentration</strong>, <strong>surface area</strong> or a <strong>catalyst</strong> — and compare the results.</li>
       <li>Press <strong>Save run &amp; restart</strong> to keep a curve on the graph for comparison.</li>
+      <li>Watch the <strong>Energy of particles</strong> graph in the corner: the shaded tail beyond Eₐ is the share of particles that can react. Change the temperature or add a catalyst and see how it grows.</li>
       <li>Click a particle to see whether it has enough energy to react. <strong>Reset</strong> restores the defaults.</li>
     </ol>
   </Fragment>
@@ -65,6 +67,19 @@ const references = [
     with at least a minimum amount of energy, called the <strong>activation energy</strong> (Eₐ), and in a suitable
     orientation. The activation energy is like a hill the particles must climb before the reaction can “roll” on to
     products. Anything that makes successful collisions more frequent increases the rate.
+  </p>
+
+  <h2 id="energy">The spread of particle energies</h2>
+  <p>
+    Particles in a liquid or gas do not all move at the same speed. Their energies follow the
+    <strong>Maxwell–Boltzmann distribution</strong>: a curve that rises steeply, peaks, then tails off slowly towards
+    high energies. Only particles in the tail, beyond the activation energy, can react when they collide.
+  </p>
+  <p>
+    Heating the substance flattens the curve and stretches it to higher energies. Because Eₐ sits far out in the tail,
+    this adds a lot of area beyond it: in the simulator, warming from 300 K to 400 K raises the share of particles with
+    enough energy from about 10% to about 20%. A <strong>catalyst</strong> leaves the curve alone and instead moves Eₐ to a
+    lower energy, so the shaded area grows from about 10% to about 38% at 300 K.
   </p>
 
   <h2 id="factors">Four factors that change the rate</h2>
@@ -134,9 +149,11 @@ const references = [
 
   <h2 id="model-limits">What the model simplifies</h2>
   <p>
-    The simulator is two-dimensional, ignores orientation, and treats the solid as a grid of identical atoms. Particle
-    speeds are randomly refreshed to mimic collisions with water molecules, keeping a temperature-dependent spread of
-    energies.
+    The simulator is two-dimensional, ignores orientation, and treats the solid as a grid of identical atoms. Each
+    particle also carries a hidden third velocity component, so its kinetic energy follows the real three-dimensional
+    Maxwell–Boltzmann distribution shown in the energy graph. Particle speeds are randomly refreshed to mimic collisions
+    with water molecules. The activation energy is chosen so that about 10% of particles can react at 300 K; real
+    reactions have a wide range of activation energies.
   </p>
 
   <h2 id="takeaways">Key takeaways</h2>

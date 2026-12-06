@@ -56,4 +56,30 @@ export const acidBaseQuiz: QuizQuestion[] = [
       'Far from equivalence, plenty of acid (or base) remains to absorb each drop, so pH changes slowly. Near equivalence, the remaining excess is tiny, so one drop can change the hydronium concentration by many powers of ten — pH can jump from about 4 to 10 in less than a millilitre.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'You dilute vinegar (a weak acid) 10 times. Compared with diluting a strong acid 10 times, its pH rises…',
+    options: ['by the same amount, exactly 1 unit', 'by less, about 0.5 units', 'by more, about 2 units', 'not at all'],
+    answer: 1,
+    explanation: 'A weak acid is only partly ionized. When it is diluted, a larger share of its molecules ionize, which partly makes up for the dilution. So its pH rises by about half a unit for each tenfold dilution, while a strong acid rises by a full unit.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'Why does the pH of blood barely change when it is diluted or a little acid is added?',
+    options: [
+      'Blood contains no ions',
+      'It is buffered by carbonic acid and hydrogencarbonate ions',
+      'Blood is exactly neutral',
+      'Red blood cells absorb all H⁺ instantly',
+    ],
+    answer: 1,
+    explanation: 'A buffer is a weak acid mixed with its conjugate base. Hydrogencarbonate (HCO₃⁻) mops up added H⁺, and carbonic acid (H₂CO₃) replaces H⁺ that is removed, keeping blood between pH 7.35 and 7.45.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'When 0.100 M ethanoic (acetic) acid is titrated with 0.100 M NaOH, the pH at the equivalence point is about…',
+    options: ['3', '7', '8.7', '13'],
+    answer: 2,
+    explanation: 'At equivalence the flask holds sodium ethanoate. Ethanoate ions are a weak base, taking a little H⁺ from water, so the solution is slightly basic: about pH 8.7. That is why phenolphthalein suits this titration and methyl orange does not.',
+    difficulty: 'Advanced',
+  },
 ];

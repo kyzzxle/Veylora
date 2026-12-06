@@ -55,4 +55,25 @@ export const balancingQuiz: QuizQuestion[] = [
     explanation: 'Left: 6 × 2 (in CO₂) + 6 × 1 (in H₂O) = 18. Right: 6 (in glucose) + 6 × 2 (in O₂) = 18.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'Which coefficients balance  __ C₂H₆ + __ O₂ → __ CO₂ + __ H₂O?',
+    options: ['1, 7, 2, 3', '2, 7, 4, 6', '1, 3, 2, 3', '2, 5, 4, 6'],
+    answer: 1,
+    explanation: 'With one C₂H₆ you need 2 CO₂ and 3 H₂O, which contain 7 oxygen atoms: 3½ O₂. Doubling every coefficient removes the half: 2 C₂H₆ + 7 O₂ → 4 CO₂ + 6 H₂O, with 4 C, 12 H and 14 O on each side.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'How many oxygen atoms are in 2 Fe₂O₃?',
+    options: ['3', '5', '6', '10'],
+    answer: 2,
+    explanation: 'The coefficient multiplies everything in the formula. One Fe₂O₃ has 3 oxygen atoms, so 2 Fe₂O₃ has 2 × 3 = 6 oxygen atoms (and 4 iron atoms).',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'When balancing a combustion reaction such as burning propane, which element is usually best left until last?',
+    options: ['Carbon', 'Hydrogen', 'Oxygen', 'It does not matter'],
+    answer: 2,
+    explanation: 'Oxygen appears in both products (CO₂ and H₂O) and on its own as O₂. Balance carbon and hydrogen first, because each appears in only one substance per side, then count the oxygen atoms needed and set the O₂ coefficient last.',
+    difficulty: 'Intermediate',
+  },
 ];

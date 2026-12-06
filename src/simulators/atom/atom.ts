@@ -48,6 +48,24 @@ export function shellConfig(e: number) {
   return out;
 }
 
+/** Subshells in filling order (Aufbau) for the first 22 electrons, with capacities. */
+const SUBSHELLS: [string, number][] = [['1s', 2], ['2s', 2], ['2p', 6], ['3s', 2], ['3p', 6], ['4s', 2], ['3d', 10]];
+const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const sup = (n: number) => String(n).replace(/\d/g, (d) => SUP[+d]);
+
+/** Full electron configuration, e.g. 1s² 2s² 2p⁶ 3s¹ (correct for neutral atoms up to calcium and their common ions). */
+export function subshellConfig(e: number) {
+  const out: string[] = [];
+  let left = e;
+  for (const [name, cap] of SUBSHELLS) {
+    if (left <= 0) break;
+    const k = Math.min(cap, left);
+    out.push(`${name}${sup(k)}`);
+    left -= k;
+  }
+  return out.join(' ');
+}
+
 export function initAtom(root: HTMLElement) {
   const canvas = root.querySelector<HTMLCanvasElement>('[data-canvas]')!;
   const { ctx, size } = fitCanvas(canvas, () => sim.requestRender());
@@ -221,6 +239,15 @@ export function initAtom(root: HTMLElement) {
     ctx.fillStyle = pal['text-faint'];
     ctx.font = font(11, 500);
     ctx.fillText('atomic number · mass number', tx + tw / 2, ty + th + 18);
+    if (a.e) {
+      ctx.fillStyle = pal['sim-text'];
+      ctx.font = font(Math.max(11, Math.min(14, Math.round(tw * 0.075))), 600, 'mono');
+      const cfg = subshellConfig(a.e).split(' ');
+      // Wrap the configuration onto at most two lines under the tile
+      const half = cfg.length > 4 ? Math.ceil(cfg.length / 2) : cfg.length;
+      ctx.fillText(cfg.slice(0, half).join(' '), tx + tw / 2, ty + th + 42);
+      if (half < cfg.length) ctx.fillText(cfg.slice(half).join(' '), tx + tw / 2, ty + th + 60);
+    }
     ctx.textAlign = 'left';
 
     // Readouts
@@ -230,6 +257,7 @@ export function initAtom(root: HTMLElement) {
     ui.readout('kind', f.charge === 0 ? 'Neutral atom' : f.charge > 0 ? 'Positive ion (cation)' : 'Negative ion (anion)');
     ui.readout('stable', f.stability, f.tone);
     ui.readout('config', shells.length ? `${shells.join(', ')} · ${shells[shells.length - 1]} valence` : 'No electrons');
+    ui.readout('subshells', a.e ? subshellConfig(a.e) : '—');
     root.querySelectorAll<HTMLElement>('[data-count]').forEach((o) => (o.textContent = String(a[o.dataset.count as 'p' | 'n' | 'e'])));
     root.querySelectorAll<HTMLButtonElement>('[data-dec]').forEach((b) => (b.disabled = a[b.dataset.dec as 'p' | 'n' | 'e'] <= 0));
     root.querySelectorAll<HTMLButtonElement>('[data-inc]').forEach((b) => {

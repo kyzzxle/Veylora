@@ -145,9 +145,12 @@ const counts = questions.reduce<Record<string, number>>((acc, q) => ((acc[q.diff
     margin: 24px 0 0;
     padding: 0;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 22px;
   }
   .quiz-q {
+    min-width: 0;
+    overflow-wrap: break-word;
     padding: 20px;
     border-radius: var(--radius);
     border: 1px solid var(--border);

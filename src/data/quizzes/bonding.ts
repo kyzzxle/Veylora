@@ -82,4 +82,28 @@ export const bondingQuiz: QuizQuestion[] = [
     explanation: 'Boiling methane only overcomes weak forces between molecules. Melting diamond would mean breaking huge numbers of strong covalent bonds.',
     difficulty: 'Intermediate',
   },
+  {
+    question: 'What holds the atoms together in a metal such as copper?',
+    options: [
+      'Shared pairs of electrons between two atoms',
+      'Attraction between positive metal ions and a sea of delocalised electrons',
+      'Attraction between positive and negative ions',
+      'Weak forces between separate molecules',
+    ],
+    answer: 1,
+    explanation: 'In metallic bonding each atom releases its outer electrons into a “sea” that moves through the whole structure. The positive ions are held together by their attraction to this sea of delocalised electrons.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'Why can solid copper conduct electricity but solid sodium chloride cannot?',
+    options: [
+      'Copper has more protons',
+      'Copper’s delocalised electrons can move through the solid; the ions in solid NaCl are fixed in place',
+      'Sodium chloride has no charged particles',
+      'Copper is a liquid at room temperature',
+    ],
+    answer: 1,
+    explanation: 'Conduction needs charged particles that can move. In copper, delocalised electrons flow freely. Sodium chloride is made of charged ions, but in the solid they are locked in the lattice; it conducts only when melted or dissolved, when the ions can move.',
+    difficulty: 'Intermediate',
+  },
 ];

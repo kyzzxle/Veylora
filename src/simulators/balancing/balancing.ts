@@ -1,12 +1,14 @@
 /**
  * Balancing chemical equations: the law of conservation of mass requires the
- * same number of each kind of atom on both sides.
+ * same number of each kind of atom on both sides. Molecules are drawn
+ * space-filling from simple 2D layouts (see data.ts), and a bar for each
+ * element compares the atoms on the left with the atoms on the right.
  */
 import { fitCanvas, readPalette } from '../shared';
 import { createSimController } from '../shared/controller';
 import { controls } from '../shared/controls';
-import { font, pill } from '../shared/draw';
-import { ELEMENT_COLOUR, ELEMENT_NAME, REACTIONS, type Species } from './data';
+import { font } from '../shared/draw';
+import { ELEMENT_COLOUR, ELEMENT_NAME, ELEMENT_RADIUS, REACTIONS, type Species } from './data';
 
 const COLORS = ['sim-bg', 'sim-text', 'text-faint', 'bg-elev', 'border-strong', 'success', 'danger', 'accent'] as const;
 const MAX = 12;
@@ -22,8 +24,8 @@ export function initBalancing(root: HTMLElement) {
   const eqEl = root.querySelector<HTMLElement>('[data-equation]')!;
   const msgEl = root.querySelector<HTMLElement>('[data-msg]')!;
 
-  const st = { r: 0, coef: [] as number[], moves: 0, tilt: 0 };
-  let atomsDrawn: { x: number; y: number; el: string }[] = [];
+  const st = { r: 0, coef: [] as number[], moves: 0 };
+  let atomsDrawn: { x: number; y: number; r: number; el: string }[] = [];
 
   const rx = () => REACTIONS[st.r];
   const species = () => [...rx().reactants, ...rx().products];
@@ -99,29 +101,66 @@ export function initBalancing(root: HTMLElement) {
   }
 
   /* ---------- Canvas: molecules and atom tallies ---------- */
-  function drawMolecule(s: Species, x: number, y: number, r: number) {
-    // Lay atoms out in a compact cluster: biggest group first
-    const list: string[] = [];
-    Object.entries(s.atoms)
-      .sort((a, b) => b[1] - a[1])
-      .forEach(([el, n]) => {
-        for (let k = 0; k < n; k++) list.push(el);
-      });
-    const n = list.length;
-    const ring = n <= 1 ? 0 : r * (n <= 3 ? 0.9 : n <= 6 ? 1.25 : 1.8);
-    list.forEach((el, k) => {
-      const a = (k / Math.max(1, n)) * Math.PI * 2;
-      const ax = x + (n === 1 ? 0 : Math.cos(a) * ring * (k % 2 && n > 8 ? 0.55 : 1));
-      const ay = y + (n === 1 ? 0 : Math.sin(a) * ring * (k % 2 && n > 8 ? 0.55 : 1));
-      ctx.fillStyle = ELEMENT_COLOUR[el] ?? '#888';
-      ctx.strokeStyle = pal['border-strong']; // visible outline in both themes
-      ctx.lineWidth = 1.2;
+  const extent = (q: Species) => {
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (const [el, x, y] of q.layout) {
+      const r = ELEMENT_RADIUS[el] ?? 0.6;
+      x0 = Math.min(x0, x - r);
+      x1 = Math.max(x1, x + r);
+      y0 = Math.min(y0, y - r);
+      y1 = Math.max(y1, y + r);
+    }
+    return { w: x1 - x0, h: y1 - y0, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+  };
+
+  function shade(hex: string, amt: number) {
+    const n = parseInt(hex.slice(1), 16);
+    const f = (c: number) => Math.max(0, Math.min(255, Math.round(c + (amt > 0 ? (255 - c) * amt : c * amt))));
+    return `rgb(${f(n >> 16)}, ${f((n >> 8) & 255)}, ${f(n & 255)})`;
+  }
+
+  /** Space-filling molecule with shaded atoms, centred on (x, y), u pixels per unit. */
+  function drawMolecule(q: Species, x: number, y: number, u: number) {
+    const e = extent(q);
+    // Back-to-front so overlapping atoms look 3D: draw larger atoms first
+    const order = [...q.layout].sort((a, b) => (ELEMENT_RADIUS[b[0]] ?? 0) - (ELEMENT_RADIUS[a[0]] ?? 0));
+    for (const [el, ax0, ay0] of order) {
+      const ax = x + (ax0 - e.cx) * u;
+      const ay = y + (ay0 - e.cy) * u;
+      const r = (ELEMENT_RADIUS[el] ?? 0.6) * u;
+      const base = ELEMENT_COLOUR[el] ?? '#888888';
+      const g = ctx.createRadialGradient(ax - r * 0.35, ay - r * 0.4, r * 0.1, ax, ay, r);
+      g.addColorStop(0, shade(base, 0.55));
+      g.addColorStop(0.55, base);
+      g.addColorStop(1, shade(base, -0.35));
+      ctx.fillStyle = g;
       ctx.beginPath();
       ctx.arc(ax, ay, r, 0, Math.PI * 2);
       ctx.fill();
+      ctx.strokeStyle = 'rgba(0,0,0,0.28)';
+      ctx.lineWidth = 1;
       ctx.stroke();
-      atomsDrawn.push({ x: ax, y: ay, el });
-    });
+      atomsDrawn.push({ x: ax, y: ay, r, el });
+    }
+  }
+
+  /** Pixels per unit so that every species' copies fit in its share of a panel. */
+  function fitScale(list: { q: Species; n: number }[], pw: number, ph: number) {
+    const shares = list.map(({ q }) => extent(q).w + 0.8);
+    const total = shares.reduce((a, b) => a + b, 0);
+    let u = Math.min(30, ph / 3.4);
+    for (; u > 3; u *= 0.94) {
+      const ok = list.every(({ q, n }, k) => {
+        const e = extent(q);
+        const colW = (pw * shares[k]) / total;
+        const cw = (e.w + 0.5) * u;
+        const ch = (e.h + 0.5) * u;
+        const cols = Math.max(1, Math.floor(colW / cw));
+        return cw <= colW && Math.ceil(n / cols) * ch <= ph;
+      });
+      if (ok) break;
+    }
+    return { u, shares, total };
   }
 
   function render() {
@@ -132,77 +171,141 @@ export function initBalancing(root: HTMLElement) {
     atomsDrawn = [];
     const s = status();
     const sp = species();
+    const narrow = w < 520;
 
-    // Molecules on each side
-    const top = 20;
-    const areaH = h * 0.56;
-    const half = w / 2;
-    const atomR = Math.max(5, Math.min(11, w / 75));
-    for (const side of [0, 1]) {
-      const list = sp.map((q, i) => ({ q, i })).filter(({ i }) => (side === 0 ? i < nR() : i >= nR()));
-      const x0 = side === 0 ? 14 : half + 30;
-      const x1 = side === 0 ? half - 30 : w - 14;
-      const colW = (x1 - x0) / list.length;
-      list.forEach(({ q, i }, k) => {
-        const n = st.coef[i];
-        const cols = Math.max(1, Math.floor(colW / (atomR * 5.2)));
+    // Two panels: reactants and products
+    const pad = 12;
+    const gap = narrow ? 26 : 44;
+    const panelTop = 40;
+    const panelH = h * 0.6 - 28;
+    const panelW = (w - pad * 2 - gap) / 2;
+    const labelH = 26;
+    const sides = [0, 1].map((side) => sp.map((q, i) => ({ q, i, n: st.coef[i] })).filter(({ i }) => (side === 0 ? i < nR() : i >= nR())));
+    // Use one scale for both sides so molecules are the same size everywhere
+    const fits = sides.map((list) => fitScale(list, panelW - 16, panelH - labelH - 10));
+    const u = Math.min(fits[0].u, fits[1].u);
+
+    sides.forEach((list, side) => {
+      const px = pad + side * (panelW + gap);
+      ctx.fillStyle = pal['bg-elev'];
+      ctx.strokeStyle = pal['border-strong'];
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(px, panelTop, panelW, panelH, 12);
+      ctx.fill();
+      ctx.globalAlpha = 0.5;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = pal['sim-text'];
+      ctx.font = font(13, 650);
+      ctx.fillText(side === 0 ? 'Reactants (left side)' : 'Products (right side)', px + 4, panelTop - 12);
+
+      const { shares, total } = fits[side];
+      let cx0 = px + 8;
+      list.forEach(({ q, n }, k) => {
+        const colW = ((panelW - 16) * shares[k]) / total;
+        const e = extent(q);
+        const cw = (e.w + 0.5) * u;
+        const ch = (e.h + 0.5) * u;
+        const cols = Math.max(1, Math.min(n, Math.floor(colW / cw)));
+        const rows = Math.ceil(n / cols);
+        const areaTop = panelTop + 10;
+        const areaH = panelH - labelH - 10;
+        const gy = areaTop + Math.max(0, (areaH - rows * ch) / 2);
         for (let m = 0; m < n; m++) {
-          const cx = x0 + k * colW + atomR * 3 + (m % cols) * atomR * 5.2;
-          const cy = top + 26 + Math.floor(m / cols) * atomR * 5.4;
-          if (cy < top + areaH - 10) drawMolecule(q, cx, cy, atomR);
+          const inRow = Math.min(cols, n - Math.floor(m / cols) * cols);
+          const gx = cx0 + (colW - inRow * cw) / 2;
+          drawMolecule(q, gx + ((m % cols) + 0.5) * cw, gy + (Math.floor(m / cols) + 0.5) * ch, u);
         }
-        ctx.fillStyle = pal['text-faint'];
-        ctx.font = font(12, 650);
-        ctx.fillText(`${n > 1 ? n : ''}${q.formula}`, x0 + k * colW + 4, top + areaH + 4);
+        // Coefficient and formula under each column
+        ctx.textAlign = 'center';
+        ctx.font = font(narrow ? 12 : 14, 700);
+        ctx.fillStyle = pal.accent;
+        const coef = n > 1 ? String(n) : '';
+        const fw = ctx.measureText(q.formula).width;
+        const cwid = coef ? ctx.measureText(coef + ' ').width : 0;
+        const lx = cx0 + colW / 2 - (fw + cwid) / 2;
+        ctx.textAlign = 'left';
+        if (coef) ctx.fillText(coef, lx, panelTop + panelH - 9);
+        ctx.fillStyle = pal['sim-text'];
+        ctx.fillText(q.formula, lx + cwid, panelTop + panelH - 9);
+        // Plus signs between species
+        if (k < list.length - 1) {
+          ctx.fillStyle = pal['text-faint'];
+          ctx.textAlign = 'center';
+          ctx.font = font(16, 600);
+          ctx.fillText('+', cx0 + colW, panelTop + panelH - 9);
+        }
+        ctx.textAlign = 'left';
+        cx0 += colW;
       });
-    }
-    ctx.fillStyle = pal['sim-text'];
-    ctx.font = font(26, 700);
+    });
+    // Arrow between the panels
+    ctx.fillStyle = s.simplest ? pal.success : pal['sim-text'];
+    ctx.font = font(narrow ? 20 : 26, 700);
     ctx.textAlign = 'center';
-    ctx.fillText('→', half, top + areaH / 2);
+    ctx.fillText('→', w / 2, panelTop + panelH / 2 + 8);
+
+    // Atom ledger: a pair of bars per element (left side vs right side)
+    const ledTop = panelTop + panelH + 14;
+    const ledH = h - ledTop - 8;
+    const max = Math.max(1, ...s.elements.map((el) => Math.max(s.left[el] ?? 0, s.right[el] ?? 0)));
+    const groupW = Math.min(150, (w - pad * 2) / Math.max(1, s.elements.length));
+    const startX = w / 2 - (groupW * s.elements.length) / 2;
+    const barW = Math.min(30, groupW * 0.22);
+    const barTop = ledTop + 28;
+    const barMax = ledH - 62;
+    ctx.font = font(11, 600);
+    ctx.fillStyle = pal['text-faint'];
     ctx.textAlign = 'left';
-
-    // Balance scale: tilts toward the heavier side (total atoms)
-    const totalL = Object.values(s.left).reduce((a, b) => a + b, 0);
-    const totalR = Object.values(s.right).reduce((a, b) => a + b, 0);
-    const target = s.balanced ? 0 : Math.max(-0.18, Math.min(0.18, (totalR - totalL) * 0.03));
-    st.tilt += (target - st.tilt) * 0.35;
-    const by = h * 0.7;
-    ctx.save();
-    ctx.translate(half, by);
-    ctx.strokeStyle = s.balanced ? pal.success : pal['border-strong'];
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(0, 22);
-    ctx.stroke();
-    ctx.rotate(st.tilt);
-    ctx.beginPath();
-    ctx.moveTo(-w * 0.3, 0);
-    ctx.lineTo(w * 0.3, 0);
-    ctx.stroke();
-    ctx.restore();
-
-    // Element tallies
-    const rowY = h * 0.8;
-    const colW = Math.min(110, (w - 40) / Math.max(1, s.elements.length));
+    ctx.fillText('Atoms on each side', pad, ledTop + 6);
     s.elements.forEach((el, k) => {
-      const x = 20 + k * colW;
+      const gx = startX + k * groupW + groupW / 2;
       const l = s.left[el] ?? 0;
       const r = s.right[el] ?? 0;
       const ok = l === r;
-      ctx.fillStyle = ELEMENT_COLOUR[el];
-      ctx.strokeStyle = 'rgba(0,0,0,0.35)';
+      const col = ok ? pal.success : pal.danger;
+      [l, r].forEach((v, j) => {
+        const bx = gx + (j === 0 ? -barW - 3 : 3);
+        const bh = (v / max) * barMax;
+        const by = barTop + barMax - bh;
+        ctx.fillStyle = col;
+        ctx.globalAlpha = 0.8;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, barW, Math.max(2, bh), 4);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = pal['text-faint'];
+        ctx.font = font(10, 600);
+        ctx.textAlign = 'center';
+        ctx.fillText(j === 0 ? 'L' : 'R', bx + barW / 2, barTop + barMax + 11);
+        ctx.fillStyle = pal['sim-text'];
+        ctx.font = font(12, 700, 'mono');
+        ctx.textAlign = 'center';
+        ctx.fillText(String(v), bx + barW / 2, by - 4);
+      });
+      // Element chip under the bars
+      const cy = barTop + barMax + 27;
+      const base = ELEMENT_COLOUR[el] ?? '#888888';
+      ctx.fillStyle = base;
+      ctx.strokeStyle = 'rgba(0,0,0,0.3)';
       ctx.beginPath();
-      ctx.arc(x + 8, rowY, 7, 0, Math.PI * 2);
+      ctx.arc(gx - 14, cy - 4, 6, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = ok ? pal.success : pal.danger;
-      ctx.font = font(13, 700);
-      ctx.fillText(`${el}: ${l} | ${r}`, x + 20, rowY + 5);
+      ctx.fillStyle = col;
+      ctx.font = font(12, 700);
+      ctx.textAlign = 'left';
+      ctx.fillText(`${el} ${ok ? '✓' : '✗'}`, gx - 5, cy);
     });
-    pill(ctx, 'Reactants', w * 0.25, h - 14, { bg: pal['bg-elev'], fg: pal['sim-text'] }, size);
-    pill(ctx, 'Products', w * 0.75, h - 14, { bg: pal['bg-elev'], fg: pal['sim-text'] }, size);
+    ctx.textAlign = 'left';
+    if (!narrow) {
+      ctx.fillStyle = pal['text-faint'];
+      ctx.font = font(10, 500);
+      ctx.textAlign = 'right';
+      ctx.fillText('L = left side (reactants) · R = right side (products)', w - pad, ledTop + 6);
+      ctx.textAlign = 'left';
+    }
 
     // Readouts
     ui.readout('status', s.simplest ? 'Balanced ✓' : s.balanced ? 'Balanced (not simplest)' : 'Not balanced', s.simplest ? 'ok' : s.balanced ? 'warn' : 'bad');
@@ -211,7 +314,6 @@ export function initBalancing(root: HTMLElement) {
     sim.setBadge(s.simplest ? 'Balanced!' : 'Not balanced');
     const text = species().map((q, i) => `${st.coef[i]} ${q.formula}`).join(', ');
     canvas.setAttribute('aria-label', `${rx().name}: ${text}. ${s.elements.map((e) => `${ELEMENT_NAME[e]} ${s.left[e] ?? 0} on the left and ${s.right[e] ?? 0} on the right`).join('; ')}.`);
-    if (Math.abs(target - st.tilt) > 0.005) requestAnimationFrame(() => sim.requestRender());
   }
 
   /* ---------- Controls ---------- */
@@ -236,7 +338,7 @@ export function initBalancing(root: HTMLElement) {
     const r = canvas.getBoundingClientRect();
     const x = e.clientX - r.left;
     const y = e.clientY - r.top;
-    const a = atomsDrawn.find((q) => Math.hypot(q.x - x, q.y - y) < 10);
+    const a = [...atomsDrawn].reverse().find((q) => Math.hypot(q.x - x, q.y - y) < Math.max(8, q.r));
     if (a) sim.showTooltip(x, y, `${ELEMENT_NAME[a.el]} atom (${a.el})`, 'Atoms are rearranged in a reaction, but none are created or destroyed — so every atom on the left must appear on the right.');
   });
 

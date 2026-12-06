@@ -17,7 +17,7 @@ import { ELEMENTS, SUBSTANCES } from './data';
         {['h2', 'cl2', 'o2', 'n2', 'hcl', 'h2o', 'nh3', 'ch4', 'co2', 'c2h4'].map((id) => <option value={id} selected={id === 'h2o'}>{SUBSTANCES[id].name} ({SUBSTANCES[id].formula})</option>)}
       </optgroup>
       <optgroup label="Giant structures">
-        {['nacl', 'mgo', 'diamond'].map((id) => <option value={id}>{SUBSTANCES[id].name} ({SUBSTANCES[id].formula})</option>)}
+        {['nacl', 'mgo', 'diamond', 'copper'].map((id) => <option value={id}>{SUBSTANCES[id].name} ({SUBSTANCES[id].formula})</option>)}
       </optgroup>
     </select>
   </div>

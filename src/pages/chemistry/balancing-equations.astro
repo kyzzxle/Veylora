@@ -26,7 +26,7 @@ const references = [
 <SimulatorLayout
   branch="chemistry"
   topic="balancing-equations"
-  description="Interactive chemical equation balancer: adjust coefficients for ten real reactions, see every atom drawn on both sides, and learn conservation of mass step by step."
+  description="Interactive chemical equation balancer: adjust coefficients for thirteen real reactions, including three challenges, see every molecule drawn on both sides, and learn conservation of mass step by step."
   toc={toc}
   quiz={balancingQuiz}
   references={references}
@@ -44,8 +44,8 @@ const references = [
   <Fragment slot="instructions">
     <ol>
       <li>Choose a <strong>reaction</strong> from the menu.</li>
-      <li>Use the <strong>+</strong> and <strong>−</strong> buttons to change the coefficient in front of each substance. The molecules on the stage update to match.</li>
-      <li>Check the <strong>atom tallies</strong> under the scale: green means that element is balanced, red means it is not.</li>
+      <li>Use the <strong>+</strong> and <strong>−</strong> buttons to change the coefficient in front of each substance. The molecules in the reactants and products panels update to match, drawn with their real shapes.</li>
+      <li>Check the <strong>atom bars</strong> at the bottom: for each element, L is the number of atoms on the left and R on the right. Green bars of equal height mean that element is balanced; red means it is not.</li>
       <li>When every element is green and the numbers are as small as possible, the equation is balanced. Use <strong>Hint</strong> if you get stuck, or <strong>Show answer</strong> to check.</li>
       <li>Click an atom to identify it. <strong>Reset</strong> returns to the first reaction.</li>
     </ol>
@@ -78,6 +78,7 @@ const references = [
     <li>Count the atoms of each element on both sides.</li>
     <li>Balance elements that appear in only one substance on each side first — often metals, then carbon, then hydrogen.</li>
     <li>Leave elements that appear on their own (such as O₂ or H₂) until last, since changing them affects nothing else.</li>
+    <li>If you end up needing half a molecule, such as 3½ O₂ when burning ethane, double every coefficient.</li>
     <li>Check every element again, and reduce the coefficients to the smallest whole numbers.</li>
   </ol>
 

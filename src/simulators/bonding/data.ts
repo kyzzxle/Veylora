@@ -3,7 +3,7 @@
  * Positions in ångströms (1 Å = 10⁻¹⁰ m) from standard bond lengths and
  * VSEPR geometries. Electronegativities are Pauling values.
  */
-export type El = 'H' | 'C' | 'N' | 'O' | 'Cl' | 'Na' | 'Mg';
+export type El = 'H' | 'C' | 'N' | 'O' | 'Cl' | 'Na' | 'Mg' | 'Cu';
 
 export const ELEMENTS: Record<El, { name: string; colour: string; en: number; cov: number; vdw: number }> = {
   H: { name: 'Hydrogen', colour: '#f2f2f2', en: 2.2, cov: 0.31, vdw: 1.2 },
@@ -13,6 +13,7 @@ export const ELEMENTS: Record<El, { name: string; colour: string; en: number; co
   Cl: { name: 'Chlorine', colour: '#3fbf3f', en: 3.16, cov: 1.02, vdw: 1.75 },
   Na: { name: 'Sodium', colour: '#9b59d0', en: 0.93, cov: 1.66, vdw: 2.27 },
   Mg: { name: 'Magnesium', colour: '#2aa58c', en: 1.31, cov: 1.41, vdw: 1.73 },
+  Cu: { name: 'Copper', colour: '#c8743a', en: 1.9, cov: 1.32, vdw: 1.4 },
 };
 
 export interface Atom {
@@ -24,7 +25,7 @@ export interface Atom {
 export interface Substance {
   name: string;
   formula: string;
-  kind: 'covalent' | 'ionic' | 'giant';
+  kind: 'covalent' | 'ionic' | 'giant' | 'metallic';
   atoms: Atom[];
   bonds: [number, number, number][]; // [a, b, order]
   shape: string;
@@ -82,9 +83,19 @@ function diamond(): { atoms: Atom[]; bonds: [number, number, number][] } {
   return { atoms: centred.map((p) => ({ el: 'C' as El, p })), bonds };
 }
 
+/** Face-centred cubic copper: one unit cell (14 atoms), cell edge 3.61 Å. */
+function fccCopper(): { atoms: Atom[]; bonds: [number, number, number][] } {
+  const a = 3.61;
+  const pts: [number, number, number][] = [];
+  for (let x = 0; x <= 1; x++) for (let y = 0; y <= 1; y++) for (let z = 0; z <= 1; z++) pts.push([x, y, z]);
+  for (const f of [[0.5, 0.5, 0], [0.5, 0.5, 1], [0.5, 0, 0.5], [0.5, 1, 0.5], [0, 0.5, 0.5], [1, 0.5, 0.5]] as [number, number, number][]) pts.push(f);
+  return { atoms: pts.map((p) => ({ el: 'Cu' as El, p: p.map((c) => (c - 0.5) * a) as [number, number, number], charge: 1 })), bonds: [] };
+}
+
 const nacl = lattice('Na', 'Cl', 1, -1);
 const mgo = lattice('Mg', 'O', 2, -2);
 const dia = diamond();
+const cu = fccCopper();
 const ch4 = tetra(1.09);
 
 export const SUBSTANCES: Record<string, Substance> = {
@@ -163,8 +174,13 @@ export const SUBSTANCES: Record<string, Substance> = {
   },
   diamond: {
     name: 'Diamond', formula: 'C (giant covalent)', kind: 'giant', atoms: dia.atoms, bonds: dia.bonds,
-    shape: 'Giant covalent network: every carbon bonds to 4 others in a tetrahedron', angle: '109.5°', polar: 'Non-polar', mp: 'Does not melt at normal pressure; turns to vapour above about 3,600 °C',
+    shape: 'Giant covalent network: every carbon bonds to 4 others in a tetrahedron', angle: '109.5°', polar: 'Non-polar', mp: 'Does not melt at normal pressure; heated without air it turns to graphite, and carbon only vaporizes above about 3,600 °C',
     about: 'Millions of carbon atoms joined by strong covalent bonds in 3D, making diamond the hardest natural material.',
+  },
+  copper: {
+    name: 'Copper', formula: 'Cu (metal)', kind: 'metallic', atoms: cu.atoms, bonds: cu.bonds,
+    shape: 'Giant metallic lattice: face-centred cubic, each atom touching 12 neighbours', angle: '60° and 90° between neighbours', polar: 'Made of metal ions and free electrons, not molecules', mp: 'Melts at 1,085 °C',
+    about: 'Each copper atom releases an outer electron into a shared “sea” that moves through the whole lattice. The attraction between the positive ions and this sea holds the metal together, and the moving electrons carry electric current and heat. Layers of ions can slide over each other without breaking the bonding, which is why copper can be drawn into wires.',
   },
 };
 

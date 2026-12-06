@@ -4,6 +4,8 @@
  * Bond orders are drawn as 1–3 parallel sticks; ionic attractions as thin
  * lines. Lone pairs appear as translucent lobes pointing away from the bonds
  * (VSEPR). Partial charges (δ+/δ−) come from Pauling electronegativities.
+ * Metallic bonding is shown as copper ions in a moving sea of delocalised
+ * electrons (one per atom, drawn as small drifting spheres).
  */
 import type * as T from 'three';
 import { createSimController, prefersReducedMotion } from '../shared/controller';
@@ -18,7 +20,8 @@ export async function initBonding(root: HTMLElement) {
   const pick = root.querySelector<HTMLSelectElement>('[data-substance]')!;
   const aboutEl = root.querySelector<HTMLElement>('[data-about]')!;
   const ui = controls(root);
-  const st = { id: 'h2o', view: 'stick' as View, lone: true, charges: true, labels: true };
+  const st = { id: 'h2o', view: 'stick' as View, lone: true, charges: true, labels: true, spin: false };
+  let electrons: { m: T.Mesh; v: T.Vector3 }[] = [];
 
   let view: Awaited<ReturnType<typeof createThreeScene>> | null = null;
   let build = () => {};
@@ -33,6 +36,7 @@ export async function initBonding(root: HTMLElement) {
       chargeCtl.set(true, false);
       labelCtl.set(true, false);
       spinCtl.set(false);
+      st.spin = false;
       build();
       fit();
     },
@@ -42,12 +46,12 @@ export async function initBonding(root: HTMLElement) {
   function updateReadouts() {
     const s = SUBSTANCES[st.id];
     ui.readout('name', `${s.name} (${s.formula})`);
-    sim.setBadge(s.kind === 'ionic' ? 'Ionic' : s.kind === 'giant' ? 'Giant covalent' : 'Covalent');
+    sim.setBadge(s.kind === 'ionic' ? 'Ionic' : s.kind === 'giant' ? 'Giant covalent' : s.kind === 'metallic' ? 'Metallic' : 'Covalent');
     aboutEl.textContent = s.about;
     const els = [...new Set(s.atoms.map((a) => a.el))];
     const ens = els.map((e) => ELEMENTS[e].en);
     const d = Math.max(...ens) - Math.min(...ens);
-    ui.readout('type', s.kind === 'ionic' ? 'Ionic' : s.kind === 'giant' ? 'Covalent (giant structure)' : bondType(d));
+    ui.readout('type', s.kind === 'ionic' ? 'Ionic' : s.kind === 'giant' ? 'Covalent (giant structure)' : s.kind === 'metallic' ? 'Metallic' : bondType(d));
     ui.readout('en', els.length > 1 ? `${els.map((e) => `${e} ${ELEMENTS[e].en}`).join(', ')} → difference ${d.toFixed(2)}` : `${els[0]} ${ELEMENTS[els[0]].en} → difference 0`);
     ui.readout('shape', `${s.shape}${s.angle !== '—' ? `, ${s.angle}` : ''}`);
     const orders = s.bonds.filter((b) => b[2] > 0).map((b) => b[2]);
@@ -58,6 +62,8 @@ export async function initBonding(root: HTMLElement) {
         ? 'Electrostatic attraction between oppositely charged ions'
         : s.kind === 'giant'
           ? 'Every atom has 4 single covalent bonds'
+          : s.kind === 'metallic'
+            ? 'Positive ions attracted to a sea of delocalised electrons'
           : [1, 2, 3].filter((o) => orders.includes(o)).map((o) => `${orders.filter((x) => x === o).length} ${names[o]}`).join(', ') + ' covalent bond' + (orders.length > 1 ? 's' : ''),
     );
     ui.readout('polar', s.polar);
@@ -74,7 +80,8 @@ export async function initBonding(root: HTMLElement) {
   const loneCtl = ui.toggle('cb-lone', (v) => ((st.lone = v), build()));
   const chargeCtl = ui.toggle('cb-charges', (v) => ((st.charges = v), placeLabels()));
   const labelCtl = ui.toggle('cb-labels', (v) => ((st.labels = v), placeLabels()));
-  const spinCtl = ui.toggle('cb-spin', (v) => view?.setAnimating(v && !prefersReducedMotion()));
+  const animate = () => view?.setAnimating(!prefersReducedMotion() && (st.spin || SUBSTANCES[st.id].kind === 'metallic'));
+  const spinCtl = ui.toggle('cb-spin', (v) => ((st.spin = v), animate()));
   updateReadouts();
 
   try {
@@ -84,7 +91,8 @@ export async function initBonding(root: HTMLElement) {
       minDistance: 2,
       maxDistance: 30,
       onFrame: (dt) => {
-        group.rotation.y += dt * 0.4;
+        if (st.spin) group.rotation.y += dt * 0.4;
+        moveElectrons(dt);
         placeLabels();
       },
     });
@@ -101,6 +109,20 @@ export async function initBonding(root: HTMLElement) {
   const group = new THREE.Group();
   scene.add(group);
   const V = (p: [number, number, number]) => new THREE.Vector3(...p);
+
+  /* ---------- Delocalised electrons (metals) ---------- */
+  const HALF = 2.3; // electrons drift inside a box slightly larger than the unit cell
+  function moveElectrons(dt: number) {
+    for (const e of electrons) {
+      e.v.add(new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(dt * 6));
+      e.v.clampLength(0.4, 1.6);
+      e.m.position.addScaledVector(e.v, dt);
+      for (const k of ['x', 'y', 'z'] as const) {
+        if (e.m.position[k] > HALF) e.m.position[k] -= 2 * HALF;
+        if (e.m.position[k] < -HALF) e.m.position[k] += 2 * HALF;
+      }
+    }
+  }
 
   /* ---------- Labels (symbols and partial charges) ---------- */
   const labelLayer = document.createElement('div');
@@ -159,6 +181,8 @@ export async function initBonding(root: HTMLElement) {
     labels = [];
     const s = SUBSTANCES[st.id];
     const ionic = s.kind === 'ionic';
+    const metal = s.kind === 'metallic';
+    electrons = [];
     const fill = st.view === 'fill';
     const atomMeshes: T.Mesh[] = [];
     // Atoms
@@ -166,7 +190,8 @@ export async function initBonding(root: HTMLElement) {
       const e = ELEMENTS[a.el];
       // ions: cations shrink, anions grow
       const ionR = a.charge ? (a.charge > 0 ? (a.el === 'Na' ? 1.02 : 0.72) : a.el === 'Cl' ? 1.81 : 1.4) : 0;
-      const r = fill ? (ionic ? ionR : e.vdw) : ionic ? ionR * 0.45 : Math.max(0.22, e.cov * 0.45);
+      // metals: atoms touch in the space-filling view (metallic radius of copper 1.28 Å)
+      const r = metal ? (fill ? 1.28 : 0.5) : fill ? (ionic ? ionR : e.vdw) : ionic ? ionR * 0.45 : Math.max(0.22, e.cov * 0.45);
       const mesh = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 20), new THREE.MeshStandardMaterial({ color: e.colour, roughness: 0.35, metalness: 0.05 }));
       mesh.position.copy(V(a.p));
       mesh.userData.atom = i;
@@ -190,6 +215,19 @@ export async function initBonding(root: HTMLElement) {
       labelLayer.appendChild(el);
       labels.push({ el, atom: mesh });
     });
+    // Sea of delocalised electrons: one per copper atom
+    if (metal) {
+      const geo = new THREE.SphereGeometry(0.12, 12, 8);
+      const mat = new THREE.MeshStandardMaterial({ color: '#4dabf7', emissive: '#1c7ed6', emissiveIntensity: 0.6, roughness: 0.3 });
+      for (let k = 0; k < s.atoms.length; k++) {
+        const m = new THREE.Mesh(geo, mat);
+        m.position.set((Math.random() * 2 - 1) * HALF, (Math.random() * 2 - 1) * HALF, (Math.random() * 2 - 1) * HALF);
+        m.userData.electron = true;
+        group.add(m);
+        const v = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize();
+        electrons.push({ m, v });
+      }
+    }
     // Bonds
     if (!fill) {
       for (const [a, b, order] of s.bonds) {
@@ -228,6 +266,7 @@ export async function initBonding(root: HTMLElement) {
       });
     }
     group.userData.atoms = atomMeshes;
+    animate();
     updateReadouts();
     placeLabels();
     vw.requestRender();
@@ -250,6 +289,10 @@ export async function initBonding(root: HTMLElement) {
       const s = SUBSTANCES[st.id];
       if (hit.object.userData.lone !== undefined) {
         sim.showTooltip(at.x, at.y, 'Lone pair', 'A pair of outer electrons not used in bonding. Lone pairs repel bonding pairs and change the shape of the molecule.');
+        return;
+      }
+      if (hit.object.userData.electron) {
+        sim.showTooltip(at.x, at.y, 'Delocalised electron', 'An outer electron that no longer belongs to one atom. These electrons move freely through the whole metal, which is why metals conduct electricity and heat.');
         return;
       }
       const i = hit.object.userData.atom as number | undefined;

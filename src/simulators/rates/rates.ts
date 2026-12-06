@@ -1,10 +1,12 @@
 /**
  * Reaction rates with collision theory.
- * Acid particles move with random speeds whose spread grows with √T (a 2D
- * Maxwell–Boltzmann-like distribution). A collision with an exposed solid atom
- * succeeds only if the particle's kinetic energy exceeds the activation energy Eₐ.
- * The fraction of energetic particles ≈ exp(−Eₐ / kT), so a modest temperature
- * rise gives a large rate increase; a catalyst lowers Eₐ.
+ * Acid particles move with random velocities whose spread grows with √T. Each
+ * also has a hidden third velocity component, so their kinetic energies follow
+ * the real 3D Maxwell–Boltzmann distribution (drawn in the inset graph). A
+ * collision with an exposed solid atom succeeds only if the particle's kinetic
+ * energy exceeds the activation energy Eₐ. The fraction of energetic particles,
+ *     P(E > Eₐ) = 2√(x/π)·e⁻ˣ + erfc(√x),  x = Eₐ/kT,
+ * rises steeply with temperature; a catalyst lowers Eₐ.
  */
 import { fitCanvas, readPalette } from '../shared';
 import { createSimController } from '../shared/controller';
@@ -14,8 +16,23 @@ import { LineGraph, runComparer, type Point } from '../shared/graph';
 
 const COLORS = ['sim-bg', 'sim-text', 'text-faint', 'bg-elev', 'border-strong', 'sim-water', 'success', 'warning'] as const;
 const SIGMA0 = 95; // px/s speed spread at 300 K
-const EA = 4.6; // activation energy in units of σ₀² (≈10% of particles energetic at 300 K)
-const EA_CAT = 2.3;
+const EA = 3.1; // activation energy in units of kT at 300 K (about 10% of particles energetic at 300 K)
+const EA_CAT = 1.55;
+const E_MAX = 9; // energy axis of the inset graph, in kT at 300 K
+
+/** Complementary error function (Abramowitz & Stegun 7.1.26, error < 1.5 × 10⁻⁷). */
+function erfc(x: number) {
+  const t = 1 / (1 + 0.3275911 * x);
+  const y = t * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429))));
+  return y * Math.exp(-x * x);
+}
+/** Fraction of molecules with kinetic energy above Eₐ in 3D (x = Eₐ / kT). */
+const fracAbove = (x: number) => 2 * Math.sqrt(x / Math.PI) * Math.exp(-x) + erfc(Math.sqrt(x));
+/** Maxwell–Boltzmann energy distribution f(E), E in units of kT₃₀₀, at temperature T. */
+const mb = (E: number, T: number) => {
+  const kT = T / 300;
+  return (2 / Math.sqrt(Math.PI)) * Math.sqrt(E) * kT ** -1.5 * Math.exp(-E / kT);
+};
 const SOLID_ATOMS = 64;
 const DEF = { T: 300, n: 70, pieces: 1, cat: false };
 
@@ -24,6 +41,7 @@ interface A {
   y: number;
   vx: number;
   vy: number;
+  vz: number; // hidden third component (the beaker is really 3D)
   done: boolean;
   flash: number;
 }
@@ -62,9 +80,13 @@ export function initRates(root: HTMLElement) {
   const sigma = () => SIGMA0 * Math.sqrt(p.T / 300);
   const box = () => ({ x0: 20, y0: 20, x1: size.w - 20, y1: size.h - 20 });
 
+  /** Kinetic energy per unit mass, and Eₐ in the same units (kT at 300 K = σ₀²). */
+  const energy = (a: A) => (a.vx * a.vx + a.vy * a.vy + a.vz * a.vz) / 2;
+  const eaEnergy = () => (p.cat ? EA_CAT : EA) * SIGMA0 * SIGMA0;
+
   function newVelocity() {
     const s = sigma();
-    return { vx: gauss() * s, vy: gauss() * s };
+    return { vx: gauss() * s, vy: gauss() * s, vz: gauss() * s };
   }
 
   function buildSolid() {
@@ -115,7 +137,7 @@ export function initRates(root: HTMLElement) {
   /* ---------- Simulation ---------- */
   function step(dt: number) {
     const { x0, y0, x1, y1 } = box();
-    const ea = (p.cat ? EA_CAT : EA) * SIGMA0 * SIGMA0;
+    const ea = eaEnergy();
     let changed = false;
     t += dt;
     for (const a of acids) {
@@ -132,8 +154,7 @@ export function initRates(root: HTMLElement) {
         const reach = b.size / 2 + 4;
         if (Math.abs(a.x - b.x) < reach && Math.abs(a.y - b.y) < reach) {
           collWin.push(t);
-          const ke = (a.vx * a.vx + a.vy * a.vy) / 2;
-          if (ke > ea / 2) {
+          if (energy(a) > ea) {
             b.gone = true;
             a.done = true;
             a.flash = 1;
@@ -170,6 +191,98 @@ export function initRates(root: HTMLElement) {
   });
   const label = () => `${p.T} K, ${p.n} acid, ${p.pieces === 1 ? 'lump' : p.pieces === 4 ? 'chunks' : 'powder'}${p.cat ? ', catalyst' : ''}`;
   const comparer = runComparer(root.querySelector<HTMLElement>('[data-graph-panel="rr-graph"]')!, graph, { currentId: 'cur', label, onSave: restart });
+
+  /* ---------- Inset: Maxwell–Boltzmann energy distribution ---------- */
+  function drawEnergyGraph(right: number, top: number) {
+    const gw = Math.min(250, size.w * 0.4);
+    const gh = Math.min(130, size.h * 0.3);
+    const gx = right - gw - 4;
+    const gy = top + 36; // below the status badge
+    const px0 = gx + 10;
+    const px1 = gx + gw - 10;
+    const py0 = gy + gh - 18; // baseline
+    const py1 = gy + 22;
+    ctx.fillStyle = pal['bg-elev'];
+    ctx.globalAlpha = 0.92;
+    ctx.beginPath();
+    ctx.roundRect(gx, gy, gw, gh, 10);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = pal['border-strong'];
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.fillStyle = pal['sim-text'];
+    ctx.font = font(11, 650);
+    ctx.textAlign = 'left';
+    ctx.fillText('Energy of particles', gx + 10, gy + 15);
+    const peak = mb(0.5 * (250 / 300), 250) * 1.05; // tallest curve on the slider (coldest)
+    const X = (E: number) => px0 + (E / E_MAX) * (px1 - px0);
+    const Y = (f: number) => py0 - (f / peak) * (py0 - py1);
+    const curve = (T: number) => {
+      ctx.beginPath();
+      for (let i = 0; i <= 90; i++) {
+        const E = (i / 90) * E_MAX;
+        if (i) ctx.lineTo(X(E), Y(mb(E, T)));
+        else ctx.moveTo(X(E), Y(mb(E, T)));
+      }
+    };
+    // Shade the energetic tail beyond Eₐ
+    const ea = p.cat ? EA_CAT : EA;
+    ctx.beginPath();
+    ctx.moveTo(X(ea), py0);
+    for (let i = 0; i <= 60; i++) {
+      const E = ea + (i / 60) * (E_MAX - ea);
+      ctx.lineTo(X(E), Y(mb(E, p.T)));
+    }
+    ctx.lineTo(X(E_MAX), py0);
+    ctx.closePath();
+    ctx.fillStyle = pal.warning;
+    ctx.globalAlpha = 0.45;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    if (p.T !== 300) {
+      curve(300);
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = pal['text-faint'];
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    curve(p.T);
+    ctx.strokeStyle = pal['sim-water'];
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    // Axes
+    ctx.strokeStyle = pal['text-faint'];
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(px0, py1 - 4);
+    ctx.lineTo(px0, py0);
+    ctx.lineTo(px1, py0);
+    ctx.stroke();
+    // Activation energy lines
+    const eaLine = (E: number, text: string, strong: boolean) => {
+      ctx.strokeStyle = strong ? pal['sim-text'] : pal['text-faint'];
+      ctx.setLineDash(strong ? [] : [3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(X(E), py1 - 4);
+      ctx.lineTo(X(E), py0);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = strong ? pal['sim-text'] : pal['text-faint'];
+      ctx.font = font(10, 650);
+      ctx.textAlign = 'left';
+      ctx.fillText(text, X(E) + 3, strong ? py1 + 6 : py1 + 30);
+    };
+    eaLine(EA, 'Eₐ', !p.cat);
+    if (p.cat) eaLine(EA_CAT, 'Eₐ with catalyst', true);
+    ctx.fillStyle = pal['text-faint'];
+    ctx.font = font(9.5, 500);
+    ctx.textAlign = 'right';
+    ctx.fillText('kinetic energy →', px1, py0 + 12);
+    ctx.textAlign = 'left';
+    ctx.fillText(p.T !== 300 ? 'dashed: 300 K' : 'number of particles ↑', px0 + 2, py0 + 12);
+  }
 
   /* ---------- Drawing ---------- */
   function render() {
@@ -209,8 +322,9 @@ export function initRates(root: HTMLElement) {
       ctx.fill();
     }
     // Energy hint: fraction of particles above Ea
-    const frac = Math.exp(-((p.cat ? EA_CAT : EA) / 2) * (300 / p.T)); // P(KE > Eₐ) for this speed distribution
+    const frac = fracAbove(((p.cat ? EA_CAT : EA) * 300) / p.T);
     pill(ctx, `${p.T} K · ${(frac * 100).toFixed(0)}% of particles have enough energy`, x0 + 6, y0 + 12, { bg: pal['bg-elev'], fg: pal['sim-text'] }, size, 'left');
+    drawEnergyGraph(x1, y0);
 
     const rate = succWin.length / 2;
     const coll = collWin.length / 2;
@@ -246,8 +360,8 @@ export function initRates(root: HTMLElement) {
     const y = e.clientY - r.top;
     const a = acids.find((q) => Math.hypot(q.x - x, q.y - y) < 9);
     if (a) {
-      const ke = (a.vx * a.vx + a.vy * a.vy) / 2;
-      const ea = ((p.cat ? EA_CAT : EA) * SIGMA0 * SIGMA0) / 2;
+      const ke = energy(a);
+      const ea = eaEnergy();
       sim.showTooltip(x, y, a.done ? 'Product particle' : 'Acid particle', a.done ? 'This particle has reacted with an atom of the solid.' : `Its energy is ${Math.round((ke / ea) * 100)}% of the activation energy — ${ke > ea ? 'enough' : 'not enough'} to react if it hits the solid’s surface.`);
     } else if (solid.some((b) => !b.gone && Math.abs(b.x - x) < b.size && Math.abs(b.y - y) < b.size)) {
       sim.showTooltip(x, y, 'Solid reactant', 'Only atoms on the surface can be reached by acid particles. Breaking the solid into smaller pieces exposes more surface.');

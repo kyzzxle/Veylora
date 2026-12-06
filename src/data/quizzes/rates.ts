@@ -71,4 +71,40 @@ export const ratesQuiz: QuizQuestion[] = [
     explanation: 'As reactant particles are converted into products, the concentration of reactants falls and successful collisions become less frequent, so the graph levels off.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'On a Maxwell–Boltzmann energy graph, what does the area under the curve to the right of the activation energy (Eₐ) show?',
+    options: [
+      'The total number of particles',
+      'The particles with enough energy to react when they collide',
+      'The average speed of the particles',
+      'The amount of product formed',
+    ],
+    answer: 1,
+    explanation: 'The curve shows how many particles have each amount of energy. Only particles with energy at or above Eₐ can react when they collide, so the area to the right of Eₐ is the share of particles that can react.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'How does a catalyst change the Maxwell–Boltzmann energy graph?',
+    options: [
+      'It moves the whole curve to higher energies',
+      'It makes the curve taller',
+      'It leaves the curve the same but moves Eₐ to a lower energy',
+      'It removes the slowest particles',
+    ],
+    answer: 2,
+    explanation: 'A catalyst does not change the particles or their energies, so the curve stays the same. It provides a different reaction pathway with a lower activation energy, so the Eₐ line moves left and more of the area lies beyond it.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'In the simulator, raising the temperature from 300 K to 400 K roughly doubles the share of particles with enough energy. Why such a big effect from a 33% rise in temperature?',
+    options: [
+      'The particles become heavier',
+      'Only the high-energy tail of the distribution reaches Eₐ, and that tail grows quickly as the curve spreads out',
+      'The activation energy falls when it is hotter',
+      'More solid dissolves',
+    ],
+    answer: 1,
+    explanation: 'At higher temperature the energy curve flattens and spreads to higher energies. Because Eₐ is far out in the tail, a small shift in the curve adds a lot of area beyond Eₐ. That is why many reactions speed up sharply when warmed.',
+    difficulty: 'Advanced',
+  },
 ];

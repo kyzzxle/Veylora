@@ -1,14 +1,17 @@
 /**
  * Acids, bases and pH.
  * pH = −log₁₀[H₃O⁺];  pOH = 14 − pH (at 25 °C);  [H₃O⁺][OH⁻] = 1.0 × 10⁻¹⁴.
- * Titration: strong acid (HCl) + strong base (NaOH) → NaCl + H₂O, equivalence at 25.0 mL.
+ * Everyday solutions are modelled from what is in them (strong acid, weak acid,
+ * buffer, weak base or suspension), so dilution moves each one correctly.
+ * Titration: 25.0 mL of 0.100 M HCl (strong) or ethanoic acid (weak) with
+ * 0.100 M NaOH; equivalence at 25.0 mL in both cases (see data.ts).
  */
 import { fitCanvas, readPalette } from '../shared';
 import { createSimController } from '../shared/controller';
 import { controls } from '../shared/controls';
 import { font, pill } from '../shared/draw';
 import { LineGraph, type Point } from '../shared/graph';
-import { SUBSTANCES, indicatorColour, phFromExcess, titrationPH, type Indicator } from './data';
+import { SUBSTANCES, TITRANTS, dilutedPH, indicatorColour, titrationPH, type AcidId, type Indicator } from './data';
 
 const COLORS = ['sim-bg', 'sim-grid', 'sim-text', 'accent', 'accent-2', 'sim-solute', 'text-faint', 'bg-elev', 'border-strong', 'sim-water', 'danger'] as const;
 type Mode = 'explore' | 'titrate';
@@ -20,18 +23,17 @@ export function initAcidBase(root: HTMLElement) {
   window.addEventListener('themechange', () => (pal = readPalette(COLORS)));
   const substanceSel = root.querySelector<HTMLSelectElement>('[data-substance]')!;
   const indicatorSel = root.querySelector<HTMLSelectElement>('[data-indicator]')!;
+  const acidSel = root.querySelector<HTMLSelectElement>('[data-acid]')!;
 
-  const p = { mode: 'explore' as Mode, sub: 7, dilute: 0, vol: 0, ind: 'universal' as Indicator };
-  let curve: Point[] = [{ x: 0, y: titrationPH(0) }];
+  const p = { mode: 'explore' as Mode, sub: 7, dilute: 0, vol: 0, ind: 'universal' as Indicator, acid: 'hcl' as AcidId };
+  const tPH = (v: number) => titrationPH(v, p.acid);
+  let curve: Point[] = [{ x: 0, y: tPH(0) }];
   let ions: { x: number; y: number; vx: number; vy: number; kind: 'H' | 'OH' }[] = [];
 
   /* ---------- Chemistry ---------- */
   function currentPH() {
-    if (p.mode === 'titrate') return titrationPH(p.vol);
-    const ph0 = SUBSTANCES[p.sub].ph;
-    // Treat the solution as a net excess of acid or base, then dilute it.
-    const excess = 10 ** -ph0 - 10 ** (ph0 - 14);
-    return phFromExcess(excess / 10 ** p.dilute);
+    if (p.mode === 'titrate') return tPH(p.vol);
+    return dilutedPH(p.sub, 10 ** p.dilute);
   }
 
   function syncIons(ph: number) {
@@ -58,7 +60,19 @@ export function initAcidBase(root: HTMLElement) {
       { value: 25, label: 'equivalence 25 mL', color: 'accent-2', axis: 'x' },
     ],
   });
-  const theory = Array.from({ length: 501 }, (_, i) => ({ x: i / 10, y: titrationPH(i / 10) }));
+  let theory: Point[] = [];
+  function setAcid(id: AcidId) {
+    p.acid = id;
+    theory = Array.from({ length: 501 }, (_, i) => ({ x: i / 10, y: tPH(i / 10) }));
+    graph.opts.refs = [
+      { value: 7, label: 'neutral (pH 7)', color: 'text-faint' },
+      { value: 25, label: 'equivalence 25 mL', color: 'accent-2', axis: 'x' },
+      ...(id === 'acetic' ? [{ value: 4.74, label: 'half-way: pH = pKa 4.74', color: 'text-faint' }] : []),
+    ];
+    p.vol = 0;
+    curve = [{ x: 0, y: tPH(0) }];
+  }
+  setAcid('hcl');
 
   /* ---------- Drawing ---------- */
   let geom = { bx: 0, by: 0, bw: 0, bh: 0, scaleY: 0, scaleX0: 0, scaleX1: 0 };
@@ -122,7 +136,7 @@ export function initAcidBase(root: HTMLElement) {
     ctx.stroke();
     pill(
       ctx,
-      p.mode === 'titrate' ? '25.0 mL HCl 0.100 M' : SUBSTANCES[p.sub].name + (p.dilute ? ` ÷ ${10 ** p.dilute}` : ''),
+      p.mode === 'titrate' ? `25.0 mL ${TITRANTS[p.acid].short} 0.100 M` : SUBSTANCES[p.sub].name + (p.dilute ? ` ÷ ${10 ** p.dilute}` : ''),
       bx + bw / 2,
       by + bh + 18,
       { bg: pal['bg-elev'], fg: pal['sim-text'] },
@@ -197,12 +211,37 @@ export function initAcidBase(root: HTMLElement) {
     ui.readout('colour', col.name);
     if (p.mode === 'titrate') {
       const left = 25 - p.vol;
-      ui.readout('extra', Math.abs(left) < 0.05 ? 'Equivalence point reached' : left > 0 ? `${left.toFixed(1)} mL more to neutralize` : `${(-left).toFixed(1)} mL excess NaOH`);
+      const weak = p.acid === 'acetic';
+      ui.readout(
+        'extra',
+        Math.abs(left) < 0.05
+          ? weak
+            ? 'Equivalence: pH above 7 (ethanoate ions are slightly basic)'
+            : 'Equivalence: only NaCl and water, pH 7'
+          : weak && Math.abs(p.vol - 12.5) < 0.3
+            ? 'Half-way: pH = pKa of ethanoic acid (4.74)'
+            : weak && p.vol > 2 && left > 2
+              ? `Buffer region: ${left.toFixed(1)} mL to equivalence`
+              : left > 0
+                ? `${left.toFixed(1)} mL more to neutralize`
+                : `${(-left).toFixed(1)} mL excess NaOH`,
+      );
     } else {
-      ui.readout('extra', p.dilute ? `Diluted ${10 ** p.dilute}× (pH moved toward 7)` : 'Switch to Titration mode');
+      const s = SUBSTANCES[p.sub];
+      const moved = p.dilute ? ph - s.ph : 0;
+      const why: Record<string, string> = {
+        'strong-acid': 'strong acid: 1 pH unit per 10× dilution',
+        'strong-base': 'strong base: 1 pH unit per 10× dilution',
+        'weak-acid': 'weak acid: more molecules ionize as it is diluted, so pH rises more slowly',
+        'weak-base': 'weak base: pH falls only about 0.5 per 10× dilution',
+        buffer: 'buffer: the pH resists change',
+        suspension: 'undissolved solid keeps dissolving and holds the pH',
+        neutral: 'water stays neutral',
+      };
+      ui.readout('extra', p.dilute ? `pH ${moved >= 0 ? '+' : '−'}${Math.abs(moved).toFixed(2)} · ${why[s.behaviour]}` : s.what);
     }
     sim.setBadge(`pH ${ph.toFixed(1)} · ${nature}`);
-    canvas.setAttribute('aria-label', `${p.mode === 'titrate' ? `Titration flask after adding ${p.vol.toFixed(1)} mL of NaOH` : SUBSTANCES[p.sub].name}. pH ${ph.toFixed(2)}, ${nature.toLowerCase()}. ${indicatorSel.selectedOptions[0].text} is ${col.name}.`);
+    canvas.setAttribute('aria-label', `${p.mode === 'titrate' ? `Titration flask of ${TITRANTS[p.acid].name.toLowerCase()} after adding ${p.vol.toFixed(1)} mL of NaOH` : SUBSTANCES[p.sub].name}. pH ${ph.toFixed(2)}, ${nature.toLowerCase()}. ${indicatorSel.selectedOptions[0].text} is ${col.name}.`);
 
     graph.set('theory', { label: 'Predicted curve', color: 'text-faint', points: theory, dash: [5, 5], width: 1.5 });
     graph.set('data', { label: 'Your titration', color: 'accent', points: p.mode === 'titrate' ? curve : [], type: 'points' });
@@ -214,7 +253,7 @@ export function initAcidBase(root: HTMLElement) {
   const setVol = (v: number) => {
     p.vol = Math.min(50, Math.max(0, Math.round(v * 10) / 10));
     volCtl.set(p.vol, false);
-    curve.push({ x: p.vol, y: titrationPH(p.vol) });
+    curve.push({ x: p.vol, y: tPH(p.vol) });
     curve.sort((a, b) => a.x - b.x);
     sim.requestRender();
   };
@@ -228,6 +267,11 @@ export function initAcidBase(root: HTMLElement) {
   substanceSel.addEventListener('change', () => {
     p.sub = Number(substanceSel.value);
     dilCtl.set(0);
+  });
+  acidSel.addEventListener('change', () => {
+    setAcid(acidSel.value as AcidId);
+    volCtl.set(0, false);
+    sim.requestRender();
   });
   indicatorSel.addEventListener('change', () => {
     p.ind = indicatorSel.value as Indicator;
@@ -262,7 +306,7 @@ export function initAcidBase(root: HTMLElement) {
         p.vol = Math.min(50, p.vol + rate * dt);
         volCtl.set(Math.round(p.vol * 10) / 10, false);
         const last = curve[curve.length - 1];
-        if (!last || p.vol - last.x >= 0.2) curve.push({ x: p.vol, y: titrationPH(p.vol) });
+        if (!last || p.vol - last.x >= 0.2) curve.push({ x: p.vol, y: tPH(p.vol) });
       }
       for (const ion of ions) {
         ion.x = (ion.x + ion.vx * dt * 0.15 + 1) % 1;
@@ -278,10 +322,11 @@ export function initAcidBase(root: HTMLElement) {
       modeCtl.set('explore');
       substanceSel.value = '7';
       indicatorSel.value = 'universal';
+      acidSel.value = 'hcl';
       Object.assign(p, { sub: 7, dilute: 0, vol: 0, ind: 'universal' });
+      setAcid('hcl');
       dilCtl.set(0, false);
       volCtl.set(0, false);
-      curve = [{ x: 0, y: titrationPH(0) }];
     },
   });
   sim.requestRender();

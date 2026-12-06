@@ -28,7 +28,7 @@ const references = [
 <SimulatorLayout
   branch="chemistry"
   topic="acids-and-bases"
-  description="Interactive pH and acid–base simulator: compare everyday solutions, dilute acids and bases, try five indicators, and run a strong acid–strong base titration with a live titration curve."
+  description="Interactive pH and acid–base simulator: compare everyday solutions, dilute strong and weak acids, bases and buffers, try five indicators, and titrate a strong or weak acid with a live titration curve."
   toc={toc}
   quiz={acidBaseQuiz}
   references={references}
@@ -45,10 +45,10 @@ const references = [
 
   <Fragment slot="instructions">
     <ol>
-      <li>In <strong>Everyday solutions</strong> mode, pick a solution to see its pH, ion concentrations and indicator colour. <strong>Dilute</strong> it with water to see the pH move toward 7.</li>
+      <li>In <strong>Everyday solutions</strong> mode, pick a solution to see its pH, ion concentrations and indicator colour. <strong>Dilute</strong> it with water and compare how far the pH moves: a strong acid, a weak acid like vinegar, and a buffer like blood all behave differently.</li>
       <li>Choose different <strong>indicators</strong> and compare where each one changes colour.</li>
       <li>Switch to <strong>Titration</strong>. Add sodium hydroxide with the <strong>+0.1 / +1 / +5 mL</strong> buttons or the slider, or press <strong>Start</strong> to add it gradually.</li>
-      <li>Watch your points build the <strong>titration curve</strong> and find the steep jump at the equivalence point.</li>
+      <li>Watch your points build the <strong>titration curve</strong> and find the steep jump at the equivalence point. Then switch the flask to <strong>ethanoic acid</strong> and compare the two curves.</li>
       <li>Click the pH scale or the beaker for explanations. <strong>Reset</strong> returns to pure water.</li>
     </ol>
   </Fragment>
@@ -88,6 +88,22 @@ const references = [
     </table>
   </div>
 
+  <h2 id="strength">Strong, weak and buffered</h2>
+  <p>
+    A <strong>strong acid</strong> such as hydrochloric acid gives up all of its H⁺ in water. A <strong>weak acid</strong>
+    such as the acetic (ethanoic) acid in vinegar gives up only a small share: in vinegar, fewer than 1 in 100 molecules
+    are ionized at any moment. The acid dissociation constant <strong>K<sub>a</sub></strong> measures this; for acetic acid
+    it is 1.8 × 10⁻⁵ (pK<sub>a</sub> 4.74).
+  </p>
+  <p>
+    The difference shows when you dilute. Diluting a strong acid ten times raises its pH by exactly 1. Diluting a weak acid
+    ten times raises it by only about 0.5, because more of its molecules ionize as they spread out. A
+    <strong>buffer</strong> — a weak acid mixed with its conjugate base, such as the carbonic acid and hydrogencarbonate in
+    blood — barely changes at all, which is how your body holds blood between pH 7.35 and 7.45. Milk of magnesia shows a
+    third effect: it is a suspension, so undissolved magnesium hydroxide keeps dissolving and holds the pH steady until the
+    solid runs out.
+  </p>
+
   <h2 id="neutralization">Neutralization</h2>
   <p>
     When an acid and a base react, H⁺ and OH⁻ combine to make water, and the remaining ions form a
@@ -103,11 +119,19 @@ const references = [
     around the equivalence point, and then levels off again. An indicator such as phenolphthalein, which changes colour
     in that jump, shows when to stop.
   </p>
+  <p>
+    A <strong>weak acid</strong> titrated with a strong base gives a different curve. It starts higher (about pH 2.9 for
+    0.100 M ethanoic acid), rises through a gentle <strong>buffer region</strong>, and at the half-way point the pH equals
+    the acid's pK<sub>a</sub>. The equivalence point still needs 25.0 mL, but it sits at about <strong>pH 8.7</strong>,
+    because the ethanoate ions left in the flask are slightly basic. The jump is shorter (about pH 7 to 10), so
+    phenolphthalein works but methyl orange, which changes at pH 3–4, would change far too early.
+  </p>
 
   <h2 id="formulas">Formulas</h2>
   <code class="formula">pH = −log₁₀[H₃O⁺]        pOH = −log₁₀[OH⁻]</code>
   <code class="formula">[H₃O⁺] × [OH⁻] = K_w = 1.0 × 10⁻¹⁴   so   pH + pOH = 14   (at 25 °C)</code>
   <code class="formula">At equivalence:  moles of acid = moles of base   →   C_a·V_a = C_b·V_b</code>
+  <code class="formula">Weak acid:  K_a = [H₃O⁺][A⁻] / [HA]        Buffer:  pH = pK_a + log₁₀([A⁻] / [HA])</code>
 
   <h2 id="terms">Key terms</h2>
   <dl>
@@ -142,9 +166,11 @@ const references = [
 
   <h2 id="model-limits">What the model simplifies</h2>
   <p>
-    Everyday pH values are typical approximations; real products vary. Dilution treats each solution as a simple excess of
-    strong acid or base, so it ignores buffering and weak-acid behaviour (vinegar, for instance, would rise in pH more
-    slowly). The titration uses a strong acid and a strong base at 25 °C, for which the calculation is exact.
+    Everyday pH values are typical approximations; real products vary. Each solution is modelled from its main acid or
+    base system using published K<sub>a</sub> and K<sub>b</sub> values, and the pH is found from the charge balance, but
+    real drinks and body fluids contain many more substances. Concentrations stand in for activities, which is accurate
+    for dilute solutions but only approximate for strong ones such as drain cleaner. Blood is treated as a closed
+    system, while real blood also exchanges carbon dioxide with the lungs. Everything is at 25 °C.
   </p>
   <div class="callout callout-warn">
     <p><strong>Safety:</strong> never taste or mix household chemicals. Bleach mixed with ammonia or acids releases toxic gases.</p>
@@ -155,6 +181,7 @@ const references = [
     <li>Acids donate H⁺; bases accept H⁺ or release OH⁻.</li>
     <li>pH = −log[H₃O⁺]; each pH unit is a factor of 10.</li>
     <li>Indicators change colour over specific pH ranges.</li>
-    <li>In a strong acid–strong base titration, pH jumps sharply at the equivalence point.</li>
+    <li>Weak acids ionize only partly, so dilution changes their pH less; buffers resist pH change.</li>
+    <li>In a strong acid–strong base titration, pH jumps sharply at pH 7; with a weak acid, equivalence is above 7.</li>
   </ul>
 </SimulatorLayout>
