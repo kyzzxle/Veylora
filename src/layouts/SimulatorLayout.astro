@@ -18,6 +18,7 @@ import TopicCard from '../components/TopicCard.astro';
 import Icon from '../components/Icon.astro';
 import { branchUrl, getTopic, relatedTopics } from '../data/branches';
 import type { QuizQuestion } from '../data/quiz-types';
+import { balanceAnswers } from '../data/quiz-order';
 import { site } from '../data/site';
 import { missions } from '../data/missions';
 
@@ -35,7 +36,9 @@ interface Props {
   references: Reference[];
 }
 
-const { branch: branchSlug, topic: topicSlug, description, toc, quiz, references } = Astro.props;
+const { branch: branchSlug, topic: topicSlug, description, toc, quiz: written, references } = Astro.props;
+// Spread the correct answers over A–D (see quiz-order.ts)
+const quiz = balanceAnswers(written, `${branchSlug}/${topicSlug}`);
 const ref = getTopic(branchSlug, topicSlug);
 if (!ref) throw new Error(`Unknown topic ${branchSlug}/${topicSlug}`);
 const { branch, topic } = ref;

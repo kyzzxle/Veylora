@@ -6,6 +6,7 @@ import TopicCard from '../components/TopicCard.astro';
 import Quiz from '../components/Quiz.astro';
 import { branches, liveTopics, getTopic, stats } from '../data/branches';
 import { homeQuiz } from '../data/quizzes/home';
+import { balanceAnswers } from '../data/quiz-order';
 import { site } from '../data/site';
 
 // Hero DNA helix geometry (generated at build time)
@@ -395,7 +396,7 @@ const jsonLd = {
         id="home-quiz"
         title="Quick lab check"
         intro="Four questions from across the sciences. Pick an answer to see instant feedback."
-        questions={homeQuiz}
+        questions={balanceAnswers(homeQuiz, 'home')}
       />
     </div>
   </section>
