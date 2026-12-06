@@ -78,6 +78,12 @@ const references = [
     grows slightly at large angles. A good correction for moderate angles θ₀ (in radians) is:
   </p>
   <code class="formula">T ≈ 2π √(L/g) · (1 + θ₀²/16)</code>
+  <p>
+    The simulator also shows the <strong>exact period</strong> for the starting angle, calculated with the
+    arithmetic–geometric mean. At 20° it is 0.8% longer than the simple formula; at 60° it is 7.3% longer; at 80° it is
+    about 13% longer.
+  </p>
+  <code class="formula">T_exact = 2π √(L/g) ÷ AGM(1, cos(θ₀/2))</code>
 
   <h2 id="energy">Energy in a swing</h2>
   <p>
@@ -131,13 +137,14 @@ const references = [
   <p>
     The model is an ideal <em>simple pendulum</em>: a point mass on a massless, unstretchable string, swinging in one
     plane. Real pendulums have a bob with size and a string with mass, which slightly lengthen the period. Air friction is
-    modelled as a simple force proportional to speed.
+    modelled as a simple force proportional to speed that does not depend on the bob’s mass, so a heavier bob of the same
+    size keeps swinging for longer. The view zooms to fit the string; use the metre ruler on the left to compare lengths.
   </p>
 
   <h2 id="takeaways">Key takeaways</h2>
   <ul>
     <li>For small swings, T = 2π√(L/g): the period depends on length and gravity only.</li>
-    <li>Mass has no effect on the period; amplitude has only a small effect at large angles.</li>
+    <li>Mass has no effect on the period; amplitude has a small effect that grows at large angles (7% at 60°).</li>
     <li>Energy changes between potential and kinetic during each swing.</li>
     <li>Good experiments change one variable at a time and repeat measurements.</li>
   </ul>

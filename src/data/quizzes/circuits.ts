@@ -55,4 +55,25 @@ export const circuitsQuiz: QuizQuestion[] = [
     explanation: 'In series the current is the same in every bulb, so power P = I² × R is largest for the largest resistance. (In parallel, the opposite is true: the smallest resistance gets the most power.)',
     difficulty: 'Advanced',
   },
+  {
+    question: 'What is the power of a bulb that has 6 V across it and 0.5 A through it?',
+    options: ['3 W', '6.5 W', '12 W', '0.08 W'],
+    answer: 0,
+    explanation: 'Electrical power is P = V × I = 6 V × 0.5 A = 3 W. Power tells you how fast the bulb turns electrical energy into light and heat, which is why a higher-power bulb looks brighter.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'In the combination circuit (bulb 1 in series with bulbs 2 and 3 in parallel), all bulbs are 10 Ω and the battery is 12 V. What current flows through bulb 2?',
+    options: ['0.4 A', '0.8 A', '1.2 A', '0.27 A'],
+    answer: 0,
+    explanation: 'Bulbs 2 and 3 in parallel act like 5 Ω, so the total resistance is 10 + 5 = 15 Ω and the battery current is 12 ÷ 15 = 0.8 A. That current splits equally between the two identical parallel bulbs: 0.4 A each.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'In a parallel circuit, one branch is switched off. What happens to the current from the battery?',
+    options: ['It increases', 'It decreases', 'It stays the same', 'It drops to zero'],
+    answer: 1,
+    explanation: 'Each branch draws its own current from the battery. Switching one off removes that branch’s current, so the total current from the battery falls, while the other bulbs keep the same voltage and brightness.',
+    difficulty: 'Intermediate',
+  },
 ];

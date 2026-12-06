@@ -27,11 +27,12 @@ import DataTable from '../../components/sim/DataTable.astro';
       { value: '3.71', label: 'Mars' },
     ]}
   />
-  <SliderControl name="pd-damp" label="Air friction (damping)" min={0} max={0.5} step={0.05} value={0} help="Friction makes the swing die away. Does it change the period much?" />
+  <SliderControl name="pd-damp" label="Air friction (damping)" min={0} max={0.5} step={0.05} value={0} help="Friction makes the swing die away, more slowly for a heavier bob. Does it change the period much?" />
 
   <Fragment slot="readouts">
     <Readout name="measured" label="Measured period" key />
     <Readout name="simple" label="Formula 2π√(L/g)" />
+    <Readout name="exact" label="Exact period at this angle" />
     <Readout name="angle" label="Angle now" />
     <Readout name="speed" label="Bob speed" />
     <Readout name="freq" label="Frequency" />

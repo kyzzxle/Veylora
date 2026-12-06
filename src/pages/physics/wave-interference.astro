@@ -8,6 +8,7 @@ const toc = [
   { id: 'superposition', label: 'Superposition' },
   { id: 'types', label: 'Constructive and destructive' },
   { id: 'beats', label: 'Beats' },
+  { id: 'standing', label: 'Standing waves' },
   { id: 'two-source', label: 'Two-source interference' },
   { id: 'formulas', label: 'Formulas' },
   { id: 'terms', label: 'Key terms' },
@@ -26,7 +27,7 @@ const references = [
 <SimulatorLayout
   branch="physics"
   topic="wave-interference"
-  description="Interactive wave interference simulator: overlap two waves, change frequency, amplitude and phase, see beats, and explore two-source interference fringes in a ripple tank."
+  description="Interactive wave interference simulator: overlap two waves, change frequency, amplitude and phase, see beats and standing waves, and explore two-source interference fringes in a ripple tank."
   toc={toc}
   quiz={wavesQuiz}
   references={references}
@@ -46,6 +47,7 @@ const references = [
       <li>Press <strong>Start</strong> to set the waves moving (or leave them paused to study a snapshot).</li>
       <li>In <strong>Waves on a string</strong>, change the <strong>phase difference</strong>: 0° gives a tall sum, 180° gives a flat line.</li>
       <li>Make the two <strong>frequencies</strong> slightly different (for example 0.50 and 0.60 Hz) to see <strong>beats</strong>; the dashed lines show the changing envelope.</li>
+      <li>Set <strong>Wave 2 travels</strong> to <strong>Opposite way</strong> to make a <strong>standing wave</strong>. The markers show nodes (N), which never move, and antinodes (A).</li>
       <li>Switch to the <strong>ripple tank</strong> to see two circular sources. Change the <strong>source separation</strong>, and switch on <strong>average intensity</strong> to see the bright and dark fringes clearly.</li>
       <li><strong>Click</strong> anywhere in the ripple tank to see the path difference at that point. <strong>Reset</strong> restores the defaults.</li>
     </ol>
@@ -84,12 +86,27 @@ const references = [
     frequencies. With sound, you hear a “wah-wah” throb in loudness.
   </p>
 
+  <h2 id="standing">Standing waves</h2>
+  <p>
+    When two identical waves travel in <strong>opposite directions</strong>, for example a wave on a guitar string and
+    its reflection from the bridge, their sum stops travelling. It becomes a <strong>standing wave</strong>: some points,
+    called <strong>nodes</strong>, never move at all, and the points half-way between them, the <strong>antinodes</strong>,
+    vibrate with double the amplitude. Neighbouring nodes are always half a wavelength apart. A string fixed at both ends
+    can only vibrate in patterns that fit a whole number of half-wavelengths, which is why it plays particular notes.
+  </p>
+  <code class="formula">y = 2A sin(kx) cos(ωt)        nodes every λ/2</code>
+
   <h2 id="two-source">Two-source interference</h2>
   <p>
     Two sources vibrating together send out circular waves that overlap. At each point, the waves have travelled
     different distances. Where the <strong>path difference</strong> is a whole number of wavelengths they arrive in step
     and reinforce (bright fringes); where it is a half-number they cancel (dark lines called <strong>nodal lines</strong>).
     Thomas Young used this effect with light in about 1801 to show that light behaves as a wave.
+  </p>
+  <p>
+    Each ripple also gets weaker as it spreads, because its energy is shared around a growing circle: the amplitude falls
+    as 1/√r. Near one source its own ripple is stronger than the other’s, so the dark lines there are not perfectly
+    still, just as in a real ripple tank.
   </p>
 
   <h2 id="formulas">Formulas</h2>
@@ -132,6 +149,7 @@ const references = [
     <li>Overlapping waves add point by point (superposition).</li>
     <li>In phase → constructive; 180° out of phase → destructive.</li>
     <li>Slightly different frequencies produce beats at f₁ − f₂.</li>
+    <li>Waves travelling in opposite directions form standing waves with nodes λ/2 apart.</li>
     <li>Two coherent sources produce fringes determined by the path difference.</li>
   </ul>
   <p class="muted">

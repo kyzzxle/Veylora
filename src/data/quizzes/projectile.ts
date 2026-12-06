@@ -62,4 +62,30 @@ export const projectileQuiz: QuizQuestion[] = [
       'Vertical motion is independent of horizontal motion: 20 = ½ · 9.8 · t², so t = √(40/9.8) ≈ 2.0 s — the same time as a ball simply dropped from the cliff.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'A ball is dropped and another is thrown horizontally from the same height at the same moment. Ignoring air, which lands first?',
+    options: ['The dropped ball', 'The thrown ball', 'They land at the same time', 'It depends on the throwing speed'],
+    answer: 2,
+    explanation: 'Horizontal and vertical motions are independent. Both balls start with zero vertical velocity and fall with the same acceleration g, so they hit the ground together. The thrown ball just lands further away.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'In the simulator, ghost balls are drawn at equal time intervals. Without air, why are they evenly spaced from left to right?',
+    options: [
+      'Gravity pulls sideways as well as down',
+      'There is no horizontal force, so the horizontal velocity stays constant',
+      'The ball slows down evenly',
+      'The time interval changes during the flight',
+    ],
+    answer: 1,
+    explanation: 'Gravity acts only downwards. With no air resistance there is no horizontal force, so vₓ never changes and the ball covers the same horizontal distance in each time interval.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Why does air resistance make no difference to a projectile on the Moon?',
+    options: ['The Moon’s gravity is too weak', 'The Moon has no atmosphere', 'Objects on the Moon are lighter', 'The Moon is too cold'],
+    answer: 1,
+    explanation: 'Air resistance is the push of air molecules against a moving object. The Moon has almost no atmosphere, so there is nothing to push against the ball and it follows a perfect parabola, as Apollo astronauts saw when they hit golf balls there.',
+    difficulty: 'Basic',
+  },
 ];

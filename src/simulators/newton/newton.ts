@@ -1,7 +1,7 @@
 /**
- * Newton's laws with a cart on a level track.
+ * Newton's laws with a crate sliding on a level floor.
  *   Weight W = m·g, normal force N = W (level ground)
- *   Static friction holds the cart still while |F| ≤ μs·N
+ *   Static friction holds the crate still while |F| ≤ μs·N
  *   Kinetic friction f = μk·N opposes motion
  *   Second law: a = F_net / m
  */
@@ -90,7 +90,7 @@ export function initNewton(root: HTMLElement) {
     ctx.fillStyle = pal['sim-bg'];
     ctx.fillRect(0, 0, w, h);
 
-    // Camera follows the cart; 1 m = 60 px
+    // Camera follows the crate; 1 m = 60 px
     const ppm = 60;
     const groundY = h * 0.68;
     const cx = w / 2;
@@ -116,21 +116,34 @@ export function initNewton(root: HTMLElement) {
       if (m % 5 === 0) ctx.fillText(`${m} m`, x + 3, groundY + 22);
     }
 
-    // Cart (size grows gently with mass)
+    // Crate (size grows gently with mass)
     const cw = 70 + Math.sqrt(p.m) * 8;
     const ch = 34 + Math.sqrt(p.m) * 4;
     const left = cx - cw / 2;
-    const top = groundY - ch - 12;
-    ctx.fillStyle = pal['sim-water'];
+    // A wooden crate that slides on the floor (sliding friction, no wheels)
+    const top = groundY - ch;
+    ctx.fillStyle = '#b9824a';
+    ctx.fillRect(left, top, cw, ch);
+    ctx.strokeStyle = '#7a5230';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(left + 1, top + 1, cw - 2, ch - 2);
+    // planks and a diagonal brace
+    ctx.lineWidth = 1.2;
     ctx.beginPath();
-    ctx.roundRect(left, top, cw, ch, 8);
-    ctx.fill();
-    ctx.fillStyle = pal['sim-text'];
-    for (const wx of [left + 16, left + cw - 16]) {
-      ctx.beginPath();
-      ctx.arc(wx, groundY - 7, 7, 0, Math.PI * 2);
-      ctx.fill();
+    for (let k2 = 1; k2 < 3; k2++) {
+      ctx.moveTo(left + 3, top + (ch * k2) / 3);
+      ctx.lineTo(left + cw - 3, top + (ch * k2) / 3);
     }
+    ctx.stroke();
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(left + 6, top + ch - 6);
+    ctx.lineTo(left + cw - 6, top + 6);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(40, 25, 12, 0.75)';
+    ctx.beginPath();
+    ctx.roundRect(cx - 26, top + ch / 2 - 11, 52, 22, 6);
+    ctx.fill();
     ctx.fillStyle = '#fff';
     ctx.font = font(13, 700);
     ctx.textAlign = 'center';
@@ -151,7 +164,7 @@ export function initNewton(root: HTMLElement) {
       if (Math.abs(f.net) > 0.01 && !f.stuck) arrow(ctx, cx, top - 34, cx + k(f.net), top - 34, pal['accent-2'], 4, 12);
       pill(ctx, `Net ${f.stuck ? 0 : f.net.toFixed(1)} N`, cx, top - 56, { bg: pal['bg-elev'], fg: pal['accent-2'] }, size);
     }
-    // Third law: the cart pushes back on whoever pushes it
+    // Third law: the crate pushes back on whoever pushes it
     if (p.pair && p.F !== 0) {
       const hx = p.F > 0 ? left - 6 - Math.abs(k(p.F)) - 26 : left + cw + 6 + Math.abs(k(p.F)) + 26;
       ctx.strokeStyle = pal['sim-text'];
@@ -167,7 +180,7 @@ export function initNewton(root: HTMLElement) {
       ctx.lineTo(hx + Math.sign(p.F) * 22, midY);
       ctx.stroke();
       arrow(ctx, hx, midY + 22, hx - k(p.F) * 0.6, midY + 22, pal.danger, 3, 10);
-      pill(ctx, `Cart pushes back ${Math.abs(p.F)} N`, hx - k(p.F) * 0.3, midY + 44, { bg: pal['bg-elev'], fg: pal.danger }, size);
+      pill(ctx, `Crate pushes back ${Math.abs(p.F)} N`, hx - k(p.F) * 0.3, midY + 44, { bg: pal['bg-elev'], fg: pal.danger }, size);
     }
 
     // Readouts
@@ -186,8 +199,8 @@ export function initNewton(root: HTMLElement) {
     ui.readout('pos', `${s.x.toFixed(1)} m`);
     ui.readout('law', law);
     sim.setTime(s.t);
-    sim.setBadge(f.stuck ? (p.F === 0 ? 'At rest' : 'Friction holds the cart') : Math.abs(f.a) < 0.05 ? 'Constant velocity' : f.a * (s.v || 1) > 0 ? 'Speeding up' : 'Slowing down');
-    canvas.setAttribute('aria-label', `A ${p.m} kilogram cart on ${SURF[p.surface].name}, pushed with ${p.F} newtons. Net force ${(f.stuck ? 0 : f.net).toFixed(1)} newtons, acceleration ${(f.stuck ? 0 : f.a).toFixed(2)} metres per second squared, velocity ${s.v.toFixed(2)} metres per second.`);
+    sim.setBadge(f.stuck ? (p.F === 0 ? 'At rest' : 'Friction holds the crate') : Math.abs(f.a) < 0.05 ? 'Constant velocity' : f.a * (s.v || 1) > 0 ? 'Speeding up' : 'Slowing down');
+    canvas.setAttribute('aria-label', `A ${p.m} kilogram crate on ${SURF[p.surface].name}, pushed with ${p.F} newtons. Net force ${(f.stuck ? 0 : f.net).toFixed(1)} newtons, acceleration ${(f.stuck ? 0 : f.a).toFixed(2)} metres per second squared, velocity ${s.v.toFixed(2)} metres per second.`);
 
     const vmax = Math.max(5, ...pts.map((q) => Math.abs(q.y)));
     const ym = Math.ceil(vmax / 5) * 5;
@@ -211,9 +224,9 @@ export function initNewton(root: HTMLElement) {
     const x = e.clientX - r.left;
     const y = e.clientY - r.top;
     const groundY = size.h * 0.68;
-    if (y > groundY - 8) sim.showTooltip(x, y, 'Friction', `On ${SURF[p.surface].name}, friction is up to ${SURF[p.surface].muS} × the normal force before the cart moves, then ${SURF[p.surface].muK} × the normal force while it slides.`);
-    else if (Math.abs(x - size.w / 2) < 60) sim.showTooltip(x, y, 'Weight and normal force', 'Gravity pulls the cart down (weight = m·g). The track pushes up with an equal normal force, so they cancel vertically.');
-    else sim.showTooltip(x, y, 'Applied force', 'Your push. If it is bigger than friction, there is a net force and the cart accelerates: a = F_net ÷ m.');
+    if (y > groundY - 8) sim.showTooltip(x, y, 'Friction', `On ${SURF[p.surface].name}, friction is up to ${SURF[p.surface].muS} × the normal force before the crate moves, then ${SURF[p.surface].muK} × the normal force while it slides.`);
+    else if (Math.abs(x - size.w / 2) < 60) sim.showTooltip(x, y, 'Weight and normal force', 'Gravity pulls the crate down (weight = m·g). The track pushes up with an equal normal force, so they cancel vertically.');
+    else sim.showTooltip(x, y, 'Applied force', 'Your push. If it is bigger than friction, there is a net force and the crate accelerates: a = F_net ÷ m.');
   });
 
   const sim = createSimController(root, {

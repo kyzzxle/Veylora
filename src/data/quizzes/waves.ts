@@ -67,4 +67,30 @@ export const wavesQuiz: QuizQuestion[] = [
       'A larger source separation makes the path difference change faster with angle, so you pass through more whole wavelengths of difference: more fringes, packed more closely. Try it with “average intensity” switched on.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'Two identical waves travel in opposite directions along a string. What do they form?',
+    options: ['Beats', 'A standing wave with fixed nodes and antinodes', 'A single wave with double the speed', 'Nothing: they cancel completely'],
+    answer: 1,
+    explanation: 'Waves travelling in opposite directions add to give a pattern that does not move along the string: a standing wave. Some points (nodes) never move, and points half-way between (antinodes) vibrate the most.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'In a standing wave with wavelength 4 m, how far apart are neighbouring nodes?',
+    options: ['1 m', '2 m', '4 m', '8 m'],
+    answer: 1,
+    explanation: 'Neighbouring nodes in a standing wave are always half a wavelength apart: 4 m ÷ 2 = 2 m. Antinodes sit half-way between the nodes.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'Why do the ripples from a single point source get weaker as they spread out?',
+    options: [
+      'The water slows them down',
+      'Their energy is spread around a bigger and bigger circle',
+      'The frequency falls with distance',
+      'The wavelength shrinks',
+    ],
+    answer: 1,
+    explanation: 'A circular ripple carries its energy around a ring whose length grows with distance r. The energy per unit length falls as 1/r, so the amplitude falls as 1/√r, which the ripple tank now shows.',
+    difficulty: 'Advanced',
+  },
 ];

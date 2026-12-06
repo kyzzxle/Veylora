@@ -48,6 +48,7 @@ const references = [
       <li><strong>Press Start</strong> to fire. The ball stops automatically when it lands, and its path stays on screen for comparison.</li>
       <li>The dashed purple curve and triangle show the <strong>predicted</strong> path and landing point without air resistance.</li>
       <li>Watch the <strong>velocity arrows</strong> on the ball and the <strong>graph</strong>: the horizontal part stays the same while the vertical part changes steadily.</li>
+      <li>Look at the <strong>ghost balls</strong>, drawn at equal time intervals: they are evenly spaced sideways but bunch up near the top. The dashed line marks the highest point, where the vertical velocity is zero.</li>
       <li>Change <strong>gravity</strong> or switch on <strong>air resistance</strong> and fire again to compare. Up to five earlier shots are kept.</li>
       <li>Click a point on the path to see its time and position. <strong>Reset</strong> clears all shots and restores the defaults.</li>
     </ol>
@@ -98,6 +99,11 @@ const references = [
     vertically, so the range and maximum height shrink, the descent becomes steeper than the climb, and the best launch
     angle drops below 45°. Switch on air resistance and compare with the dashed no-air prediction.
   </p>
+  <p>
+    Drag depends on the air itself. The Moon has no atmosphere, so a ball there follows a perfect parabola even with air
+    resistance switched on, just as the golf balls hit by Apollo 14 astronaut Alan Shepard did. Mars has air less than 2%
+    as dense as Earth’s, so drag there is tiny.
+  </p>
 
   <h2 id="terms">Key terms</h2>
   <dl>
@@ -135,7 +141,9 @@ const references = [
   <p>
     The ball is treated as a point with no spin, so effects such as the curve of a spinning football (the Magnus effect)
     are left out. Gravity is treated as constant and the ground as flat. Air resistance uses one fixed drag coefficient,
-    roughly that of a tennis ball, and assumes still air with no wind.
+    that of a tennis ball (57 g, 6.7 cm across), scaled by the air density of each world, and assumes still air with
+    no wind. Jupiter has no solid surface, so its “ground” and air are taken at the level of its cloud tops. Without
+    air, each time step uses the exact constant-acceleration equations, so the measured range matches the formula.
   </p>
 
   <h2 id="takeaways">Key takeaways</h2>

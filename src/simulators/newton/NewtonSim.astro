@@ -9,11 +9,11 @@ import GraphPanel from '../../components/sim/GraphPanel.astro';
 import SimKey from '../../components/sim/SimKey.astro';
 ---
 
-<SimShell id="newton-sim" label="A cart on a track being pushed." showTime hint="Click an arrow to learn about that force" badge="At rest">
+<SimShell id="newton-sim" label="A crate on the floor being pushed." showTime hint="Click an arrow to learn about that force" badge="At rest">
   <SliderControl name="nw-force" label="Applied push" min={-100} max={100} step={5} value={40} help="Positive pushes right, negative pushes left. The force acts as long as it is set.">
     <PresetButtons for="nw-force" label="Force presets" presets={[{ label: '← 40 N', value: -40 }, { label: 'No push (0 N)', value: 0 }, { label: '40 N →', value: 40 }]} />
   </SliderControl>
-  <SliderControl name="nw-mass" label="Cart mass" min={1} max={50} step={1} value={10} />
+  <SliderControl name="nw-mass" label="Crate mass" min={1} max={50} step={1} value={10} />
   <ChoiceControl
     name="nw-surface"
     label="Surface"
@@ -44,7 +44,7 @@ import SimKey from '../../components/sim/SimKey.astro';
     <Readout name="law" label="Which law is visible?" />
   </Fragment>
 
-  <GraphPanel slot="below" id="nw-graph" title="Velocity over time" desc="The cart's velocity in metres per second over time." compare saveLabel="Save run & restart" />
+  <GraphPanel slot="below" id="nw-graph" title="Velocity over time" desc="The crate's velocity in metres per second over time." compare saveLabel="Save run & restart" />
 </SimShell>
 
 <script>

@@ -67,4 +67,35 @@ export const pendulumQuiz: QuizQuestion[] = [
       'The simple formula comes from approximating sin θ by θ (in radians). For large angles, sin θ is noticeably smaller than θ, so the restoring force is weaker than the approximation predicts and each swing takes a little longer — about 10% longer at 70°.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'How long is a pendulum whose period is 2.0 s on Earth (g = 9.81 m/s²)?',
+    options: ['About 0.5 m', 'About 1.0 m', 'About 2.0 m', 'About 4.0 m'],
+    answer: 1,
+    explanation: 'Rearranging T = 2π√(L/g) gives L = g (T / 2π)² = 9.81 × (2.0 / 6.28)² ≈ 0.99 m. This “seconds pendulum”, which takes one second for each one-way swing, was once proposed as the definition of the metre.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'With air friction turned on, why does a heavy bob keep swinging longer than a light bob of the same size?',
+    options: [
+      'Gravity is weaker on heavy objects',
+      'The same air resistance force slows a larger mass less',
+      'Heavy bobs have a shorter period',
+      'Air resistance only acts on light objects',
+    ],
+    answer: 1,
+    explanation: 'Air resistance depends on the bob’s size and speed, not its mass. The same drag force gives a smaller deceleration to a heavier bob (a = F/m), so it loses its energy more slowly.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'As the bob swings from its highest point to its lowest point, what energy change happens?',
+    options: [
+      'Kinetic energy turns into potential energy',
+      'Gravitational potential energy turns into kinetic energy',
+      'Both increase',
+      'Energy is destroyed',
+    ],
+    answer: 1,
+    explanation: 'At the top the bob is momentarily still and has the most gravitational potential energy. As it falls, that energy becomes kinetic energy, which is greatest at the bottom. Without friction the total stays constant.',
+    difficulty: 'Basic',
+  },
 ];

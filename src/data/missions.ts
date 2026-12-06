@@ -598,4 +598,264 @@ export const missions: Record<string, Mission[]> = {
         'The reaction is not spontaneous: it needs at least 1.23 V in theory, and in practice extra voltage (about 1.7 V in total in this model) before current flows. So at 1.0 V nothing happened. At 4 V, hydrogen formed at the negative electrode (cathode) and oxygen at the positive electrode (anode), with twice as much hydrogen as oxygen by volume, matching 2H₂O → 2H₂ + O₂.',
     },
   ],
+  'physics/projectile-motion': [
+    {
+      title: 'The best launch angle',
+      predict: 'Without air resistance, which launch angle sends a ball the furthest: 30°, 45° or 60°?',
+      steps: ['Keep the speed at 20 m/s on Earth with no air resistance.', 'Fire at 30°, 45° and 60°, noting the Range each time.'],
+      explain: 'Which angle went furthest? What do you notice about 30° and 60°?',
+      answer:
+        '45° gave the longest range, 40.77 m. 30° and 60° both landed at about 35.3 m: angles that add up to 90° give the same range, because range = v² sin(2θ) / g and sin 60° = sin 120°. The 60° shot goes higher and stays up longer but moves forward more slowly.',
+    },
+    {
+      title: 'Equal steps across',
+      predict: 'As the ball flies, does it move the same distance sideways in each second? What about up and down?',
+      steps: ['Fire at 45° and 20 m/s.', 'Look at the ghost balls, drawn at equal time intervals, and the dotted lines below them.', 'Watch the velocity graph under the simulator.'],
+      explain: 'Describe the horizontal and the vertical motion separately.',
+      answer:
+        'The ghost balls are equally spaced sideways, because with no air resistance there is no horizontal force, so vₓ stays constant (14.1 m/s). Vertically they bunch together near the top and spread out again, because gravity changes v_y by 9.81 m/s every second: it falls from +14.1 m/s to 0 at the top and to −14.1 m/s at landing.',
+    },
+    {
+      title: 'Throwing on other worlds',
+      predict: 'How far would the same 45°, 20 m/s throw go on the Moon, where gravity is about 1/6 of Earth’s?',
+      steps: ['Fire at 45° and 20 m/s on Earth and note the range and flight time.', 'Choose Moon and fire again.', 'Turn on Air resistance and try both worlds again.'],
+      explain: 'Compare the results. Why did air resistance change nothing on the Moon?',
+      answer:
+        'On the Moon the ball went about 247 m in 17.5 s, about 6 times further and longer than on Earth (40.8 m in 2.9 s), because range and flight time are both proportional to 1/g. With air resistance on Earth the ball landed much shorter, but on the Moon nothing changed, because the Moon has no air to push against the ball.',
+    },
+  ],
+  'physics/pendulum': [
+    {
+      title: 'What sets the period?',
+      predict: 'Which of these will change how long one swing takes: the bob’s mass, the string length, or both?',
+      steps: ['Measure the period with L = 1.0 m and mass 1.0 kg at 20°.', 'Change the mass to 5.0 kg and measure again.', 'Set the mass back and change the length to 2.0 m.'],
+      explain: 'Which change affected the period, and how does the formula explain it?',
+      answer:
+        'The mass made no difference: both periods were about 2.02 s. Doubling the length raised the period to about 2.85 s, √2 times longer. T = 2π√(L/g) contains the length and gravity but not the mass, because a heavier bob needs more force to accelerate but gravity pulls it harder by the same factor.',
+    },
+    {
+      title: 'Big swings take longer',
+      predict: 'Does a pendulum released from 60° take the same time per swing as one released from 10°?',
+      steps: ['Set L = 1.0 m and the starting angle to 10°. Read the measured period and both formula readouts.', 'Change the starting angle to 60° and read them again.'],
+      explain: 'How close is the simple formula at each angle? Why does it fail for big swings?',
+      answer:
+        'At 10° the measured period (2.010 s) is within 0.2% of the simple formula (2.006 s). At 60° it is 2.153 s, 7.3% longer, matching the exact-period readout. The simple formula assumes sin θ ≈ θ, which is only true for small angles; at large angles the restoring force is weaker than that, so the swing is slower.',
+    },
+    {
+      title: 'A pendulum on the Moon',
+      predict: 'Would a 1 m pendulum clock run fast or slow on the Moon?',
+      steps: ['Measure the period of a 1.0 m pendulum on Earth.', 'Switch Gravity to Moon and measure again.'],
+      explain: 'Explain the change, and say what it would mean for a pendulum clock.',
+      answer:
+        'The period rose from about 2.0 s to about 4.9 s, because T = 2π√(L/g) and the Moon’s gravity (1.62 m/s²) is about 1/6 of Earth’s. Each swing takes √6 ≈ 2.5 times longer, so a pendulum clock built on Earth would run slow on the Moon.',
+    },
+  ],
+  'physics/newtons-laws': [
+    {
+      title: 'Friction that holds',
+      predict: 'You push a 10 kg crate on wood with 25 N. Will it move?',
+      steps: ['Set the mass to 10 kg and the surface to Wood.', 'Set the applied push to 25 N and press Start.', 'Increase the push in 5 N steps until the crate moves.'],
+      explain: 'Why did the crate stay still at 25 N, and at what push did it start to move?',
+      answer:
+        'At 25 N the crate stayed still: static friction matched the push exactly, so the net force was 0 (Newton’s first law). Static friction can only reach μs × N = 0.3 × 98 ≈ 29 N on wood, so the crate started to move at 30 N. Once it slides, the friction drops to the kinetic value, 0.2 × 98 ≈ 20 N.',
+    },
+    {
+      title: 'Force, mass and acceleration',
+      predict: 'If you double the crate’s mass but keep the same push, what happens to the acceleration on ice?',
+      steps: ['Choose Ice, a 10 kg crate and a 40 N push. Read the acceleration.', 'Change the mass to 20 kg and read it again.', 'Save each run and compare the velocity graphs.'],
+      explain: 'Use F = ma to explain your results.',
+      answer:
+        'With 10 kg the acceleration was about 3.8 m/s²; with 20 kg it fell to about 1.8 m/s². The net force is the push minus a small amount of friction (40 − 2 ≈ 38 N, and 40 − 3.9 ≈ 36 N), and a = F_net / m, so doubling the mass roughly halves the acceleration. The velocity graph is less steep for the heavier crate.',
+    },
+    {
+      title: 'Action and reaction',
+      predict: 'When you push the crate with 40 N, how hard does the crate push back on you?',
+      steps: ['Turn on Show action–reaction pair.', 'Try pushes of 20 N, 40 N and −40 N.'],
+      explain: 'State Newton’s third law and explain why the two forces do not cancel out.',
+      answer:
+        'The crate always pushes back on the person with a force of the same size in the opposite direction: 40 N for a 40 N push. This is Newton’s third law. The two forces do not cancel because they act on different objects: one on the crate and one on the person. Only forces on the same object add up to its net force.',
+    },
+  ],
+  'physics/circuits': [
+    {
+      title: 'Series vs parallel brightness',
+      predict: 'Three identical bulbs are connected to a 12 V battery, first in series and then in parallel. In which circuit will each bulb be brighter?',
+      steps: ['Choose Series with 12 V and all bulbs at 10 Ω. Read the bulb readouts.', 'Choose Parallel and read them again.'],
+      explain: 'Compare the voltage, current and power for each bulb. Why are the parallel bulbs brighter?',
+      answer:
+        'In series each bulb gets 4 V and 0.4 A (1.6 W), because the 12 V is shared and the total resistance is 30 Ω. In parallel each bulb gets the full 12 V and 1.2 A (14.4 W), nine times the power, so they are much brighter. The battery supplies 3.6 A in parallel, so it would also run down faster.',
+    },
+    {
+      title: 'When one bulb breaks',
+      predict: 'If one bulb’s switch is opened, what happens to the other bulbs in a series circuit? In a parallel circuit?',
+      steps: ['Choose Series and open Switch 2.', 'Choose Parallel and open Switch 2 again.'],
+      explain: 'Explain the difference. Which type of circuit is used for the lights in a house, and why?',
+      answer:
+        'In series, opening any switch breaks the only path, so all the bulbs go out. In parallel, each bulb has its own path to the battery, so the other two stay on at the same brightness. Houses are wired in parallel so that every appliance gets the full voltage and can be switched on and off on its own.',
+    },
+    {
+      title: 'A combination circuit',
+      predict: 'In the combination circuit, bulb 1 is in series with bulbs 2 and 3 in parallel. Which bulb will be brightest?',
+      steps: ['Choose Combination with 12 V and all bulbs at 10 Ω.', 'Read the current, voltage and power of each bulb, and the total resistance.'],
+      explain: 'Explain the readings using the rules for series and parallel circuits.',
+      answer:
+        'Bulbs 2 and 3 in parallel act like 5 Ω, so the total resistance is 10 + 5 = 15 Ω and the battery current is 12 / 15 = 0.8 A. All of it goes through bulb 1 (8 V, 6.4 W), so bulb 1 is brightest. The current then splits equally: 0.4 A through each of bulbs 2 and 3, each with 4 V and 1.6 W.',
+    },
+  ],
+  'physics/wave-interference': [
+    {
+      title: 'Adding two waves',
+      predict: 'Two identical waves meet. What will the sum look like if they are in phase? If they are 180° out of phase?',
+      steps: ['Use Waves on a string with both amplitudes 1.00 and equal frequencies.', 'Press the In phase (0°) preset and read the resultant amplitude.', 'Press Opposite (180°).'],
+      explain: 'Describe constructive and destructive interference using the readouts.',
+      answer:
+        'In phase, the crests line up and the sum has amplitude 2.00: constructive interference. At 180°, every crest meets a trough and the sum is flat, amplitude 0: destructive interference. At each point the displacements simply add (the principle of superposition).',
+    },
+    {
+      title: 'Standing waves',
+      predict: 'What happens when two identical waves travel in opposite directions along a string?',
+      steps: ['Choose Wave 2 travels: Opposite way.', 'Press Start and watch the Sum. Look at the N and A markers.', 'Change both frequencies to 1.00 Hz and watch the markers again.'],
+      explain: 'Describe the pattern and how far apart the nodes are.',
+      answer:
+        'The sum no longer travels: it is a standing wave. Nodes (N) never move and antinodes (A) swing between +2 and −2. The nodes are half a wavelength apart: 2.00 units at 0.5 Hz (λ = 4 units) and 1.00 unit at 1.00 Hz (λ = 2 units). Standing waves like this form on guitar strings and in organ pipes.',
+    },
+    {
+      title: 'Fringes in a ripple tank',
+      predict: 'Two sources make ripples. Where will the water be calm, and where will it move the most?',
+      steps: ['Choose Two-source ripple tank and turn on average intensity.', 'Click a bright band and a dark band to read the path difference.', 'Change the source separation from 3 λ to 5 λ.'],
+      explain: 'Explain the bright and dark bands using path difference. What happened when the sources moved apart?',
+      answer:
+        'Bright bands are where the path difference is a whole number of wavelengths (0, 1λ, 2λ…), so the waves arrive in phase and add. Dark bands are where it is a half number (½λ, 1½λ…), so a crest meets a trough and they cancel. Moving the sources apart made more, narrower bands, because the path difference changes faster across the tank.',
+    },
+  ],
+  'physics/inclined-planes': [
+    {
+      title: 'When does the block slip?',
+      predict: 'A block rests on a ramp with μs = 0.50. At what angle do you think it will start to slide?',
+      steps: ['Set μs to 0.50 and the angle to 10°. Watch the State readout.', 'Raise the angle slowly, or press Go to the critical angle.'],
+      explain: 'At what angle did it start to slide, and how does that relate to μs?',
+      answer:
+        'It started to slide at about 26.6°. A block stays still while W∥ ≤ μs N, which means mg sin θ ≤ μs mg cos θ, or tan θ ≤ μs. So the critical angle is tan⁻¹(0.50) = 26.6°. The mass cancels out, so a heavier block slips at the same angle.',
+    },
+    {
+      title: 'Frictionless slide',
+      predict: 'On a frictionless 30° slope, will a 20 kg block accelerate faster than a 1 kg block?',
+      steps: ['Press Frictionless and set the angle to 30°.', 'Read the acceleration with a mass of 1 kg, then 20 kg.'],
+      explain: 'What was the acceleration, and why did mass not matter?',
+      answer:
+        'Both accelerated at 4.9 m/s² down the slope. The only force along the slope is W∥ = mg sin θ, so a = mg sin θ / m = g sin 30° = 9.81 × 0.5 = 4.9 m/s². A heavier block has a bigger force on it but also more mass to accelerate, by the same factor.',
+    },
+    {
+      title: 'Friction slows the slide',
+      predict: 'With friction, will the block slide down a 45° slope faster or slower than without friction?',
+      steps: ['Press Wood and set the angle to 45°.', 'Turn on Compare with a frictionless block and run it.'],
+      explain: 'Compare the two blocks and explain the difference using the forces.',
+      answer:
+        'The block with friction slid more slowly. Kinetic friction μk N acts up the slope against the motion, so the net force is mg sin θ − μk mg cos θ and the acceleration is g (sin θ − μk cos θ), less than the frictionless g sin θ.',
+    },
+  ],
+  'physics/fluids-buoyancy': [
+    {
+      title: 'Float or sink?',
+      predict: 'Which will float in water: cork, wood, ice, aluminium? Which will float highest?',
+      steps: ['Select object A and try the Cork, Wood, Ice and Aluminium materials in water.', 'Read the State and how much of the object is under the surface.'],
+      explain: 'What decides whether an object floats, and how much of it sits under the water?',
+      answer:
+        'Cork, wood and ice floated; aluminium sank. An object floats if its average density is less than the fluid’s (1,000 kg/m³ for water). The fraction under water equals object density ÷ fluid density: wood at 500 kg/m³ floats half under, while ice at about 917 kg/m³ floats with about 92% under, which is why most of an iceberg is hidden.',
+    },
+    {
+      title: 'Archimedes’ principle',
+      predict: 'A 1 L block of aluminium is fully under water. How big is the upward buoyant force on it?',
+      steps: ['Give object B a volume of 1.0 L and the Aluminium material, in water.', 'Read the buoyant force, the weight and the displaced volume.'],
+      explain: 'How is the buoyant force related to the displaced water? Why does the block still sink?',
+      answer:
+        'The block displaces 1.0 L of water, which weighs about 9.8 N, and the buoyant force is exactly that: 9.8 N (Archimedes’ principle, B = ρ g V). The block weighs about 26.5 N, so the weight is bigger than the buoyant force and it sinks, although it feels lighter in water.',
+    },
+    {
+      title: 'Pressure increases with depth',
+      predict: 'How does the water pressure change as you go deeper? Does the shape of the tank matter?',
+      steps: ['Drag the pressure probe to different depths and read the gauge pressure.', 'Change the fluid to Sea water, then Honey, and compare.'],
+      explain: 'State the rule you found and explain it.',
+      answer:
+        'Gauge pressure rose steadily with depth: about 0.98 kPa for every 10 cm in water, following p = ρ g h. Denser fluids give more pressure at the same depth, so sea water and honey gave higher readings. Pressure depends only on depth and density, not on the shape of the container, because it is caused by the weight of fluid above.',
+    },
+  ],
+  'physics/geometric-optics': [
+    {
+      title: 'Bending into glass',
+      predict: 'A ray enters glass from air at 40° to the normal. Will it bend towards or away from the normal?',
+      steps: ['Choose Snell’s law with air on top and glass below.', 'Set the angle of incidence to 40° and read the refracted angle.'],
+      explain: 'Which way did the ray bend, and how does Snell’s law predict the angle?',
+      answer:
+        'It bent towards the normal, to about 25.4°, because light slows down in glass. Snell’s law: n₁ sin θ₁ = n₂ sin θ₂, so 1.00 × sin 40° = 1.50 × sin θ₂, giving sin θ₂ = 0.43 and θ₂ ≈ 25.4°.',
+    },
+    {
+      title: 'Total internal reflection',
+      predict: 'Light travels from glass into air. What happens if it hits the surface at a very shallow angle?',
+      steps: ['Choose Snell’s law and press Swap the media so glass is on top.', 'Increase the angle of incidence slowly from 30° to 60°.'],
+      explain: 'At what angle did the light stop leaving the glass? Where is this used?',
+      answer:
+        'Above the critical angle, about 41.8° for glass (sin θc = 1/1.5), no light leaves: it is all reflected back into the glass. This is total internal reflection. It keeps light trapped inside optical fibres for internet cables, and makes diamonds sparkle, since diamond’s critical angle is only about 24°.',
+    },
+    {
+      title: 'Images in a convex lens',
+      predict: 'An object moves closer to a magnifying glass. Will its image get bigger or smaller? Will it ever be upright?',
+      steps: ['Choose Lenses with the Converging (convex) lens and a focal length of 15 cm.', 'Press the object distance presets 45 cm, 20 cm and 8 cm in turn.'],
+      explain: 'Describe the image each time. Why does a magnifying glass only work close up?',
+      answer:
+        'At 45 cm the image is real, inverted and half the size, 22.5 cm behind the lens (like a camera). At 20 cm it is real, inverted and 3 times bigger, 60 cm away (like a projector). At 8 cm, inside the focal length, the image is virtual, upright and about 2.1 times bigger: a magnifying glass. Only objects closer than the focal length give an upright, enlarged image.',
+    },
+  ],
+  'physics/momentum-collisions': [
+    {
+      title: 'Newton’s cradle on ice',
+      predict: 'A moving puck hits an identical puck at rest, head-on, in an elastic collision. What will each puck do?',
+      steps: ['Choose Elastic and press Hit a still puck.', 'Press Start and read the speeds and the momentum before and after.'],
+      explain: 'What happened, and which quantities were conserved?',
+      answer:
+        'The moving puck stopped dead and the second puck moved off at the same speed, 2 m/s. Total momentum stayed 2.00 kg·m/s and kinetic energy stayed 2.00 J, so both were conserved. With equal masses, the only way to conserve both is for the pucks to swap velocities.',
+    },
+    {
+      title: 'Sticking together',
+      predict: 'A 2 kg puck at 2 m/s meets a 1 kg puck coming the other way at 1 m/s, and they stick together. Which way will they move afterwards, and how fast?',
+      steps: ['Press Stick together.', 'Run it and read the momentum and kinetic energy before and after.'],
+      explain: 'Explain the final speed using momentum, and where did the lost kinetic energy go?',
+      answer:
+        'Total momentum before is 2 × 2 + 1 × (−1) = 3 kg·m/s, so afterwards the 3 kg pair moves at 1 m/s in the heavy puck’s direction. Kinetic energy fell from 4.5 J to 1.5 J: two-thirds was turned into heat, sound and the work of deforming the pucks. Momentum is conserved in every collision, but kinetic energy only in elastic ones.',
+    },
+    {
+      title: 'Heavy hits light',
+      predict: 'A heavy puck hits a light puck at rest. Will the light puck move faster or slower than the heavy one did?',
+      steps: ['Choose Elastic and press Heavy hits light.', 'Run it and compare the speeds before and after.'],
+      explain: 'Describe what happened and explain it using momentum.',
+      answer:
+        'The 4 kg puck kept moving forward, slowing only from 1.5 to about 1.17 m/s, while the 0.5 kg puck shot off at about 2.67 m/s, faster than the heavy puck had been going (it can never be more than twice as fast). The momentum the heavy puck loses goes to a much lighter mass, so the light puck needs a high speed to carry it.',
+    },
+  ],
+  'physics/rotational-motion': [
+    {
+      title: 'Opening a door',
+      predict: 'Where should you push on a door to open it most easily: near the hinges or at the handle?',
+      steps: ['Choose Torque with a disk. Keep the force at 10 N and φ at 90°.', 'Set r to 0.10 m and read the torque, then r to 0.50 m.', 'Try φ = 45° at r = 0.50 m.'],
+      explain: 'How did the torque depend on r and on the angle? Explain why door handles are far from the hinges.',
+      answer:
+        'At r = 0.10 m the torque was 1.0 N·m; at 0.50 m it was 5.0 N·m, five times more. At 45° it fell to about 3.5 N·m. Torque τ = r F sin φ, so a force far from the axis and at right angles to the radius gives the biggest turning effect. That is why door handles are on the edge, far from the hinges.',
+    },
+    {
+      title: 'Where the mass is matters',
+      predict: 'A disk and a ring have the same mass and size. Which will speed up faster with the same torque?',
+      steps: ['Choose a Disk and apply the force for a few seconds; note the angular acceleration α.', 'Choose a Ring with the same mass and repeat.'],
+      explain: 'Which one had the larger α, and why?',
+      answer:
+        'The disk sped up twice as fast. The ring has all its mass at the rim, so its moment of inertia I = MR² is twice the disk’s ½MR². Since α = τ / I, the same torque gives the ring half the angular acceleration. Mass far from the axis is harder to spin.',
+    },
+    {
+      title: 'The spinning skater',
+      predict: 'A person spins on a stool with arms out, then pulls them in. What happens to the spin?',
+      steps: ['Choose Angular momentum and press Give a spin with Arms out.', 'Press Arms in and watch ω and L.', 'Turn on Holding 2 kg dumbbells and repeat.'],
+      explain: 'What happened to the spin speed and to the angular momentum? Why?',
+      answer:
+        'Pulling the arms in made the person spin much faster, while the angular momentum L stayed the same. No outside torque acts, so L = I ω is conserved: bringing mass closer to the axis reduces I, so ω must increase. The dumbbells make the effect bigger, because they move more mass in and out. Figure skaters and divers use exactly this.',
+    },
+  ],
 };

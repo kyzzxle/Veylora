@@ -2,6 +2,11 @@
  * Projectile motion.
  * Without air resistance: x = v·cosθ·t,  y = h + v·sinθ·t − ½gt².
  * With air resistance (quadratic drag): a = −g·ŷ − k·|v|·v, integrated numerically.
+ * Each small step uses x += v·h + ½·a·h², which is exact when there is no air,
+ * so the measured range matches the formula. Drag scales with the air density
+ * of the chosen world: none on the Moon, very thin air on Mars.
+ * Ghost balls are drawn at equal time intervals to show that the horizontal
+ * steps stay equal while the vertical steps change.
  */
 import { clamp, fitCanvas, readPalette } from '../shared';
 import { createSimController } from '../shared/controller';
@@ -12,7 +17,10 @@ import { LineGraph, type Point } from '../shared/graph';
 
 const COLORS = ['sim-bg', 'sim-grid', 'sim-text', 'accent', 'accent-2', 'sim-solute', 'text-faint', 'border-strong', 'bg-elev', 'sim-wall', 'sim-membrane'] as const;
 const PLANET: Record<string, string> = { '9.81': 'Earth', '1.62': 'Moon', '3.71': 'Mars', '24.79': 'Jupiter' };
-const DRAG_K = 0.012; // per metre — roughly a tennis ball
+/** k = ρ·Cd·A / (2m) for a tennis ball in Earth air (ρ 1.2 kg/m³, Cd 0.55, 6.7 cm, 57 g). */
+const DRAG_K = 0.02;
+/** Surface air density relative to Earth. The Moon has no air; Jupiter has no surface, so its 1-bar cloud level is used. */
+const AIR: Record<string, number> = { '9.81': 1, '1.62': 0, '3.71': 0.017, '24.79': 0.13 };
 
 interface Shot {
   path: { x: number; y: number; t: number }[];
@@ -81,21 +89,22 @@ export function initProjectile(root: HTMLElement) {
     const h = (dt * (p.slow ? 0.25 : 1)) / sub;
     for (let i = 0; i < sub && ball.flying; i++) {
       const v = Math.hypot(ball.vx, ball.vy);
-      const k = p.drag ? DRAG_K : 0;
+      const k = p.drag ? DRAG_K * (AIR[String(p.g)] ?? 1) : 0;
       const ax = -k * v * ball.vx;
       const ay = -p.g - k * v * ball.vy;
       const px = ball.x;
       const py = ball.y;
+      ball.x += ball.vx * h + 0.5 * ax * h * h;
+      ball.y += ball.vy * h + 0.5 * ay * h * h;
       ball.vx += ax * h;
       ball.vy += ay * h;
-      ball.x += ball.vx * h;
-      ball.y += ball.vy * h;
       ball.t += h;
       ball.apex = Math.max(ball.apex, ball.y);
       if (ball.y <= 0 && ball.vy < 0) {
         // Interpolate the exact landing point
         const f = py / (py - ball.y || 1);
         ball.x = px + (ball.x - px) * f;
+        ball.t -= h * (1 - f);
         ball.y = 0;
         ball.flying = false;
         ball.landed = true;
@@ -135,6 +144,64 @@ export function initProjectile(root: HTMLElement) {
     pts.forEach((q, i) => (i ? ctx.lineTo(X(q.x), Y(q.y)) : ctx.moveTo(X(q.x), Y(q.y))));
     ctx.stroke();
     ctx.restore();
+  }
+
+  /** Interval between ghost balls: a round number giving about 10–14 per flight. */
+  const strobeDt = () => {
+    const raw = pred().T / 12;
+    return [0.05, 0.1, 0.2, 0.25, 0.5, 1, 2].find((d) => d >= raw) ?? 2;
+  };
+  function drawStrobe() {
+    if (path.length < 2) return;
+    const dt = strobeDt();
+    ctx.save();
+    let next = dt;
+    let j = 0;
+    for (const q of path) {
+      if (q.t + 1e-9 < next) continue;
+      // Interpolate the exact position at time `next`
+      while (j < path.length - 1 && path[j + 1].t < next) j++;
+      const a = path[j];
+      const b = path[Math.min(j + 1, path.length - 1)];
+      const f = b.t > a.t ? (next - a.t) / (b.t - a.t) : 0;
+      const gx = X(a.x + (b.x - a.x) * f);
+      const gy = Y(a.y + (b.y - a.y) * f);
+      // Drop line to the ground shows the equal horizontal spacing
+      ctx.strokeStyle = pal['text-faint'];
+      ctx.globalAlpha = 0.35;
+      ctx.setLineDash([2, 4]);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(gx, gy);
+      ctx.lineTo(gx, view.oy);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 0.55;
+      ctx.fillStyle = pal['sim-solute'];
+      ctx.beginPath();
+      ctx.arc(gx, gy, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      next += dt;
+      if (next > ball.t) break;
+    }
+    ctx.restore();
+    ctx.fillStyle = pal['text-faint'];
+    ctx.font = font(11, 600);
+    ctx.fillText(`Ghost balls every ${dt} s`, view.ox + 6, 18);
+    // Highest point
+    if (ball.apex > p.h0 + 0.05 && (ball.vy < 0 || ball.landed)) {
+      const top = path.reduce((m, q) => (q.y > m.y ? q : m), path[0]);
+      ctx.strokeStyle = pal['accent-2'];
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(X(top.x), Y(top.y));
+      ctx.lineTo(X(top.x), view.oy);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      pill(ctx, `top ${top.y.toFixed(1)} m · v_y = 0`, X(top.x), Y(top.y) - 18, { bg: pal['bg-elev'], fg: pal['sim-text'] }, size);
+    }
   }
 
   function render() {
@@ -194,6 +261,7 @@ export function initProjectile(root: HTMLElement) {
       ctx.fill();
     }
     drawPath(path, pal.accent, 3);
+    drawStrobe();
 
     // Platform and cannon
     const cx = X(0);
@@ -251,7 +319,15 @@ export function initProjectile(root: HTMLElement) {
     ui.readout('vy', cur ? `${ball.vy.toFixed(1)} m/s` : `${(p.speed * Math.sin(rad())).toFixed(1)} m/s`);
     ui.readout('pred', `${pr.R.toFixed(2)} m · ${pr.T.toFixed(2)} s`);
     sim.setTime(ball.t);
-    sim.setBadge(ball.flying ? 'In flight' : ball.landed ? 'Landed — press Start to fire again' : 'Ready — press Start to fire');
+    sim.setBadge(
+      p.drag && AIR[String(p.g)] === 0
+        ? 'No air on the Moon: no air resistance'
+        : ball.flying
+          ? 'In flight'
+          : ball.landed
+            ? 'Landed — press Start to fire again'
+            : 'Ready — press Start to fire',
+    );
     canvas.setAttribute(
       'aria-label',
       `Projectile launched at ${p.angle} degrees and ${p.speed} metres per second on ${PLANET[String(p.g)]}${p.drag ? ' with air resistance' : ''}. ` +

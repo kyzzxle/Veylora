@@ -17,6 +17,15 @@ import Readout from '../../components/sim/Readout.astro';
       { value: 'ripple', label: 'Two-source ripple tank' },
     ]}
   />
+  <ChoiceControl
+    name="wv-dir"
+    label="Wave 2 travels (string view)"
+    value="same"
+    options={[
+      { value: 'same', label: 'Same way →' },
+      { value: 'opposite', label: 'Opposite way ← (standing wave)' },
+    ]}
+  />
   <SliderControl name="wv-phase" label="Phase difference" min={0} max={360} step={5} value={0} help="How far wave 2 is shifted relative to wave 1.">
     <PresetButtons
       for="wv-phase"

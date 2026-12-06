@@ -1,8 +1,12 @@
 /**
  * Simple pendulum, solved with the full non-linear equation
- *   θ'' = −(g/L)·sin θ − b·θ'
+ *   θ'' = −(g/L)·sin θ − (b/m)·θ'
  * using a fourth-order Runge–Kutta step. The period is measured from
- * successive upward zero-crossings of θ.
+ * successive upward zero-crossings of θ. Air friction is a force that does not
+ * depend on the bob's mass, so a heavier bob loses its swing more slowly (the
+ * damping term is divided by m; b is set for a 1 kg bob).
+ * The exact period for any starting angle θ₀ uses the arithmetic–geometric
+ * mean:  T = 2π√(L/g) / AGM(1, cos(θ₀/2)).
  */
 import { clamp, fitCanvas, readPalette } from '../shared';
 import { createSimController } from '../shared/controller';
@@ -31,6 +35,14 @@ export function initPendulum(root: HTMLElement) {
   let pts: Point[] = [];
 
   const T0 = () => 2 * Math.PI * Math.sqrt(p.L / p.g);
+  /** Exact period of an undamped pendulum released from angle p.a (no small-angle approximation). */
+  const Texact = () => {
+    let a = 1;
+    let b = Math.cos((p.a * Math.PI) / 360);
+    for (let i = 0; i < 8; i++) [a, b] = [(a + b) / 2, Math.sqrt(a * b)];
+    return T0() / a;
+  };
+  let trail: { x: number; y: number }[] = [];
 
   function restart() {
     s.th = (p.a * Math.PI) / 180;
@@ -38,12 +50,13 @@ export function initPendulum(root: HTMLElement) {
     s.t = 0;
     crossings = [];
     measured = null;
+    trail = [];
     pts = [{ x: 0, y: p.a }];
     sim?.requestRender();
   }
 
   /* ---------- Physics (RK4) ---------- */
-  const acc = (th: number, w: number) => -(p.g / p.L) * Math.sin(th) - p.b * w;
+  const acc = (th: number, w: number) => -(p.g / p.L) * Math.sin(th) - (p.b / p.m) * w;
   function rk4(h: number) {
     const k1t = s.w;
     const k1w = acc(s.th, s.w);
@@ -73,6 +86,8 @@ export function initPendulum(root: HTMLElement) {
         if (crossings.length > 20) crossings.shift();
       }
     }
+    trail.push({ x: Math.sin(s.th) * p.L, y: Math.cos(s.th) * p.L });
+    if (trail.length > 36) trail.shift();
     sampleClock += dt;
     if (sampleClock > 0.03) {
       sampleClock = 0;
@@ -83,13 +98,14 @@ export function initPendulum(root: HTMLElement) {
 
   /* ---------- Geometry ---------- */
   const pivot = () => ({ x: size.w / 2, y: 40 });
-  const pxPerM = () => (size.h - 90) / 3.1;
+  // Zoom to fit the current string, with a metre ruler so lengths stay readable
+  const pxPerM = () => (size.h - 100) / Math.max(0.9, p.L + 0.25);
   const bobXY = () => {
     const pv = pivot();
     const r = p.L * pxPerM();
     return { x: pv.x + Math.sin(s.th) * r, y: pv.y + Math.cos(s.th) * r };
   };
-  const bobR = () => 9 + Math.cbrt(p.m) * 7;
+  const bobR = () => 11 + Math.cbrt(p.m) * 8;
 
   /* ---------- Graph & table ---------- */
   const graph = new LineGraph(root.querySelector<HTMLCanvasElement>('[data-graph="pd-graph"]')!, {
@@ -152,6 +168,46 @@ export function initPendulum(root: HTMLElement) {
     ctx.stroke();
     ctx.restore();
 
+    // Metre ruler on the left
+    const ppm = pxPerM();
+    const rx = 34;
+    const maxM = (h - pv.y - 20) / ppm;
+    ctx.strokeStyle = pal['text-faint'];
+    ctx.fillStyle = pal['text-faint'];
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(rx, pv.y);
+    ctx.lineTo(rx, pv.y + maxM * ppm);
+    ctx.stroke();
+    ctx.font = font(10, 500, 'mono');
+    const stepM = ppm > 160 ? 0.1 : 0.25;
+    for (let m = 0; m <= maxM + 1e-9; m += stepM) {
+      const yy = pv.y + m * ppm;
+      const major = Math.abs(m * 2 - Math.round(m * 2)) < 1e-6; // every 0.5 m
+      ctx.fillRect(rx, yy, major ? 10 : 5, 1);
+      if (major) ctx.fillText(`${+m.toFixed(1)} m`, rx + 13, yy + 4);
+    }
+    // Bob height above its lowest point (dashed)
+    ctx.save();
+    ctx.setLineDash([3, 4]);
+    ctx.strokeStyle = pal['accent-2'];
+    ctx.globalAlpha = 0.6;
+    ctx.beginPath();
+    ctx.moveTo(bob.x, bob.y);
+    ctx.lineTo(pv.x, bob.y);
+    ctx.stroke();
+    ctx.restore();
+
+    // Motion trail
+    trail.forEach((q, i) => {
+      ctx.globalAlpha = ((i + 1) / trail.length) * 0.35;
+      ctx.fillStyle = pal['sim-solute'];
+      ctx.beginPath();
+      ctx.arc(pv.x + q.x * ppm, pv.y + q.y * ppm, bobR() * 0.45, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+
     // String and bob
     ctx.strokeStyle = pal['sim-text'];
     ctx.lineWidth = 2;
@@ -203,6 +259,7 @@ export function initPendulum(root: HTMLElement) {
     const deg = (s.th * 180) / Math.PI;
     ui.readout('measured', measured === null ? 'Measuring…' : `${measured.toFixed(3)} s`);
     ui.readout('simple', `${T0().toFixed(3)} s`);
+    ui.readout('exact', `${Texact().toFixed(3)} s (${(((Texact() - T0()) / T0()) * 100).toFixed(1)}% longer)`);
     ui.readout('angle', `${deg.toFixed(1)}°`);
     ui.readout('speed', `${v.toFixed(2)} m/s`);
     ui.readout('freq', measured ? `${(1 / measured).toFixed(3)} Hz` : `${(1 / T0()).toFixed(3)} Hz`);
