@@ -105,7 +105,7 @@ export async function initCell3D(root: HTMLElement, kind: CellKind) {
   try {
     view = await createThreeScene(container, {
       label: `A 3D ${kind} cell. Click an organelle to learn about it.`,
-      camera: { position: [4.2, 2.6, 4.6] },
+      camera: { position: [3.5, 2.15, 3.8] },
       minDistance: 2.5,
       maxDistance: 12,
       onFrame: (dt) => (cell.rotation.y += dt * 0.15),
@@ -322,14 +322,72 @@ export async function initCell3D(root: HTMLElement, kind: CellKind) {
   }
 
   /* ---------- Selection highlight ---------- */
+  // The cytoplasm has no shape of its own, so it is shown as a shaded fill only while it is selected
+  const cytoplasm = new THREE.Mesh(
+    isPlant ? new THREE.BoxGeometry(3.15, 2.15, 2.15) : new THREE.SphereGeometry(1.82, 48, 32),
+    mat('#7fb3d5', { transparent: true, opacity: 0.32, depthWrite: false, side: THREE.DoubleSide }, true),
+  );
+  cytoplasm.visible = false;
+  cytoplasm.raycast = () => {};
+  cell.add(cytoplasm);
+
+  /* ---------- Selection highlight ----------
+   * The chosen part keeps its own colour and glows; every other part fades to
+   * a faint ghost. Small pieces (such as each peroxisome) also get a soft halo,
+   * so they are easy to find without changing their real size. */
+  interface Look {
+    opacity: number;
+    transparent: boolean;
+    depthWrite: boolean;
+    side: T.Side;
+  }
+  const looks = new Map<T.MeshStandardMaterial, Look>();
+  const halos: T.Mesh[] = [];
+  // Drawn from the inside (back faces), so the halo shows as a glow around the part, never on top of it
+  const haloMat = new THREE.MeshBasicMaterial({ color: 0xffc933, transparent: true, opacity: 0.45, depthWrite: false, side: THREE.BackSide });
+  const sizeOf = new THREE.Box3();
+  const centre = new THREE.Vector3();
+  const dims = new THREE.Vector3();
   highlight = (id: string) => {
+    for (const h of halos) h.removeFromParent();
+    halos.length = 0;
+    const cytoChosen = id === 'cytoplasm';
+    cytoplasm.visible = cytoChosen;
     for (const [gid, objs] of Object.entries(groups)) {
-      for (const o of objs)
+      const chosen = gid === id;
+      for (const o of objs) {
         o.traverse((m) => {
           const mm = (m as T.Mesh).material as T.MeshStandardMaterial | undefined;
           if (!mm || !('emissive' in mm)) return;
-          mm.emissive.setHex(gid === id && id ? 0x555555 : 0x000000);
+          if (!looks.has(mm)) looks.set(mm, { opacity: mm.opacity, transparent: mm.transparent, depthWrite: mm.depthWrite, side: mm.side });
+          const base = looks.get(mm)!;
+          const ghost = !!id && !chosen;
+          mm.emissive.copy(chosen ? mm.color : new THREE.Color(0));
+          mm.emissiveIntensity = chosen ? 0.55 : 0;
+          // When the cytoplasm is chosen, the organelles inside it stay visible but faded
+          const fade = cytoChosen ? 0.35 : 0.1;
+          mm.transparent = ghost || base.transparent;
+          mm.opacity = ghost ? Math.min(base.opacity, fade) : chosen && base.transparent ? Math.max(base.opacity, 0.6) : base.opacity;
+          mm.depthWrite = ghost ? false : base.depthWrite;
+          // A chosen part that is cut open shows its inside surface too, so the cut is easy to see
+          mm.side = chosen && mm.clippingPlanes?.length ? THREE.DoubleSide : base.side;
+          mm.needsUpdate = true;
         });
+        // A halo around each small piece of the chosen part
+        if (chosen && !(o as T.InstancedMesh).isInstancedMesh) {
+          sizeOf.setFromObject(o);
+          sizeOf.getSize(dims);
+          const r = dims.length() / 2;
+          if (r > 0 && r < 0.2) {
+            sizeOf.getCenter(centre);
+            const halo = new THREE.Mesh(new THREE.SphereGeometry(Math.max(r * 1.9, 0.12), 16, 12), haloMat);
+            halo.position.copy(cell.worldToLocal(centre.clone()));
+            halo.raycast = () => {};
+            cell.add(halo);
+            halos.push(halo);
+          }
+        }
+      }
     }
     view?.requestRender();
   };
