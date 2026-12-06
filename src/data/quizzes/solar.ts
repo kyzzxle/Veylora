@@ -67,4 +67,20 @@ export const solarQuiz: QuizQuestion[] = [
     explanation: '30 × 8.3 minutes ≈ 250 minutes, a little over 4 hours. Select Neptune and check the distance readout.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'Mercury’s distance from the Sun changes from about 0.31 AU to 0.47 AU during its 88-day year. Why?',
+    options: ['It speeds up and slows down at random', 'Its orbit is an ellipse, not a circle', 'The Sun moves towards and away from it', 'It is pulled by Venus'],
+    answer: 1,
+    explanation:
+      'All planets move on ellipses with the Sun at one focus (Kepler’s first law). Mercury’s orbit is the most stretched of the eight planets, with eccentricity 0.21; Earth’s is nearly a circle (0.017).',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'Which planet would float in a giant bath of water, because it is less dense than water?',
+    options: ['Jupiter', 'Saturn', 'Neptune', 'Earth'],
+    answer: 1,
+    explanation:
+      'Saturn’s average density is about 0.69 g/cm³, less than water’s 1 g/cm³. It is made mostly of hydrogen and helium. Earth is the densest planet, at about 5.5 g/cm³.',
+    difficulty: 'Basic',
+  },
 ];

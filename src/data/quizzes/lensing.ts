@@ -82,4 +82,20 @@ export const lensingQuiz: QuizQuestion[] = [
     explanation: 'In 1919 Arthur Eddington’s expedition measured starlight bending around the eclipsed Sun by the amount Einstein predicted.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'Why can light not escape from inside the event horizon?',
+    options: ['The black hole absorbs all colours', 'Escape speed there is greater than the speed of light', 'It is too dark to see', 'Light has no energy inside it'],
+    answer: 1,
+    explanation:
+      'At the event horizon (the Schwarzschild radius), the speed needed to escape equals the speed of light. Inside it, even light cannot get out, which is why black holes are black.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'A black hole passes in front of a distant galaxy. What can an astronomer on Earth see?',
+    options: ['Nothing changes', 'The galaxy vanishes', 'Two or more distorted images, arcs or a ring of the galaxy', 'The galaxy turns blue'],
+    answer: 2,
+    explanation:
+      'Light from the galaxy bends around the black hole and reaches us along several paths, so we see multiple stretched images, arcs, or an Einstein ring when everything lines up. Turning lensing off in the simulator shows the single real galaxy.',
+    difficulty: 'Basic',
+  },
 ];

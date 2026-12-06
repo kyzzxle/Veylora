@@ -50,41 +50,76 @@ export function initMoon(root: HTMLElement) {
     return { x: l.ex + Math.cos(a) * l.orbitR, y: l.ey - Math.sin(a) * l.orbitR };
   };
 
+  /**
+   * The Moon's near side, in units of its radius (x right, y down, as seen from
+   * the Northern Hemisphere): the dark lava plains (maria) and the bright
+   * young crater Tycho with its rays.
+   */
+  const MARIA: [number, number, number, number, number][] = [
+    // x, y, rx, ry, rotation
+    [-0.55, -0.02, 0.26, 0.46, 0.2], // Ocean of Storms
+    [-0.3, -0.42, 0.25, 0.2, 0], // Sea of Rains
+    [0.13, -0.38, 0.15, 0.14, 0], // Sea of Serenity
+    [0.3, -0.07, 0.21, 0.15, 0.3], // Sea of Tranquillity
+    [0.68, -0.3, 0.11, 0.09, 0], // Sea of Crises
+    [0.53, 0.18, 0.11, 0.18, 0.2], // Sea of Fertility
+    [0.34, 0.31, 0.09, 0.09, 0], // Sea of Nectar
+    [-0.17, 0.31, 0.17, 0.13, 0], // Sea of Clouds
+    [-0.5, 0.34, 0.1, 0.1, 0], // Sea of Moisture
+    [-0.02, -0.69, 0.42, 0.07, 0], // Sea of Cold
+    [0.0, 0.02, 0.1, 0.08, 0], // Central Bay
+  ];
+
   function drawSkyMoon(cx: number, cy: number, r: number) {
     const th = (p.theta * Math.PI) / 180;
     const waxing = p.theta < 180;
     // In the northern hemisphere a waxing moon is lit on the right; mirrored in the south.
     const litRight = waxing !== p.south;
-    const lit = '#f2ecd6';
-    const dark = '#2a3142';
-    // Dark disc
-    ctx.fillStyle = dark;
+    ctx.save();
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.fill();
-    // Lit half
-    ctx.fillStyle = lit;
+    ctx.clip();
+    // Surface: highlands, then maria. Seen from the south the Moon is upside down.
+    ctx.translate(cx, cy);
+    if (p.south) ctx.rotate(Math.PI);
+    ctx.fillStyle = '#ece6d2';
+    ctx.fillRect(-r, -r, 2 * r, 2 * r);
+    ctx.fillStyle = '#b4ae9e';
+    for (const [x, y, rx, ry, rot] of MARIA) {
+      ctx.beginPath();
+      ctx.ellipse(x * r, y * r, rx * r, ry * r, rot, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // Tycho and its rays
+    ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+    ctx.lineWidth = Math.max(1, r * 0.012);
+    for (let k = 0; k < 9; k++) {
+      const a = k * 0.7 + 0.3;
+      ctx.beginPath();
+      ctx.moveTo(-0.14 * r, 0.68 * r);
+      ctx.lineTo(-0.14 * r + Math.cos(a) * r * 0.55, 0.68 * r + Math.sin(a) * r * 0.55);
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#fbf8ee';
     ctx.beginPath();
-    ctx.arc(cx, cy, r, -Math.PI / 2, Math.PI / 2, !litRight);
+    ctx.arc(-0.14 * r, 0.68 * r, r * 0.04, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Night side: between the dark limb and the terminator (a half-ellipse).
+    // Near new moon, sunlight reflected from Earth faintly lights it ("earthshine").
+    const sgn = litRight ? 1 : -1;
+    const earthshine = ((1 + Math.cos(th)) / 2) ** 2;
+    ctx.fillStyle = `rgba(22, 27, 40, ${0.95 - 0.09 * earthshine})`;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - r);
+    ctx.arc(cx, cy, r, -Math.PI / 2, Math.PI / 2, litRight);
+    for (let i = 0; i <= 64; i++) {
+      const t = Math.PI / 2 - (i / 64) * Math.PI;
+      ctx.lineTo(cx + sgn * r * Math.cos(th) * Math.cos(t), cy + r * Math.sin(t));
+    }
     ctx.closePath();
     ctx.fill();
-    // Terminator ellipse: covers part of the lit half (crescent) or extends light over the dark half (gibbous)
-    const rx = r * Math.abs(Math.cos(th));
-    ctx.fillStyle = Math.cos(th) > 0 ? dark : lit;
-    ctx.beginPath();
-    ctx.ellipse(cx, cy, rx, r, 0, 0, Math.PI * 2);
-    ctx.fill();
-    // Faint craters for realism
-    ctx.globalAlpha = 0.12;
-    ctx.fillStyle = '#000';
-    for (const [dx, dy, cr] of [
-      [-0.3, -0.25, 0.14],
-      [0.25, 0.1, 0.1],
-      [-0.05, 0.4, 0.12],
-      [0.35, -0.4, 0.07],
-    ])
-      ctx.beginPath(), ctx.arc(cx + dx * r, cy + dy * r, cr * r, 0, Math.PI * 2), ctx.fill();
-    ctx.globalAlpha = 1;
     ctx.strokeStyle = pal['border-strong'];
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -128,13 +163,16 @@ export function initMoon(root: HTMLElement) {
 
     // Earth: day side faces the Sun
     const er = 16;
-    ctx.fillStyle = '#1b3a5c';
+    const eg = ctx.createRadialGradient(l.ex - er * 0.5, l.ey - er * 0.2, 2, l.ex, l.ey, er);
+    eg.addColorStop(0, '#8cc4ff');
+    eg.addColorStop(1, '#2f6fb8');
+    ctx.fillStyle = eg;
     ctx.beginPath();
     ctx.arc(l.ex, l.ey, er, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = pal['sim-water'];
+    ctx.fillStyle = 'rgba(10, 20, 40, 0.72)';
     ctx.beginPath();
-    ctx.arc(l.ex, l.ey, er, Math.PI / 2, -Math.PI / 2);
+    ctx.arc(l.ex, l.ey, er, -Math.PI / 2, Math.PI / 2);
     ctx.fill();
     pill(ctx, 'Earth', l.ex, l.ey + er + 16, { bg: pal['bg-elev'], fg: pal['sim-text'] }, size);
 
@@ -164,6 +202,12 @@ export function initMoon(root: HTMLElement) {
     ctx.beginPath();
     ctx.arc(m.x, m.y, mr + 5, 0, Math.PI * 2);
     ctx.stroke();
+    // The same face always points at Earth (the Moon spins once per orbit)
+    const fa = Math.atan2(l.ey - m.y, l.ex - m.x);
+    ctx.fillStyle = pal.accent;
+    ctx.beginPath();
+    ctx.arc(m.x + Math.cos(fa) * (mr - 3.5), m.y + Math.sin(fa) * (mr - 3.5), 2.6, 0, Math.PI * 2);
+    ctx.fill();
 
     ctx.fillStyle = pal['text-faint'];
     ctx.font = font(11, 600);
@@ -178,8 +222,9 @@ export function initMoon(root: HTMLElement) {
     ctx.fillStyle = pal['sim-text'];
     ctx.font = font(13, 650);
     ctx.textAlign = 'center';
-    ctx.fillText('What you see from Earth', l.skyX, 30);
+    ctx.fillText('What you see from Earth', l.skyX, Math.max(30, l.skyY - l.skyR - 16));
     drawSkyMoon(l.skyX, l.skyY, l.skyR);
+    ctx.fillStyle = pal['sim-text'];
     ctx.font = font(15, 700);
     ctx.fillText(phaseName(p.theta), l.skyX, l.skyY + l.skyR + 34);
     ctx.font = font(11, 500);

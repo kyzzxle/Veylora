@@ -61,4 +61,28 @@ export const orbitsQuiz: QuizQuestion[] = [
       'Eccentricity measures how stretched an orbit is: 0 is a circle, values between 0 and 1 are ellipses, 1 is a parabola (just escaping), and above 1 is a hyperbola. Earth’s orbit has e ≈ 0.017, very nearly circular.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'A planet at 2 AU from a Sun-like star moves in a circle. About how long is its year?',
+    options: ['2 years', 'About 2.8 years', '4 years', '8 years'],
+    answer: 1,
+    explanation:
+      'Kepler’s third law says T² = a³ (T in years, a in AU, for a Sun-mass star). a³ = 8, so T = √8 ≈ 2.83 years. The simulator’s Kepler readout shows T² and a³ side by side.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'A comet is launched at 140% of circular speed and disappears off the screen. What will happen to it?',
+    options: ['It has escaped for ever', 'It will come back, because it is still below escape speed', 'It will fall into the star', 'It will stop far away and stay still'],
+    answer: 1,
+    explanation:
+      '140% is just below escape speed (√2 ≈ 141.4%). Its energy is still negative, so gravity will turn it round: it follows a huge ellipse and returns, like Halley’s Comet does every 76 years.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'An ellipse has two foci. Where is the star in a planet’s orbit?',
+    options: ['At the centre of the ellipse', 'At one focus, with nothing at the other', 'At both foci', 'At the farthest point'],
+    answer: 1,
+    explanation:
+      'Kepler’s first law: each orbit is an ellipse with the star at one focus. The other focus is empty, as the simulator marks. Only for a circle do the foci and the centre coincide.',
+    difficulty: 'Basic',
+  },
 ];

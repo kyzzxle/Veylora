@@ -46,7 +46,7 @@ const references = [
       <li><strong>Drag</strong> to rotate the view and scroll or pinch to zoom (on touch screens, tap the view first).</li>
       <li><strong>Click a planet</strong> or the Sun to see its facts in the readouts.</li>
       <li>Change <strong>Time speed</strong> and watch the inner planets race round while the outer planets crawl. <strong>Jump to today</strong> resets the date.</li>
-      <li>Use <strong>Follow a planet</strong> to ride along with one world.</li>
+      <li>Use <strong>Follow a planet</strong> to ride along with one world, and watch its <strong>distance from the Sun on this date</strong> change as it moves round its elliptical orbit.</li>
       <li>Switch the <strong>View</strong> to <strong>True scale</strong> (zoom right in to find the planets) and to <strong>Compare sizes</strong>.</li>
     </ol>
   </Fragment>
@@ -97,8 +97,15 @@ const references = [
     around the Sun in an <strong>orbit</strong>. Planets closer to the Sun feel stronger gravity and move faster. Johannes
     Kepler discovered that the square of a planet’s orbital period is proportional to the cube of its distance
     (<strong>Kepler’s third law</strong>): Jupiter is about 5.2 times further from the Sun than Earth, and
-    5.2³ ≈ 141 ≈ 11.9², so its year is about 11.9 Earth years. Real orbits are slightly stretched ellipses; this model
-    uses circles, which is a good approximation for most planets.
+    5.2³ ≈ 141 ≈ 11.9², so its year is about 11.9 Earth years.
+  </p>
+  <p>
+    Orbits are not perfect circles but slightly stretched <strong>ellipses</strong> with the Sun at one focus
+    (<strong>Kepler’s first law</strong>). The simulator uses each planet’s real orbit shape, taken from NASA’s Jet
+    Propulsion Laboratory, and solves Kepler’s equation to place it, so the directions of the planets on any date are
+    correct to within about a degree. Select a planet to see its distance on the date shown: Mercury swings between
+    0.31 and 0.47 AU, while Earth only changes from 0.983 to 1.017 AU. All orbits are drawn flat in one plane, although
+    real ones are tilted by a few degrees.
   </p>
 
   <h2 id="formation">How it formed</h2>

@@ -1,9 +1,12 @@
 /**
  * Solar System Explorer.
  *
- * Planets move on circular orbits in one plane, with their real periods.
- * Positions start from today's date using each planet's mean longitude at
- * J2000.0 (1 January 2000, 12:00 UTC), so the layout roughly matches the sky.
+ * Planets move on their real elliptical orbits (Kepler's laws), drawn in one
+ * plane. For a date, the mean anomaly M = L0 + 360°·t/period − perihelion
+ * longitude; Kepler's equation E − e·sin E = M gives the eccentric anomaly,
+ * then distance r = a(1 − e·cos E) and the true anomaly ν. Positions use
+ * J2000.0 elements (1 January 2000, 12:00 UTC), so the layout matches the
+ * real directions of the planets to within about a degree.
  *
  * Three views:
  *   fit   – orbits on a √(distance) scale and enlarged planets, so all fit
@@ -71,7 +74,15 @@ export async function initSolar(root: HTMLElement) {
     for (let j = 0; j < i; j++) x += planetRadius(PLANETS[j].diameter) * 2 + 0.35;
     return x + planetRadius(PLANETS[i].diameter);
   };
-  const angleOf = (i: number, days: number) => ((PLANETS[i].L0 + (360 * days) / PLANETS[i].period) * Math.PI) / 180;
+  /** Heliocentric longitude (radians) and distance (AU) on the real ellipse. */
+  const orbitPos = (i: number, days: number) => {
+    const p = PLANETS[i];
+    const M = ((p.L0 - p.peri + (360 * days) / p.period) * Math.PI) / 180;
+    let E = M;
+    for (let k = 0; k < 8; k++) E -= (E - p.e * Math.sin(E) - M) / (1 - p.e * Math.cos(E));
+    const nu = 2 * Math.atan2(Math.sqrt(1 + p.e) * Math.sin(E / 2), Math.sqrt(1 - p.e) * Math.cos(E / 2));
+    return { lon: nu + (p.peri * Math.PI) / 180, r: p.a * (1 - p.e * Math.cos(E)) };
+  };
 
   function select(id: string) {
     st.selected = id;
@@ -94,6 +105,7 @@ export async function initSolar(root: HTMLElement) {
       ui.readout('selected', 'The Sun');
       ui.readout('distance', '—');
       ui.readout('period', '—');
+      ui.readout('now', '—');
       ui.readout('size', `${SUN.diameter.toLocaleString()} km across (109 × Earth)`);
       ui.readout('moons', '—');
       ui.readout('temp', 'about 5,500 °C (surface)');
@@ -103,6 +115,8 @@ export async function initSolar(root: HTMLElement) {
     ui.readout('selected', `${p.name} (${p.kind.toLowerCase()})`);
     const lightMin = (p.a * AU_KM) / 299_792.458 / 60;
     ui.readout('distance', `${p.a} AU · ${Math.round((p.a * AU_KM) / 1e6).toLocaleString()} million km · light takes ${lightMin < 60 ? `${lightMin.toFixed(1)} min` : `${(lightMin / 60).toFixed(1)} h`}`);
+    const now = orbitPos(PLANETS.indexOf(p), st.days).r;
+    ui.readout('now', `${now.toFixed(3)} AU (closest ${(p.a * (1 - p.e)).toFixed(2)}, farthest ${(p.a * (1 + p.e)).toFixed(2)})`);
     ui.readout('period', p.period < 1000 ? `${p.period} Earth days` : `${(p.period / 365.25).toFixed(1)} Earth years`);
     ui.readout('size', `${p.diameter.toLocaleString()} km across (${(p.diameter / 12756).toFixed(2)} × Earth)`);
     ui.readout('moons', p.moons);
@@ -201,11 +215,13 @@ export async function initSolar(root: HTMLElement) {
     glow.visible = st.mode === 'fit';
     for (const b of bodies) {
       b.mesh.scale.setScalar(planetRadius(b.p.diameter));
-      const r = orbitRadius(b.p.a);
       const ring: number[] = [];
+      const w = (b.p.peri * Math.PI) / 180;
       for (let i = 0; i < 160; i++) {
-        const t = (i / 160) * Math.PI * 2;
-        ring.push(Math.cos(t) * r, 0, -Math.sin(t) * r);
+        const E = (i / 160) * Math.PI * 2;
+        const nu = 2 * Math.atan2(Math.sqrt(1 + b.p.e) * Math.sin(E / 2), Math.sqrt(1 - b.p.e) * Math.cos(E / 2));
+        const r = orbitRadius(b.p.a * (1 - b.p.e * Math.cos(E)));
+        ring.push(Math.cos(nu + w) * r, 0, -Math.sin(nu + w) * r);
       }
       b.orbit.geometry.dispose();
       b.orbit.geometry = new THREE.BufferGeometry();
@@ -221,10 +237,10 @@ export async function initSolar(root: HTMLElement) {
   const prevPos = new THREE.Vector3();
   place = () => {
     bodies.forEach((b, i) => {
-      const a = angleOf(i, st.days);
-      const r = orbitRadius(b.p.a);
+      const o = orbitPos(i, st.days);
+      const r = orbitRadius(o.r);
       if (st.mode === 'sizes') b.mesh.position.set(lineUpX(i), 0, 0);
-      else b.mesh.position.set(Math.cos(a) * r, 0, -Math.sin(a) * r);
+      else b.mesh.position.set(Math.cos(o.lon) * r, 0, -Math.sin(o.lon) * r);
       b.marker.position.copy(b.mesh.position);
       b.mesh.rotation.y += 0.01;
     });

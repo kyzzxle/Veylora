@@ -72,4 +72,20 @@ export const starsQuiz: QuizQuestion[] = [
     explanation: 'Heavy elements are built by rapid neutron capture in extreme events such as supernovae and neutron-star mergers, then scattered into space.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'A star 30 times the Sun’s mass stays on the main sequence for about…',
+    options: ['300 billion years', '10 billion years', '2 million years', '30 years'],
+    answer: 2,
+    explanation:
+      'Lifetime falls roughly as mass^−2.5. A 30-Sun star is about 200,000 times brighter than the Sun, so it burns through its fuel in only a couple of million years, compared with the Sun’s 10 billion.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'Where are hot, bright blue stars found on a Hertzsprung–Russell diagram?',
+    options: ['Bottom right', 'Top left', 'Bottom left', 'Top right'],
+    answer: 1,
+    explanation:
+      'Astronomers draw temperature increasing to the left and brightness increasing upwards, so hot, bright stars sit at the top left of the main sequence. Cool, dim red dwarfs are at the bottom right, and white dwarfs at the bottom left.',
+    difficulty: 'Basic',
+  },
 ];

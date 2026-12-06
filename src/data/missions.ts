@@ -858,4 +858,264 @@ export const missions: Record<string, Mission[]> = {
         'Pulling the arms in made the person spin much faster, while the angular momentum L stayed the same. No outside torque acts, so L = I ω is conserved: bringing mass closer to the axis reduces I, so ω must increase. The dumbbells make the effect bigger, because they move more mass in and out. Figure skaters and divers use exactly this.',
     },
   ],
+  'astronomy/orbits-gravity': [
+    {
+      title: 'Just fast enough to escape',
+      predict: 'A planet launched at 140% of circular speed and one launched at 142%: will both fly away, will both come back, or will they do different things?',
+      steps: ['Press the “Like a comet” preset (140%) and press Start. Watch the orbit type and period readouts.', 'Press Reset, choose the “Escape” preset (142%) and press Start again.'],
+      explain: 'Why does a 2% difference in speed matter so much?',
+      answer:
+        'At 140% the planet swings far away (about 49 AU) but is still bound: it comes back every 125 years, like a comet. At 142% it escapes for ever. Escape speed is √2 ≈ 141.4% of circular speed: below it the planet’s energy is negative and gravity always wins in the end; above it gravity can only bend its path.',
+    },
+    {
+      title: 'Test Kepler’s third law',
+      predict: 'A circular orbit at 1 AU takes 1 year. How long will a circular orbit at 2 AU take: 2 years, about 2.8 years or 4 years?',
+      steps: ['Choose the “Circular” preset with the starting distance at 1.0 AU and read the orbital period and the Kepler’s 3rd law readout.', 'Change the starting distance to 2.0 AU and read them again.'],
+      explain: 'What pattern links the period and the size of the orbit?',
+      answer:
+        'At 2 AU the period is 2.83 years, not 2. The readout shows T² = 8.00 and a³ = 8.00: the square of the period equals the cube of the distance (for a Sun-mass star). The farther planet has farther to go and also moves more slowly, so its year is much longer. Mars, at 1.52 AU, takes 1.88 years.',
+    },
+    {
+      title: 'Fast when close, slow when far',
+      predict: 'On a stretched orbit, will the planet move at the same speed all the way round?',
+      steps: ['Press the “Like Mercury” preset (110%) and make sure “Show equal areas” is on.', 'Press Start and watch the planet and the speed graph for two orbits.', 'Read the speed at the closest and farthest points.'],
+      explain: 'How do the speeds and the coloured wedges show Kepler’s second law?',
+      answer:
+        'The planet moves at about 33 km/s at its closest point (1.00 AU) and only about 21 km/s at its farthest (1.53 AU). Each wedge is swept out in the same time, 1/12 of an orbit, and all wedges have the same area: short and wide near the star, long and thin far away. Equal areas in equal times means faster when closer.',
+    },
+  ],
+  'astronomy/moon-phases': [
+    {
+      title: 'Half lit, always',
+      predict: 'At first quarter we see half a disc. How much of the whole Moon is lit by the Sun at that moment?',
+      steps: ['Press the “First quarter” preset.', 'Compare the top-down view with the sky view and read “Lit portion we see”.'],
+      explain: 'Why does a half-lit Moon in the sky not mean the Moon is “half lit”?',
+      answer:
+        'The Sun always lights exactly half of the Moon, the half facing it, as the top-down view shows. At first quarter the Moon is at a right angle to the Sun, so from Earth we see half of that lit half: 50% of the disc we see is bright. Phases come from our viewing angle, not from Earth’s shadow.',
+    },
+    {
+      title: 'When does the Moon rise?',
+      predict: 'Does a full moon rise in the evening, at midnight or in the morning?',
+      steps: ['Press the “New”, “First quarter”, “Full” and “Third quarter” presets in turn.', 'Write down the “Rises around” and “Best seen” readouts for each.'],
+      explain: 'Why does the rise time move later through the month?',
+      answer:
+        'New moon rises about 6 a.m. with the Sun, first quarter about noon, full moon about 6 p.m. (opposite the Sun, so it rises at sunset and is up all night) and third quarter about midnight. The Moon moves about 12° a day along its orbit, so it rises roughly 50 minutes later each day.',
+    },
+    {
+      title: 'The Moon down under',
+      predict: 'Someone in Australia looks at a waxing crescent on the same evening as someone in Canada. Will they see the same shape?',
+      steps: ['Set the Moon’s position to about 40° (waxing crescent).', 'Switch the observer’s hemisphere between Northern and Southern and compare the sky view, including the bright crater Tycho.'],
+      explain: 'What changes, and why?',
+      answer:
+        'In the north the crescent is lit on the right; in the south it is lit on the left, and the whole Moon looks upside down (Tycho moves from the bottom to the top). Both people see the same face of the Moon, but they stand “upside down” relative to each other on the round Earth. The amount lit, about 12%, is the same for both.',
+    },
+  ],
+  'astronomy/eclipses': [
+    {
+      title: 'Why not every month?',
+      predict: 'There is a new moon every month. Will every new moon cause a solar eclipse?',
+      steps: ['Press the “New moon” preset and the “Side-on (no eclipses)” node preset. Read “Eclipse now” and “Moon’s height”.', 'Now press “Lined up (eclipse season)” and read them again.'],
+      explain: 'What has to line up for an eclipse?',
+      answer:
+        'With the nodes side-on, the new moon passes about 5° above or below the Sun and there is no eclipse. When the line of nodes points at the Sun, the new moon is on Earth’s orbital plane and its shadow hits Earth. The Moon’s orbit is tilted 5.1°, so eclipses only happen in two “eclipse seasons” a year, when a node lines up with the Sun.',
+    },
+    {
+      title: 'Total or ring of fire?',
+      predict: 'If the Moon is at its farthest from Earth during a central solar eclipse, will the Sun be completely covered?',
+      steps: ['Press “New moon” and “Lined up (eclipse season)”.', 'Set the Moon’s distance to Near and read “Eclipse now” and “Moon’s apparent width”.', 'Change it to Far and read them again.'],
+      explain: 'Why can the same alignment give two different kinds of eclipse?',
+      answer:
+        'When the Moon is near, it looks slightly wider than the Sun (about 0.55° against 0.53°), so it covers the Sun completely: a total eclipse. When it is far, it looks smaller (about 0.49°), so a bright ring of Sun is left around it: an annular, “ring of fire” eclipse. The Moon’s orbit is an ellipse, so its distance changes by about 11%.',
+    },
+    {
+      title: 'A red Moon',
+      predict: 'During a total lunar eclipse the Moon is inside Earth’s shadow. Will it vanish completely?',
+      steps: ['Press the “Full moon” preset and “Lined up (eclipse season)”.', 'Read “Eclipse now”, then slowly move the Moon’s position a few degrees either side of 180°.'],
+      explain: 'What kind of eclipse happens, and why does the Moon still glow?',
+      answer:
+        'A total lunar eclipse: the full moon passes through Earth’s dark central shadow (the umbra), with partial and penumbral stages either side. It does not vanish, because Earth’s atmosphere bends some sunlight into the shadow, and the air scatters away blue light first, so the Moon glows a coppery red. It is lit by every sunrise and sunset on Earth at once.',
+    },
+  ],
+  'astronomy/seasons': [
+    {
+      title: 'Is it the distance?',
+      predict: 'Is Earth closer to the Sun in the northern summer or in the northern winter?',
+      steps: ['Press the “Jun solstice” preset and read the Earth–Sun distance.', 'Press the “Dec solstice” preset and read it again.'],
+      explain: 'What does this tell you about the cause of the seasons?',
+      answer:
+        'Earth is farthest from the Sun in early July (about 152 million km) and closest in early January (about 147 million km), during the northern winter. The 3% change in distance only changes sunlight by about 7%. The seasons are caused by the tilt of Earth’s axis, which is why the two hemispheres have opposite seasons.',
+    },
+    {
+      title: 'Long days, short days',
+      predict: 'At latitude 50°N, how much longer is the longest day than the shortest?',
+      steps: ['Set the latitude to compare to 50°.', 'Press “Jun solstice” and read the day length and the noon Sun height.', 'Press “Dec solstice” and read them again.'],
+      explain: 'Which two effects make summer warmer?',
+      answer:
+        'In June the day lasts about 16 h 9 min and the noon Sun reaches 63° high; in December the day is only about 7 h 52 min and the Sun reaches just 17°. Longer days give more hours of sunshine, and a higher Sun spreads the same beam over a smaller area. Together they give about 480 W/m² of daily sunlight in June but only about 86 W/m² in December.',
+    },
+    {
+      title: 'A world with no tilt',
+      predict: 'If Earth’s axis were not tilted at all, would there still be seasons?',
+      steps: ['Press the “No tilt” preset.', 'Press Start and watch the day length and noon Sun height through a whole year.'],
+      explain: 'What happens, and what does this show?',
+      answer:
+        'With no tilt, every place has 12-hour days all year and the noon Sun stays at the same height (40° at latitude 50°). Only the small change in distance remains, so there are almost no seasons. The 23.4° tilt is what causes them: it points each hemisphere toward the Sun for half the year and away for the other half.',
+    },
+  ],
+  'astronomy/tides': [
+    {
+      title: 'Spring and neap tides',
+      predict: 'Will the tides be bigger when the Moon and Sun line up (new and full moon) or when they are at right angles (quarter moons)?',
+      steps: ['Press the “Full” preset and read the tidal range.', 'Press “First quarter” and read it again.', 'Try “New” and “Third quarter” too.'],
+      explain: 'Why does the alignment matter?',
+      answer:
+        'At new and full moon the range is about 78 cm (spring tides); at the quarters it is only about 29 cm (neap tides). When the Sun and Moon line up their bulges add together; at right angles the Sun’s bulge partly fills in the Moon’s low tide. “Spring” here means “springing up”, not the season.',
+    },
+    {
+      title: 'Two tides a day',
+      predict: 'The Moon passes overhead once a day. How many high tides does the town get each day?',
+      steps: ['Choose “Moon only”.', 'Move the time of day at the town through 24 hours and note when the water level is highest.'],
+      explain: 'Why are there two high tides, not one?',
+      answer:
+        'There are two high tides about 12 hours apart: one when the town faces the Moon and one when it faces directly away. Tides come from the difference in the Moon’s pull across Earth: the near side is pulled more than Earth’s centre, and the centre more than the far side, so the oceans stretch into two bulges. (Because the Moon also moves along its orbit, real high tides come every 12 h 25 min.)',
+    },
+    {
+      title: 'Big pull, small tide',
+      predict: 'The Sun pulls on Earth about 180 times harder than the Moon does. Is the Sun’s tide bigger or smaller than the Moon’s?',
+      steps: ['Choose “Sun only” and read the Sun’s tidal effect.', 'Change the Moon’s distance between Near and Far and watch the tidal range.'],
+      explain: 'Why does the much stronger pull make the smaller tide?',
+      answer:
+        'The Sun’s tidal effect is only about 46% of the Moon’s. Tides depend on how much the pull changes across Earth, which falls off as 1/distance³. The Sun is 389 times farther away, so although it is 27 million times more massive, its pull hardly changes from one side of Earth to the other. The same 1/d³ rule makes a near Moon raise tides about 18% bigger than average.',
+    },
+  ],
+  'astronomy/solar-system': [
+    {
+      title: 'Mostly empty space',
+      predict: 'If you drew the solar system with the planets at their true sizes and distances on one screen, would you still see the planets?',
+      steps: ['Look at the “Fit everything” view.', 'Switch to “True scale” and look for the planets.', 'Switch to “Compare sizes”.'],
+      explain: 'Why does every poster of the solar system have to cheat?',
+      answer:
+        'At true scale the planets become specks far smaller than a pixel, so only the markers show where they are; even the Sun is a dot. Earth is about 12,700 km across but 150 million km from the Sun, nearly 12,000 times its own width. Posters enlarge the planets and squash the distances so both fit, which is what “Fit everything” does.',
+    },
+    {
+      title: 'Mercury’s changing distance',
+      predict: 'Do the planets stay at the same distance from the Sun all the way round their orbits?',
+      steps: ['Choose Mercury under “Follow a planet” and read “Distance from the Sun on this date”.', 'Set the time speed to about 10 days per second, let time run and watch the distance for a few Mercury years.'],
+      explain: 'What shape are the orbits?',
+      answer:
+        'Mercury’s distance swings between about 0.31 AU and 0.47 AU every 88 days, because its orbit is an ellipse with eccentricity 0.21. All planets move on ellipses (Kepler’s first law), but most are nearly circles: Earth’s distance only changes from 0.983 to 1.017 AU. Mars and Mercury have the most stretched orbits.',
+    },
+    {
+      title: 'How old is the light?',
+      predict: 'Sunlight takes about 8 minutes to reach Earth. How long does it take to reach Neptune?',
+      steps: ['Select Earth and read the average distance readout, including the light travel time.', 'Select Jupiter and then Neptune and read it again.'],
+      explain: 'What does this mean for controlling a spacecraft far away?',
+      answer:
+        'Light takes about 8.3 minutes to reach Earth, about 43 minutes to reach Jupiter and about 4.2 hours to reach Neptune, 30 AU away. Radio signals travel at the speed of light too, so a command to a probe near Neptune takes over 4 hours to arrive and the reply another 4. Spacecraft there have to look after themselves.',
+    },
+  ],
+  'astronomy/stellar-life-cycle': [
+    {
+      title: 'Big stars die young',
+      predict: 'A star 30 times the Sun’s mass has 30 times more fuel. Will it live longer or shorter than the Sun?',
+      steps: ['Press “The Sun” and read the time on the main sequence.', 'Press “5 Suns”, then “30 Suns”, and read it each time.'],
+      explain: 'Why does more fuel mean a shorter life?',
+      answer:
+        'The Sun lasts about 10 billion years, a 5-Sun star about 180 million years and a 30-Sun star only about 2 million years. Brightness rises far faster than mass (roughly as M^3.5), so a massive star burns its fuel thousands of times faster. Lifetime falls roughly as M^−2.5.',
+    },
+    {
+      title: 'How it ends',
+      predict: 'Will the Sun end its life in a supernova?',
+      steps: ['Press “The Sun” and use “Skip to next stage” to follow its whole life. Read “How it ends”.', 'Do the same for “12 Suns” and “30 Suns”.'],
+      explain: 'What decides a star’s fate?',
+      answer:
+        'The Sun becomes a red giant, puffs off a planetary nebula and leaves a white dwarf: no supernova. A 12-Sun star becomes a red supergiant, explodes as a supernova and leaves a neutron star. A 30-Sun star also explodes but its core collapses into a black hole. The starting mass decides everything; the dividing lines are roughly 8 and 20 Suns.',
+    },
+    {
+      title: 'The stars that never die',
+      predict: 'Has any red dwarf in the universe ever died of old age?',
+      steps: ['Press “Red dwarf” (0.3 Suns) and read the time on the main sequence and “How it ends”.', 'Compare it with the age of the universe, about 13.8 billion years.'],
+      explain: 'What does this tell you about red dwarfs?',
+      answer:
+        'A 0.3-Sun red dwarf stays on the main sequence for about 200 billion years, more than 14 times the age of the universe. So no red dwarf has ever run out of fuel: every one ever born is still shining. They are also the most common stars, about three out of every four in our galaxy.',
+    },
+  ],
+  'astronomy/exoplanet-transits': [
+    {
+      title: 'Finding a Jupiter or an Earth',
+      predict: 'How much dimmer does a Sun-like star get when a Jupiter-sized planet passes in front of it? And an Earth-sized one?',
+      steps: ['Choose the Sun-like star and set the planet radius to 11 (about Jupiter). Read the transit depth.', 'Set the planet radius to 1 (Earth) and read it again.'],
+      explain: 'Why are Earth-sized planets so hard to find?',
+      answer:
+        'A Jupiter-sized planet blocks about 1% of the light; an Earth-sized one only about 0.008% (84 parts per million). Depth goes as (planet radius ÷ star radius)², so a planet 11 times smaller blocks 121 times less light. Only space telescopes such as Kepler and TESS can measure such tiny dips.',
+    },
+    {
+      title: 'Small stars help',
+      predict: 'Will an Earth-sized planet make a bigger or smaller dip in front of a red dwarf than in front of a Sun-like star?',
+      steps: ['Set the planet radius to 1 and choose the red dwarf. Read the transit depth and orbital period.', 'Switch the measurement noise to “Ground telescope” and then “Space telescope” and watch the light curve.'],
+      explain: 'Why do astronomers like small stars for finding small planets?',
+      answer:
+        'The dip is about 11 times deeper (about 0.09%) because the red dwarf is only 0.3 times the Sun’s width. Planets close to red dwarfs also orbit in days, so transits repeat often. Even so, a ground telescope’s noise of about 0.2% hides the dip, while a space telescope can see it: that is how planets such as those around TRAPPIST-1 were found.',
+    },
+    {
+      title: 'Seen edge-on or not at all',
+      predict: 'If a planet’s orbit is tilted just a few degrees from edge-on, will we still see it transit?',
+      steps: ['Choose the Sun-like star with the default distance (0.05 AU).', 'Lower the orbital inclination from 90° a degree at a time and watch “Seen from Earth?” and the closest approach readout.'],
+      explain: 'Why do we miss most planets with this method?',
+      answer:
+        'The transits stop at about 84°: below that the planet passes above or below the star. A planet is only seen to transit if its orbit is lined up almost edge-on. The chance is roughly the star’s radius divided by the orbit size: about 9% at 0.05 AU but only 0.5% for an Earth-like orbit at 1 AU, so the transit method misses most planets.',
+    },
+  ],
+  'astronomy/cosmic-expansion': [
+    {
+      title: 'From ultraviolet to blue',
+      predict: 'Hydrogen’s Lyman-α line is ultraviolet (121.6 nm). Could we ever see it with visible-light telescopes?',
+      steps: ['Choose the Lyman-α line and the “z ≈ 3” preset.', 'Move the light’s journey from 0% to 100% and watch the wavelength and the spectrum.'],
+      explain: 'What happened to the light, and why?',
+      answer:
+        'By the time it arrives the wavelength has stretched about four times to roughly 500 nm, which is visible blue-green light. Space expanded by a factor of 1 + z ≈ 4 while the light travelled, and the light’s waves stretched with it. Astronomers use this to find very distant galaxies: their ultraviolet light arrives as visible light.',
+    },
+    {
+      title: 'How far is “far”?',
+      predict: 'Light from a galaxy took 7.8 billion years to reach us. Is the galaxy 7.8 billion light-years away?',
+      steps: ['Press the “z ≈ 1” preset.', 'Read the light travel time and “Distance then → today”.'],
+      explain: 'Why are there several different “distances”?',
+      answer:
+        'The light travelled for about 7.8 billion years, but the galaxy was only about 5.4 billion light-years away when the light left and is about 10.9 billion light-years away today. Space kept expanding during the journey, so the distance the light covered is longer than the starting distance, and the galaxy has moved farther away since.',
+    },
+    {
+      title: 'Expansion or motion?',
+      predict: 'If a galaxy were simply flying away through space, would its light stretch the same way on its journey?',
+      steps: ['Choose a preset and play the light’s journey in “Expanding space”, watching the wavelength.', 'Switch to “Motion through space” and play it again.'],
+      explain: 'What is the difference between the two pictures?',
+      answer:
+        'In expanding space the wavelength stretches gradually, all the way along the journey, in step with space itself. For a galaxy moving through space (the Doppler effect), the light is shifted once when it is emitted and then keeps the same wavelength. Cosmological redshift is the stretching of space, which is why very distant galaxies can have redshifts far above 1.',
+    },
+  ],
+  'astronomy/black-holes': [
+    {
+      title: 'One star, many images',
+      predict: 'What will you see when a black hole passes in front of a distant galaxy?',
+      steps: ['Choose “A distant galaxy” and drag the black hole across it.', 'Switch “Lensing on” off and then on again.'],
+      explain: 'Where do the extra images come from?',
+      answer:
+        'With lensing on, the galaxy appears as two distorted images or stretched arcs, and as a full ring when it is exactly behind the black hole. With lensing off you see the real sky: one galaxy. Gravity bends the paths of light passing near the black hole, so light from the same object reaches us along more than one path.',
+    },
+    {
+      title: 'Bigger mass, bigger ring',
+      predict: 'If the black hole’s mass is four times larger, will the Einstein ring be four times larger?',
+      steps: ['Switch on “Show the Einstein radius”. Set the mass to 5 Suns and read the real Einstein radius.', 'Set the mass to 20 Suns and read it again. Note the Schwarzschild radius too.'],
+      explain: 'How do the two sizes grow with mass?',
+      answer:
+        'The Einstein radius only doubles, from about 6.0 to 11.9 milliarcseconds, because it grows as the square root of the mass. The Schwarzschild radius (the event horizon) grows in direct proportion: from about 15 km to 59 km. Both are tiny: a ring 12 milliarcseconds wide is like a coin seen from 300 km away.',
+    },
+    {
+      title: 'A star that brightens',
+      predict: 'If a black hole drifts exactly in front of a single background star, will the star look dimmer or brighter?',
+      steps: ['Choose “A single star”.', 'Drag the black hole slowly towards the star and watch the brightness readout and graph.'],
+      explain: 'How can astronomers use this to find dark objects?',
+      answer:
+        'The star gets brighter, not dimmer: about 1.34 times brighter when it is at the Einstein radius and much more when it is almost exactly behind. Lensing focuses extra light toward us. As a dark object drifts past, a background star brightens and fades in a smooth, symmetric curve. This “microlensing” has revealed lone black holes and planets that give off no light.',
+    },
+  ],
 };

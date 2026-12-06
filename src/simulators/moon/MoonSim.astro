@@ -5,6 +5,7 @@ import ChoiceControl from '../../components/sim/ChoiceControl.astro';
 import ToggleControl from '../../components/sim/ToggleControl.astro';
 import PresetButtons from '../../components/sim/PresetButtons.astro';
 import Readout from '../../components/sim/Readout.astro';
+import SimKey from '../../components/sim/SimKey.astro';
 ---
 
 <SimShell
@@ -38,6 +39,12 @@ import Readout from '../../components/sim/Readout.astro';
   />
   <ToggleControl name="mn-shadow" label="Show Earth’s shadow" />
   <ToggleControl name="mn-sight" label="Show line of sight from Earth" checked />
+  <SimKey
+    items={[
+      { label: 'Dot on the Moon: the side that always faces Earth', color: 'accent', shape: 'dot' },
+      { label: 'Line of sight from Earth', color: 'accent-2', shape: 'line' },
+    ]}
+  />
 
   <Fragment slot="readouts">
     <Readout name="phase" label="Phase" value="New moon" key />

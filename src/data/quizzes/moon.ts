@@ -63,4 +63,28 @@ export const moonQuiz: QuizQuestion[] = [
       'The Moon’s orbit is tilted about 5° relative to Earth’s orbit. Most months the full moon passes just above or below Earth’s shadow. An eclipse only happens when a full moon occurs near one of the two points where the orbits cross.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'Why do we always see the same side of the Moon?',
+    options: ['The Moon does not rotate', 'The Moon rotates exactly once for every orbit around Earth', 'Earth’s shadow hides the other side', 'The far side is always dark'],
+    answer: 1,
+    explanation:
+      'The Moon turns once on its axis in the same time it takes to orbit Earth (about 27.3 days), so the same face keeps pointing at us. The far side is not always dark: it is fully lit at new moon.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'A thin crescent moon sometimes shows its dark part glowing faintly. What lights it?',
+    options: ['The Moon’s own glow', 'Sunlight reflected from Earth (earthshine)', 'Light from other stars', 'Moonlight reflected from clouds'],
+    answer: 1,
+    explanation:
+      'Near new moon, Earth looks almost “full” from the Moon, and sunlight reflected off Earth’s clouds and oceans faintly lights the Moon’s night side. Leonardo da Vinci was the first to explain it.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'How does a waxing crescent moon look from the Southern Hemisphere?',
+    options: ['Exactly the same as in the north', 'Lit on the left, and the Moon’s face appears upside down', 'Lit on the top', 'It cannot be seen in the south'],
+    answer: 1,
+    explanation:
+      'Observers in the two hemispheres stand “upside down” relative to each other, so they see the Moon rotated by 180°. A waxing crescent is lit on the right in the north and on the left in the south.',
+    difficulty: 'Basic',
+  },
 ];

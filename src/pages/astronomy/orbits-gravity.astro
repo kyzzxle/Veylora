@@ -45,8 +45,9 @@ const references = [
     <ol>
       <li>Set the <strong>launch speed</strong> (as a percentage of circular speed), the <strong>direction</strong> and the <strong>starting distance</strong>, then press <strong>Start</strong>.</li>
       <li>The dashed purple curve is the <strong>predicted orbit</strong>. The readouts give the orbit type, period, eccentricity and closest and farthest distances.</li>
-      <li>Turn on <strong>equal areas</strong> to see Kepler’s second law: each shaded wedge takes the same time to sweep out.</li>
-      <li>Try the <strong>Circular</strong>, <strong>Elliptical</strong> and <strong>Escape</strong> presets. Change the <strong>star mass</strong> during flight to see the orbit respond.</li>
+      <li>The <strong>equal areas</strong> wedges (on at the start) show Kepler’s second law: each shaded wedge takes the same time to sweep out.</li>
+      <li>Try the <strong>Circular</strong>, <strong>Elliptical</strong>, <strong>Like Mercury</strong>, <strong>Like a comet</strong> and <strong>Escape</strong> presets. The markers show the <strong>closest</strong> and <strong>farthest</strong> points and the ellipse’s <strong>empty focus</strong>. Change the <strong>star mass</strong> during flight to see the orbit respond.</li>
+      <li>The <strong>Kepler’s 3rd law</strong> readout compares T² with a³ for every bound orbit. Long orbits play faster (about a tenth of an orbit per second), and an arrow at the edge points to the planet when it is off screen.</li>
       <li>Click anywhere to see the circular speed and period at that distance. <strong>Reset</strong> restores Earth-like settings.</li>
     </ol>
   </Fragment>
@@ -120,7 +121,8 @@ const references = [
   <h2 id="model-limits">What the model simplifies</h2>
   <p>
     The star is fixed in place and much heavier than the planet, and there are no other planets tugging on the orbit. The
-    orbit is calculated step by step with a method that conserves energy well, so ellipses close neatly. Real orbits
+    orbit is calculated step by step with a method that conserves energy well, so ellipses close neatly; the dashed
+    predicted orbit is the exact ellipse worked out from the planet’s energy and angular momentum. Real orbits
     slowly change because of other planets and, for Mercury, effects described by Einstein’s general relativity.
   </p>
 

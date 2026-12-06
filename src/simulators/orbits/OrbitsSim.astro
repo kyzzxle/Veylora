@@ -16,6 +16,8 @@ import SimKey from '../../components/sim/SimKey.astro';
       presets={[
         { label: 'Circular', value: 100 },
         { label: 'Elliptical', value: 75 },
+        { label: 'Like Mercury', value: 110 },
+        { label: 'Like a comet', value: 140 },
         { label: 'Escape', value: 142 },
       ]}
     />
@@ -23,7 +25,7 @@ import SimKey from '../../components/sim/SimKey.astro';
   <SliderControl name="or-dir" label="Launch direction" min={-60} max={60} step={5} value={0} help="0° = sideways (perpendicular to the star). Positive tilts away from the star." />
   <SliderControl name="or-dist" label="Starting distance" min={0.5} max={2} step={0.1} value={1} help="In astronomical units (AU). 1 AU = Earth’s distance from the Sun." />
   <SliderControl name="or-mass" label="Star mass" min={0.5} max={2} step={0.1} value={1} help="In solar masses. Changing it during flight changes gravity immediately." />
-  <ToggleControl name="or-areas" label="Show equal areas (Kepler’s 2nd law)" />
+  <ToggleControl name="or-areas" label="Show equal areas (Kepler’s 2nd law)" checked />
   <ToggleControl name="or-vectors" label="Show velocity and gravity arrows" checked />
   <ToggleControl name="or-predict" label="Show predicted orbit" checked />
   <SimKey
@@ -39,6 +41,7 @@ import SimKey from '../../components/sim/SimKey.astro';
     <Readout name="period" label="Orbital period" />
     <Readout name="ecc" label="Eccentricity" />
     <Readout name="range" label="Closest / farthest" />
+    <Readout name="kepler" label="Kepler’s 3rd law (T in years, a in AU, M in Suns)" />
     <Readout name="dist" label="Distance now" />
     <Readout name="speed" label="Speed now" />
   </Fragment>
