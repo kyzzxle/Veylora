@@ -867,9 +867,13 @@ export function initVolcano(root: HTMLElement) {
       dkS.lineTo(-(end.z - nx), end.y - ny);
       dkS.lineTo(-(start.z - nx), start.y - ny);
       addFace(dkS, 'vent');
-      const par = tag(new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.2, 24), mat('#5c4b3b')), 'parasite');
-      par.position.set(0, fy + 0.06, fr);
+      const par = tag(new THREE.Mesh(new THREE.ConeGeometry(0.34, 0.32, 24), mat('#6b5848')), 'parasite');
+      par.position.set(0, fy + 0.1, fr);
       dyn.add(par);
+      // glowing vent on top of the flank cone
+      const parVent = tag(new THREE.Mesh(new THREE.SphereGeometry(0.07, 16, 10), mat(LAVA, { emissive: '#d9480f' })), 'parasite');
+      parVent.position.set(0, fy + 0.25, fr);
+      dyn.add(parVent);
       // crater lava lake
       lake = tag(new THREE.Mesh(new THREE.CircleGeometry(cr * 0.7, 32), mat(LAVA, { emissive: '#a63a00' })), 'crater');
       lake.rotation.x = -Math.PI / 2;

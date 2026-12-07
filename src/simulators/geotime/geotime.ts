@@ -961,7 +961,8 @@ export function initGeoTime(root: HTMLElement) {
       r('r5', 'Selected', st.sel ? st.sel.name : 'Nothing');
       r('r6', 'Showing', `${+st.range.a.toFixed(2)} to ${+Math.max(0, st.range.b).toFixed(2)} Ma`);
       note ||= 'Earth is about 4.54 billion years old. Zoom in and out, drag along the timeline, and tap intervals and events. Dates marked ~ are approximate.';
-      sim.setBadge(clock(st.cursor));
+      // no badge here: it would cover the cursor label at the right end, and the clock is already in the panel
+      sim.setBadge('');
       canvas.setAttribute('aria-label', `Geological timeline showing ${+st.range.a.toFixed(1)} to ${+st.range.b.toFixed(1)} million years ago; cursor at ${fmtMa(st.cursor)}.`);
     } else if (st.view === 'layers') {
       const f = st.layerSel;

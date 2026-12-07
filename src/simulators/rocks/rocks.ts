@@ -87,7 +87,7 @@ export function initRocks(root: HTMLElement) {
   /* ---------- Where things happen in the landscape (design box 1000 × 560) ---------- */
   const SPOTS = {
     peak: [150, 150] as [number, number],
-    river: [380, 262] as [number, number],
+    river: [380, 259] as [number, number],
     seabed: [540, 318] as [number, number],
     sedLayer: [540, 352] as [number, number],
     meta: [300, 428] as [number, number],
@@ -389,17 +389,20 @@ export function initRocks(root: HTMLElement) {
     ctx.beginPath();
     ctx.ellipse(330, 510, 90, 32, 0, 0, Math.PI * 2);
     ctx.fill();
-    // conduit and volcano
-    ctx.fillStyle = '#ff8c3a';
-    ctx.fillRect(322, 200, 16, 300);
-    ctx.fillStyle = '#5b4c42';
-    ctx.beginPath();
-    ctx.moveTo(270, 262);
-    ctx.lineTo(320, 165);
-    ctx.lineTo(340, 165);
-    ctx.lineTo(420, 262);
-    ctx.fill();
-    // mountains
+    // sun and a cloud
+    const sun = ctx.createRadialGradient(560, 48, 4, 560, 48, 46);
+    sun.addColorStop(0, 'rgba(255, 236, 150, 1)');
+    sun.addColorStop(0.45, 'rgba(255, 220, 110, 0.9)');
+    sun.addColorStop(1, 'rgba(255, 220, 110, 0)');
+    ctx.fillStyle = sun;
+    ctx.fillRect(510, 0, 90, 100);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+    for (const [cx, cy, r] of [[440, 62, 16], [458, 54, 20], [480, 62, 15], [460, 68, 14]]) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // mountains, with a darker shaded side
     ctx.fillStyle = '#8f8a80';
     ctx.beginPath();
     ctx.moveTo(0, 262);
@@ -409,17 +412,49 @@ export function initRocks(root: HTMLElement) {
     ctx.lineTo(220, 170);
     ctx.lineTo(270, 262);
     ctx.fill();
+    ctx.fillStyle = 'rgba(40, 36, 30, 0.22)';
+    ctx.beginPath();
+    ctx.moveTo(150, 110);
+    ctx.lineTo(220, 170);
+    ctx.lineTo(270, 262);
+    ctx.lineTo(170, 262);
+    ctx.fill();
     ctx.fillStyle = '#fff';
     ctx.beginPath();
     ctx.moveTo(150, 110);
     ctx.lineTo(130, 125);
+    ctx.lineTo(140, 122);
+    ctx.lineTo(150, 130);
+    ctx.lineTo(160, 124);
     ctx.lineTo(170, 127);
     ctx.fill();
+    // volcano cone with layers of lava and ash
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(268, 262);
+    ctx.lineTo(320, 165);
+    ctx.lineTo(340, 165);
+    ctx.lineTo(422, 262);
+    ctx.closePath();
+    ctx.fillStyle = '#5b4c42';
+    ctx.fill();
+    ctx.clip();
+    ctx.strokeStyle = 'rgba(30, 22, 18, 0.45)';
+    ctx.lineWidth = 3;
+    for (let i = 0; i < 4; i++) {
+      const y = 188 + i * 19;
+      ctx.beginPath();
+      ctx.moveTo(250, y + 14);
+      ctx.quadraticCurveTo(330, y - 8, 430, y + 14);
+      ctx.stroke();
+    }
+    ctx.restore();
     // sea and sediment layers
     ctx.fillStyle = 'rgba(40, 110, 190, 0.8)';
     ctx.fillRect(470, 250, 130, 70);
     ctx.fillStyle = '#5f8b4a';
-    ctx.fillRect(0, 252, 470, 10);
+    ctx.fillRect(0, 252, 268, 10);
+    ctx.fillRect(422, 252, 48, 10);
     for (let i = 0; i < 4; i++) {
       ctx.fillStyle = ['#d6b77c', '#a39a8a', '#ddd6c2', '#bfa06a'][i];
       ctx.fillRect(440, 322 + i * 12, 160, 12);
@@ -427,13 +462,48 @@ export function initRocks(root: HTMLElement) {
     // metamorphic zone
     ctx.fillStyle = 'rgba(142, 107, 216, 0.25)';
     ctx.fillRect(0, 400, 600, 55);
-    // river
+    // conduit: magma rises from the chamber up through the cone to the crater
+    const glow = ctx.createLinearGradient(318, 0, 342, 0);
+    glow.addColorStop(0, '#e8590c');
+    glow.addColorStop(0.5, '#ffc078');
+    glow.addColorStop(1, '#e8590c');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.moveTo(320, 482);
+    ctx.lineTo(323, 166);
+    ctx.lineTo(337, 166);
+    ctx.lineTo(340, 482);
+    ctx.fill();
+    const vent = ctx.createRadialGradient(330, 166, 2, 330, 166, 22);
+    vent.addColorStop(0, 'rgba(255, 200, 90, 0.95)');
+    vent.addColorStop(1, 'rgba(255, 110, 30, 0)');
+    ctx.fillStyle = vent;
+    ctx.beginPath();
+    ctx.arc(330, 166, 22, 0, Math.PI * 2);
+    ctx.fill();
+    // gas and ash rising from the crater
+    for (const [px, py, r, a] of [[326, 146, 9, 0.75], [316, 128, 12, 0.6], [302, 106, 15, 0.45], [286, 84, 18, 0.3]]) {
+      ctx.fillStyle = `rgba(90, 90, 96, ${a})`;
+      ctx.beginPath();
+      ctx.arc(px, py, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // river: from the mountain snow, down the slope, along the valley floor in front of the volcano, to the sea
     ctx.strokeStyle = '#3d8fd6';
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(196, 150);
+    ctx.quadraticCurveTo(222, 210, 252, 250);
+    ctx.stroke();
     ctx.lineWidth = 6;
     ctx.beginPath();
-    ctx.moveTo(240, 240);
-    ctx.quadraticCurveTo(380, 270, 470, 262);
+    ctx.moveTo(252, 250);
+    ctx.bezierCurveTo(300, 262, 360, 254, 400, 260);
+    ctx.quadraticCurveTo(440, 264, 474, 258);
     ctx.stroke();
+    ctx.lineCap = 'butt';
     // labels
     ctx.font = fs(11, 700);
     ctx.fillStyle = '#ffffff';
@@ -452,8 +522,8 @@ export function initRocks(root: HTMLElement) {
       ctx.restore();
     };
     tagL('Mountains: weathering', 120, 80);
-    tagL('Volcano', 345, 140);
-    tagL('River: erosion', 380, 290);
+    tagL('Volcano', 395, 150);
+    tagL('River: erosion', 200, 284);
     tagL('Sea: deposition', 535, 235);
     tagL('Burial: heat & pressure', 150, 428);
     tagL('Magma chamber: melting', 330, 548);

@@ -2158,4 +2158,264 @@ export const missions: Record<string, Mission[]> = {
         'One sperm fuses with the egg to make a diploid zygote (2n), which becomes the embryo. The other fuses with the central cell’s two polar nuclei to make a triploid endosperm nucleus (3n), which becomes the seed’s food store. Two fusions happen in each ovule, which is unique to flowering plants.',
     },
   ],
+  'earth-science/earth-layers': [
+    {
+      title: 'Into the liquid core',
+      predict: 'Is any part of Earth’s interior liquid? If so, how deep would you have to go?',
+      steps: ['Drag the Depth probe slowly down past 2,800 km.', 'Watch the State and Density readouts as you cross 2,890 km.'],
+      explain: 'What changes at 2,890 km, and why does the density jump?',
+      answer:
+        'At 2,890 km the probe crosses the core–mantle boundary. Solid mantle rock (about 5.6 g/cm³) gives way to the liquid outer core, and the density jumps to about 9.9 g/cm³ because the core is made of heavy iron and nickel, not rock. Earthquake S-waves cannot cross this liquid layer, which is how seismologists discovered it, and currents of molten iron in it generate Earth’s magnetic field.',
+    },
+    {
+      title: 'Hotter but solid',
+      predict: 'The inner core is even hotter than the outer core. Should it be liquid too?',
+      steps: ['Set the Depth probe to about 4,500 km and read Temperature, Pressure and State.', 'Move it to about 5,500 km and read them again.'],
+      explain: 'Why is the hottest part of Earth solid?',
+      answer:
+        'Pressure. In the inner core the pressure is over 330 GPa, more than 3 million times air pressure, and that raises the melting point of iron above even 5,200 °C. So although it is hotter, the iron there is squeezed solid. As Earth slowly cools, the inner core grows as liquid iron freezes onto it.',
+    },
+    {
+      title: 'A very thin skin',
+      predict: 'What fraction of the way to the centre is the bottom of the crust?',
+      steps: ['Drag the Depth probe until Layer changes from Crust to Upper mantle.', 'Compare that depth with the full 6,371 km to the centre.'],
+      explain: 'How thick is the crust compared with Earth as a whole?',
+      answer:
+        'The crust in this model ends at about 35 km, roughly 0.5% of the way to the centre: compared with Earth, it is about as thin as the skin of an apple. Under the oceans it is only 5–10 km thick. Even so, the temperature at its base is already about 600 °C.',
+    },
+  ],
+  'earth-science/plate-tectonics': [
+    {
+      title: 'Mirror-image stripes',
+      predict: 'New ocean floor forms at a mid-ocean ridge. Will the rock on the two sides match?',
+      steps: ['Choose Pulling apart and let time run.', 'Watch the magnetic stripes on each side of the ridge and the Plate movement readout.'],
+      explain: 'Why are the stripes a mirror image of each other?',
+      answer:
+        'Basalt erupting at the ridge records the direction of Earth’s magnetic field as it cools. The field flips every few hundred thousand years, and each new band is split in two and carried away on both plates, so the pattern is symmetrical about the ridge. Finding these stripes in the 1960s was key evidence for sea-floor spreading. At 5 cm a year, the plates make about 50 km of new ocean floor every million years.',
+    },
+    {
+      title: 'Where the volcanoes grow',
+      predict: 'When an ocean plate meets a continent, do the volcanoes form at the trench or further inland?',
+      steps: ['Choose Ocean meets continent and turn on Show earthquakes.', 'Watch where the volcanoes and earthquakes appear as the ocean plate sinks.'],
+      explain: 'Why are the volcanoes inland, and why do the earthquakes get deeper away from the trench?',
+      answer:
+        'The dense ocean plate sinks under the lighter continent. When it reaches about 100 km down, water squeezed out of it lowers the melting point of the mantle above, and the magma rises to build a chain of volcanoes inland, like the Andes. The earthquakes follow the sinking plate, so they are shallow near the trench and get deeper inland, down to about 700 km.',
+    },
+    {
+      title: 'Stick, then slip',
+      predict: 'Plates slide past each other at a few centimetres a year. Why do earthquakes happen suddenly instead of smoothly?',
+      steps: ['Choose Sliding past and watch the Plate movement readout as strain builds.', 'Raise the Plate speed and compare how often earthquakes happen.'],
+      explain: 'Where does an earthquake’s energy come from?',
+      answer:
+        'Friction locks the fault, but the plates keep moving, so the rock either side bends and stores elastic strain. When the strain overcomes friction, the fault slips suddenly and the rock springs back: an earthquake. Then strain builds again. Faster plates load the fault faster, so earthquakes come more often. There are no volcanoes because no crust is made or destroyed.',
+    },
+  ],
+  'earth-science/rock-cycle': [
+    {
+      title: 'From granite to sandstone',
+      predict: 'Can a mountain of granite end up as a sedimentary rock?',
+      steps: ['Choose Granite as the starting rock.', 'Press Weathering and erosion, then Deposition and burial.', 'Read Its journey so far and Time taken.'],
+      explain: 'Which part of the granite survives the journey?',
+      answer:
+        'Weathering breaks the granite apart. Its feldspar rots to clay, but quartz is so tough that it survives as sand grains, which rivers carry to the sea. Buried under more layers, the sand is compacted and cemented into sandstone. In the model the trip takes about 2 million years.',
+    },
+    {
+      title: 'Squeezed again and again',
+      predict: 'What happens to shale if it is buried deeper and deeper and heated more each time?',
+      steps: ['Choose Shale as the starting rock.', 'Press Heat and pressure three times, reading the current rock each time.'],
+      explain: 'How does the rock change at each step?',
+      answer:
+        'Shale becomes slate, then schist, then gneiss. Slate is low-grade: tiny new flat minerals line up, so it splits into sheets. In schist, shiny mica crystals have grown large enough to see. Gneiss is high-grade, with light and dark minerals separated into bands. Any hotter and it would start to melt into magma.',
+    },
+    {
+      title: 'One magma, two rocks',
+      predict: 'Granite and rhyolite form from the same kind of magma. What makes them look so different?',
+      steps: ['Choose Sandstone as the starting rock, press Melting, then Slow cooling underground.', 'Press Reset, choose Sandstone again, press Melting, then Eruption and fast cooling.', 'Compare the two rocks.'],
+      explain: 'Why does one rock have big crystals and the other tiny ones?',
+      answer:
+        'Cooling speed. Magma trapped underground cools over hundreds of thousands of years, so crystals have time to grow large: granite. Magma that erupts cools in days to years, so the crystals stay tiny: rhyolite. Iron-rich magma makes the same pair, gabbro (slow) and basalt (fast).',
+    },
+  ],
+  'earth-science/water-cycle': [
+    {
+      title: 'Turn up the Sun',
+      predict: 'If the Sun gets stronger, what happens to the amount of water on Earth?',
+      steps: ['Set Sunshine to Strong (summer) and watch the Movements so far readout.', 'Then read the Total water readout.'],
+      explain: 'Why does more evaporation not use up the water?',
+      answer:
+        'Stronger sunshine evaporates more water from the ocean and from plants, so more ends up in the air and falls again as rain. The water moves faster round the cycle, but the total never changes: water is not created or destroyed, it only changes place and state.',
+    },
+    {
+      title: 'Pave it over',
+      predict: 'Where does rain go when it falls on a city instead of a forest?',
+      steps: ['Set Ground cover to Forest and note how much water soaked in and ran off.', 'Switch Ground cover to City and compare.'],
+      explain: 'Why do cities flood more easily?',
+      answer:
+        'In a forest, leaf litter, roots and soil soak up rain, so much of it seeps underground and trees return water to the air by transpiration. Roofs and roads are waterproof, so in a city far more rain runs straight off into drains and rivers. Rivers rise quickly after a storm, and less water refills the groundwater.',
+    },
+    {
+      title: 'Water stored as snow',
+      predict: 'What happens to the snow on the mountain in winter and in summer?',
+      steps: ['Set Sunshine to Weak (winter) and watch the snow build up on the mountain.', 'Raise Sunshine to Strong (summer) and watch the snow and the river.'],
+      explain: 'Why does snow matter for rivers?',
+      answer:
+        'In winter, rain on the cold mountain falls as snow and stays there, storing water. When summer sunshine melts it, the meltwater runs into the rivers. Many rivers, and the people who depend on them, rely on this slow release of water from snow and ice in spring and summer.',
+    },
+  ],
+  'earth-science/weather': [
+    {
+      title: 'Find the cloud base',
+      predict: 'On a pleasant day, how high will the flat bottoms of the clouds be?',
+      steps: ['Press Pleasant day and read Dew point and Cloud base.', 'Raise Relative humidity to 80% and read them again.'],
+      explain: 'What sets the height of the cloud base?',
+      answer:
+        'Rising air cools by about 10 °C per kilometre, while its dew point falls only about 2 °C per kilometre, so they meet about 125 m higher for every degree between them. At 20 °C and 50% humidity the dew point is 9.3 °C, so the cloud base is about 1,340 m. At 80% the gap is smaller and the base drops to about 450 m.',
+    },
+    {
+      title: 'Turn off a storm',
+      predict: 'A thunderstorm is brewing. Could high pressure stop it?',
+      steps: ['Press Summer storm and read Clouds and Precipitation.', 'Switch Pressure system to High and read them again.'],
+      explain: 'Why does high pressure bring settled weather?',
+      answer:
+        'In low pressure the air is unstable: a warm bubble keeps rising, so the cloud grows into a cumulonimbus over 10 km tall with heavy rain and lightning. In high pressure air sinks and warms, making a warm lid (an inversion) above the ground layer. The bubble stops at the lid, so only small fair-weather cumulus forms.',
+    },
+    {
+      title: 'Fog and snow',
+      predict: 'What weather do you get when the air is almost completely full of water vapour?',
+      steps: ['Press Foggy morning and read Clouds and Cloud base.', 'Press Winter snow, then raise Ground temperature to 6 °C and compare the Precipitation.'],
+      explain: 'Why is fog a cloud, and when does snow turn to rain?',
+      answer:
+        'With humidity near 100%, the air is already at its dew point at the ground, so the water vapour condenses there: fog is a cloud at ground level. On the winter day the freezing level is at the ground, so the showers fall as snow. Warm the ground to 6 °C and the snow melts on the way down, falling as rain.',
+    },
+  ],
+  'earth-science/earthquakes': [
+    {
+      title: 'Bigger slip, bigger quake',
+      predict: 'If the fault slips 5 m instead of 1 m, will the magnitude be five times bigger?',
+      steps: ['In Fault model, set “Slip when the fault fully breaks” to 1 m and wait for an earthquake. Read Last earthquake.', 'Set it to 5 m, wait for the next earthquake and compare.'],
+      explain: 'Why does the magnitude rise by only about half a step?',
+      answer:
+        'The energy released depends on the seismic moment: rock stiffness × fault area × slip. Five times the slip gives five times the moment, but magnitude is a logarithmic scale, so it rises by only about 0.5 (from about 6.6 to 7.0). Each whole step of magnitude releases about 32 times more energy.',
+    },
+    {
+      title: 'The liquid test',
+      predict: 'Can both P-waves and S-waves travel through a liquid?',
+      steps: ['Choose Seismic waves, pick S-wave and turn on Add a liquid layer.', 'Read “Passes through liquid?”, then switch to P-wave.'],
+      explain: 'Why can S-waves not cross a liquid, and what does that tell us about Earth?',
+      answer:
+        'An S-wave shakes the ground side to side, and a liquid cannot spring back from being sheared, so the wave stops. A P-wave pushes and pulls along its path, which works in solids, liquids and gases. S-waves never arrive on the far side of Earth from an earthquake, which showed seismologists that Earth’s outer core is liquid.',
+    },
+    {
+      title: 'Find the epicenter',
+      predict: 'How can three seismograms tell you where an earthquake happened?',
+      steps: ['Choose Locate it and read the S–P time on each station’s seismogram.', 'Set the three S–P sliders to match, place your pin where the circles cross, and press Check my pin.'],
+      explain: 'Why does a longer S–P gap mean the earthquake was further away?',
+      answer:
+        'P-waves (about 6 km/s) outrun S-waves (about 3.5 km/s), so the gap between them grows with distance: here about 8.4 km for every second of S–P time. Each station gives a distance, which is a circle round it. Two circles cross at two points; the third circle picks out the one true epicenter.',
+    },
+  ],
+  'earth-science/geological-time': [
+    {
+      title: 'Earth’s history in a day',
+      predict: 'If all of Earth’s history were squeezed into 24 hours, when would the dinosaurs die out?',
+      steps: ['In Timeline, drag the cursor to the start of the Cambrian (538.8 million years ago) and read the 24-hour clock.', 'Drag it to 66 million years ago and read the clock again.'],
+      explain: 'What does this tell you about how long life has been complex?',
+      answer:
+        'The Cambrian explosion of animal life comes at about 9:09 pm, so for over 21 hours of the day life was mostly single cells. The dinosaurs die out at about 11:39 pm, and our own species, about 300,000 years old, appears only in the last 6 seconds before midnight.',
+    },
+    {
+      title: 'Make a fossil',
+      predict: 'Which is more likely to become a fossil: a fish on the sea floor or a jellyfish on open ground?',
+      steps: ['In Make a fossil, choose Fish (bones) and Sea floor, set Burial speed high and Oxygen at the bottom low, drag the fish into the scene and step through with Next stage. Read Preservation score.', 'Repeat with Jellyfish (soft body) on Open ground, with slow burial and plenty of oxygen.'],
+      explain: 'What gives a living thing the best chance of fossilisation?',
+      answer:
+        'Hard parts like bones and shells, rapid burial in fine sediment, and little oxygen, so scavengers and decay cannot destroy the body first. Minerals in groundwater then slowly replace the hard parts with stone. A soft jellyfish left in the open usually rots or is eaten long before it can be buried, which is why soft-bodied fossils are so rare.',
+    },
+    {
+      title: 'The half-life clock',
+      predict: 'After two half-lives, how much of the parent isotope is left: none, a quarter or a half?',
+      steps: ['In Dating lab, set Half-lives elapsed to 1, then 2, then 3, reading Parent left each time.', 'Change Parent atoms at the start and check whether the percentages change.'],
+      explain: 'Why can the ratio of parent to daughter atoms give an age?',
+      answer:
+        'Each half-life, half of the remaining parent atoms decay: 50% are left after one, 25% after two and 12.5% after three. The fraction depends only on time, not on how many atoms you start with, so measuring the parent-to-daughter ratio in a crystal tells you how long ago it formed. Fossils are dated by the ash layers above and below them.',
+    },
+  ],
+  'earth-science/groundwater': [
+    {
+      title: 'Holds water, will not let it go',
+      predict: 'Clay has more pore space than sand. Does that make it a better aquifer?',
+      steps: ['In Pores, compare Sand (A) with Clay (B).', 'Read Porosity, Specific yield and Hydraulic conductivity K, then press Pour water.'],
+      explain: 'What is the difference between porosity and permeability?',
+      answer:
+        'Porosity is how much empty space there is; permeability is how easily water flows through it. Clay has more pore space (about 50%) than sand (35%), but its pores are so tiny that water clings to the particles and barely moves: it takes years to soak through 1 m of clay but minutes through sand. Sand and gravel make good aquifers; clay makes an aquitard.',
+    },
+    {
+      title: 'The neighbour’s well runs dry',
+      predict: 'If a big well pumps hard from the upper aquifer, what happens to a shallow well nearby?',
+      steps: ['In Wells, make sure Pumping well on is ticked, set Pump from to Upper (unconfined) and raise Pumping rate to the top.', 'Watch the Neighbour’s shallow well and River readouts as the years pass.'],
+      explain: 'Why can one well affect another, and even a river?',
+      answer:
+        'Pumping lowers the water table in a cone of depression around the well. Pump hard enough and the cone spreads until the water table falls below the bottom of the neighbour’s shallow well, which goes dry. The river, which used to gain water from the ground, starts losing water into it instead.',
+    },
+    {
+      title: 'Salt races, lead crawls',
+      predict: 'Salt and lead both leak into the same groundwater. Which reaches the town well first?',
+      steps: ['In Pollution, choose Salt and compare Plume speed with Groundwater speed.', 'Switch to Lead and compare again.'],
+      explain: 'Why do pollutants move at different speeds in the same water?',
+      answer:
+        'Salt dissolves completely and does not stick to the grains, so it travels at the speed of the groundwater itself, about 65 m a year here. Lead sticks strongly to clay and mineral surfaces, so its plume moves about 40 times more slowly. But lead never breaks down, so it stays a hazard for a very long time.',
+    },
+  ],
+  'earth-science/volcanoes': [
+    {
+      title: 'Runny or sticky',
+      predict: 'Which erupts more explosively: basalt magma or rhyolite magma?',
+      steps: ['In Magma and eruptions, press Basalt and read Viscosity and Eruption style.', 'Press Andesite, then Rhyolite, and compare.'],
+      explain: 'Why does more silica make an eruption more violent?',
+      answer:
+        'Silica links into long chains that make magma thick and sticky. Basalt (about 10² Pa·s) is runny, so gas bubbles escape and lava pours out quietly. Rhyolite is about a billion times more viscous: the gas is trapped, the pressure builds, and the magma shatters into ash in a Plinian eruption with a column over 20 km high.',
+    },
+    {
+      title: 'Gas is the trigger',
+      predict: 'Will a sticky andesite magma still explode if it has very little gas?',
+      steps: ['Press Andesite and lower Dissolved gas (water) to about 0.5%. Read Fragmentation and Eruption style.', 'Raise Dissolved gas to the top and compare.'],
+      explain: 'What actually drives an explosive eruption?',
+      answer:
+        'Gas. With little gas the sticky magma just squeezes out as a lava dome. With lots of gas, bubbles grow as the magma rises and the pressure drops, and because they cannot escape from sticky magma, it shatters into ash and explodes. Explosiveness needs both: sticky magma and plenty of gas.',
+    },
+    {
+      title: 'Which way does the ash go?',
+      predict: 'You live east of the volcano. Does it matter which way the wind blows?',
+      steps: ['In Hazards, drag your location to one side of the volcano.', 'Set Wind blowing towards you and press Replay from the start, then turn the wind the opposite way and replay. Read Ash fall each time.'],
+      explain: 'Why do volcanic hazards depend on wind and terrain?',
+      answer:
+        'Ash is carried by the wind, so places downwind get thick ash that can collapse roofs, while places upwind may get almost none. Lava, lahars and pyroclastic currents follow the ground instead: they run down valleys. Heavy rain can turn loose ash into lahars that travel tens of kilometres, long after the eruption ends.',
+    },
+  ],
+  'earth-science/weathering-erosion': [
+    {
+      title: 'Acid rain and limestone',
+      predict: 'Which weathers faster in a polluted city: granite or limestone?',
+      steps: ['In Weathering, press Polluted city and read Main process here and Rain acidity.', 'Change Rock type from Granite to Limestone and compare.'],
+      explain: 'Why does limestone suffer most from acid rain?',
+      answer:
+        'Rain is naturally slightly acidic (about pH 5.6) because it dissolves carbon dioxide. Pollution makes it more acidic, here pH 4.3. Limestone is calcium carbonate, which reacts with acid and dissolves away, so statues and buildings made of limestone and marble lose their detail. Granite is mostly silicate minerals that react far more slowly.',
+    },
+    {
+      title: 'Frost or rot',
+      predict: 'Granite breaks down in cold mountains and in rainforests. Is it the same process in both?',
+      steps: ['In Weathering, press Cold mountain and read Main process here and Freeze–thaw days a year.', 'Press Rainforest and compare, including Chemical speed-up.'],
+      explain: 'Why does climate change which kind of weathering wins?',
+      answer:
+        'In the mountains the temperature crosses 0 °C on most days, so water in cracks freezes, expands by about 9% and prises the rock apart: physical weathering. In the warm, wet rainforest there is no frost, but chemical reactions run more than twice as fast, so water turns the feldspar in granite into clay (hydrolysis) and the rock rots.',
+    },
+    {
+      title: 'When slopes fail',
+      predict: 'What makes a hillside suddenly slide: the slope, the rain or the plants?',
+      steps: ['In Erosion, choose Gravity as the agent and raise the Slope until State reads Landslide!', 'Change the water in the soil and the Vegetation cover and watch the Factor of safety.'],
+      explain: 'What does the factor of safety measure?',
+      answer:
+        'It is the strength holding the soil in place divided by the pull of gravity dragging it downslope. Below 1, the slope fails. Steeper slopes pull harder; water in the soil adds weight and pushes the grains apart, weakening friction; roots knit the soil together. That is why landslides follow heavy rain, and why cutting down forests on hillsides is dangerous.',
+    },
+  ],
 };

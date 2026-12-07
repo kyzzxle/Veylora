@@ -79,4 +79,25 @@ export const earthQuiz: QuizQuestion[] = [
       'Plates are pieces of the lithosphere, typically about 100 km thick. They slide over the weaker, slowly flowing asthenosphere in the upper mantle.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'Roughly how thick is the crust under the continents?',
+    options: ['About 1 km', 'About 30–70 km', 'About 700 km', 'About 2,900 km'],
+    answer: 1,
+    explanation: 'Continental crust is 30–70 km thick (thickest under mountains); ocean crust is only 5–10 km. Compared with Earth’s 6,371 km radius, it is as thin as the skin of an apple.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'What do the moving currents of liquid iron in the outer core produce?',
+    options: ['Ocean tides', 'The seasons', 'Volcanic ash', 'Earth’s magnetic field'],
+    answer: 3,
+    explanation: 'Swirling liquid iron, an electrical conductor, acts like a giant dynamo and generates Earth’s magnetic field, which protects the surface from much of the solar wind.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'The mantle is solid rock, yet it flows. How can both be true?',
+    options: ['It is liquid near the surface only', 'Over millions of years, hot solid rock can creep very slowly, like extremely stiff putty', 'It melts every night and refreezes by day', 'It only flows during earthquakes'],
+    answer: 1,
+    explanation: 'Mantle rock is solid (it carries S-waves), but it is so hot that over millions of years it deforms and creeps a few centimetres a year. This slow convection helps move the plates.',
+    difficulty: 'Advanced',
+  },
 ];

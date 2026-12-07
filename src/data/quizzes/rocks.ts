@@ -72,4 +72,18 @@ export const rocksQuiz: QuizQuestion[] = [
     explanation: 'There are many shortcuts: igneous rock can be metamorphosed directly, metamorphic rock can be weathered into sediment, and so on. Plate tectonics keeps the cycle running.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'What does sandstone become when it is metamorphosed?',
+    options: ['Marble', 'Slate', 'Quartzite', 'Basalt'],
+    answer: 2,
+    explanation: 'Heat and pressure fuse sandstone’s quartz grains together into quartzite, one of the hardest common rocks. Limestone becomes marble and shale becomes slate.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'When granite is weathered, which mineral survives to become most of the sand on beaches?',
+    options: ['Feldspar', 'Quartz', 'Mica', 'Calcite'],
+    answer: 1,
+    explanation: 'Feldspar and mica break down chemically into clay, but quartz is hard and resists chemical weathering, so it survives as sand grains that can later become sandstone.',
+    difficulty: 'Intermediate',
+  },
 ];

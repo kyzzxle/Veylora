@@ -77,4 +77,18 @@ export const waterCycleQuiz: QuizQuestion[] = [
     explanation: 'Water vapour cycles quickly: around 9 days in the air. By contrast, it can stay in the deep ocean for thousands of years, and in some groundwater for over 10,000 years.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'What is infiltration?',
+    options: ['Water vapour turning into droplets', 'Water released by plants', 'Water soaking down into the soil and rock', 'Rain running over the surface into rivers'],
+    answer: 2,
+    explanation: 'Infiltration is water soaking into the ground. Some is used by plants; the rest seeps down to refill groundwater. Water that cannot soak in runs off the surface instead.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'In the simulator, what happens to the snow on the mountain when the sunshine changes from weak (winter) to strong (summer)?',
+    options: ['It melts, and the meltwater flows into rivers and soaks into the ground', 'It stays frozen all year', 'It turns into salt water', 'It sinks into the mantle'],
+    answer: 0,
+    explanation: 'Snow stores water through the winter. When it melts, it releases that water slowly into rivers and the ground, which is why many rivers flow best in spring and early summer.',
+    difficulty: 'Intermediate',
+  },
 ];

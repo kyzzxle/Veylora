@@ -72,4 +72,18 @@ export const tectonicsQuiz: QuizQuestion[] = [
     explanation: 'Earthquakes follow the sinking slab down to about 700 km. Ridges and transform faults have only shallow earthquakes.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'Which real place is a transform boundary?',
+    options: ['The Himalayas', 'The Mid-Atlantic Ridge', 'The Andes', 'The San Andreas Fault'],
+    answer: 3,
+    explanation: 'Along the San Andreas Fault the Pacific Plate slides north-west past the North American Plate. Crust is neither made nor destroyed, so there are earthquakes but no volcanoes.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Why are there many volcanoes where an ocean plate meets a continent, but few where two continents collide?',
+    options: ['Continents are too cold to melt', 'The sinking ocean plate releases water that helps the mantle above it melt; colliding continents are too light to sink deep', 'Collisions happen too slowly', 'Volcanoes can only form under the ocean'],
+    answer: 1,
+    explanation: 'At a subduction zone, water driven out of the sinking ocean plate at about 100 km depth lowers the melting point of the mantle above, making magma. Continental crust is too buoyant to sink, so it crumples into mountains instead.',
+    difficulty: 'Advanced',
+  },
 ];

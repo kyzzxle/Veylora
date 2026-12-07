@@ -111,7 +111,7 @@ export interface Isotope {
 }
 export const ISOTOPES: Record<string, Isotope> = {
   c14: { name: 'Carbon-14 → Nitrogen-14', parent: 'C-14', daughter: 'N-14', half: 5730, use: 'Once-living material (wood, bone, shell) up to about 50,000 years old.' },
-  k40: { name: 'Potassium-40 → Argon-40', parent: 'K-40', daughter: 'Ar-40', half: 1.25e9, use: 'Volcanic rocks and ash layers, from thousands to billions of years old.' },
+  k40: { name: 'Potassium-40 → Argon-40', parent: 'K-40', daughter: 'Ar-40', half: 1.25e9, use: 'Volcanic rocks and ash layers, from thousands to billions of years old. Only about 11% of K-40 decays make argon-40 (the rest make calcium-40); this lab counts every decay, and real K–Ar dates allow for the split.' },
   u238: { name: 'Uranium-238 → Lead-206', parent: 'U-238', daughter: 'Pb-206', half: 4.47e9, use: 'Zircon crystals in igneous rocks; the most precise method for very old rocks.' },
   rb87: { name: 'Rubidium-87 → Strontium-87', parent: 'Rb-87', daughter: 'Sr-87', half: 4.9e10, use: 'Very old igneous and metamorphic rocks.' },
 };

@@ -72,4 +72,18 @@ export const weatherQuiz: QuizQuestion[] = [
     explanation: 'On clear, calm nights the ground cools quickly; if the air near it reaches its dew point, fog forms.',
     difficulty: 'Basic',
   },
+  {
+    question: 'The ground is 0 °C and a thick cloud forms. In what form does precipitation most likely reach the ground?',
+    options: ['Rain', 'Snow', 'Hail only', 'None: no precipitation can fall'],
+    answer: 1,
+    explanation: 'With the freezing level at the ground, snowflakes formed in the cloud do not melt on the way down. If the ground were several degrees warmer, they would melt and fall as rain.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Why do fair-weather cumulus clouds have flat bottoms?',
+    options: ['The wind cuts them flat', 'Rising air all reaches its dew point at about the same height, so condensation starts at one level', 'Clouds are heavier at the bottom', 'The ground reflects light onto them'],
+    answer: 1,
+    explanation: 'Bubbles of air rising from the ground share similar temperature and humidity, so they cool to their dew point at about the same height. That height, the lifting condensation level, is the flat cloud base.',
+    difficulty: 'Advanced',
+  },
 ];
