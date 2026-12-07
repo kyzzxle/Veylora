@@ -82,4 +82,20 @@ export const immuneQuiz: QuizQuestion[] = [
     explanation: 'Vaccines trigger a primary response safely. If the real pathogen arrives later, the fast secondary response usually clears it before it causes serious illness.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'In the simulator, a first infection with bacteria is cleared around day 12. With memory cells, about when is the second infection cleared?',
+    options: ['Day 20', 'Day 12', 'Day 3', 'It is never cleared'],
+    answer: 2,
+    explanation:
+      'Memory B and T cells are ready from the start, so antibodies build up within days and the bacteria are cleared in about 3 days. They never reach the numbers that make you feel ill.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'Which cells make antibodies?',
+    options: ['Red blood cells', 'Phagocytes', 'Plasma cells developed from B cells', 'Platelets'],
+    answer: 2,
+    explanation:
+      'When a B cell recognises its antigen, it multiplies and many of its offspring become plasma cells, which release thousands of antibodies every second.',
+    difficulty: 'Basic',
+  },
 ];

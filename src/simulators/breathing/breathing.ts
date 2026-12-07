@@ -42,7 +42,7 @@ const SCENES: Record<Scene, { rate: number; tv: number; R: number; patm: number;
 const INFO: Record<string, [string, string]> = {
   trachea: ['Trachea (windpipe)', 'Carries air to and from the lungs. Rings of cartilage keep it open.'],
   bronchi: ['Bronchi', 'The trachea divides into two bronchi, one to each lung, which branch into smaller bronchioles.'],
-  lungs: ['Lungs', 'Spongy organs made of about 480 million tiny air sacs (alveoli). They have no muscle of their own; they expand because the chest does.'],
+  lungs: ['Lungs', 'Spongy organs made of about 480 million tiny air sacs (alveoli). They have no muscle of their own; they expand because the chest does. The right lung has three lobes; the left has two, and a notch that makes room for the heart.'],
   diaphragm: ['Diaphragm', 'A dome-shaped sheet of muscle under the lungs. When it contracts it flattens and moves down, making the chest bigger so air flows in.'],
   ribs: ['Ribs and intercostal muscles', 'The external intercostal muscles pull the ribs up and out when you breathe in, also enlarging the chest.'],
   heart: ['Heart', 'Pumps blood through the lungs to collect oxygen, then around the body.'],
@@ -203,9 +203,11 @@ export function initBreathing(root: HTMLElement) {
     ctx.fill();
     ctx.stroke();
 
-    // Lungs: the bottom edge follows the diaphragm
+    // Lungs: the bottom edge follows the diaphragm. This is a front view, so the
+    // body's right lung is on the viewer's left. The right lung has three lobes;
+    // the left lung is a little smaller, with two lobes and a notch for the heart.
     const lung = (cx: number, side: -1 | 1) => {
-      const half = 92 + f * 14;
+      const half = (92 + f * 14) * (side > 0 ? 0.93 : 1);
       const top = 120 - f * 6;
       const path = new Path2D();
       const inner = cx - side * half * 0.55;
@@ -213,24 +215,53 @@ export function initBreathing(root: HTMLElement) {
       path.moveTo(inner, top + 40);
       path.quadraticCurveTo(cx, top - 30, outer, top + 70);
       path.quadraticCurveTo(outer + side * 14, 300, outer, diaphragmY(outer, f) - 6);
-      for (let x = outer; side > 0 ? x >= inner : x <= inner; x -= side * 10) path.lineTo(x, diaphragmY(x, f) - 6);
-      path.quadraticCurveTo(inner - side * 6, 260, inner, top + 40);
-      return path;
+      if (side > 0) {
+        // Left lung: stop short of the middle and curve in around the heart (cardiac notch)
+        const notchX = inner + 48;
+        for (let x = outer; x >= notchX; x -= 10) path.lineTo(x, diaphragmY(x, f) - 6);
+        path.quadraticCurveTo(inner + 14, 345 + f * 20, inner + 4, 285 + f * 10);
+        path.quadraticCurveTo(inner - 4, 220, inner, top + 40);
+      } else {
+        for (let x = outer; x <= inner; x += 10) path.lineTo(x, diaphragmY(x, f) - 6);
+        path.quadraticCurveTo(inner + 6, 260, inner, top + 40);
+      }
+      return { path, inner, outer, top };
     };
-    const lungL = lung(180, -1);
-    const lungR = lung(380, 1);
-    for (const lp of [lungL, lungR]) {
-      ctx.fillStyle = 'rgba(240, 140, 160, 0.55)';
-      ctx.fill(lp);
-      ctx.strokeStyle = 'rgba(200, 80, 110, 0.8)';
-      ctx.lineWidth = 2;
-      ctx.stroke(lp);
-    }
-    // Heart between the lungs
+    const lungR = lung(180, -1); // the body's right lung (viewer's left)
+    const lungL = lung(380, 1); // the body's left lung (viewer's right)
+    // Heart: sits mostly to the body's left, in the left lung's notch
     ctx.fillStyle = 'rgba(190, 50, 60, 0.75)';
     ctx.beginPath();
-    ctx.ellipse(300, 372 + f * 20, 40, 50, -0.5, 0, Math.PI * 2);
+    ctx.ellipse(318, 378 + f * 20, 42, 52, -0.55, 0, Math.PI * 2);
     ctx.fill();
+    for (const lp of [lungR, lungL]) {
+      ctx.fillStyle = 'rgba(240, 140, 160, 0.55)';
+      ctx.fill(lp.path);
+      ctx.strokeStyle = 'rgba(200, 80, 110, 0.8)';
+      ctx.lineWidth = 2;
+      ctx.stroke(lp.path);
+    }
+    // Fissures that divide the lungs into lobes
+    ctx.save();
+    ctx.strokeStyle = 'rgba(140, 35, 70, 0.95)';
+    ctx.lineWidth = 3;
+    ctx.save();
+    ctx.clip(lungR.path);
+    ctx.beginPath();
+    ctx.moveTo(lungR.outer - 10, 175 - f * 4); // oblique fissure
+    ctx.quadraticCurveTo(170, 300, lungR.inner - 6, diaphragmY(lungR.inner - 6, f) - 4);
+    ctx.moveTo(lungR.outer - 10, 262 + f * 4); // horizontal fissure (right lung only)
+    ctx.quadraticCurveTo(150, 255, 200, 268 + f * 6);
+    ctx.stroke();
+    ctx.restore();
+    ctx.save();
+    ctx.clip(lungL.path);
+    ctx.beginPath();
+    ctx.moveTo(lungL.outer + 10, 175 - f * 4); // oblique fissure
+    ctx.quadraticCurveTo(395, 300, 360, diaphragmY(360, f) - 4);
+    ctx.stroke();
+    ctx.restore();
+    ctx.restore();
 
     // Airways
     ctx.strokeStyle = 'rgba(235, 225, 215, 0.95)';
@@ -242,16 +273,17 @@ export function initBreathing(root: HTMLElement) {
     ctx.stroke();
     ctx.lineWidth = 14;
     ctx.beginPath();
+    // The right main bronchus (viewer's left) is wider, shorter and steeper than the left
     ctx.moveTo(280, 170);
-    ctx.lineTo(215, 230);
-    ctx.lineTo(190, 290);
+    ctx.lineTo(228, 225);
+    ctx.lineTo(195, 290);
     ctx.moveTo(280, 170);
-    ctx.lineTo(345, 230);
-    ctx.lineTo(370, 290);
+    ctx.lineTo(350, 222);
+    ctx.lineTo(378, 290);
     ctx.stroke();
     ctx.lineWidth = 6;
     ctx.beginPath();
-    for (const [x, y, dx] of [[215, 230, -50], [190, 290, -40], [345, 230, 50], [370, 290, 40]] as const) {
+    for (const [x, y, dx] of [[228, 225, -50], [195, 290, -40], [350, 222, 50], [378, 290, 40]] as const) {
       ctx.moveTo(x, y);
       ctx.lineTo(x + dx, y + 30);
       ctx.moveTo(x, y);
@@ -331,8 +363,8 @@ export function initBreathing(root: HTMLElement) {
         ctx.textBaseline = 'alphabetic';
       };
       tag('Trachea', 200, 70);
-      tag('Lung', 150, 330);
-      tag('Lung', 410, 330);
+      tag('Right lung', 150, 330);
+      tag('Left lung', 425, 330);
       tag('Diaphragm', 120, diaphragmY(120, f) + 30);
       tag('Rib', 470, 120);
       tag('Bronchus', 370, 200);
@@ -445,7 +477,7 @@ export function initBreathing(root: HTMLElement) {
     } else if (Math.abs(y - diaphragmY(x, f)) < 18 && x > 60 && x < 500) id = 'diaphragm';
     else if (Math.abs(x - 280) < 16 && y < 175) id = 'trachea';
     else if (y > 165 && y < 300 && Math.abs(x - 280) < 110 && Math.abs(x - 280) > 10 && Math.abs(y - 170 - Math.abs(x - 280) * 0.95) < 30) id = 'bronchi';
-    else if (Math.hypot((x - 300) / 44, (y - 372 - f * 20) / 52) < 1) id = 'heart';
+    else if (Math.hypot((x - 318) / 44, (y - 378 - f * 20) / 52) < 1) id = 'heart';
     else if ((x > 80 && x < 260) || (x > 300 && x < 480)) id = y > 100 && y < diaphragmY(x, f) ? 'lungs' : null;
     if (!id && x > 50 && x < 510 && y > 60 && y < 470) id = 'ribs';
     if (!id) return sim.hideTooltip();

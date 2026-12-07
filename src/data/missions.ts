@@ -1378,4 +1378,264 @@ export const missions: Record<string, Mission[]> = {
         'The best field is a 10 m × 10 m square with 100 m²; a 5 m × 15 m field only gives 75 m². The area is A = x(20 − x), and its derivative 20 − 2x is zero at x = 10, the top of the curve. A can of fixed volume works the same way: the least metal is used when its height equals its diameter.',
     },
   ],
+  'anatomy-physiology/digestive-system': [
+    {
+      title: 'Where does the energy get in?',
+      predict: 'A balanced meal passes through the mouth, stomach, small intestine and large intestine. In which part will most of its energy be absorbed into the blood?',
+      steps: ['Choose “Balanced meal” and press Start.', 'Watch the nutrient bars and “Energy absorbed so far” as the food reaches each part of the tract.'],
+      explain: 'Why is the small intestine so good at absorbing food?',
+      answer:
+        'Almost nothing is absorbed in the mouth or stomach. The energy readout jumps in the small intestine and ends at about 463 kcal: 98 % of the carbohydrate and 95 % of the protein and fat get in. Enzymes there finish breaking food into glucose, amino acids, fatty acids and glycerol, and millions of villi give a huge surface for absorbing them.',
+    },
+    {
+      title: 'Why fatty food fills you up',
+      predict: 'Will bread or olive oil stay longer in the stomach?',
+      steps: ['Choose “Bread”, press Start and read “Time since eating” just as the food enters the small intestine.', 'Press Reset, choose “Olive oil” and repeat.'],
+      explain: 'What does fat do to the stomach?',
+      answer:
+        'Bread leaves the stomach after about 2 h 7 min; olive oil stays until about 3 h 55 min. Fat slows down how fast the stomach empties, so a fatty meal sits there longer and keeps you feeling full. It also has more than twice the energy per gram (9 kcal against 4).',
+    },
+    {
+      title: 'The fibre puzzle',
+      predict: 'Human enzymes cannot digest fibre. What do you think happens to the fibre in a slice of bread?',
+      steps: ['Choose “Bread” and press Start.', 'Watch the green fibre bar in the small intestine, then in the large intestine.'],
+      explain: 'If we cannot digest fibre, why is it good for us?',
+      answer:
+        'Fibre passes through the small intestine completely intact. In the large intestine, gut bacteria ferment about 30 % of it, and the rest leaves in the faeces. Fibre adds bulk that helps food move along, and it feeds the helpful bacteria in the colon.',
+    },
+  ],
+  'anatomy-physiology/endocrine-system': [
+    {
+      title: 'Iodine and the goitre',
+      predict: 'Without enough iodine the thyroid cannot make thyroxine (T4). Will TSH from the pituitary go up or down?',
+      steps: ['Choose the “Thyroid feedback” view.', 'Choose “Iodine deficiency” and press Start. Let a few weeks pass and read T4 and TSH.'],
+      explain: 'Why does the thyroid swell?',
+      answer:
+        'T4 falls to about 62 % of normal while TSH more than doubles, to about 208 %. Low T4 removes the negative feedback brake, so the hypothalamus and pituitary keep calling for more. TSH also makes the thyroid grow, so it swells into a goitre. Adding iodine to salt has made this rare in many countries.',
+    },
+    {
+      title: 'Feedback fights back',
+      predict: 'A healthy person takes thyroxine tablets equal to a whole day’s normal output. Will their T4 double?',
+      steps: ['Choose the “Thyroid feedback” view with the healthy situation.', 'Set “Thyroxine tablets” to 100 % and press Start. Wait a few weeks and read T4 and TSH.'],
+      explain: 'Why does T4 rise less than you might expect?',
+      answer:
+        'T4 rises to only about 143 %, not 200 %, because TSH drops to about 43 %, so the thyroid makes less of its own. This is negative feedback: the system pushes back against any change. It still cannot fully cancel a large dose, which is why doctors check TSH to fine-tune thyroid tablets.',
+    },
+    {
+      title: 'Two kinds of diabetes',
+      predict: 'After the same meal, whose blood glucose will go highest: no diabetes, type 1 or type 2?',
+      steps: ['Choose the “Blood glucose” view and press Start.', 'For each person, press “Eat a meal” and watch the graph for about two hours.', 'With type 1 diabetes, press “Inject insulin”.'],
+      explain: 'How are type 1 and type 2 different?',
+      answer:
+        'Without diabetes, glucose peaks just under 8 mmol/L and is back below 6 within two hours. Type 2 starts at about 7 and climbs to about 13, falling back slowly, because cells respond weakly to insulin and the pancreas cannot make enough extra. Type 1 starts higher still and keeps climbing, to about 15, because almost no insulin is made. Only an insulin injection brings it down.',
+    },
+  ],
+  'anatomy-physiology/heart-circulation': [
+    {
+      title: 'How much blood does the heart pump?',
+      predict: 'Asleep, resting or running: how many litres of blood does the heart pump each minute?',
+      steps: ['Press Asleep, Resting and Running in turn.', 'Read the heart rate and “Cardiac output” each time.'],
+      explain: 'How does the heart pump more when you exercise?',
+      answer:
+        'Asleep: 55 beats × 75 mL = about 4.1 L per minute. Resting: 72 × 70 mL = 5.0 L. Running: 150 × 110 mL = about 16.5 L, more than three times as much. Cardiac output = heart rate × stroke volume, and during exercise both rise. At rest, your whole blood volume (about 5 L) goes round your body about once a minute.',
+    },
+    {
+      title: 'Follow one blood cell',
+      predict: 'Starting in the body, how many times does a red blood cell pass through the heart before it returns to the body?',
+      steps: ['Turn on “Follow one blood cell” and “Slow motion”.', 'Watch the ringed cell and read “Tracked cell is in” as it moves.'],
+      explain: 'Why do we have a double circulation?',
+      answer:
+        'Twice. Vena cava → right atrium → right ventricle → pulmonary artery → lungs → pulmonary vein → left atrium → left ventricle → aorta → body. The right side pumps blood gently to the lungs to collect oxygen; the left side then pumps it hard enough to reach the whole body. That is why the left ventricle has the thickest wall.',
+    },
+    {
+      title: 'Valves in slow motion',
+      predict: 'When the ventricles squeeze, which valves will be open and which closed?',
+      steps: ['Turn on “Slow motion”.', 'Watch the valves and read “Phase of the heartbeat” through several beats.'],
+      explain: 'What makes the “lub-dub” sound?',
+      answer:
+        'When the ventricles squeeze, the tricuspid and mitral valves shut so blood cannot go back into the atria, and the pulmonary and aortic valves open to let it out. When the ventricles relax, it is the other way round. The “lub” is the tricuspid and mitral valves closing, and the “dub” is the pulmonary and aortic valves closing.',
+    },
+  ],
+  'anatomy-physiology/immune-system': [
+    {
+      title: 'The first line and the second',
+      predict: 'When bacteria get into a cut, which cells arrive first: phagocytes or antibody-making B cells?',
+      steps: ['Choose “Fight an infection” with bacteria at the starting dose of 20.', 'Press “Introduce pathogen” and read the notes and readouts each day.'],
+      explain: 'Why do we need both kinds of immunity?',
+      answer:
+        'Phagocytes arrive within hours (innate immunity), causing inflammation and a slight fever, and they hold the bacteria back. Antibodies only build up after several days, because the few B and T cells that recognise this pathogen must first multiply (adaptive immunity). The infection is cleared around day 12. Innate immunity is fast but general; adaptive immunity is slow the first time but precisely targeted.',
+    },
+    {
+      title: 'Why vaccines work',
+      predict: 'If the same bacteria get in a second time, how much sooner will they be cleared?',
+      steps: ['After the first infection clears, press “Introduce pathogen” again (memory cells are now present).', 'Compare the day it is cleared and the highest pathogen count with the first time.'],
+      explain: 'What do memory cells change?',
+      answer:
+        'The second infection is cleared in about 3 days instead of about 12, and the bacteria only reach about a quarter of their first peak. Memory B and T cells are ready from the start, so antibodies rise within days. A vaccine gives you these memory cells without having to catch the disease first.',
+    },
+    {
+      title: 'Primary and secondary responses',
+      predict: 'Compared with the first exposure, will the second antibody response be bigger, faster, or both?',
+      steps: ['Open “Primary vs secondary”.', 'Read the antibody peaks and how much higher and sooner the second one is. Try the virus too.'],
+      explain: 'Why does the graph look like this in textbooks?',
+      answer:
+        'Both. For bacteria, the first antibody peak comes about 12 days after exposure; the second comes about 6 days after, and is about 20 times higher. Memory cells start the second response from a much larger number of ready cells, which also multiply faster. The pathogen barely gets a chance to multiply, so you usually do not even feel ill.',
+    },
+  ],
+  'anatomy-physiology/muscular-system': [
+    {
+      title: 'Muscles only pull',
+      predict: 'Which muscle straightens your elbow, if the biceps bends it?',
+      steps: ['Choose the Movements view and the elbow.', 'Press Start and watch the red working muscles and the blue opposing muscles swap as the arm bends and straightens.'],
+      explain: 'Why do muscles work in pairs?',
+      answer:
+        'The triceps (with the small anconeus) straightens the elbow, while the biceps, brachialis and brachioradialis bend it. A muscle can only shorten and pull; it cannot push. So every joint needs muscles on opposite sides: an antagonistic pair. When one works, the other relaxes and is stretched.',
+    },
+    {
+      title: 'A heavy lever',
+      predict: 'You hold a 5 kg weight (about 49 N) with your elbow bent at 90°. How hard must your biceps and its partners pull?',
+      steps: ['In the Movements view, choose the elbow and set the weight in the hand to 5 kg.', 'Move the joint to 90° and read “Flexor pull needed to hold still”.'],
+      explain: 'Why is the pull so large?',
+      answer:
+        'About 455 N, roughly 9 times the weight. The flexors attach only about 4 cm from the elbow, while the weight is about 33 cm away in the hand. The forearm is a third-class lever: the muscle pays with a much bigger force, but a small shortening gives the hand a large, fast movement.',
+    },
+    {
+      title: 'Twitches, tetanus and rigor',
+      predict: 'A single nerve impulse gives a quick twitch. What happens when impulses come 50 times a second?',
+      steps: ['Open “Inside a fibre” and press “Single stimulus”.', 'Turn on repeated stimulation, press Start and raise the rate from 5 to 50.', 'Finally, turn off “ATP available”.'],
+      explain: 'What is ATP needed for?',
+      answer:
+        'At 5 per second you see separate twitches; faster impulses add together (summation) until, at about 30 per second and above, the force is smooth and maximal: fused tetanus. Without ATP, myosin heads cannot let go of actin and calcium cannot be pumped away, so the fibre locks: rigor. This is the cause of rigor mortis after death.',
+    },
+  ],
+  'anatomy-physiology/neuron-firing': [
+    {
+      title: 'All or nothing',
+      predict: 'If you double the stimulus, will the action potential be twice as tall?',
+      steps: ['Set a single pulse of 1 ms and press Stimulate at a strength of 6.5, then 7.', 'Try a strength of 20 and compare the height of the spike.'],
+      explain: 'What does “threshold” mean?',
+      answer:
+        'At 6.5 nothing happens; at 7 the neuron fires, peaking at about +35 mV. At 20 the spike peaks at about +41 mV: almost exactly the same. Once the membrane reaches threshold, Na⁺ channels open in a runaway loop and the spike always runs its full course. Neurons signal stronger stimuli by firing more often, not by firing bigger spikes.',
+    },
+    {
+      title: 'Blocking the channels',
+      predict: 'Tetrodotoxin (TTX, the pufferfish poison) blocks Na⁺ channels. Can the neuron still fire?',
+      steps: ['Turn on “Block Na⁺ channels (TTX)” and press Stimulate with a strong pulse.', 'Turn TTX off, turn on “Block K⁺ channels (TEA)” and stimulate again.'],
+      explain: 'What does each ion do in an action potential?',
+      answer:
+        'With TTX there is no spike at all: the inrush of Na⁺ is what makes the membrane shoot up to positive values. With TEA the spike still rises, but the membrane cannot get back down: it stays stuck at about −15 mV, because K⁺ flowing out is what brings it back to rest. Turn TEA off and it recovers. TTX is so dangerous because it stops nerves, including those to the breathing muscles, from firing.',
+    },
+    {
+      title: 'Myelin speeds it up',
+      predict: 'How much faster does a signal travel along a myelinated axon?',
+      steps: ['Press Start and Stimulate, and watch the signal travel along the axon.', 'Turn on “Myelinated axon” and repeat, reading the conduction speed each time.'],
+      explain: 'Why does myelin help?',
+      answer:
+        'About 2 m/s without myelin and about 60 m/s with it, roughly 30 times faster. Myelin insulates the axon, so the signal jumps from one gap (node of Ranvier) to the next instead of travelling continuously: saltatory conduction. In multiple sclerosis myelin is damaged, which slows or blocks signals.',
+    },
+  ],
+  'anatomy-physiology/reproductive-system': [
+    {
+      title: 'The trigger for ovulation',
+      predict: 'Which hormone is highest just as the egg is released on day 14?',
+      steps: ['Open the “Menstrual cycle” view.', 'Move the day to 3, 12, 14 and 21, reading “Highest hormone now” and the phase each time.'],
+      explain: 'How do the hormones take turns?',
+      answer:
+        'FSH is highest on day 3, helping a follicle grow. That follicle makes oestrogen, which is highest by day 12. High oestrogen then triggers a sudden surge of LH, the highest hormone on day 14, which makes the follicle release the egg. By day 21 the empty follicle (corpus luteum) is making lots of progesterone.',
+    },
+    {
+      title: 'Keeping the lining',
+      predict: 'If an embryo implants, what has to happen to progesterone for the uterine lining to stay?',
+      steps: ['In the “Menstrual cycle” view, press Start and watch the lining and progesterone through days 21–28.', 'Turn on “A fertilised egg implants (pregnancy)” and watch again.'],
+      explain: 'What does hCG do?',
+      answer:
+        'Without a pregnancy, the corpus luteum breaks down, progesterone falls and the lining is shed as a period. With a pregnancy, the embryo releases hCG, which keeps the corpus luteum making progesterone, so the lining stays thick and no period happens. Pregnancy tests detect hCG.',
+    },
+    {
+      title: 'The first ten days',
+      predict: 'How many days after fertilisation does the embryo start to implant in the uterus?',
+      steps: ['Open the “Fertilisation” view and press Start.', 'Read the stage, number of cells and where it is on days 1, 4, 5 and 6.'],
+      explain: 'Why does the embryo need to reach the uterus first?',
+      answer:
+        'Day 1: two cells. Day 4: a morula of about 16–32 cells reaches the uterus. Day 5: a hollow blastocyst of about 100 cells. Implantation begins around day 6. The embryo divides without growing as it moves along the fallopian tube; it must reach the thick uterine lining, which supplies it with food and later forms the placenta with it.',
+    },
+  ],
+  'anatomy-physiology/respiratory-system': [
+    {
+      title: 'How breathing in works',
+      predict: 'When the diaphragm contracts, does the pressure inside the lungs go up or down?',
+      steps: ['Turn on “Control the diaphragm yourself”.', 'Slowly raise “Diaphragm contraction” and watch the diaphragm, the lung volume and the pressure in the lungs.'],
+      explain: 'Why does air flow in?',
+      answer:
+        'Down. The diaphragm flattens and moves down, the chest gets bigger and the lungs expand, so the pressure inside drops slightly below the outside air. Air flows from high pressure to low, so it rushes in. When the diaphragm relaxes the lungs spring back, the pressure rises above outside and air flows out.',
+    },
+    {
+      title: 'Breathing during exercise',
+      predict: 'During exercise your muscles use about eight times more oxygen. Will your blood oxygen level fall?',
+      steps: ['Choose “Resting” and wait a few breaths, reading Ventilation, blood oxygen saturation and carbon dioxide.', 'Choose “Exercise” and wait for the readings to settle.'],
+      explain: 'How does the body keep the blood gases steady?',
+      answer:
+        'Ventilation rises from about 6 to about 36 L per minute, because breaths get faster and deeper. Blood oxygen stays at about 96–97 % and carbon dioxide at about 42 mmHg. The brain senses carbon dioxide and adjusts breathing to match how much the muscles make, so the blood gases hardly change.',
+    },
+    {
+      title: 'Thin air and narrow airways',
+      predict: 'At 4,000 m the air is still 21 % oxygen. Will your blood oxygen saturation still be about 97 %?',
+      steps: ['Choose “High altitude” and wait for the readings to settle.', 'Then choose “Asthma attack” and compare the air moved per breath.'],
+      explain: 'Why does each situation lower oxygen in a different way?',
+      answer:
+        'At altitude saturation falls to about 85 %, even though you breathe more: the air pressure is lower, so each breath holds less oxygen. Breathing harder blows off carbon dioxide (about 25 mmHg). In asthma, the muscles try to draw in 700 mL, but narrowed airways let only about 390 mL move. Saturation falls to about 94 %, because some parts of the lungs get little air.',
+    },
+  ],
+  'anatomy-physiology/skeletal-system': [
+    {
+      title: 'Two skeletons in one',
+      predict: 'The skull, spine, ribs and sternum form the axial skeleton. Does it have more bones than the limbs and their girdles?',
+      steps: ['Set “Colour the bones” to “By division”.', 'Rotate the skeleton and click bones in each colour, reading their division.'],
+      explain: 'What does each division do?',
+      answer:
+        'No: the axial skeleton has 80 bones and the appendicular skeleton (arms, legs, shoulder girdles and pelvis) has 126, making 206. The hands and feet alone contain 106 of them. The axial skeleton protects the brain, spinal cord, heart and lungs; the appendicular skeleton lets us move and handle things.',
+    },
+    {
+      title: 'Shoulder against hip',
+      predict: 'The shoulder and hip are both ball-and-socket joints. Which is more mobile?',
+      steps: ['Choose the Joints activity.', 'Select the shoulder, then the hip, and read about each one.'],
+      explain: 'Why is there a trade-off?',
+      answer:
+        'The shoulder is more mobile because its socket is shallow, but that also makes it the large joint that dislocates most often; muscles and ligaments have to hold it together. The hip’s socket is deep, so it is very stable for carrying body weight but moves less. Mobility and stability pull in opposite directions.',
+    },
+    {
+      title: 'Hinge or pivot?',
+      predict: 'Bending your elbow and turning your palm both happen near the elbow. Are they the same kind of joint?',
+      steps: ['Choose the Move activity.', 'Use “Bend the elbow”, then “Turn the palm”, watching the radius and ulna.'],
+      explain: 'How can two different movements happen at one place?',
+      answer:
+        'No. Bending the elbow uses a hinge joint, where the ulna moves in one plane only. Turning the palm uses pivot joints: the radius rotates around the ulna at both ends of the forearm. The two forearm bones make both movements possible.',
+    },
+  ],
+  'anatomy-physiology/urinary-system': [
+    {
+      title: 'Thirsty or full of water',
+      predict: 'Will the kidneys filter less blood when you are dehydrated?',
+      steps: ['Press “Dehydrated” and read the urine produced, its concentration, the filtration rate and ADH.', 'Press “Drank a lot” and compare.'],
+      explain: 'How do the kidneys save water?',
+      answer:
+        'The filtration rate stays at 125 mL/min (180 L a day) either way. What changes is reabsorption. Dehydrated: ADH is at 100 %, so the collecting ducts reabsorb almost all the water, giving only about 0.6 L of dark urine a day at 1,200 mOsm/kg. After drinking a lot, ADH falls to about 16 %, giving about 4 L of pale urine at about 175 mOsm/kg.',
+    },
+    {
+      title: 'Sugar in the urine',
+      predict: 'Normally no glucose appears in urine. Will it appear when blood glucose is high?',
+      steps: ['Press “Normal day” and read “Glucose in urine”.', 'Press “High blood sugar” (16 mmol/L) and read it again, with the urine volume.'],
+      explain: 'Why does high blood sugar make people thirsty?',
+      answer:
+        'Yes: about 194 g of glucose a day, and urine rises to about 5.1 L a day. The tubules can only reabsorb glucose up to a limit, reached at about 10 mmol/L. Above that, glucose stays in the urine and pulls water with it. Glucose in the urine, lots of urine and thirst are classic signs of diabetes.',
+    },
+    {
+      title: 'Pressure and filtering',
+      predict: 'If mean blood pressure falls from 93 to 80 mmHg, will the kidneys filter less?',
+      steps: ['Press “Normal day”, then move “Blood pressure (mean)” to 80 and read the filtration rate.', 'Press “Low blood pressure” (60 mmHg) and read it again.'],
+      explain: 'What is autoregulation?',
+      answer:
+        'At 80 mmHg the filtration rate barely changes (about 123 mL/min), because the kidney’s small arteries widen or narrow to keep the pressure in the glomeruli steady (autoregulation). At 60 mmHg this can no longer keep up, and filtration falls to about 61 mL/min. This is why very low blood pressure, as in severe blood loss, can damage the kidneys.',
+    },
+  ],
 };

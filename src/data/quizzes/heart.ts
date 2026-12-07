@@ -67,4 +67,20 @@ export const heartQuiz: QuizQuestion[] = [
     explanation: 'The nervous system and adrenaline speed up the heart and make each beat stronger, so both factors in rate × volume increase.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'Which valve stops blood flowing back from the aorta into the left ventricle?',
+    options: ['Mitral valve', 'Tricuspid valve', 'Aortic valve', 'Pulmonary valve'],
+    answer: 2,
+    explanation:
+      'The aortic valve opens as the left ventricle contracts and snaps shut as it relaxes. Its closing, together with the pulmonary valve, makes the second heart sound (“dub”).',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'In the simulator, the heart rate is 150 beats per minute and the stroke volume is 110 mL. About how much blood is pumped each minute?',
+    options: ['1.6 L', '5 L', '16.5 L', '110 L'],
+    answer: 2,
+    explanation:
+      'Cardiac output = heart rate × stroke volume = 150 × 110 mL = 16,500 mL, about 16.5 L per minute. That is more than three times the resting value of about 5 L.',
+    difficulty: 'Intermediate',
+  },
 ];

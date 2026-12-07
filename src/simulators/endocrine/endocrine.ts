@@ -14,13 +14,14 @@
  *             liver output falls with insulin, rises with glucagon
  *             uptake rises with insulin (× sensitivity) and exercise
  *             insulin follows glucose above 4 mmol/L; glucagon rises below ~5
- *           Type 1 diabetes: almost no insulin. Type 2: insulin resistance.
+ *           Type 1 diabetes: almost no insulin. Type 2: insulin resistance plus
+ *           too little insulin to overcome it.
  * All are simplified teaching models, not clinical tools.
  */
 import { clamp, fitCanvas, readPalette } from '../shared';
 import { createSimController } from '../shared/controller';
 import { controls } from '../shared/controls';
-import { arrow, font } from '../shared/draw';
+import { arrow, font, humanOutline } from '../shared/draw';
 import { LineGraph, type Point } from '../shared/graph';
 
 const COLORS = ['sim-bg', 'sim-text', 'text-faint', 'bg-elev', 'border', 'accent', 'warning', 'danger', 'success'] as const;
@@ -96,7 +97,7 @@ export function initEndocrine(root: HTMLElement) {
   function resetGlucose() {
     gl = { G: 4.9, I: 0.32, Gn: 0.1, J: 0, min: 0, meal: -1e9, exercise: -1e9, glycogen: 0 };
     if (st.diabetes === 't1') ((gl.G = 8.2), (gl.I = 0.05));
-    if (st.diabetes === 't2') gl.G = 5.5;
+    if (st.diabetes === 't2') ((gl.G = 7.1), (gl.I = 0.65));
     glHist = [{ x: 0, y: gl.G }];
   }
   resetAxis();
@@ -125,13 +126,15 @@ export function initEndocrine(root: HTMLElement) {
     }
   }
   function stepGlucose(mins: number) {
-    const prod = st.diabetes === 't1' ? 0.03 : st.diabetes === 't2' ? 1.2 : 1;
-    const sens = st.diabetes === 't2' ? 0.3 : 1;
+    // Type 2: cells respond weakly to insulin, and the tired pancreas makes less of it than needed.
+    // Tuned so fasting glucose is about 7 mmol/L and the 2-hour value about 12.5 (diagnostic: ≥ 7.0 and ≥ 11.1).
+    const prod = st.diabetes === 't1' ? 0.03 : st.diabetes === 't2' ? 0.6 : 1;
+    const sens = st.diabetes === 't2' ? 0.15 : 1;
     const n = Math.ceil(mins / 0.5);
     const h = mins / n;
     for (let i = 0; i < n; i++) {
       const tm = gl.min - gl.meal;
-      const meal = tm >= 0 ? 12 * (tm / 900) * Math.exp(-tm / 30) : 0;
+      const meal = tm >= 0 ? 10 * (tm / 900) * Math.exp(-tm / 30) : 0;
       const ins = gl.I + gl.J;
       const liver = 0.03 * (1 + 1.5 * gl.Gn) * (1 - (0.8 * Math.min(ins * sens, 1.2)) / 1.2);
       const exercise = gl.min - gl.exercise >= 0 && gl.min - gl.exercise < 60 ? (0.012 * gl.G) / 5 : 0;
@@ -171,26 +174,15 @@ export function initEndocrine(root: HTMLElement) {
     const k = Math.min(size.w / 1000, size.h / 560);
     return { k, ox: (size.w - 1000 * k) / 2, oy: (size.h - 560 * k) / 2 };
   };
+  const BODY = humanOutline({ cx: 500, headY: 80, headR: 55, neckHalf: 24, shoulderY: 180, shoulderHalf: 100, waistY: 360, waistHalf: 78, hipY: 435, hipHalf: 98, crotchY: 478, footY: 555, handY: 430, armOut: 46 });
   function body() {
     ctx.fillStyle = 'rgba(230, 185, 150, 0.16)';
-    ctx.strokeStyle = 'rgba(200, 145, 110, 0.5)';
+    ctx.strokeStyle = 'rgba(200, 145, 110, 0.55)';
     ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(500, 80, 55, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.roundRect(470, 130, 60, 50, 10);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.roundRect(390, 175, 220, 300, [60, 60, 30, 30]);
-    ctx.fill();
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.roundRect(410, 470, 75, 85, 20);
-    ctx.roundRect(515, 470, 75, 85, 20);
-    ctx.fill();
-    ctx.stroke();
+    for (const part of [BODY.body, BODY.head]) {
+      ctx.fill(part);
+      ctx.stroke(part);
+    }
   }
   function tag(text: string, x: number, y: number, fs: (n: number, w?: number) => string, k: number, align: CanvasTextAlign = 'center') {
     ctx.font = fs(11, 700);
@@ -477,7 +469,7 @@ export function initEndocrine(root: HTMLElement) {
         st.diabetes === 't1'
           ? 'Type 1 diabetes: the immune system has destroyed the insulin-making cells, so glucose stays high. Injected insulin lets cells take up glucose again.'
           : st.diabetes === 't2'
-            ? 'Type 2 diabetes: insulin is made, but cells respond to it weakly (insulin resistance), so glucose rises higher after meals and falls back more slowly.'
+            ? 'Type 2 diabetes: insulin is made, but cells respond to it weakly (insulin resistance) and the pancreas cannot make enough extra to make up for it. Glucose stays above 7 mmol/L even before meals, rises much higher after them and falls back slowly.'
             : 'After a meal, glucose rises, the pancreas releases insulin, and cells and the liver take glucose in. Between meals, glucagon tells the liver to release glucose. This negative feedback keeps glucose near 4–7 mmol/L.';
     }
   }

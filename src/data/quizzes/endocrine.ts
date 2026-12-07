@@ -72,4 +72,20 @@ export const endocrineQuiz: QuizQuestion[] = [
     explanation: 'Nerve impulses take milliseconds and act on specific cells; hormones take seconds to hours and can affect many organs for a long time.',
     difficulty: 'Intermediate',
   },
+  {
+    question: 'In the simulator, a person with type 2 diabetes eats a meal. What happens to their blood glucose compared with someone without diabetes?',
+    options: ['It stays exactly the same', 'It starts higher, rises further and falls back more slowly', 'It drops sharply', 'It rises only if they exercise'],
+    answer: 1,
+    explanation:
+      'With type 2 diabetes, cells respond weakly to insulin and the pancreas cannot make enough extra. Fasting glucose is about 7 mmol/L instead of about 5, and after a meal it climbs to about 13 and falls back slowly.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'Which hormone does the pancreas release when blood glucose falls too low?',
+    options: ['Insulin', 'Glucagon', 'Adrenaline', 'Thyroxine'],
+    answer: 1,
+    explanation:
+      'Glucagon tells the liver to break down glycogen and release glucose into the blood. Insulin and glucagon work in opposite directions to keep glucose near 4–7 mmol/L.',
+    difficulty: 'Basic',
+  },
 ];

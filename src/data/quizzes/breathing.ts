@@ -72,4 +72,20 @@ export const breathingQuiz: QuizQuestion[] = [
     explanation: 'Chemoreceptors are very sensitive to rising CO₂ (which also makes blood more acidic). This drives faster, deeper breathing.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'In the simulator, ventilation rises from about 6 to about 36 L per minute during exercise. What happens to blood oxygen saturation?',
+    options: ['It falls to about 50 %', 'It stays at about 96–97 %', 'It rises to 150 %', 'It drops to zero'],
+    answer: 1,
+    explanation:
+      'Breathing increases to match how much oxygen the muscles use and how much carbon dioxide they make, so the blood gases hardly change. Saturation cannot go above 100 %.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'Why does the right lung have three lobes but the left lung only two?',
+    options: ['The left lung is diseased', 'The left lung leaves space for the heart', 'The right lung is used only for exercise', 'The trachea is on the left'],
+    answer: 1,
+    explanation:
+      'The heart sits slightly to the left of the chest, so the left lung is smaller and has a notch (the cardiac notch) where the heart fits.',
+    difficulty: 'Basic',
+  },
 ];

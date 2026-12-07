@@ -38,7 +38,7 @@ export const neuronQuiz: QuizQuestion[] = [
     ],
     answer: 1,
     explanation:
-      'Sodium channels close (inactivate) on their own, while slower potassium channels open. K⁺ leaving the cell makes the inside negative again. Block K⁺ channels with TEA and see how the spike becomes much longer.',
+      'Sodium channels close (inactivate) on their own, while slower potassium channels open. K⁺ leaving the cell makes the inside negative again. Block K⁺ channels with TEA and see how the membrane stays depolarized instead of coming back down.',
     difficulty: 'Intermediate',
   },
   {
@@ -73,6 +73,30 @@ export const neuronQuiz: QuizQuestion[] = [
     answer: 1,
     explanation:
       'Myelin prevents current leaking out, so the electrical signal spreads quickly under the insulated sections and only needs to regenerate at the nodes. Myelinated axons can conduct at up to about 100 m/s, compared with around 1 m/s for thin unmyelinated ones.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'In the simulator, a 1 ms pulse of strength 6.5 does nothing, but a pulse of 7 fires an action potential. What does this show?',
+    options: ['The neuron is broken', 'There is a threshold that must be reached', 'Bigger stimuli make bigger spikes', 'Myelin is needed to fire'],
+    answer: 1,
+    explanation:
+      'Below threshold the membrane only wobbles and returns to rest. Once threshold is reached, voltage-gated Na⁺ channels open in a runaway loop and the full spike always follows.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'A steady current makes a neuron fire again and again. What happens when the current is made stronger?',
+    options: ['The spikes get taller', 'The spikes come more often', 'The resting potential becomes positive', 'It stops firing completely'],
+    answer: 1,
+    explanation:
+      'Spikes are all-or-none, so their size cannot carry information. A stronger stimulus makes the neuron fire more frequently, which is how nerves signal strength.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'With K⁺ channels blocked by TEA in the simulator, why does the membrane stay at about −15 mV after a spike?',
+    options: ['Na⁺ channels stay open forever', 'K⁺ cannot flow out to bring the inside back to negative', 'The cell runs out of ATP immediately', 'Chloride ions rush in'],
+    answer: 1,
+    explanation:
+      'Repolarisation depends on K⁺ leaving the cell through voltage-gated K⁺ channels. With them blocked, the Na⁺ channels inactivate but nothing pulls the membrane back down, so it stays depolarized and cannot fire again.',
     difficulty: 'Advanced',
   },
 ];

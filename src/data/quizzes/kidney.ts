@@ -72,4 +72,20 @@ export const kidneyQuiz: QuizQuestion[] = [
     explanation: 'Filtration is driven by blood pressure. The kidneys keep it steady over a wide range (autoregulation), but very low pressure reduces filtration.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'In the simulator, the filtration rate stays at 125 mL/min whether you are dehydrated or have drunk a lot. What changes instead?',
+    options: ['The number of nephrons', 'How much water is reabsorbed, controlled by ADH', 'The size of the bladder', 'How much protein is filtered'],
+    answer: 1,
+    explanation:
+      'Filtration hardly changes; what the kidneys adjust is reabsorption. ADH makes the collecting ducts reabsorb more water when you are dehydrated, so urine falls from about 4 L to about 0.6 L a day.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'Mean blood pressure falls from 93 to 80 mmHg. What happens to the filtration rate?',
+    options: ['It halves', 'It barely changes, because the kidney autoregulates', 'It stops completely', 'It doubles'],
+    answer: 1,
+    explanation:
+      'The small arteries in the kidney widen or narrow to keep the pressure in the glomeruli steady between about 80 and 170 mmHg. Only below that does filtration fall steeply.',
+    difficulty: 'Advanced',
+  },
 ];

@@ -112,7 +112,9 @@ const along = (pts: P[], u: number): P => {
 };
 const TUBE_WIDTH: Record<Stage, number> = { mouth: 10, oesophagus: 12, stomach: 0, small: 11, large: 22, rectum: 18 };
 
-const STOMACH_SHAPE: P[] = [[282, 334], [300, 326], [336, 334], [364, 360], [370, 398], [350, 428], [312, 438], [290, 428], [298, 410], [326, 404], [334, 380], [316, 360], [292, 352]];
+// J-shaped stomach under the left ribs (viewer's right): the fundus bulges up beside the oesophagus,
+// the greater curvature sweeps round the outside and the pylorus turns towards the small intestine.
+const STOMACH_SHAPE: P[] = [[284, 336], [292, 318], [314, 310], [342, 318], [364, 342], [376, 378], [372, 412], [352, 436], [322, 448], [296, 442], [282, 426], [294, 414], [318, 418], [336, 404], [342, 378], [330, 356], [306, 346]];
 const LIVER_SHAPE: P[] = [[150, 300], [250, 286], [334, 296], [318, 328], [272, 352], [212, 368], [160, 360], [146, 330]];
 
 export function initDigestion(root: HTMLElement) {
@@ -195,9 +197,17 @@ export function initDigestion(root: HTMLElement) {
     const k = Math.min(size.w / bw, size.h / bh);
     return { k, ox: (size.w - bw * k) / 2, oy: (size.h - bh * k) / 2 };
   };
+  /** A smooth closed outline through the midpoints of the given corners. */
   const poly = (pts: P[]) => {
     const path = new Path2D();
-    pts.forEach(([x, y], i) => (i ? path.lineTo(x, y) : path.moveTo(x, y)));
+    const mid = (a: P, b: P): P => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    const n = pts.length;
+    const m0 = mid(pts[n - 1], pts[0]);
+    path.moveTo(m0[0], m0[1]);
+    for (let i = 0; i < n; i++) {
+      const m = mid(pts[i], pts[(i + 1) % n]);
+      path.quadraticCurveTo(pts[i][0], pts[i][1], m[0], m[1]);
+    }
     path.closePath();
     return path;
   };
@@ -223,14 +233,23 @@ export function initDigestion(root: HTMLElement) {
     ctx.strokeStyle = 'rgba(200, 145, 110, 0.55)';
     ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.arc(260, 82, 58, 0, Math.PI * 2);
+    ctx.ellipse(260, 82, 50, 58, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
+    // Neck, sloping shoulders, a slightly narrower waist and the hips
     ctx.beginPath();
-    ctx.roundRect(112, 168, 296, 528, [70, 70, 40, 40]);
+    ctx.moveTo(238, 134);
+    ctx.lineTo(238, 156);
+    ctx.bezierCurveTo(200, 172, 132, 168, 114, 214);
+    ctx.bezierCurveTo(104, 300, 128, 420, 126, 470);
+    ctx.bezierCurveTo(124, 540, 108, 600, 112, 696);
+    ctx.lineTo(408, 696);
+    ctx.bezierCurveTo(412, 600, 396, 540, 394, 470);
+    ctx.bezierCurveTo(392, 420, 416, 300, 406, 214);
+    ctx.bezierCurveTo(388, 168, 320, 172, 282, 156);
+    ctx.lineTo(282, 134);
     ctx.fill();
     ctx.stroke();
-    ctx.fillRect(240, 136, 40, 36);
 
     // Accessory organs (behind the tract)
     const liver = poly(LIVER_SHAPE);
@@ -254,21 +273,52 @@ export function initDigestion(root: HTMLElement) {
     // Tract tubes
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    const tubeColour = (s: Stage) => (s === cur ? 'rgba(240, 150, 150, 0.95)' : 'rgba(225, 140, 140, 0.6)');
+    const tubeColour = (s: Stage) => {
+      const colon = s === 'large' || s === 'rectum';
+      if (s === cur) return colon ? 'rgba(222, 150, 120, 0.95)' : 'rgba(240, 150, 150, 0.95)';
+      return colon ? 'rgba(200, 135, 110, 0.6)' : 'rgba(225, 140, 140, 0.6)';
+    };
+    // Appendix: a small dead-end tube hanging from the caecum (start of the large intestine)
+    ctx.strokeStyle = tubeColour('large');
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(164, 588);
+    ctx.quadraticCurveTo(158, 612, 174, 624);
+    ctx.stroke();
     for (const s of ['oesophagus', 'small', 'large', 'rectum', 'mouth'] as Stage[]) {
       ctx.strokeStyle = tubeColour(s);
       ctx.lineWidth = TUBE_WIDTH[s];
       stroke(TRACT[s]);
     }
+    // Haustra: the pouches that give the colon its bumpy look
+    ctx.strokeStyle = 'rgba(150, 80, 70, 0.45)';
+    ctx.lineWidth = 2;
+    const colonLen = LEN(TRACT.large);
+    for (let d = 14; d < colonLen - 8; d += 16) {
+      const [x, y] = along(TRACT.large, d / colonLen);
+      const [x2, y2] = along(TRACT.large, (d + 1) / colonLen);
+      const dx = x2 - x;
+      const dy = y2 - y;
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = (-dy / len) * 10;
+      const ny = (dx / len) * 10;
+      ctx.beginPath();
+      ctx.moveTo(x - nx, y - ny);
+      ctx.lineTo(x + nx, y + ny);
+      ctx.stroke();
+    }
     const stomach = poly(STOMACH_SHAPE);
     ctx.fillStyle = tubeColour('stomach');
     ctx.fill(stomach);
+    ctx.strokeStyle = 'rgba(170, 70, 85, 0.7)';
+    ctx.lineWidth = 2;
+    ctx.stroke(stomach);
     // Gastric folds
     ctx.strokeStyle = 'rgba(190, 90, 100, 0.5)';
     ctx.lineWidth = 2;
     for (let i = 0; i < 4; i++) {
       ctx.beginPath();
-      ctx.arc(320, 384, 18 + i * 9, -0.3, 1.6);
+      ctx.arc(338, 384, 14 + i * 8, -0.9, 1.5);
       ctx.stroke();
     }
     // Mouth
@@ -347,7 +397,7 @@ export function initDigestion(root: HTMLElement) {
       ctx.fillStyle = pal['text-faint'];
       ctx.textAlign = 'center';
       ctx.fillText('Liver', 196, 322);
-      ctx.fillText('Stomach', 336, 324);
+      ctx.fillText('Stomach', 376, 304);
       ctx.fillText('Oesophagus', 205, 230);
       ctx.fillText('Small intestine', 270, 600);
       ctx.fillText('Large intestine', 452, 640);

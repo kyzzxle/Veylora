@@ -77,4 +77,20 @@ export const digestionQuiz: QuizQuestion[] = [
     explanation: 'Hormones released when fat reaches the duodenum slow stomach emptying, giving bile and lipase time to work. This is why fatty meals feel filling.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'Fat is absorbed into lacteals rather than straight into blood capillaries. Where are lacteals found?',
+    options: ['In the stomach lining', 'Inside the villi of the small intestine', 'In the walls of the large intestine', 'In the liver'],
+    answer: 1,
+    explanation:
+      'Each villus has a network of blood capillaries and a central lymph vessel called a lacteal. Fatty acids and glycerol are rebuilt into fats and carried away in the lymph.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'A balanced meal releases about 463 kcal in the simulator. Why does 15 g of fat supply more energy than 25 g of protein?',
+    options: ['Fat is digested faster', 'Fat releases about 9 kcal per gram, protein only about 4', 'Protein is not absorbed', 'Fat is absorbed in the stomach'],
+    answer: 1,
+    explanation:
+      'Gram for gram, fat stores more than twice as much energy as carbohydrate or protein: about 9 kcal against 4. In the simulator 15 g of fat gives about 128 kcal, while 25 g of protein gives about 95.',
+    difficulty: 'Advanced',
+  },
 ];

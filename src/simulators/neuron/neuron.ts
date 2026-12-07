@@ -27,6 +27,9 @@ const bh = (V: number) => 1 / (1 + Math.exp(-(V + 35) / 10));
 const an = (V: number) => 0.01 * vtrap(-(V + 55), 10);
 const bn = (V: number) => 0.125 * Math.exp(-(V + 65) / 80);
 const steady = (a: number, b: number) => a / (a + b);
+/** K⁺ gate opening at rest. TEA blocks the voltage-gated K⁺ channels that open during a spike,
+ *  but the few that are open at rest stay open, so the resting potential holds. */
+const N_REST = steady(an(-65), bn(-65));
 
 export function initNeuron(root: HTMLElement) {
   const canvas = root.querySelector<HTMLCanvasElement>('[data-canvas]')!;
@@ -60,9 +63,9 @@ export function initNeuron(root: HTMLElement) {
   function stepHH(dt: number) {
     const { V, m, h, n } = s;
     const gNa = p.ttx ? 0 : P.gNa;
-    const gK = p.tea ? 0 : P.gK;
+    const nK = p.tea ? Math.min(n, N_REST) : n;
     const INa = gNa * m ** 3 * h * (V - P.ENa);
-    const IK = gK * n ** 4 * (V - P.EK);
+    const IK = P.gK * nK ** 4 * (V - P.EK);
     const IL = P.gL * (V - P.EL);
     s.V += ((stimCurrent(s.t) - INa - IK - IL) / P.C) * dt;
     s.m += (am(V) * (1 - m) - bm(V) * m) * dt;
@@ -114,6 +117,7 @@ export function initNeuron(root: HTMLElement) {
     const since = s.t - s.lastSpike;
     const dV = history.length > 2 ? history[history.length - 1].V - history[history.length - 3].V : 0;
     if (p.ttx && s.V < -50) return { label: p.mode === 'steady' || s.t < s.stimUntil ? 'Na⁺ blocked — cannot fire' : 'Resting (Na⁺ channels blocked)', tone: 'bad' };
+    if (p.tea && s.V > -50 && Math.abs(dV) < 0.05) return { label: 'Stuck depolarized: K⁺ cannot flow out', tone: 'bad' };
     if (s.V > -50 && dV > 0) return { label: 'Depolarizing (Na⁺ rushing in)', tone: 'warn' };
     if (s.V > -50 && dV <= 0) return { label: 'Repolarizing (K⁺ flowing out)', tone: 'warn' };
     if (since < 2) return { label: 'Absolute refractory period', tone: 'bad' };
@@ -238,7 +242,7 @@ export function initNeuron(root: HTMLElement) {
     ctx.fillRect(16, my - mh / 2, w - 32, mh);
     ctx.globalAlpha = 1;
     const naOpen = (p.ttx ? 0 : 1) * s.m ** 3 * s.h;
-    const kOpen = (p.tea ? 0 : 1) * s.n ** 4;
+    const kOpen = (p.tea ? Math.min(s.n, N_REST) : s.n) ** 4;
     const channels = 6;
     for (let i = 0; i < channels; i++) {
       const isNa = i % 2 === 0;

@@ -72,4 +72,20 @@ export const reproductionQuiz: QuizQuestion[] = [
     explanation: 'Its inner cell mass becomes the embryo; its outer layer helps form the placenta.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'On which day of an idealised 28-day cycle is oestrogen usually highest?',
+    options: ['Day 3', 'Just before ovulation, around day 12', 'Day 21', 'Day 28'],
+    answer: 1,
+    explanation:
+      'The growing follicle makes more and more oestrogen. Its peak around day 12 triggers the LH surge that releases the egg about two days later.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'About how many days after fertilisation does the embryo start to implant in the uterine lining?',
+    options: ['1 day', 'About 6 days', 'About 14 days', 'About 28 days'],
+    answer: 1,
+    explanation:
+      'The embryo divides as it travels along the fallopian tube, reaching the uterus as a morula around day 4. It becomes a blastocyst and starts to implant around day 6.',
+    difficulty: 'Basic',
+  },
 ];

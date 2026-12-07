@@ -9,16 +9,19 @@
  * Teaching model (time in days, relative units):
  *   pathogen  P' = r·P·(1 − P/10⁴) − kN·N·P − 0.3·A·P
  *   phagocytes N' = 3·P/(P+20) − 0.5·(N − 0.1)      (innate: fast)
- *   antigen presented S' = P/(P+20) − 0.4·S
- *   B and T cells E' = 0.01·S + g·E·S/(S+0.3) − 0.3·E   (adaptive: clonal expansion)
- *   antibodies A' = 0.8·E − 0.1·A
+ *   antigen presented S' = P/(P+20) − S
+ *   B and T cells E' = 0.01·S + g·E·S/(S+0.3) − 0.8·E   (adaptive: clonal expansion)
+ *   antibodies A' = 0.8·E − 0.15·A
+ *   Tuned so antibodies peak about 2 weeks after a first infection and
+ *   about 6–7 days after a repeat one, at roughly 10–20 times the level.
  *   Immune memory starts the next response with many more ready cells (E₀)
- *   and faster expansion (g), so the secondary response is quicker and larger.
+ *   and faster expansion (g = 4 instead of 2), so the secondary response is
+ *   quicker and larger.
  */
 import { clamp, fitCanvas, readPalette } from '../shared';
 import { createSimController } from '../shared/controller';
 import { controls } from '../shared/controls';
-import { font } from '../shared/draw';
+import { font, humanOutline } from '../shared/draw';
 import { LineGraph, type Point } from '../shared/graph';
 
 const COLORS = ['sim-bg', 'sim-text', 'text-faint', 'bg-elev', 'border', 'accent', 'warning', 'danger', 'success'] as const;
@@ -46,13 +49,13 @@ const INFO: Record<string, [string, string]> = {
 function simulate(s: State, days: number, path: Pathogen, memory: boolean, each?: (t: number, s: State) => void) {
   const r = path === 'virus' ? 1.9 : 1.5;
   const kN = path === 'virus' ? 0.18 : 0.35;
-  const g = memory ? 1.6 : 1.2;
+  const g = memory ? 4 : 2;
   const dt = 0.01;
   for (let t = 0; t < days; t += dt) {
     s.N += (3 * s.P / (s.P + 20) - 0.5 * (s.N - 0.1)) * dt;
-    s.S += (s.P / (s.P + 20) - 0.4 * s.S) * dt;
-    s.E += (0.01 * s.S + (g * s.E * s.S) / (s.S + 0.3) - 0.3 * s.E) * dt;
-    s.A += (0.8 * s.E - 0.1 * s.A) * dt;
+    s.S += (s.P / (s.P + 20) - s.S) * dt;
+    s.E += (0.01 * s.S + (g * s.E * s.S) / (s.S + 0.3) - 0.8 * s.E) * dt;
+    s.A += (0.8 * s.E - 0.15 * s.A) * dt;
     s.P += (r * s.P * (1 - s.P / 1e4) - kN * s.N * s.P - 0.3 * s.A * s.P) * dt;
     if (s.P < 0.01) s.P = 0;
     each?.(t, s);
@@ -83,7 +86,7 @@ export function initImmune(root: HTMLElement) {
     day = 0;
     infected = true;
     cleared = -1;
-    hist = { P: [{ x: 0, y: st.dose }], A: [{ x: 0, y: s.A / 5 }] };
+    hist = { P: [{ x: 0, y: st.dose }], A: [{ x: 0, y: s.A * 2 }] };
     sim.play();
   }
   function heal() {
@@ -107,7 +110,7 @@ export function initImmune(root: HTMLElement) {
     }
     if (day - (hist.P[hist.P.length - 1]?.x ?? 0) >= 0.25) {
       hist.P.push({ x: day, y: s.P });
-      hist.A.push({ x: day, y: s.A / 5 });
+      hist.A.push({ x: day, y: s.A * 2 });
     }
     if (day > 30) sim.pause();
   }
@@ -153,26 +156,16 @@ export function initImmune(root: HTMLElement) {
     [[465, 140], [480, 175]],
     [[535, 140], [480, 175]],
   ];
+  const BODY = humanOutline({ cx: 500, headY: 75, headR: 50, neckHalf: 22, shoulderY: 165, shoulderHalf: 100, waistY: 340, waistHalf: 80, hipY: 420, hipHalf: 98, crotchY: 462, footY: 555, handY: 400, armOut: 46 });
   function drawOrgans(fs: (n: number, w?: number) => string, k: number) {
     // body outline
     ctx.fillStyle = 'rgba(230, 185, 150, 0.15)';
-    ctx.strokeStyle = 'rgba(200, 145, 110, 0.5)';
+    ctx.strokeStyle = 'rgba(200, 145, 110, 0.55)';
     ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(500, 75, 50, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.roundRect(400, 160, 200, 300, [50, 50, 25, 25]);
-    ctx.fill();
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.roundRect(330, 170, 60, 220, 25);
-    ctx.roundRect(610, 170, 60, 220, 25);
-    ctx.roundRect(415, 455, 75, 100, 20);
-    ctx.roundRect(510, 455, 75, 100, 20);
-    ctx.fill();
-    ctx.stroke();
+    for (const part of [BODY.body, BODY.head]) {
+      ctx.fill(part);
+      ctx.stroke(part);
+    }
     // bone marrow in the thigh bones and sternum
     for (const x of [452, 548]) {
       ctx.fillStyle = '#efe6d2';
@@ -344,7 +337,7 @@ export function initImmune(root: HTMLElement) {
       ctx.fill();
     }
     // antibodies (Y shapes)
-    const nA = Math.round(clamp(s.A / 6, 0, 60));
+    const nA = Math.round(clamp(s.A * 1.5, 0, 60));
     ctx.strokeStyle = '#4c8dd6';
     ctx.lineWidth = 2.5;
     for (let i = 0; i < nA; i++) {
@@ -403,7 +396,7 @@ export function initImmune(root: HTMLElement) {
       simulate(s0, SPAN + 0.01, st.path, j === 1, (t, x) => {
         if (t + 1e-6 < next) return;
         P[j].push({ x: t, y: x.P });
-        A[j].push({ x: t, y: x.A / 5 });
+        A[j].push({ x: t, y: x.A * 2 });
         next += 0.25;
       });
     });
@@ -522,7 +515,7 @@ export function initImmune(root: HTMLElement) {
       r('r1', 'What is happening', stage, s.P === 0 && infected ? 'ok' : null);
       r('r2', 'Day', infected ? day.toFixed(1) : '—');
       r('r3', 'Pathogens', infected ? (s.P === 0 ? 'Cleared' : `${Math.round(s.P)} (relative units)`) : 'None', s.P > 100 ? 'bad' : s.P > 0 ? 'warn' : 'ok');
-      r('r4', 'Antibodies', `${(s.A / 5).toFixed(1)} (relative)${memoryReady() ? ' · memory cells present' : ''}`);
+      r('r4', 'Antibodies', `${(s.A * 2).toFixed(1)} (relative)${memoryReady() ? ' · memory cells present' : ''}`);
       r('r5', 'Body temperature (fever)', `about ${(37 + (1.8 * Math.max(0, s.N - 0.1)) / (s.N + 1.5)).toFixed(1)} °C`);
       sim.setBadge(!infected ? 'Healthy' : s.P === 0 ? 'Recovered' : 'Infection');
       noteEl.textContent = !infected
