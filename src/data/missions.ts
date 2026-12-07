@@ -1898,4 +1898,264 @@ export const missions: Record<string, Mission[]> = {
         'The hydra does not respond to sound: it has no receptors for it. It does respond to touch, and its nerve net spreads the signal through its whole body. A cat responds even to a 10 % sound, because its ears are very sensitive. A response needs a receptor to detect the stimulus, a strong enough signal to pass threshold, and a nervous system to coordinate an effector.',
     },
   ],
+  'botany/plant-cell': [
+    {
+      title: 'What makes it a plant cell',
+      predict: 'Which three structures will you find in this cell that an animal cell does not have?',
+      steps: ['Choose Explore and turn on “Label every organelle”.', 'Click the cell wall, a chloroplast and the large vacuole, and read “Found in” for each.'],
+      explain: 'How does each of these three structures suit a plant’s way of life?',
+      answer:
+        'The cell wall, chloroplasts and the large permanent vacuole are found only in plant cells. The cellulose wall gives support, chloroplasts make food by photosynthesis, and the vacuole full of cell sap keeps the cell firm (turgid). A plant cannot move to find food, so it makes its own and holds itself up without a skeleton.',
+    },
+    {
+      title: 'Look inside',
+      predict: 'The nucleus is hidden inside the cell. How can you see it?',
+      steps: ['Turn on “Cut away part of the cell”.', 'Click the nucleus and read its real size.', 'Click a mitochondrion and compare.'],
+      explain: 'Why does a plant cell need mitochondria if it already has chloroplasts?',
+      answer:
+        'Cutting the cell open shows the nucleus, which holds the DNA and controls the cell. Mitochondria are much smaller. Chloroplasts store the Sun’s energy in glucose, but every cell needs mitochondria to release that energy by respiration, day and night.',
+    },
+    {
+      title: 'Find it',
+      predict: 'Can you find every organelle without labels?',
+      steps: ['Choose “Find it” and turn off the labels.', 'Find each organelle the simulator asks for, using “Next organelle” to move on.'],
+      explain: 'Which organelles were hardest to tell apart, and how did you decide?',
+      answer:
+        'Small organelles such as ribosomes, mitochondria and the Golgi apparatus are easy to confuse. Shape helps: mitochondria are sausage-shaped with folded inner membranes, chloroplasts are larger, green and lens-shaped, and the Golgi is a stack of flattened sacs. The large central vacuole fills most of the cell.',
+    },
+  ],
+  'botany/plant-anatomy': [
+    {
+      title: 'Follow the water',
+      predict: 'Does water travel through the same tubes as sugar?',
+      steps: ['Choose Whole plant and turn on “Show transport (water and sugar)”.', 'Watch the blue and yellow dots, then click the stem and read about it.'],
+      explain: 'Why does a plant need two separate transport systems?',
+      answer:
+        'No. Blue dots (water and minerals) move up from the roots in the xylem; yellow dots (sugars) move in the phloem from the leaves to where they are used or stored, such as the roots. Xylem is made of dead, hollow tubes pulled by evaporation from the leaves, while phloem is living tissue that can move sugar in either direction.',
+    },
+    {
+      title: 'Inside a leaf',
+      predict: 'Where in a leaf do you think most photosynthesis happens?',
+      steps: ['Switch the View to Leaf section.', 'Click each layer from the top: cuticle, upper epidermis, palisade, spongy mesophyll, lower epidermis and a stoma.'],
+      explain: 'How is the leaf’s structure adapted for photosynthesis?',
+      answer:
+        'In the palisade mesophyll: tall, tightly packed cells full of chloroplasts, just under the transparent upper epidermis where the light is strongest. The spongy layer below has air spaces so carbon dioxide can reach every cell from the stomata, and veins bring water and take sugars away.',
+    },
+    {
+      title: 'Find the part',
+      predict: 'Can you find the part of the flower that becomes the fruit?',
+      steps: ['Press “Find the part” and follow the challenges.', 'Switch the View to Flower and find the ovary.'],
+      explain: 'What does each part of a flower become after fertilisation?',
+      answer:
+        'The ovary becomes the fruit and each ovule inside becomes a seed. The petals, stamens, style and stigma usually wither once their job is done. That is why a pea pod, a tomato or an apple core contains seeds: each is a ripened ovary.',
+    },
+  ],
+  'botany/transpiration': [
+    {
+      title: 'Grease the leaves',
+      predict: 'Which will slow water loss more: greasing the upper surfaces of the leaves or the lower surfaces?',
+      steps: ['Press Reset and read the water uptake rate (about 1.35 mm/min).', 'Choose “Upper surfaces coated” and read it, then “Lower surfaces coated”, then “Both surfaces coated”.'],
+      explain: 'What does this tell you about where the stomata are?',
+      answer:
+        'Upper coated: about 1.21 mm/min, a small drop. Lower coated: about 0.36 mm/min. Both: about 0.09 mm/min. Most stomata are on the lower surface, so covering it traps most of the water vapour. The grease does not close the stomata; it covers them so vapour cannot escape.',
+    },
+    {
+      title: 'Humid days',
+      predict: 'Will the shoot lose more water on a humid day or a dry day?',
+      steps: ['Press Reset, then set Relative humidity to 20 %, 50 %, 80 % and 95 %, reading the rate each time.'],
+      explain: 'Why does humidity matter so much?',
+      answer:
+        'At 20 % the rate is about 1.9 mm/min; at 50 % about 1.35; at 80 % about 0.56; at 95 % only about 0.14. Water vapour diffuses out of the leaf down a gradient. Humid air already holds a lot of vapour, so the gradient (the drying power, VPD) is small and diffusion slows.',
+    },
+    {
+      title: 'Lights out',
+      predict: 'What happens to transpiration in the dark?',
+      steps: ['Press Reset. Lower Light intensity to 30 %, then 10 %, then 0 %, reading the rate and “Stomata open”.'],
+      explain: 'Why do stomata close in the dark?',
+      answer:
+        'The rate falls from about 1.35 mm/min to about 1.19, 0.81 and then almost nothing (about 0.05) in darkness, as the stomata close from about 75 % open to 0 %. Stomata open in light to let carbon dioxide in for photosynthesis; in the dark there is no photosynthesis, so closing them saves water. The tiny remaining loss is through the waxy cuticle.',
+    },
+  ],
+  'botany/tropisms': [
+    {
+      title: 'Towards the light',
+      predict: 'If a lamp shines from one side, which way will the shoot grow?',
+      steps: ['Press Reset and Start with the lamp on the right.', 'Turn on “Show auxin” and watch where the orange dots gather.', 'Read “Shoot tip angle” when growth stops.'],
+      explain: 'How does auxin make the shoot bend?',
+      answer:
+        'The shoot bends towards the lamp (positive phototropism). Auxin collects on the shaded side, so cells there elongate more than on the lit side and the shoot curves towards the light. Only the young, growing part bends; older parts of the stem stay where they are.',
+    },
+    {
+      title: 'Knock the pot over',
+      predict: 'If the pot is tipped on its side in the dark, which way will the shoot and root grow?',
+      steps: ['Press Reset, turn off “Lamp on” and set “Tilt the pot” to 90°.', 'Press Start and watch the shoot and root tips.'],
+      explain: 'How does a root know which way is down?',
+      answer:
+        'The shoot curves to grow upwards (negative gravitropism) and the root curves to grow downwards (positive gravitropism), each bending near its tip. Root cap cells contain dense starch grains (statoliths) that settle to the lowest side, telling the root which way gravity pulls.',
+    },
+    {
+      title: 'The clinostat',
+      predict: 'If the pot keeps slowly rotating, will the shoot still bend?',
+      steps: ['Press Reset, set Tilt to 90° and turn on the Clinostat.', 'Press Start and compare with the tilted pot without the clinostat.'],
+      explain: 'Why does the seedling grow straight on a clinostat?',
+      answer:
+        'It grows straight in the direction it started, even on its side. Rotation means gravity (and any one-sided light) acts on every side in turn, so auxin is spread evenly and no side grows faster than another. The clinostat is the control that proves the bending is caused by gravity.',
+    },
+  ],
+  'botany/seed-germination': [
+    {
+      title: 'The three needs',
+      predict: 'Which of water, oxygen and warmth can bean seeds do without?',
+      steps: ['Press Reset (bean, moist, 22 °C, air, light) and Start. Note how many germinate.', 'Change one condition at a time: Water to Dry, then Flooded; Air to No oxygen; Light to Dark.'],
+      explain: 'Why does a flooded seed fail even though it has plenty of water?',
+      answer:
+        'Beans need water, oxygen and a suitable temperature; they germinate just as well in the dark. Dry seeds stay dormant, and seeds with no oxygen, or flooded seeds, cannot respire aerobically to release energy from their food store, because water cuts off the air. Most viable seeds (about 9 in 10) germinate in good conditions.',
+    },
+    {
+      title: 'Warm it up',
+      predict: 'Will bean seeds germinate faster at 10 °C, 22 °C or 28 °C?',
+      steps: ['Choose Bean. Set Temperature to 10 °C and Start; read the germinated count after 14 days.', 'Repeat at 22 °C and 28 °C and compare “Mean time to germinate”.'],
+      explain: 'Why does temperature change the speed of germination?',
+      answer:
+        'At 28 °C beans germinate in about 2–3 days and at 22 °C in about 3–4 days, but at 10 °C they would need about 25 days, so almost none appear in two weeks. Germination is driven by enzymes, which work faster as the temperature rises towards the optimum and stop above the maximum (about 40 °C).',
+    },
+    {
+      title: 'Lettuce needs light',
+      predict: 'Will lettuce seeds germinate in the dark?',
+      steps: ['Choose Lettuce at 22 °C, moist, air and light, and Start.', 'Repeat in the Dark.', 'Try lettuce at 32 °C in the light.'],
+      explain: 'Why might a small seed need light to germinate?',
+      answer:
+        'In light most lettuce seeds germinate in about 1–2 days; in the dark only about 1 in 10 do. At 32 °C none germinate: lettuce becomes dormant when it is too warm. Small seeds have little stored food, so needing light stops them sprouting deep in the soil, where the seedling would run out of food before reaching the surface.',
+    },
+  ],
+  'botany/plant-adaptations': [
+    {
+      title: 'Cactus versus sunflower',
+      predict: 'In a hot desert, which will survive: a saguaro cactus or a sunflower?',
+      steps: ['Choose Hot desert with the cactus in A and the sunflower in B.', 'Let about 30 days pass and read each plant’s status and what limits it.', 'Click “Inspect A” to see the cactus’s adaptations.'],
+      explain: 'Which adaptations let the cactus survive?',
+      answer:
+        'The cactus thrives with no limiting factor, while the sunflower dies: its water balance falls to 0 %. The cactus has spines instead of leaves, a thick waxy cuticle, a swollen stem that stores water, shallow wide roots that catch brief rain, and opens its stomata at night when it is cooler.',
+    },
+    {
+      title: 'Salty water',
+      predict: 'On a mangrove coast there is water everywhere. Why might an oak tree die there?',
+      steps: ['Choose Mangrove coast with the red mangrove in A and the English oak in B.', 'Let about 30 days pass and read what limits each plant.'],
+      explain: 'How can a plant standing in water run short of it?',
+      answer:
+        'The mangrove thrives, but the oak dies with its water balance at 0 %. Seawater is so salty that water is drawn out of the oak’s roots by osmosis instead of in: a “physiological drought”. Mangroves keep salt out at the roots, get rid of extra salt through their leaves, and have breathing roots for the airless mud.',
+    },
+    {
+      title: 'Meat-eating plants',
+      predict: 'Does a Venus flytrap need insects to survive in a bog?',
+      steps: ['Choose Bog with the flytrap in A and the sunflower in B, with “Insects present” on. Let about 30 days pass.', 'Turn off “Insects present”, start again, and compare.'],
+      explain: 'Why do carnivorous plants catch insects?',
+      answer:
+        'With insects the flytrap thrives; without them it only struggles, limited by nutrients (about 43 %). The sunflower struggles either way. Bog soil is wet and acidic and has almost no nitrogen. Flytraps still make their food by photosynthesis: they digest insects to get the mineral nutrients the soil lacks.',
+    },
+  ],
+  'botany/plant-defense': [
+    {
+      title: 'The first line of defence',
+      predict: 'Can a bacterium get into a healthy leaf?',
+      steps: ['Choose Pathogen attack with a Bacterium, with “Pathogen injects effectors” and “Plant has a matching R gene” both off.', 'Press “Inoculate the leaf” and read the readouts after about 15 seconds.'],
+      explain: 'How does the plant keep most microbes out?',
+      answer:
+        'Only a few bacteria get in (about 16) and little tissue is damaged (about 6 %). Bacteria cannot cross the waxy cuticle, so they enter through stomata. The plant recognises common microbe molecules such as flagellin, closes its stomata (to about 31 % open) and switches on pattern-triggered immunity (PTI).',
+    },
+    {
+      title: 'An arms race',
+      predict: 'What happens when an adapted strain injects effector proteins, and the plant has a matching R gene?',
+      steps: ['Turn on “Pathogen injects effectors” and inoculate a new leaf. Read the readouts.', 'Turn on “Plant has a matching R gene” and infect another new leaf.'],
+      explain: 'Why do plant cells around an infection kill themselves?',
+      answer:
+        'With effectors, PTI is suppressed, the stomata reopen and about 149 bacteria multiply inside. With a matching R gene, the plant detects the effector and triggers ETI: a few cells die on purpose (the hypersensitive response), no bacteria survive and the whole plant is primed (systemic resistance 100 %). Dead cells starve the pathogen and wall it off.',
+    },
+    {
+      title: 'Calling for help',
+      predict: 'Can a plant defend itself after a caterpillar starts eating?',
+      steps: ['Choose Insect attack with Caterpillar and “Jasmonate signalling” on. Press “Add herbivores” and watch for about 30 seconds.', 'Press “New plant”, turn off Jasmonate signalling and repeat.'],
+      explain: 'How do induced defences protect the rest of the plant?',
+      answer:
+        'With jasmonate signalling, toxins in other leaves rise from about 5 % to about 53 %, parasitic wasps are attracted, and the caterpillars stop feeding after eating about 19 % of the leaf area. Without it, toxins stay at 5 % and they keep eating (about 29 % after the same time). Damage triggers jasmonate, which spreads the alarm and makes undamaged leaves toxic in advance.',
+    },
+  ],
+  'botany/plant-diversity': [
+    {
+      title: 'Sort the plants',
+      predict: 'Is a fern more closely related to a moss or to a pine?',
+      steps: ['Choose Plant groups and drag each specimen to its group.', 'Read the traits added at each branch of the tree.'],
+      explain: 'Which new features let plants grow tall and live in dry places?',
+      answer:
+        'Ferns and pines both have vascular tissue (xylem and phloem), which mosses lack, so mosses stay small and need damp places. Seeds and pollen then freed gymnosperms from needing water to reproduce, and flowers and fruits made angiosperms the largest group, with about 300,000 species.',
+    },
+    {
+      title: 'Two generations',
+      predict: 'Is the green moss plant you see the same generation as a fern frond?',
+      steps: ['Choose Life cycles and the Moss. Step through and read the dominant generation and chromosomes.', 'Do the same for the Fern and the Flower.'],
+      explain: 'How has the life cycle changed from mosses to flowering plants?',
+      answer:
+        'No. In mosses the green plant is the haploid gametophyte (n); the sporophyte is a small stalk that grows on it. In ferns, pines and flowering plants the large plant is the diploid sporophyte (2n), and the gametophyte gets smaller and smaller, until in flowering plants it is just a few cells inside the pollen grain and ovule.',
+    },
+    {
+      title: 'Sperm that swim',
+      predict: 'Which plants can still reproduce when the ground is dry?',
+      steps: ['Choose Water. Lower “Water on the ground” below 30 and read which plants can be fertilised.', 'Press “Rain shower” and read them again.'],
+      explain: 'Why were seed plants able to spread into dry habitats?',
+      answer:
+        'With too little water, the moss and fern cannot be fertilised: their sperm must swim through a film of water (30 or more in the simulator). The pine and the flower still can, because pollen carried by the wind or insects delivers the sperm. Pollen and seeds freed plants from needing water for reproduction.',
+    },
+  ],
+  'botany/plant-hormones': [
+    {
+      title: 'Tall and short',
+      predict: 'How will a plant that makes too little gibberellin compare with one sprayed with extra?',
+      steps: ['Choose Whole plant. Press the “GA-deficient dwarf” preset and “Grow new plants”; read the height after about 32 days.', 'Press “Gibberellin spray” and grow again.'],
+      explain: 'Which part of the stem does gibberellin affect?',
+      answer:
+        'The dwarf reaches about 15 cm and the sprayed plant about 52 cm, compared with 38 cm for the untreated plant. Gibberellin makes the internodes (the stem between leaves) longer by making cells elongate. Mendel’s dwarf peas lacked gibberellin; rice infected by the “foolish seedling” fungus grows too tall from extra gibberellin.',
+    },
+    {
+      title: 'Pinch out the tip',
+      predict: 'What happens to the side buds if you cut off the shoot tip?',
+      steps: ['Press Normal and “Grow new plants”. After a few days press “Cut off the shoot tip”.', 'Grow again, cut the tip, and this time turn on “Auxin paste on the cut stem”.'],
+      explain: 'What is apical dominance?',
+      answer:
+        'Without the tip, the side buds grow and the plant becomes bushy. With auxin paste on the cut, the side buds stay dormant, just as Thimann and Skoog found in 1933. Auxin flowing down from the shoot tip keeps the side buds dormant (apical dominance), so gardeners pinch out tips to make plants bushy.',
+    },
+    {
+      title: 'One bad apple',
+      predict: 'Ethylene is a gas. What will extra ethylene do to the plant and its fruit?',
+      steps: ['Press “Ethylene gas” and “Grow new plants”. After about 32 days read the height and the fruit.', 'Compare with the untreated plant and with “Cytokinin spray”.'],
+      explain: 'Why does one ripe fruit make others ripen?',
+      answer:
+        'With ethylene the plant is only about 19 cm tall and its fruit about 61 % ripe, against 38 cm and 17 % untreated. Cytokinin instead gives about 11 side shoots and shorter roots. Ripening fruit releases ethylene, which speeds its own ripening and that of nearby fruit, so one ripe fruit in a bag ripens the rest.',
+    },
+  ],
+  'botany/plant-reproduction': [
+    {
+      title: 'Parts of a flower',
+      predict: 'Which parts of a flower are male, and which are female?',
+      steps: ['Choose 3D flower and turn on “Cut the flower in half”.', 'Click every part and read “Belongs to” and “After fertilisation”.'],
+      explain: 'What does each female part do?',
+      answer:
+        'The stamens (anther and filament) are male: anthers make pollen. The carpel (stigma, style and ovary) is female: the sticky stigma catches pollen, pollen tubes grow down the style, and the ovary holds the ovules. After fertilisation the ovules become seeds and the ovary becomes the fruit.',
+    },
+    {
+      title: 'Bees or wind',
+      predict: 'Which delivers pollen more efficiently, a bee or the wind?',
+      steps: ['Choose Pollination with “Pollen carried by” set to Bee and watch the ovules fertilised.', 'Switch to Wind and read what fraction of the pollen hits a stigma.'],
+      explain: 'Why do wind-pollinated plants make so much pollen?',
+      answer:
+        'A bee carries pollen straight from flower to flower, so much of it reaches a stigma. Wind scatters pollen in every direction, and only a tiny fraction lands on a stigma of the right species. Wind-pollinated plants such as grasses therefore make huge amounts of light pollen and have feathery stigmas, but no need for colourful petals or nectar.',
+    },
+    {
+      title: 'Double fertilisation',
+      predict: 'A pollen tube brings two sperm cells. What happens to each one?',
+      steps: ['Choose Fertilisation and step through with “Next stage”.', 'At the fertilisation stage, read the Zygote and Endosperm readouts.'],
+      explain: 'Why is it called double fertilisation?',
+      answer:
+        'One sperm fuses with the egg to make a diploid zygote (2n), which becomes the embryo. The other fuses with the central cell’s two polar nuclei to make a triploid endosperm nucleus (3n), which becomes the seed’s food store. Two fusions happen in each ovule, which is unique to flowering plants.',
+    },
+  ],
 };

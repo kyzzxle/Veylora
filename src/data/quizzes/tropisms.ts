@@ -71,4 +71,25 @@ export const tropismsQuiz: QuizQuestion[] = [
       'Gravity still pulls on the plant, but its direction relative to the plant keeps changing, so the effects cancel out. Clinostats were used to show that gravity, not something else, causes gravitropism.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'Why does the shoot bend towards the light even though only the tip detects the light?',
+    options: ['The whole stem has eyes', 'Auxin made in the tip moves to the shaded side and travels down, making cells there grow longer', 'Light pushes the stem over', 'The roots pull the shoot'],
+    answer: 1,
+    explanation: 'The tip senses the light direction. Auxin moves to the shaded side and down the stem, so cells on that side elongate more and the shoot curves towards the light.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'What are statoliths?',
+    options: ['Hormone molecules in the shoot', 'Dense starch grains that settle to the bottom of root cap cells, showing which way is down', 'Hairs on the root', 'Tiny stones in the soil'],
+    answer: 1,
+    explanation: 'Statoliths are heavy starch-filled plastids. Because they settle under gravity, they let root cap cells detect which way is down.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'Why is positive gravitropism useful to a root?',
+    options: ['It helps the root find light', 'It sends the root down towards water and minerals and anchors the plant', 'It makes the root grow faster in air', 'It stops the root from branching'],
+    answer: 1,
+    explanation: 'Growing downwards takes the root into moist soil where it can absorb water and mineral ions and hold the plant firmly.',
+    difficulty: 'Basic',
+  },
 ];

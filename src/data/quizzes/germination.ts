@@ -71,4 +71,25 @@ export const germinationQuiz: QuizQuestion[] = [
       'A tiny seed buried deep might run out of food before reaching light. Light-sensitive pigments (phytochromes) let such seeds “know” they are near the surface. This was discovered in classic experiments on Grand Rapids lettuce.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'In the simulator, bean seeds at 10 °C hardly germinate in two weeks, but at 28 °C they germinate in about 2–3 days. Why?',
+    options: ['Beans need light at 28 °C', 'Enzymes in the seed work much faster near their best temperature', 'Water evaporates at 10 °C', 'Oxygen cannot dissolve at 10 °C'],
+    answer: 1,
+    explanation: 'Germination is driven by enzymes that break down stored food. They work slowly near the base temperature (about 8 °C for beans) and fastest near the optimum (about 28 °C).',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'Why do lettuce seeds fail to germinate at 32 °C even with water, air and light?',
+    options: ['They are too warm and become dormant', 'They have no food store', 'They need to be flooded', 'They need darkness'],
+    answer: 0,
+    explanation: 'Lettuce stops germinating in warm conditions (thermo-dormancy). This stops seeds sprouting in the middle of a hot summer when seedlings would dry out.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'What is imbibition?',
+    options: ['The seed coat splitting', 'The seed absorbing water and swelling', 'The first leaves opening', 'The root growing downwards'],
+    answer: 1,
+    explanation: 'Imbibition is the first step of germination: the dry seed soaks up water, swells and activates its enzymes.',
+    difficulty: 'Basic',
+  },
 ];

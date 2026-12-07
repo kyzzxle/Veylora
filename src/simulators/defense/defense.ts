@@ -1015,7 +1015,7 @@ export function initDefense(root: HTMLElement) {
       const back = clamp(Math.pow(asp, -1.1), 1, 1.8);
       three = await createThreeScene(container, {
         label: 'A 3D plant with prickles, a thorn, hairy leaves, bark and roots, beside a cactus. Drag to rotate, tap a structure to inspect it.',
-        camera: { position: [2.0 * back, 0.8 + 1.9 * back, 2.6 * back], target: [0.15, 0.8, 0] },
+        camera: { position: [2.4 * back, 0.75 + 2.0 * back, 3.2 * back], target: [0.15, 0.6, 0] },
         minDistance: 0.5,
         maxDistance: 10,
         onFrame: (dt) => {

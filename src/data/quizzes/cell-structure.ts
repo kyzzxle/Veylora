@@ -153,4 +153,25 @@ export const plantCellQuiz: QuizQuestion[] = [
     explanation: 'Unlike the selectively permeable membrane, the wall lets water and solutes through freely; its job is support and protection, not control.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'Why do plant cells store starch rather than glucose?',
+    options: ['Starch is sweeter', 'Starch is insoluble, so it does not draw water into the cell by osmosis', 'Glucose cannot be made by plants', 'Starch carries out photosynthesis'],
+    answer: 1,
+    explanation: 'Starch is a large insoluble molecule, so storing it does not change the water balance of the cell, unlike lots of dissolved glucose.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'Which organelle makes proteins in a plant cell?',
+    options: ['Ribosome', 'Chloroplast', 'Vacuole', 'Cell wall'],
+    answer: 0,
+    explanation: 'Ribosomes, free in the cytoplasm or on the rough endoplasmic reticulum, join amino acids into proteins, just as in animal cells.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'A plant cell placed in pure water swells but does not burst. Why?',
+    options: ['The vacuole pushes water out', 'The strong cell wall resists the pressure', 'Plant cells cannot take up water', 'The nucleus controls the water'],
+    answer: 1,
+    explanation: 'Water enters by osmosis and the cell becomes turgid, but the rigid cellulose wall stops it expanding further, so it does not burst.',
+    difficulty: 'Basic',
+  },
 ];

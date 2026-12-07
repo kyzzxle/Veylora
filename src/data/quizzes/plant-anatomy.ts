@@ -65,4 +65,25 @@ export const plantAnatomyQuiz: QuizQuestion[] = [
     explanation: 'The air spaces form a network connected to the stomata, so gases can move easily to and from every cell inside the leaf.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'Where is an axillary (side) bud found?',
+    options: ['At the tip of the root', 'In the angle between a leaf stalk and the stem', 'Inside the flower', 'On the underside of a leaf'],
+    answer: 1,
+    explanation: 'Axillary buds sit just above where a leaf joins the stem. They can grow into side shoots or flowers.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Which tissue carries sugars from the leaves down to the roots?',
+    options: ['Xylem', 'Phloem', 'Cuticle', 'Root cap'],
+    answer: 1,
+    explanation: 'Phloem moves dissolved sugars both up and down the plant (translocation). Xylem carries water and minerals up from the roots.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'What does the root cap do?',
+    options: ['Absorbs most of the water', 'Protects the growing tip and senses gravity', 'Makes sugars by photosynthesis', 'Stores seeds'],
+    answer: 1,
+    explanation: 'The root cap shields the dividing cells behind it as the root pushes through soil, and starch grains in its cells settle downwards to tell the root which way is down.',
+    difficulty: 'Intermediate',
+  },
 ];

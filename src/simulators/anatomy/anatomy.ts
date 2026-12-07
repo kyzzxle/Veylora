@@ -55,36 +55,90 @@ export function initPlantAnatomy(root: HTMLElement) {
     stem.moveTo(cx, ground);
     stem.bezierCurveTo(cx - 10, ground - (ground - top) * 0.4, cx + 12, ground - (ground - top) * 0.7, cx, top + 30);
     list.push({ id: 'stem', path: stem, stroke: GREEN, width: 10, label: [cx + 8, ground - 80] });
+    // Leaves: a stalk (petiole) and a pointed blade with a midrib, attached at nodes on the stem
     const leaves: [number, number, number][] = [
-      [ground - 70, -1, 0.5],
-      [ground - 140, 1, -0.45],
-      [ground - 200, -1, 0.35],
+      [ground - 70, -1, 0.35],
+      [ground - 140, 1, 0.3],
+      [ground - 205, -1, 0.25],
     ];
-    leaves.forEach(([y, side, rotA], i) => {
+    const veins = new Path2D();
+    leaves.forEach(([y, side, lift], i) => {
       const leaf = new Path2D();
-      addEllipse(leaf, cx + side * 52, y, 50, 18, rotA * side * -1);
-      list.push({ id: 'leaf', path: leaf, fill: GREEN, stroke: DARK_GREEN, width: 1.5, label: i === 0 ? [cx - 100, y] : undefined });
+      const bx = cx + side * 4;
+      const px = cx + side * 22;
+      const py = y - 6;
+      const tx = cx + side * 112;
+      const ty = y - 112 * lift;
+      // petiole
+      leaf.moveTo(bx, y);
+      leaf.lineTo(px, py - 2);
+      leaf.lineTo(px, py + 2);
+      leaf.closePath();
+      // blade
+      const nx = -(ty - py) / 90;
+      const blade = new Path2D();
+      blade.moveTo(px, py);
+      blade.bezierCurveTo(px + side * 25, py - 26 + nx * 0, tx - side * 30, ty - 22, tx, ty);
+      blade.bezierCurveTo(tx - side * 30, ty + 18, px + side * 25, py + 22, px, py);
+      leaf.addPath(blade);
+      list.push({ id: 'leaf', path: leaf, fill: GREEN, stroke: DARK_GREEN, width: 1.5, label: i === 0 ? [cx - 72, y - 22] : undefined });
+      veins.moveTo(px, py);
+      veins.quadraticCurveTo((px + tx) / 2, (py + ty) / 2 - 4, tx - side * 6, ty);
+      for (let k = 1; k <= 3; k++) {
+        const u = k / 4;
+        const vx = px + (tx - px) * u;
+        const vy = py + (ty - py) * u - 2;
+        veins.moveTo(vx, vy);
+        veins.lineTo(vx + side * 16, vy - 12);
+        veins.moveTo(vx, vy);
+        veins.lineTo(vx + side * 16, vy + 9);
+      }
     });
+    list.push({ id: 'leaf', path: veins, stroke: 'rgba(220,240,200,0.55)', width: 1 });
+    // An axillary bud sits in the angle between a leaf stalk and the stem
     const bud = new Path2D();
-    addEllipse(bud, cx + 16, ground - 168, 7, 11, 0.5);
-    list.push({ id: 'bud', path: bud, fill: DARK_GREEN, label: [cx + 30, ground - 175] });
-    const flower = new Path2D();
-    for (let k = 0; k < 6; k++) {
-      const a = (k / 6) * Math.PI * 2;
-      addEllipse(flower, cx + Math.cos(a) * 20, top + 14 + Math.sin(a) * 20, 18, 10, a);
+    addEllipse(bud, cx + 9, ground - 152, 6, 10, 0.45);
+    list.push({ id: 'bud', path: bud, fill: DARK_GREEN, label: [cx + 34, ground - 168] });
+    // Flower: green sepals behind five petals, with a yellow centre
+    const sepals = new Path2D();
+    for (let k = 0; k < 5; k++) {
+      const a = (k / 5) * Math.PI * 2 + Math.PI / 5;
+      addEllipse(sepals, cx + Math.cos(a) * 17, top + 14 + Math.sin(a) * 17, 13, 5, a);
     }
-    list.push({ id: 'flower', path: flower, fill: '#e76fa2', stroke: '#b2426f', width: 1, label: [cx + 46, top] });
+    list.push({ id: 'flower', path: sepals, fill: DARK_GREEN });
+    const flower = new Path2D();
+    for (let k = 0; k < 5; k++) {
+      const a = (k / 5) * Math.PI * 2 - Math.PI / 2;
+      addEllipse(flower, cx + Math.cos(a) * 19, top + 14 + Math.sin(a) * 19, 18, 11, a);
+    }
+    list.push({ id: 'flower', path: flower, fill: '#e76fa2', stroke: '#b2426f', width: 1, label: [cx + 50, top] });
     const centre = new Path2D();
     centre.arc(cx, top + 14, 9, 0, Math.PI * 2);
     list.push({ id: 'flower', path: centre, fill: '#f7c948' });
+    // Roots: a tapering main root with branching side roots and fine tips
     const roots = new Path2D();
     roots.moveTo(cx, ground);
-    roots.lineTo(cx + 4, ground + 90);
-    for (const [dx, dy, len] of [[-1, 25, 60], [1, 40, 55], [-1, 60, 45], [1, 70, 40], [-1, 82, 25]] as const) {
-      roots.moveTo(cx + 2, ground + dy);
-      roots.quadraticCurveTo(cx + dx * len * 0.5, ground + dy + 6, cx + dx * len, ground + dy + 22);
+    roots.bezierCurveTo(cx + 3, ground + 40, cx - 3, ground + 80, cx + 2, ground + 118);
+    list.push({ id: 'roots', path: roots, stroke: '#e3cfa6', width: 5 });
+    const side = new Path2D();
+    const fine = new Path2D();
+    for (const [dx, dy, len] of [[-1, 18, 70], [1, 30, 66], [-1, 48, 56], [1, 60, 50], [-1, 78, 38], [1, 90, 30]] as const) {
+      const x0 = cx + 1;
+      const y0 = ground + dy;
+      const x1 = cx + dx * len;
+      const y1 = ground + dy + 18 + len * 0.25;
+      side.moveTo(x0, y0);
+      side.quadraticCurveTo(cx + dx * len * 0.55, y0 + 4, x1, y1);
+      for (let k = 1; k <= 3; k++) {
+        const u = k / 4;
+        const fx = x0 + (x1 - x0) * u;
+        const fy = y0 + 4 * u + (y1 - y0 - 4) * u * u;
+        fine.moveTo(fx, fy);
+        fine.lineTo(fx + dx * 8, fy + 12);
+      }
     }
-    list.push({ id: 'roots', path: roots, stroke: '#d9c8a5', width: 4, label: [cx + 70, ground + 50] });
+    list.push({ id: 'roots', path: side, stroke: '#e3cfa6', width: 2.6, label: [cx + 78, ground + 46] });
+    list.push({ id: 'roots', path: fine, stroke: '#e3cfa6', width: 1.1 });
     flowPaths = [
       { path: [[cx + 4, ground + 80], [cx, ground], [cx + 4, ground - 120], [cx, top + 30]], colour: 'sim-water', dir: 1 },
       { path: [[cx - 4, top + 40], [cx - 6, ground - 120], [cx - 4, ground], [cx - 2, ground + 70]], colour: 'warning', dir: 1 },
@@ -361,11 +415,13 @@ export function initPlantAnatomy(root: HTMLElement) {
     if (st.transport && flowPaths.length) {
       ctx.font = font(10, 600);
       ctx.fillStyle = pal['sim-water'];
-      ctx.fillText('● water (xylem)', 10, h - 26);
+      ctx.textAlign = 'right';
+      ctx.fillText('● water (xylem)', w - 10, h - 26);
       if (flowPaths.length > 1) {
         ctx.fillStyle = pal.warning;
-        ctx.fillText('● sugars (phloem)', 10, h - 12);
+        ctx.fillText('● sugars (phloem)', w - 10, h - 12);
       }
+      ctx.textAlign = 'left';
     }
 
     ui.readout('selected', st.selected ? PARTS[st.selected].name : '—');

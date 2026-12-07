@@ -17,8 +17,8 @@ import { pill } from '../shared/draw';
 
 const COLORS = ['sim-bg', 'sim-text', 'text-faint', 'bg-elev', 'border-strong', 'sim-wall', 'warning'] as const;
 const SEG = 4; // px per growth segment
-const MAX_SHOOT = 70;
-const MAX_ROOT = 45;
+const MAX_SHOOT = 46;
+const MAX_ROOT = 30;
 const DEF = { light: 60, lamp: true, tilt: 0, clino: false, auxin: true };
 
 type Vec = { x: number; y: number };
@@ -52,8 +52,9 @@ export function initTropisms(root: HTMLElement) {
   const lampPos = (): Vec => {
     const c = centre();
     const a = (p.light * Math.PI) / 180;
-    const R = Math.min(size.w, size.h) * 0.44;
-    return { x: c.x + Math.sin(a) * R, y: c.y - Math.cos(a) * R - 20 };
+    // The lamp sits near the edge of the scene; the plant treats its light as coming from that direction
+    const R = Math.min(size.w * 0.45, size.h * 0.52);
+    return { x: c.x + Math.sin(a) * R, y: c.y - Math.cos(a) * R };
   };
 
   function restart() {
@@ -78,7 +79,9 @@ export function initTropisms(root: HTMLElement) {
       const up: Vec = p.clino ? dirW : { x: 0, y: -1 };
       if (p.lamp && !p.clino) {
         const L = lampPos();
-        const toLight = norm({ x: L.x - tipW.x, y: L.y - tipW.y });
+        // light from a distant lamp arrives from (nearly) one direction, so the shoot turns towards that direction
+        const c = centre();
+        const toLight = norm({ x: L.x - (c.x + tipW.x) / 2, y: L.y - (c.y + tipW.y) / 2 });
         target = norm({ x: up.x * 0.35 + toLight.x * 1, y: up.y * 0.35 + toLight.y * 1 });
       } else target = up;
     } else {
@@ -162,31 +165,84 @@ export function initTropisms(root: HTMLElement) {
     ctx.fill();
     ctx.restore();
 
-    // Root
+    // Root: main root plus side roots, kept inside the pot (a real root curls along the pot wall)
+    ctx.save();
+    ctx.translate(c.x, c.y);
+    ctx.rotate(a);
+    ctx.beginPath();
+    ctx.moveTo(-76, -6);
+    ctx.lineTo(76, -6);
+    ctx.lineTo(60, 137);
+    ctx.lineTo(-60, 137);
+    ctx.closePath();
+    ctx.clip();
+    ctx.rotate(-a);
+    ctx.translate(-c.x, -c.y);
     const rw = rootPts.map(toWorld);
-    ctx.strokeStyle = '#d9c8a5';
-    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#efe2c4';
     ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (let i = 6; i < rw.length - 4; i += 5) {
+      // side roots grow out at an angle and are longest near the top (they are oldest)
+      const q = rw[i];
+      const d = norm({ x: rw[i + 1].x - rw[i - 1].x, y: rw[i + 1].y - rw[i - 1].y });
+      const len = Math.min(34, (rw.length - i) * 1.4);
+      for (const s of [-1, 1]) {
+        const side = rot(d, s * 0.95);
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(q.x, q.y);
+        ctx.quadraticCurveTo(q.x + side.x * len * 0.6, q.y + side.y * len * 0.6, q.x + side.x * len + d.x * len * 0.35, q.y + side.y * len + d.y * len * 0.35);
+        ctx.stroke();
+      }
+    }
+    ctx.lineWidth = 3.2;
     ctx.beginPath();
     rw.forEach((q, i) => (i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)));
     ctx.stroke();
-    // Shoot
+    ctx.restore();
+    // Shoot: a green stem with a darker edge
     const sw = shoot.map(toWorld);
-    ctx.strokeStyle = pal['sim-wall'];
-    ctx.lineWidth = 5;
-    ctx.beginPath();
-    sw.forEach((q, i) => (i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)));
-    ctx.stroke();
-    // Leaves at the tip
-    const tip = sw[sw.length - 1];
-    const prev = sw[Math.max(0, sw.length - 3)];
-    const ang = Math.atan2(tip.y - prev.y, tip.x - prev.x);
-    ctx.fillStyle = pal['sim-wall'];
-    for (const s of [-1, 1]) {
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (const [col, lw] of [['#2f7a2a', 7], ['#62b04a', 4.5]] as const) {
+      ctx.strokeStyle = col;
+      ctx.lineWidth = lw;
       ctx.beginPath();
-      ctx.ellipse(tip.x + Math.cos(ang + s * 1.1) * 10, tip.y + Math.sin(ang + s * 1.1) * 10, 10, 5, ang + s * 1.1, 0, Math.PI * 2);
-      ctx.fill();
+      sw.forEach((q, i) => (i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)));
+      ctx.stroke();
     }
+    // A pair of leaves part-way up (once the shoot is tall enough), and a young pair at the tip
+    const leafPair = (q: { x: number; y: number }, dir: number, len: number) => {
+      for (const s of [-1, 1]) {
+        const ang = dir + s * 1.0;
+        ctx.save();
+        ctx.translate(q.x, q.y);
+        ctx.rotate(ang);
+        ctx.fillStyle = '#4c9e3a';
+        ctx.strokeStyle = '#2f7a2a';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(len * 0.5, -len * 0.42, len, 0);
+        ctx.quadraticCurveTo(len * 0.5, len * 0.42, 0, 0);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(len * 0.9, 0);
+        ctx.stroke();
+        ctx.restore();
+      }
+    };
+    const dirAt = (i: number) => {
+      const q = sw[Math.min(sw.length - 1, i + 1)];
+      const r = sw[Math.max(0, i - 1)];
+      return Math.atan2(q.y - r.y, q.x - r.x);
+    };
+    if (sw.length > 24) leafPair(sw[16], dirAt(16), 24);
+    const tip = sw[sw.length - 1];
+    leafPair(tip, dirAt(sw.length - 1), 15);
     // Auxin: concentrates on the shaded side of the shoot tip
     if (p.auxin && p.lamp && sw.length > 6) {
       const L = lampPos();

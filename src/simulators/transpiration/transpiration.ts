@@ -104,25 +104,53 @@ export function initTranspiration(root: HTMLElement) {
     ctx.fillStyle = pal['sim-bg'];
     ctx.fillRect(0, 0, w, h);
 
-    // Sun / light
+    // Sun / light, with rays that grow with the light intensity
     const sunA = p.light / 100;
-    ctx.fillStyle = pal.warning;
-    ctx.globalAlpha = 0.15 + sunA * 0.85;
+    if (p.light > 0) {
+      ctx.strokeStyle = '#f5b82e';
+      ctx.globalAlpha = 0.3 + sunA * 0.7;
+      ctx.lineWidth = 2;
+      for (let k = 0; k < 10; k++) {
+        const a = (k / 10) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(34 + Math.cos(a) * 22, 34 + Math.sin(a) * 22);
+        ctx.lineTo(34 + Math.cos(a) * (24 + 10 * sunA), 34 + Math.sin(a) * (24 + 10 * sunA));
+        ctx.stroke();
+      }
+    }
+    ctx.fillStyle = '#ffd24d';
+    ctx.globalAlpha = 0.2 + sunA * 0.8;
     ctx.beginPath();
-    ctx.arc(34, 34, 18, 0, Math.PI * 2);
+    ctx.arc(34, 34, 17, 0, Math.PI * 2);
     ctx.fill();
     ctx.globalAlpha = 1;
     if (p.light === 0) pill(ctx, 'Dark', 34, 64, { bg: pal['bg-elev'], fg: pal['sim-text'] }, size);
 
-    // Potometer: capillary tube with scale and bubble
+    // Potometer: reservoir with a tap, capillary tube with a scale and an air bubble
     const tubeY = h * 0.86;
     const tubeX0 = 40;
     const tubeX1 = w * 0.55;
     geo = { ...geo, tubeY, tubeX0, tubeX1 };
-    ctx.fillStyle = 'rgba(120,170,255,0.25)';
-    ctx.fillRect(tubeX0, tubeY - 6, tubeX1 - tubeX0, 12);
+    const water = 'rgba(110,170,240,0.35)';
+    // reservoir (used to push the bubble back to the start)
+    const resX = tubeX0 + 6;
+    const resTop = tubeY - 70;
+    ctx.fillStyle = water;
+    ctx.fillRect(resX - 12, resTop + 14, 24, tubeY - resTop - 20);
     ctx.strokeStyle = pal['border-strong'];
     ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(resX - 14, resTop);
+    ctx.lineTo(resX - 12, tubeY - 6);
+    ctx.lineTo(resX + 12, tubeY - 6);
+    ctx.lineTo(resX + 14, resTop);
+    ctx.stroke();
+    ctx.fillStyle = pal['text-faint'];
+    ctx.fillRect(resX - 3, tubeY - 26, 6, 10);
+    ctx.fillRect(resX - 9, tubeY - 23, 18, 4);
+    // capillary tube
+    ctx.fillStyle = water;
+    ctx.fillRect(tubeX0, tubeY - 6, tubeX1 - tubeX0, 12);
     ctx.strokeRect(tubeX0, tubeY - 6, tubeX1 - tubeX0, 12);
     ctx.fillStyle = pal['text-faint'];
     ctx.font = font(9, 500, 'mono');
@@ -139,35 +167,67 @@ export function initTranspiration(root: HTMLElement) {
     ctx.roundRect(bx - 1, tubeY - 5, 10, 10, 5);
     ctx.fill();
     ctx.stroke();
-    // Tube up to the shoot
+    // Tube up to the shoot, sealed with a rubber bung
     const plantX = tubeX1 + 18;
     geo.plantX = plantX;
-    ctx.fillStyle = 'rgba(120,170,255,0.25)';
+    ctx.fillStyle = water;
     ctx.fillRect(tubeX1, tubeY - 6, 26, 12);
     ctx.fillRect(plantX - 4, h * 0.6, 12, tubeY - h * 0.6 + 6);
+    ctx.strokeStyle = pal['border-strong'];
     ctx.strokeRect(plantX - 4, h * 0.6, 12, tubeY - h * 0.6 + 6);
-
-    // Shoot with leaves
-    const stemTop = h * 0.16;
-    ctx.strokeStyle = pal['sim-wall'];
-    ctx.lineWidth = 5;
+    ctx.fillStyle = '#4a4a4a';
     ctx.beginPath();
-    ctx.moveTo(plantX + 2, h * 0.62);
-    ctx.quadraticCurveTo(plantX - 6, h * 0.4, plantX + 4, stemTop);
-    ctx.stroke();
+    ctx.moveTo(plantX - 10, h * 0.6 - 12);
+    ctx.lineTo(plantX + 14, h * 0.6 - 12);
+    ctx.lineTo(plantX + 11, h * 0.6 + 6);
+    ctx.lineTo(plantX - 7, h * 0.6 + 6);
+    ctx.closePath();
+    ctx.fill();
+
+    // Leafy shoot: green stem and pointed leaves with a midrib
+    const stemTop = h * 0.16;
+    ctx.lineCap = 'round';
+    for (const [col, lw] of [['#2f6e2a', 6], ['#5aa845', 3.5]] as const) {
+      ctx.strokeStyle = col;
+      ctx.lineWidth = lw;
+      ctx.beginPath();
+      ctx.moveTo(plantX + 2, h * 0.62);
+      ctx.quadraticCurveTo(plantX - 6, h * 0.4, plantX + 4, stemTop);
+      ctx.stroke();
+    }
     const coated = p.coat !== 'none';
     for (let i = 0; i < 5; i++) {
       const ly = stemTop + 14 + i * ((h * 0.4) / 5);
       const side = i % 2 ? 1 : -1;
+      const L = 40 - i * 2;
       ctx.save();
       ctx.translate(plantX + 2, ly);
-      ctx.rotate(side * -0.5);
-      ctx.fillStyle = pal['sim-wall'];
+      ctx.scale(side, 1);
+      ctx.rotate(-0.45);
+      const g = ctx.createLinearGradient(0, -12, 0, 12);
+      g.addColorStop(0, '#6cc04f');
+      g.addColorStop(1, '#3f8a34');
+      ctx.fillStyle = g;
+      ctx.strokeStyle = '#2f6e2a';
+      ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.ellipse(side * 30, 0, 30, 11, 0, 0, Math.PI * 2);
+      ctx.moveTo(0, 0);
+      ctx.lineTo(6, 0);
+      ctx.bezierCurveTo(6 + L * 0.3, -L * 0.38, 6 + L * 0.8, -L * 0.22, 6 + L * 1.2, 0);
+      ctx.bezierCurveTo(6 + L * 0.8, L * 0.22, 6 + L * 0.3, L * 0.38, 6, 0);
       ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(230,250,210,0.6)';
+      ctx.beginPath();
+      ctx.moveTo(6, 0);
+      ctx.lineTo(6 + L * 1.1, 0);
+      ctx.stroke();
       if (coated) {
-        ctx.fillStyle = 'rgba(255,255,255,0.35)';
+        ctx.fillStyle = 'rgba(255,250,220,0.4)';
+        ctx.beginPath();
+        ctx.moveTo(6, 0);
+        ctx.bezierCurveTo(6 + L * 0.3, -L * 0.38, 6 + L * 0.8, -L * 0.22, 6 + L * 1.2, 0);
+        ctx.bezierCurveTo(6 + L * 0.8, L * 0.22, 6 + L * 0.3, L * 0.38, 6, 0);
         ctx.fill();
       }
       ctx.restore();
@@ -208,7 +268,9 @@ export function initTranspiration(root: HTMLElement) {
     ctx.clip();
     ctx.fillStyle = 'rgba(120, 180, 90, 0.25)';
     ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
-    const open = m.open * COAT_FACTOR[p.coat];
+    // Grease does not close the stomata: it covers them, so water vapour cannot get out
+    const open = m.open;
+    const greased = p.coat === 'lower' || p.coat === 'both';
     const gap = 3 + open * r * 0.22;
     for (const sgn of [-1, 1]) {
       ctx.fillStyle = pal['sim-membrane'];
@@ -220,13 +282,31 @@ export function initTranspiration(root: HTMLElement) {
     ctx.beginPath();
     ctx.ellipse(cx, cy, Math.max(1, gap / 2), r * 0.42, 0, 0, Math.PI * 2);
     ctx.fill();
+    // chloroplasts in the guard cells
+    ctx.fillStyle = '#3f8f3a';
+    for (const sgn of [-1, 1])
+      for (let k = -2; k <= 2; k++) {
+        ctx.beginPath();
+        ctx.ellipse(cx + sgn * (gap / 2 + r * 0.17), cy + k * r * 0.16, r * 0.035, r * 0.025, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    if (greased) {
+      ctx.fillStyle = 'rgba(255, 244, 200, 0.6)';
+      ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+      ctx.fillStyle = '#5a4a1a';
+      ctx.font = font(11, 700);
+      ctx.textAlign = 'center';
+      ctx.fillText('Covered by grease:', cx, cy + r * 0.62);
+      ctx.fillText('vapour cannot escape', cx, cy + r * 0.62 + 14);
+      ctx.textAlign = 'left';
+    }
     ctx.restore();
-    pill(ctx, 'Stoma (pore) between guard cells', cx, cy + r + 18, { bg: pal['bg-elev'], fg: pal['sim-text'] }, size);
+    pill(ctx, 'Stoma (lower leaf surface)', cx, cy + r + 18, { bg: pal['bg-elev'], fg: pal['sim-text'] }, size);
     pill(ctx, `${Math.round(open * 100)}% open`, cx, cy - r - 14, { bg: pal['bg-elev'], fg: pal['sim-text'] }, size);
 
     // Readouts
     ui.readout('rate', `${m.rate.toFixed(2)} mm/min`);
-    ui.readout('stomata', `${Math.round(open * 100)}%`);
+    ui.readout('stomata', `${Math.round(open * 100)}%${greased ? ' (but covered by grease)' : ''}`);
     ui.readout('vpd', `${vpd().toFixed(2)} kPa`);
     ui.readout('dist', `${s.dist.toFixed(1)} mm`);
     ui.readout('limit', m.limit);

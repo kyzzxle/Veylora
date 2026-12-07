@@ -72,4 +72,25 @@ export const transpirationQuiz: QuizQuestion[] = [
       'When the air is very dry and the plant cannot replace water fast enough, guard cells lose turgor and stomata close. This protects the plant but also reduces photosynthesis — a trade-off.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'What does a bubble potometer actually measure?',
+    options: ['The water lost from the leaves directly', 'The rate at which the shoot takes up water', 'The rate of photosynthesis', 'The number of stomata'],
+    answer: 1,
+    explanation: 'A potometer measures water uptake. Almost all of the water taken up is lost by transpiration, so uptake is a good estimate of it, but a little is used by the plant.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'In the simulator, why does greasing the lower surfaces reduce water loss much more than greasing the upper surfaces?',
+    options: ['The upper surface has no cells', 'Most stomata are on the lower surface', 'Grease is thicker underneath', 'Water only moves downwards'],
+    answer: 1,
+    explanation: 'In most leaves the stomata are mainly on the shaded lower surface. Covering them traps the water vapour, while the waxy upper surface loses little water anyway.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Which change would make a potometer bubble move fastest?',
+    options: ['Dark, still, humid air', 'Bright light, warm, dry, windy air', 'Cold, humid air with no wind', 'Both leaf surfaces coated in grease'],
+    answer: 1,
+    explanation: 'Light opens the stomata, warm dry air increases the drying power (vapour pressure deficit), and wind blows away the humid air around the leaf.',
+    difficulty: 'Basic',
+  },
 ];
