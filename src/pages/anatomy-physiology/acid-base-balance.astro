@@ -1,0 +1,243 @@
+---
+import SimulatorLayout from '../../layouts/SimulatorLayout.astro';
+import AbgSim from '../../simulators/abg/AbgSim.astro';
+import { acidBaseQuiz } from '../../data/quizzes/acid-base';
+
+const toc = [
+  { id: 'overview', label: 'Why pH has to stay so steady' },
+  { id: 'defences', label: 'Three lines of defence' },
+  { id: 'buffer', label: 'The bicarbonate buffer' },
+  { id: 'abg', label: 'What a blood gas measures' },
+  { id: 'disorders', label: 'The four acid–base disorders' },
+  { id: 'compensation', label: 'Compensation' },
+  { id: 'rome', label: 'Interpreting a blood gas step by step' },
+  { id: 'anion-gap', label: 'The anion gap' },
+  { id: 'relevance', label: 'Why it matters in nursing' },
+  { id: 'terms', label: 'Key terms' },
+  { id: 'misconceptions', label: 'Common misconceptions' },
+  { id: 'takeaways', label: 'Key takeaways' },
+];
+
+const references = [
+  { text: 'Betts, J. G., et al. (2022). Anatomy and Physiology 2e, Chapter 26.4: Acid–Base Balance. OpenStax.', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/26-4-acid-base-balance' },
+  { text: 'Betts, J. G., et al. (2022). Anatomy and Physiology 2e, Chapter 26.5: Disorders of Acid–Base Balance. OpenStax.', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/26-5-disorders-of-acid-base-balance' },
+  { text: 'Hall, J. E., & Hall, M. E. (2020). Guyton and Hall Textbook of Medical Physiology (14th ed.), Chapter 31: Acid–Base Regulation. Elsevier.' },
+  { text: 'Berend, K., de Vries, A. P. J., & Gans, R. O. B. (2014). Physiological approach to assessment of acid–base disturbances. New England Journal of Medicine, 371(15), 1434–1445.', url: 'https://doi.org/10.1056/NEJMra1003327' },
+  { text: 'Albert, M. S., Dell, R. B., & Winters, R. W. (1967). Quantitative displacement of acid–base equilibrium in metabolic acidosis. Annals of Internal Medicine, 66(2), 312–322.', url: 'https://doi.org/10.7326/0003-4819-66-2-312' },
+  { text: 'O’Driscoll, B. R., et al. (2017). BTS guideline for oxygen use in adults in healthcare and emergency settings. Thorax, 72(Suppl 1), i1–i90.', url: 'https://doi.org/10.1136/thoraxjnl-2016-209729' },
+  { text: 'Severinghaus, J. W. (1979). Simple, accurate equations for human blood O₂ dissociation computations. Journal of Applied Physiology, 46(3), 599–602.', url: 'https://doi.org/10.1152/jappl.1979.46.3.599' },
+];
+---
+
+<SimulatorLayout
+  branch="anatomy-physiology"
+  topic="acid-base-balance"
+  description="Interactive acid–base balance and arterial blood gas (ABG) simulator: watch the lungs, blood buffer and kidneys control blood pH, follow 11 patient cases such as DKA, COPD and vomiting on an acid–base map, and practise interpreting ABGs with the ROME method."
+  toc={toc}
+  quiz={acidBaseQuiz}
+  references={references}
+>
+  <Fragment slot="intro">
+    <p>
+      Blood pH must stay between 7.35 and 7.45. Your lungs, your blood and your kidneys work together to keep it there,
+      and an arterial blood gas (ABG) shows how well they are doing. Follow real patient cases, from diabetic
+      ketoacidosis to a COPD flare-up, and watch breathing and the kidneys try to compensate over minutes, hours and
+      days. Then practise reading blood gases yourself.
+    </p>
+  </Fragment>
+
+  <AbgSim slot="sim" />
+
+  <Fragment slot="instructions">
+    <ol>
+      <li>Choose a <strong>patient</strong> and press <strong>Start</strong>. Watch the dot move across the <strong>acid–base map</strong> and the readouts change, then press the treatment button.</li>
+      <li>Change the <strong>Speed</strong>: breathing changes PaCO₂ within minutes, but the kidneys take days. Read <strong>What is happening</strong> to follow each step.</li>
+      <li>Watch the <strong>lungs</strong> (rate and depth of breathing), the <strong>blood</strong> (the number of CO₂, H⁺ and HCO₃⁻ dots) and the <strong>kidney</strong> (which way acid and bicarbonate flow). Click any of them to learn more.</li>
+      <li>In <strong>Explore</strong>, change breathing and add acid or alkali yourself. Switch off compensation to see what would happen without it.</li>
+      <li>In <strong>Test yourself</strong>, read a practice blood gas, answer three questions and check your answer step by step.</li>
+    </ol>
+  </Fragment>
+
+  <h2 id="overview">Why pH has to stay so steady</h2>
+  <p>
+    pH measures the concentration of hydrogen ions (H⁺). Proteins, including enzymes, ion channels and haemoglobin, change
+    shape when H⁺ changes, so they work only in a narrow pH range. Normal arterial blood has a pH of
+    <strong>7.35–7.45</strong>, which is only about 40 nanomoles of H⁺ per litre. The scale is logarithmic: a fall from
+    7.40 to 7.10 doubles the H⁺ concentration. Below 7.35 is <strong>acidaemia</strong> and above 7.45 is
+    <strong>alkalaemia</strong>; values below about 6.8 or above about 7.8 are rarely survivable.
+  </p>
+  <p>
+    The body makes acid all the time. Cells produce about 15,000 mmol of CO₂ a day, which forms carbonic acid in the
+    blood. Breaking down proteins adds about 50–100 mmol a day of “fixed” acids, such as sulphuric acid, that cannot be
+    breathed out.
+  </p>
+
+  <h2 id="defences">Three lines of defence</h2>
+  <table>
+    <thead><tr><th>Defence</th><th>How it works</th><th>Speed</th></tr></thead>
+    <tbody>
+      <tr><td>Chemical buffers</td><td>Bicarbonate, haemoglobin, proteins and phosphate take up or release H⁺. They limit a change but cannot remove acid from the body.</td><td>Seconds</td></tr>
+      <tr><td>Lungs</td><td>Chemoreceptors in the brainstem and in the carotid and aortic bodies sense CO₂ and H⁺. Breathing faster and deeper blows off CO₂ (an acid); breathing less keeps it.</td><td>Minutes; full effect in 12–24 hours</td></tr>
+      <tr><td>Kidneys</td><td>Tubule cells secrete H⁺ into the urine, where phosphate and ammonia carry it away, and they reabsorb filtered bicarbonate and make new bicarbonate. They can also excrete bicarbonate when the blood is too alkaline.</td><td>Hours to start; 3–5 days for full effect</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="buffer">The bicarbonate buffer</h2>
+  <p>The most important buffer in the blood links the lungs and the kidneys in one reaction:</p>
+  <p class="eq"><strong>CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻</strong></p>
+  <p>
+    The enzyme carbonic anhydrase, in red blood cells and kidney tubules, makes the first step very fast. Adding CO₂
+    pushes the reaction to the right and makes more H⁺. Adding a fixed acid pushes it to the left: bicarbonate mops up the
+    H⁺ and is used up, making CO₂ that is breathed out.
+  </p>
+  <p>
+    The <strong>Henderson–Hasselbalch equation</strong> shows that pH depends on the <em>ratio</em> of bicarbonate to
+    CO₂, not on either one alone:
+  </p>
+  <p class="eq"><strong>pH = 6.1 + log₁₀ ( HCO₃⁻ ÷ (0.03 × PaCO₂) )</strong> &nbsp;(HCO₃⁻ in mmol/L, PaCO₂ in mmHg)</p>
+  <p>
+    With normal values, 24 ÷ (0.03 × 40) = 20, and 6.1 + log₁₀ 20 = 7.40. As long as the ratio stays near 20 to 1, pH is
+    normal. That is why the acid–base map in the simulator shows each pH as a straight line through the origin, and why
+    compensation works: if one side of the ratio changes, the body changes the other side to match.
+  </p>
+
+  <h2 id="abg">What a blood gas measures</h2>
+  <p>
+    An arterial blood gas is a small sample of blood, usually taken from the radial artery at the wrist, analysed within
+    minutes. Normal adult values at sea level:
+  </p>
+  <table>
+    <thead><tr><th>Value</th><th>Normal range</th><th>What it tells you</th></tr></thead>
+    <tbody>
+      <tr><td>pH</td><td>7.35–7.45</td><td>Whether the blood is too acidic or too alkaline overall</td></tr>
+      <tr><td>PaCO₂</td><td>35–45 mmHg (4.7–6.0 kPa)</td><td>The respiratory part: how well breathing removes CO₂</td></tr>
+      <tr><td>HCO₃⁻</td><td>22–26 mmol/L</td><td>The metabolic part: the main base in the blood</td></tr>
+      <tr><td>Base excess</td><td>−2 to +2 mmol/L</td><td>Another measure of the metabolic part; negative means a metabolic acidosis</td></tr>
+      <tr><td>PaO₂</td><td>80–100 mmHg (about 10.7–13.3 kPa) on air</td><td>How well oxygen gets into the blood</td></tr>
+      <tr><td>SaO₂</td><td>95–100%</td><td>How much of the haemoglobin is carrying oxygen</td></tr>
+    </tbody>
+  </table>
+  <p>Some laboratories use slightly different ranges. Always use the ones printed on the report.</p>
+
+  <h2 id="disorders">The four acid–base disorders</h2>
+  <table>
+    <thead><tr><th>Disorder</th><th>pH</th><th>Primary change</th><th>Compensation</th><th>Common causes</th></tr></thead>
+    <tbody>
+      <tr><td>Respiratory acidosis</td><td>↓</td><td>PaCO₂ ↑ (too little breathing)</td><td>Kidneys raise HCO₃⁻</td><td>Opioid or sedative overdose, COPD, exhaustion in severe asthma, weak breathing muscles</td></tr>
+      <tr><td>Respiratory alkalosis</td><td>↑</td><td>PaCO₂ ↓ (too much breathing)</td><td>Kidneys lower HCO₃⁻</td><td>Anxiety and panic, pain, high altitude, early asthma, pulmonary embolism, aspirin poisoning</td></tr>
+      <tr><td>Metabolic acidosis</td><td>↓</td><td>HCO₃⁻ ↓ (acid gained or base lost)</td><td>Breathing lowers PaCO₂ (Kussmaul breathing)</td><td>Diabetic ketoacidosis, lactic acidosis (shock, sepsis, cardiac arrest), kidney failure, diarrhoea</td></tr>
+      <tr><td>Metabolic alkalosis</td><td>↑</td><td>HCO₃⁻ ↑ (acid lost or base gained)</td><td>Breathing slows, raising PaCO₂</td><td>Vomiting or stomach suction, diuretics, too much antacid or bicarbonate</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="compensation">Compensation</h2>
+  <p>
+    When one system causes a problem, the other system tries to restore the 20 to 1 ratio. The lungs compensate for
+    metabolic problems within hours. The kidneys compensate for respiratory problems, but need 3–5 days. Compensation
+    moves pH back <em>towards</em> normal but, except in long-standing respiratory alkalosis, rarely all the way.
+  </p>
+  <ul>
+    <li><strong>Acute respiratory acidosis:</strong> HCO₃⁻ rises about 1 mmol/L for every 10 mmHg rise in PaCO₂ (buffering in the blood only).</li>
+    <li><strong>Chronic respiratory acidosis:</strong> HCO₃⁻ rises about 3.5 mmol/L per 10 mmHg (the kidneys have responded).</li>
+    <li><strong>Acute respiratory alkalosis:</strong> HCO₃⁻ falls about 2 mmol/L per 10 mmHg fall in PaCO₂; <strong>chronic:</strong> about 5 mmol/L per 10 mmHg.</li>
+    <li><strong>Metabolic acidosis (Winter’s formula):</strong> expected PaCO₂ = 1.5 × HCO₃⁻ + 8 (± 2) mmHg.</li>
+    <li><strong>Metabolic alkalosis:</strong> PaCO₂ rises about 0.7 mmHg for every 1 mmol/L rise in HCO₃⁻.</li>
+  </ul>
+  <p>
+    These are the shaded strips on the simulator’s map. If a blood gas lies outside the expected strip, there is a second
+    problem: a <strong>mixed disorder</strong>. In an acute problem the blood’s own buffers can shift HCO₃⁻ by a mmol/L or
+    two; a small shift like this is not true renal compensation.
+  </p>
+
+  <h2 id="rome">Interpreting a blood gas step by step</h2>
+  <ol>
+    <li><strong>Look at the pH.</strong> Below 7.35 is acidaemia, above 7.45 is alkalaemia.</li>
+    <li><strong>Look at PaCO₂.</strong> Is it high (acid) or low (alkali)? Does it explain the pH?</li>
+    <li><strong>Look at HCO₃⁻.</strong> Is it low (acid) or high (alkali)? Does it explain the pH?</li>
+    <li><strong>Name the primary problem</strong> with <strong>ROME</strong>: <em>Respiratory Opposite</em> (pH and PaCO₂ move in opposite directions), <em>Metabolic Equal</em> (pH and HCO₃⁻ move in the same direction).</li>
+    <li><strong>Check compensation.</strong> If the other value is normal: uncompensated. If it has moved the opposite way but pH is still abnormal: partially compensated. If pH is back in the normal range: fully compensated (the side of 7.40 the pH is on shows which problem came first). If both values push pH the same way: a mixed disorder.</li>
+    <li><strong>Look at the oxygen</strong> (PaO₂ and SaO₂) separately, and always at the patient.</li>
+  </ol>
+  <p>
+    <strong>Worked example:</strong> pH 7.22, PaCO₂ 20 mmHg, HCO₃⁻ 8 mmol/L. The pH is low (acidaemia). PaCO₂ is low, which
+    would make the blood alkaline, so it does not explain the pH. HCO₃⁻ is low, which does: a metabolic acidosis. PaCO₂ has
+    moved the opposite way, but pH is still low: <strong>partially compensated metabolic acidosis</strong>. Winter’s
+    formula predicts 1.5 × 8 + 8 = 20 mmHg, so breathing is compensating exactly as expected. This is the diabetic
+    ketoacidosis case in the simulator.
+  </p>
+
+  <h2 id="anion-gap">The anion gap</h2>
+  <p>
+    Blood has equal numbers of positive and negative charges, but routine tests measure only some of them. The
+    <strong>anion gap</strong> estimates the unmeasured negative ions:
+  </p>
+  <p class="eq"><strong>Anion gap = Na⁺ − (Cl⁻ + HCO₃⁻)</strong>, normally about 8–12 mmol/L</p>
+  <ul>
+    <li><strong>High anion gap metabolic acidosis:</strong> an acid has been added, and its negative ion takes the place of the bicarbonate used up. Examples: ketones (DKA), lactate (shock, sepsis), kidney failure, and poisons such as salicylate (aspirin), methanol and ethylene glycol.</li>
+    <li><strong>Normal anion gap metabolic acidosis:</strong> bicarbonate has been lost and chloride rises to replace it (hyperchloraemic acidosis). Examples: diarrhoea and some kidney tubule disorders.</li>
+  </ul>
+  <p>Laboratories differ, and a low albumin lowers the gap, so always use local reference ranges.</p>
+
+  <h2 id="relevance">Why it matters in nursing</h2>
+  <ul>
+    <li><strong>Recognise the signs.</strong> Deep, sighing Kussmaul breathing suggests a metabolic acidosis. Drowsiness and slow breathing after opioids suggest respiratory acidosis. Tingling around the mouth and in the fingers during fast breathing suggests respiratory alkalosis.</li>
+    <li><strong>Watch potassium.</strong> Acidaemia can move potassium out of cells and raise blood potassium; correcting it, or giving insulin in DKA, moves potassium back into cells and can drop it quickly. Both can cause dangerous heart rhythms.</li>
+    <li><strong>Give oxygen to a target.</strong> For most acutely ill adults the target SpO₂ is 94–98%. For people at risk of CO₂ retention, such as some with severe COPD, it is usually 88–92%, as set by the prescriber and local policy.</li>
+    <li><strong>Take and handle the sample correctly.</strong> Record the oxygen the patient is receiving, remove air bubbles, and get the sample analysed promptly. Air bubbles and delays change the results.</li>
+  </ul>
+
+  <h2 id="terms">Key terms</h2>
+  <dl>
+    <dt>Acidaemia / alkalaemia</dt>
+    <dd>Blood pH below 7.35 / above 7.45.</dd>
+    <dt>Acidosis / alkalosis</dt>
+    <dd>A process that adds acid or removes base (or the reverse). A patient can have an acidosis with a normal pH if something else balances it.</dd>
+    <dt>Buffer</dt>
+    <dd>A pair of chemicals that takes up or releases H⁺ to resist a change in pH.</dd>
+    <dt>PaCO₂</dt>
+    <dd>The partial pressure of carbon dioxide in arterial blood: the respiratory part of acid–base balance.</dd>
+    <dt>Compensation</dt>
+    <dd>A change by the other system (lungs or kidneys) that moves pH back towards normal.</dd>
+    <dt>Kussmaul breathing</dt>
+    <dd>Deep, rapid breathing that blows off CO₂ in severe metabolic acidosis.</dd>
+  </dl>
+
+  <h2 id="misconceptions">Common misconceptions</h2>
+  <ul>
+    <li><strong>“A normal pH means the acid–base status is normal.”</strong> Full compensation or two opposite problems (as in aspirin poisoning) can give a normal pH with very abnormal PaCO₂ and HCO₃⁻.</li>
+    <li><strong>“Compensation fixes the problem.”</strong> It only limits the change in pH. The cause still needs treating.</li>
+    <li><strong>“The kidneys respond as fast as the lungs.”</strong> Breathing changes PaCO₂ in minutes; renal compensation takes days. A high HCO₃⁻ with a high PaCO₂ points to a problem that has lasted days.</li>
+    <li><strong>“Oxygen is part of the acid–base picture.”</strong> PaO₂ and SaO₂ describe oxygenation, a separate question. Low oxygen can cause lactic acidosis, though.</li>
+  </ul>
+
+  <div class="callout callout-warn">
+    <p>
+      <strong>Educational model only.</strong> This simulator uses textbook rules and a simplified model of breathing,
+      blood buffers and the kidneys. It cannot be used to interpret a real blood gas, diagnose a condition or decide on
+      treatment, and it is not medical advice or clinical guidance. Real results must be interpreted by a qualified
+      professional with the whole clinical picture, using local reference ranges and protocols. See our
+      <a href="/disclaimer/">educational and medical disclaimer</a>.
+    </p>
+  </div>
+
+  <h2 id="takeaways">Key takeaways</h2>
+  <ul>
+    <li>Normal: pH 7.35–7.45, PaCO₂ 35–45 mmHg (4.7–6.0 kPa), HCO₃⁻ 22–26 mmol/L.</li>
+    <li>pH depends on the ratio of HCO₃⁻ to CO₂ (about 20 to 1). CO₂ is controlled by the lungs in minutes; HCO₃⁻ by the kidneys over days.</li>
+    <li>ROME: respiratory problems move pH and PaCO₂ in opposite directions; metabolic problems move pH and HCO₃⁻ in the same direction.</li>
+    <li>Compensation is by the other system and brings pH towards normal; it rarely overshoots.</li>
+    <li>In metabolic acidosis, check Winter’s formula and the anion gap to find hidden problems and likely causes.</li>
+  </ul>
+  <p class="muted">
+    Model note: pH is calculated with the Henderson–Hasselbalch equation, PaCO₂ with the alveolar ventilation equation and
+    PaO₂ with the alveolar gas equation. Compensation follows the textbook rules above, with breathing responding over a
+    few hours and the kidneys over a few days. The patient cases are simplified and illustrative; real patients vary.
+  </p>
+</SimulatorLayout>
+
+<style>
+  .eq {
+    text-align: center;
+    font-size: 1.05rem;
+  }
+</style>

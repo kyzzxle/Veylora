@@ -1,0 +1,263 @@
+---
+import SimShell from '../../components/sim/SimShell.astro';
+import SliderControl from '../../components/sim/SliderControl.astro';
+import ChoiceControl from '../../components/sim/ChoiceControl.astro';
+import ToggleControl from '../../components/sim/ToggleControl.astro';
+import Readout from '../../components/sim/Readout.astro';
+import GraphPanel from '../../components/sim/GraphPanel.astro';
+import SimKey from '../../components/sim/SimKey.astro';
+import { CASES, CASE_GROUPS } from './data';
+---
+
+<SimShell
+  id="abg-sim"
+  label="Lungs, blood and a kidney controlling blood pH, with a pH gauge and an acid–base map of PaCO₂ against bicarbonate."
+  hint="Click the lungs, blood, kidney or map to learn more"
+  aspect="16 / 10"
+>
+  <ChoiceControl
+    name="abg-mode"
+    label="Mode"
+    value="cases"
+    options={[
+      { value: 'cases', label: 'Patient cases' },
+      { value: 'explore', label: 'Explore' },
+      { value: 'test', label: 'Test yourself' },
+    ]}
+  />
+
+  <div data-only="cases" class="abg-group">
+    <div class="ctrl">
+      <label class="ctrl-label" for="abg-case">Patient</label>
+      <select id="abg-case" class="select" data-case>
+        {
+          CASE_GROUPS.map((grp) => (
+            <optgroup label={grp}>
+              {Object.entries(CASES)
+                .filter(([, c]) => c.group === grp)
+                .map(([id, c]) => (
+                  <option value={id}>{c.name}</option>
+                ))}
+            </optgroup>
+          ))
+        }
+      </select>
+    </div>
+    <div class="abg-box" aria-live="polite">
+      <p data-case-story></p>
+      <p class="abg-sub">What to watch</p>
+      <p data-case-watch></p>
+    </div>
+    <button type="button" class="btn btn-sm abg-treat" data-treat></button>
+    <p class="abg-done" data-treat-done hidden></p>
+  </div>
+
+  <div data-only="explore" class="abg-group" hidden>
+    <SliderControl name="abg-vent" label="Breathing (alveolar ventilation)" min={30} max={250} step={5} value={100} scale={['Slow, shallow', 'Fast, deep']} help="Less breathing keeps CO₂ in; more breathing blows it off." />
+    <SliderControl name="abg-met" label="Metabolic acid or alkali" min={-16} max={14} step={1} value={0} scale={['Acid added', 'Alkali added']} help="Acid uses up bicarbonate (HCO₃⁻); losing acid or adding alkali raises it." />
+    <ToggleControl name="abg-chemo" label="Breathing can compensate" checked />
+    <ToggleControl name="abg-kidneys" label="Kidneys can compensate" checked />
+  </div>
+
+  <div data-only="test" class="abg-group" hidden>
+    <div class="abg-box">
+      <p class="abg-sub">The patient</p>
+      <p data-clue></p>
+      <p class="abg-hint">Read the blood gas results (pH, PaCO₂, HCO₃⁻ and the others), then answer.</p>
+    </div>
+    <ChoiceControl
+      name="abg-q1"
+      label="1. Is the pH…"
+      value=""
+      options={[
+        { value: 'acid', label: 'Acidaemia' },
+        { value: 'normal', label: 'Normal' },
+        { value: 'alk', label: 'Alkalaemia' },
+      ]}
+    />
+    <div class="ctrl">
+      <label class="ctrl-label" for="abg-q2">2. What is the problem?</label>
+      <select id="abg-q2" class="select" data-q2>
+        <option value="">Choose…</option>
+        <option value="normal">No problem (normal)</option>
+        <option value="resp-acid">Respiratory acidosis</option>
+        <option value="resp-alk">Respiratory alkalosis</option>
+        <option value="met-acid">Metabolic acidosis</option>
+        <option value="met-alk">Metabolic alkalosis</option>
+        <option value="mixed-acid">Mixed respiratory and metabolic acidosis</option>
+        <option value="mixed-alk">Mixed respiratory and metabolic alkalosis</option>
+      </select>
+    </div>
+    <ChoiceControl
+      name="abg-q3"
+      label="3. Compensation"
+      value=""
+      options={[
+        { value: 'none', label: 'None' },
+        { value: 'partial', label: 'Partial' },
+        { value: 'full', label: 'Full' },
+        { value: 'na', label: 'N/A' },
+      ]}
+      help="Choose N/A for a normal or mixed result."
+    />
+    <div class="preset-row">
+      <button type="button" class="btn btn-primary btn-sm" data-check>Check my answer</button>
+      <button type="button" class="btn btn-sm" data-new-q>New blood gas</button>
+    </div>
+    <div class="abg-box abg-feedback" data-feedback hidden aria-live="polite"></div>
+  </div>
+
+  <div data-not-test class="abg-group">
+    <ChoiceControl
+      name="abg-o2"
+      label="Oxygen given (FiO₂)"
+      value="0.21"
+      options={[
+        { value: '0.21', label: 'Air' },
+        { value: '0.24', label: '24%' },
+        { value: '0.28', label: '28%' },
+        { value: '0.4', label: '40%' },
+        { value: '0.6', label: '60%' },
+      ]}
+    />
+    <ChoiceControl
+      name="abg-speed"
+      label="Speed"
+      value="hour"
+      options={[
+        { value: 'min', label: '1 s = 1 min' },
+        { value: 'hour', label: '1 s = 1 hour' },
+        { value: 'day', label: '1 s = 12 hours' },
+      ]}
+      help="Breathing changes PaCO₂ in minutes; the kidneys take days."
+    />
+  </div>
+
+  <ChoiceControl
+    name="abg-units"
+    label="Gas units"
+    value="mmHg"
+    options={[
+      { value: 'mmHg', label: 'mmHg' },
+      { value: 'kPa', label: 'kPa' },
+    ]}
+  />
+  <ToggleControl name="abg-bands" label="Show the compensation bands on the map" checked />
+
+  <div class="abg-box abg-now" data-not-test>
+    <strong>What is happening</strong>
+    <p data-now></p>
+  </div>
+
+  <SimKey
+    items={[
+      { label: 'CO₂ (carbon dioxide)', color: '#9aa3ad' },
+      { label: 'H⁺ (hydrogen ion: acid)', color: '#e8573f' },
+      { label: 'HCO₃⁻ (bicarbonate: base)', color: '#3f86d8' },
+      { label: 'O₂ moving into the blood', color: '#45b4c9', shape: 'line' },
+      { label: 'Red blood cell', color: '#b3232c' },
+    ]}
+  />
+
+  <Fragment slot="readouts">
+    <Readout name="interp" label="Interpretation" key />
+    <Readout name="ph" label="pH (7.35–7.45)" />
+    <Readout name="pco2" label="PaCO₂ (35–45 mmHg, 4.7–6.0 kPa)" />
+    <Readout name="hco3" label="HCO₃⁻ (22–26 mmol/L)" />
+    <Readout name="be" label="Base excess (−2 to +2)" />
+    <Readout name="po2" label="PaO₂ (80–100 mmHg, 10.7–13.3 kPa)" />
+    <Readout name="ag" label="Anion gap (8–12)" />
+  </Fragment>
+
+  <Fragment slot="below">
+    <GraphPanel id="abg-graph" title="Arterial pH over time" desc="Arterial pH over time for the current patient, with the normal range 7.35 to 7.45 marked." />
+  </Fragment>
+</SimShell>
+
+<style>
+  .abg-group {
+    display: grid;
+    gap: var(--sim-gap, 14px);
+  }
+  .abg-box {
+    padding: 12px 14px;
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    font-size: 0.9rem;
+  }
+  .abg-box p {
+    margin: 0;
+    color: var(--text-muted);
+  }
+  .abg-box p + p {
+    margin-top: 6px;
+  }
+  .abg-sub {
+    font-weight: 700;
+    color: var(--text) !important;
+  }
+  .abg-hint {
+    font-size: 0.84rem;
+  }
+  .abg-treat {
+    justify-self: start;
+  }
+  .abg-done {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--success);
+  }
+  .abg-now {
+    min-height: 8em;
+  }
+  .abg-now p {
+    margin-top: 4px;
+  }
+  .abg-feedback :global(ol) {
+    margin: 0;
+    padding-left: 1.2em;
+    color: var(--text-muted);
+  }
+  .abg-feedback :global(li + li) {
+    margin-top: 6px;
+  }
+  .abg-feedback :global(.abg-answer) {
+    margin-top: 10px;
+    color: var(--text);
+  }
+  .abg-feedback :global(.abg-ok) {
+    color: var(--success);
+    font-weight: 800;
+  }
+  .abg-feedback :global(.abg-no) {
+    color: var(--danger);
+    font-weight: 800;
+  }
+  .abg-feedback :global(.abg-skip) {
+    color: var(--text-faint);
+    font-weight: 800;
+  }
+  [data-only][hidden],
+  [data-not-test][hidden],
+  [data-treat][hidden],
+  [data-graph-panel][hidden] {
+    display: none;
+  }
+  :global(#abg-sim) {
+    --stage-aspect-mobile: 3 / 5.6;
+  }
+  :global(#abg-sim .sim-canvas) {
+    cursor: pointer;
+  }
+  @media (max-width: 640px) {
+    :global(#abg-sim [data-hint]) {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { mountSim } from '../shared/controller';
+  import { initAbg } from './abg';
+  mountSim('#abg-sim', initAbg);
+</script>

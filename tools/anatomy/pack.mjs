@@ -4,8 +4,10 @@
  *    within a set distance (in mm) of the original, and keeps the original
  *    model's surface normals so the shading still shows its detail
  *  - writePack(): 16-bit positions, 8+8-bit octahedral normals, optional
- *    per-point tendon values (0 = muscle, 255 = tendon), delta-coded
- *    and gzipped. Read in the browser by src/simulators/anatomy/model.ts
+ *    per-point tendon values (0 = muscle, 255 = tendon) and optional named
+ *    one-byte channels per point (p.ch, e.g. activation times for the
+ *    heart), delta-coded and gzipped. Read in the browser by
+ *    src/simulators/anatomy/model.ts
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync, gzipSync } from 'node:zlib';
@@ -55,7 +57,7 @@ export function writePack(parts, outFile, extra = {}) {
   const min = [1e9, 1e9, 1e9], max = [-1e9, -1e9, -1e9];
   for (const p of parts) for (let i = 0; i < p.pos.length; i++) { const a = i % 3; min[a] = Math.min(min[a], p.pos[i]); max[a] = Math.max(max[a], p.pos[i]); }
   const step = Math.max(...max.map((v, a) => v - min[a])) / 65535;
-  const u16 = [], man = [], oct = [[], []], ten = [];
+  const u16 = [], man = [], oct = [[], []], ten = [], chans = [];
   for (const p of parts) {
     const nv = p.pos.length / 3, ni = p.idx.length;
     if (nv > 65535) throw new Error('too many vertices in ' + p.name);
@@ -69,13 +71,14 @@ export function writePack(parts, outFile, extra = {}) {
     let hi = 0; // indices: distance back from the highest vertex seen so far
     for (let i = 0; i < ni; i++) { const v = p.idx[i]; u16.push(hi - v); if (v === hi) hi++; }
     if (p.ten) ten.push(...p.ten);
-    man.push({ ...p.meta, ...(p.ten && { t: 1 }), v: nv, i: ni });
+    if (p.ch) for (const a of Object.values(p.ch)) { if (a.length !== nv) throw new Error('channel length in ' + p.name); for (const x of a) chans.push(Math.max(0, Math.min(255, Math.round(x)))); }
+    man.push({ ...p.meta, ...(p.ten && { t: 1 }), ...(p.ch && { c: Object.keys(p.ch) }), v: nv, i: ni });
   }
   const bytes = new Uint8Array(u16.length * 2);
   u16.forEach((v, i) => { bytes[i] = v & 255; bytes[u16.length + i] = v >> 8; });
   const json = Buffer.from(JSON.stringify({ ...extra, min: min.map((v) => +v.toFixed(6)), step: +step.toPrecision(9), parts: man }));
   const head = Buffer.alloc(4); head.writeUInt32LE(json.length);
-  const gz = gzipSync(Buffer.concat([head, json, bytes, Buffer.from(oct[0]), Buffer.from(oct[1]), Buffer.from(ten)]), { level: 9 });
+  const gz = gzipSync(Buffer.concat([head, json, bytes, Buffer.from(oct[0]), Buffer.from(oct[1]), Buffer.from(ten), Buffer.from(chans)]), { level: 9 });
   writeFileSync(outFile, gz);
   return { kb: Math.round(gz.length / 1024), tris: man.reduce((s, p) => s + p.i / 3, 0), verts: man.reduce((s, p) => s + p.v, 0) };
 }

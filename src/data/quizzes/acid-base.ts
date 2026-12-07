@@ -1,0 +1,108 @@
+import type { QuizQuestion } from '../quiz-types';
+
+export const acidBaseQuiz: QuizQuestion[] = [
+  {
+    question: 'What is the normal range for arterial blood pH?',
+    options: ['6.8–7.0', '7.0–7.20', '7.35–7.45', '7.6–7.8'],
+    answer: 2,
+    explanation: 'Arterial pH is kept between 7.35 and 7.45. Below 7.35 is acidaemia; above 7.45 is alkalaemia.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Why does slow, shallow breathing make the blood more acidic?',
+    options: [
+      'Oxygen is an acid, so less oxygen raises pH',
+      'CO₂ builds up and reacts with water to form carbonic acid, which releases H⁺',
+      'The kidneys stop working when breathing slows',
+      'Bicarbonate is breathed out',
+    ],
+    answer: 1,
+    explanation: 'CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻. Less breathing means CO₂ accumulates, the reaction shifts to the right, and H⁺ rises: respiratory acidosis.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Which organ can change blood pH within minutes, and which takes days?',
+    options: ['Kidneys in minutes, lungs in days', 'Lungs in minutes, kidneys in days', 'Both act within seconds', 'Liver in minutes, heart in days'],
+    answer: 1,
+    explanation: 'Breathing changes PaCO₂ within minutes. The kidneys excrete H⁺ and make or excrete HCO₃⁻, but full renal compensation takes 3–5 days.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'pH 7.26, PaCO₂ 60 mmHg, HCO₃⁻ 26 mmol/L. What is this?',
+    options: ['Metabolic acidosis, uncompensated', 'Respiratory acidosis, uncompensated', 'Respiratory alkalosis, partially compensated', 'Metabolic alkalosis, fully compensated'],
+    answer: 1,
+    explanation: 'pH is low (acidaemia). PaCO₂ is high, which explains it (respiratory). HCO₃⁻ is still normal, so the kidneys have not compensated yet: an acute respiratory acidosis, for example after an opioid overdose.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'pH 7.22, PaCO₂ 20 mmHg, HCO₃⁻ 8 mmol/L in a person with type 1 diabetes. What is this?',
+    options: ['Respiratory alkalosis, uncompensated', 'Metabolic acidosis, partially compensated', 'Respiratory acidosis, fully compensated', 'Mixed metabolic and respiratory acidosis'],
+    answer: 1,
+    explanation: 'pH is low. HCO₃⁻ is low, which explains it (metabolic). PaCO₂ has fallen the opposite way (deep Kussmaul breathing) but pH is still low: partially compensated. Winter’s formula, 1.5 × 8 + 8 = 20, shows the breathing response is exactly as expected. This is diabetic ketoacidosis.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'pH 7.36, PaCO₂ 55 mmHg, HCO₃⁻ 30 mmol/L in a person with long-standing COPD. What is this?',
+    options: ['Respiratory acidosis, fully compensated', 'Metabolic alkalosis, uncompensated', 'Normal blood gas', 'Respiratory alkalosis, partially compensated'],
+    answer: 0,
+    explanation: 'pH is normal but on the acid side of 7.40, PaCO₂ is high and HCO₃⁻ is high. The kidneys have kept extra bicarbonate over days to balance the retained CO₂: a fully compensated (chronic) respiratory acidosis.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'Which condition most typically causes a metabolic alkalosis?',
+    options: ['Severe diarrhoea', 'Diabetic ketoacidosis', 'Repeated vomiting', 'Opioid overdose'],
+    answer: 2,
+    explanation: 'Vomiting loses hydrochloric acid from the stomach, leaving extra bicarbonate behind (with low chloride and potassium). Diarrhoea loses bicarbonate and causes a metabolic acidosis.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'A panic attack makes a person breathe fast and deep. Which result fits?',
+    options: ['pH 7.52, PaCO₂ 28 mmHg', 'pH 7.25, PaCO₂ 60 mmHg', 'pH 7.30, HCO₃⁻ 15 mmol/L', 'pH 7.48, HCO₃⁻ 34 mmol/L'],
+    answer: 0,
+    explanation: 'Hyperventilation blows off CO₂, so PaCO₂ falls and pH rises: respiratory alkalosis. Low CO₂ also lowers ionised calcium, causing tingling around the mouth and in the fingers.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'How is the anion gap calculated, and what does a high value suggest in a metabolic acidosis?',
+    options: [
+      'Na⁺ − (Cl⁻ + HCO₃⁻); an acid such as ketones or lactate has been added',
+      'Na⁺ + K⁺; the kidneys are failing to make urine',
+      'Cl⁻ − HCO₃⁻; bicarbonate has been lost in diarrhoea',
+      'pH × PaCO₂; the patient is hyperventilating',
+    ],
+    answer: 0,
+    explanation: 'Anion gap = Na⁺ − (Cl⁻ + HCO₃⁻), normally about 8–12 mmol/L. A high gap means unmeasured acids (ketones, lactate, salicylate, toxic alcohols). A normal-gap acidosis means bicarbonate was lost and chloride rose, as in diarrhoea.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'In metabolic acidosis, Winter’s formula predicts the PaCO₂ if breathing is compensating normally. If HCO₃⁻ is 12 mmol/L, what PaCO₂ is expected?',
+    options: ['About 12 mmHg', 'About 26 mmHg (± 2)', 'About 40 mmHg', 'About 60 mmHg'],
+    answer: 1,
+    explanation: 'Expected PaCO₂ = 1.5 × HCO₃⁻ + 8 = 1.5 × 12 + 8 = 26 mmHg (± 2). A higher PaCO₂ would mean breathing is not keeping up (an added respiratory acidosis); a lower one would mean an added respiratory alkalosis.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'pH 7.41, PaCO₂ 21 mmHg, HCO₃⁻ 13 mmol/L after an aspirin overdose. Why is the pH nearly normal?',
+    options: [
+      'The patient is healthy',
+      'Two problems pull in opposite directions: a respiratory alkalosis and a metabolic acidosis',
+      'The kidneys have fully compensated within an hour',
+      'Aspirin has no effect on acid–base balance',
+    ],
+    answer: 1,
+    explanation: 'Salicylate stimulates breathing (respiratory alkalosis) and causes acids to build up (high anion gap metabolic acidosis). Winter’s formula predicts PaCO₂ 1.5 × 13 + 8 = 27.5 for the acidosis alone; the measured 21 is much lower, revealing the second problem. A nearly normal pH does not mean nothing is wrong.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'Why does the respiratory compensation for a metabolic alkalosis usually stay small?',
+    options: [
+      'The lungs cannot sense pH',
+      'Breathing less to keep CO₂ also lowers oxygen, which drives breathing back up',
+      'Bicarbonate cannot be breathed out',
+      'The kidneys block the breathing centre',
+    ],
+    answer: 1,
+    explanation: 'To hold on to CO₂ the body must breathe less, but that lets oxygen fall, and low oxygen stimulates breathing. So PaCO₂ rarely rises above about 55–60 mmHg as compensation.',
+    difficulty: 'Advanced',
+  },
+];

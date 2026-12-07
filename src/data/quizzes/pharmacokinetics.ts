@@ -1,0 +1,113 @@
+import type { QuizQuestion } from '../quiz-types';
+
+export const pharmacokineticsQuiz: QuizQuestion[] = [
+  {
+    question: 'What does pharmacokinetics describe?',
+    options: ['What a drug does to the body', 'What the body does to a drug: absorption, distribution, metabolism and excretion', 'How drugs are manufactured', 'How a drug binds to its receptor'],
+    answer: 1,
+    explanation: 'Pharmacokinetics is the movement of a drug into, around and out of the body (ADME). What the drug does to the body is pharmacodynamics.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'A drug has a half-life of 6 hours. About how long does it take to reach steady state on regular doses?',
+    options: ['6 hours', '12 hours', '24–30 hours', '1 week'],
+    answer: 2,
+    explanation: 'Steady state is reached after about 4–5 half-lives: 4–5 × 6 h = 24–30 hours.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Why is the tablet dose of some drugs much larger than the injection dose?',
+    options: [
+      'Tablets are absorbed faster',
+      'The liver removes much of a swallowed drug before it reaches the rest of the body (the first-pass effect)',
+      'The kidneys remove tablets faster than injections',
+      'Injections spread into the tissues more slowly',
+    ],
+    answer: 1,
+    explanation: 'Blood from the gut goes to the liver first. A drug with a high first-pass effect has a low bioavailability by mouth, so a bigger tablet dose gives the same blood level as a small injection.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'What is the bioavailability of a drug given as an injection straight into a vein?',
+    options: ['0%', 'About 25%', 'About 50%', '100%'],
+    answer: 3,
+    explanation: 'The whole dose enters the circulation, so F = 100%. Other routes are compared with this.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'A patient’s kidney function falls. What happens to a drug that is cleared mainly by the kidneys if the dose is not changed?',
+    options: [
+      'Its half-life gets shorter and levels fall',
+      'Its half-life gets longer and levels build up, possibly into the toxic range',
+      'Nothing: the liver takes over at once',
+      'It is absorbed less from the gut',
+    ],
+    answer: 1,
+    explanation: 'Lower clearance means a longer half-life (t½ = 0.693 × Vd ÷ CL) and a higher steady-state level. Doses of such drugs are reduced or spaced out in kidney impairment.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'The dose of a drug is doubled. What happens to the time it takes to reach steady state?',
+    options: ['It halves', 'It stays the same; the steady-state level doubles', 'It doubles', 'Steady state is never reached'],
+    answer: 1,
+    explanation: 'The time to steady state depends only on the half-life (4–5 half-lives). The dose sets how high the steady-state level is.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'What is the main purpose of a loading dose?',
+    options: [
+      'To raise the final steady-state level',
+      'To reach the target level at once instead of waiting 4–5 half-lives',
+      'To protect the kidneys',
+      'To shorten the half-life',
+    ],
+    answer: 1,
+    explanation: 'A loading dose fills the volume of distribution straight away. The maintenance doses then keep the level there; the steady-state level depends on them, not on the loading dose.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'Which drug is most likely to need a loading dose?',
+    options: ['A drug with a 1-hour half-life given by drip', 'A drug with a short half-life and a wide therapeutic range', 'A drug with a long half-life that is needed quickly', 'Any drug given as a tablet'],
+    answer: 2,
+    explanation: 'With a long half-life, reaching steady state can take days (5 × 36 h is about a week). A loading dose avoids that delay.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'When should a trough level of a narrow-range drug normally be taken?',
+    options: ['Straight after giving the dose', 'At any time of day', 'Just before the next dose, once the drug is at steady state', 'Only after the drug has been stopped'],
+    answer: 2,
+    explanation: 'The trough is the lowest level, just before the next dose. Levels taken before steady state is reached underestimate where the level will end up.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'A drug has Vd 40 L and clearance 7 L/h. What is its half-life?',
+    options: ['About 0.2 hours', 'About 4 hours', 'About 6 hours', 'About 28 hours'],
+    answer: 1,
+    explanation: 't½ = 0.693 × Vd ÷ CL = 0.693 × 40 ÷ 7 ≈ 4 hours.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'The same total daily dose is given as 4 smaller doses instead of 1 large dose. What happens at steady state?',
+    options: [
+      'The average level doubles',
+      'The average level is the same, but the peaks are lower and the troughs are higher',
+      'The average level halves',
+      'The level never becomes steady',
+    ],
+    answer: 1,
+    explanation: 'The average steady-state level depends on the dose rate (mg per hour) and clearance, which have not changed. Smaller, more frequent doses reduce the swings between peak and trough.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'In severe liver disease, why can blood levels of a high first-pass drug taken by mouth rise several-fold?',
+    options: [
+      'The kidneys stop working at the same time',
+      'Less is removed on the first pass, so bioavailability rises, and clearance also falls',
+      'The volume of distribution falls to zero',
+      'The tablet dissolves faster',
+    ],
+    answer: 1,
+    explanation: 'Two effects multiply: more of each tablet reaches the blood (higher F), and what reaches it is cleared more slowly (lower CL). Css = F × dose ÷ (CL × interval) rises on both counts.',
+    difficulty: 'Advanced',
+  },
+];

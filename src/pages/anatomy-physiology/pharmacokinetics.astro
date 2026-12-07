@@ -1,0 +1,252 @@
+---
+import SimulatorLayout from '../../layouts/SimulatorLayout.astro';
+import PkSim from '../../simulators/pk/PkSim.astro';
+import { pharmacokineticsQuiz } from '../../data/quizzes/pharmacokinetics';
+
+const toc = [
+  { id: 'overview', label: 'What happens to a drug in the body' },
+  { id: 'adme', label: 'Absorption, distribution, metabolism, excretion' },
+  { id: 'bioavailability', label: 'Routes and the first-pass effect' },
+  { id: 'distribution', label: 'Volume of distribution' },
+  { id: 'half-life', label: 'Clearance and half-life' },
+  { id: 'steady-state', label: 'Steady state and accumulation' },
+  { id: 'range', label: 'The therapeutic range' },
+  { id: 'loading', label: 'Loading doses' },
+  { id: 'organs', label: 'Kidney and liver disease' },
+  { id: 'missed', label: 'Missed and extra doses' },
+  { id: 'relevance', label: 'Why it matters in nursing' },
+  { id: 'terms', label: 'Key terms' },
+  { id: 'misconceptions', label: 'Common misconceptions' },
+  { id: 'takeaways', label: 'Key takeaways' },
+];
+
+const references = [
+  { text: 'Rowland, M., & Tozer, T. N. (2011). Clinical Pharmacokinetics and Pharmacodynamics: Concepts and Applications (4th ed.). Lippincott Williams & Wilkins.' },
+  { text: 'Brunton, L. L., & Knollmann, B. C. (Eds.). (2023). Goodman & Gilman’s The Pharmacological Basis of Therapeutics (14th ed.), Chapter 2: Pharmacokinetics. McGraw Hill.' },
+  { text: 'Ritter, J. M., Flower, R., Henderson, G., Loke, Y. K., MacEwan, D., & Rang, H. P. (2020). Rang and Dale’s Pharmacology (9th ed.), Chapters 9–11. Elsevier.' },
+  { text: 'Wilkinson, G. R., & Shand, D. G. (1975). A physiological approach to hepatic drug clearance. Clinical Pharmacology & Therapeutics, 18(4), 377–390.', url: 'https://doi.org/10.1002/cpt1975184377' },
+  { text: 'Verbeeck, R. K. (2008). Pharmacokinetics and dosage adjustment in patients with hepatic dysfunction. European Journal of Clinical Pharmacology, 64(12), 1147–1161.', url: 'https://doi.org/10.1007/s00228-008-0553-z' },
+  { text: 'Matzke, G. R., et al. (2011). Drug dosing consideration in patients with acute and chronic kidney disease: a clinical update from KDIGO. Kidney International, 80(11), 1122–1137.', url: 'https://doi.org/10.1038/ki.2011.322' },
+  { text: 'Kang, J.-S., & Lee, M.-H. (2009). Overview of therapeutic drug monitoring. The Korean Journal of Internal Medicine, 24(1), 1–10.', url: 'https://doi.org/10.3904/kjim.2009.24.1.1' },
+];
+---
+
+<SimulatorLayout
+  branch="anatomy-physiology"
+  topic="pharmacokinetics"
+  description="Interactive pharmacokinetics simulator: watch a drug being absorbed, spread into the tissues and cleared by the liver and kidneys, and see how the dose, how often it is given, loading doses, missed doses and kidney or liver disease change blood levels against the therapeutic range."
+  toc={toc}
+  quiz={pharmacokineticsQuiz}
+  references={references}
+>
+  <Fragment slot="intro">
+    <p>
+      Why are some drugs taken once a day and others every four hours? Why does a dose that was safe become toxic when
+      the kidneys fail? Give four fictional drugs as tablets, injections or drips, and watch the molecules travel through
+      the gut, liver, blood, tissues and kidneys while the blood level rises and falls against the therapeutic range.
+    </p>
+  </Fragment>
+
+  <PkSim slot="sim" />
+
+  <Fragment slot="instructions">
+    <ol>
+      <li>Choose a <strong>drug</strong> and press <strong>Start</strong>. Watch the level climb from dose to dose until the peaks and troughs repeat: that is <strong>steady state</strong>.</li>
+      <li>Change the <strong>dose</strong>, <strong>how often</strong> it is given, or switch between <strong>tablet</strong>, <strong>injection</strong> and <strong>drip</strong>. The dashed line predicts where the level is heading.</li>
+      <li>Turn down <strong>kidney</strong> or <strong>liver function</strong> and watch the half-life lengthen and the level rise towards the toxic range.</li>
+      <li>Try <strong>Miss the next dose</strong>, <strong>Give an extra dose now</strong> and <strong>Stop the drug</strong>, or start again with a <strong>loading dose</strong>.</li>
+      <li>Press <strong>Reset</strong> to start again: the last run stays as a grey line so you can compare. Click an organ or the graph to learn more.</li>
+    </ol>
+  </Fragment>
+
+  <h2 id="overview">What happens to a drug in the body</h2>
+  <p>
+    <strong>Pharmacokinetics</strong> is what the body does to a drug: how it gets in, where it goes and how it leaves.
+    (Pharmacodynamics is the other half: what the drug does to the body.) For most drugs the effect depends on the
+    <strong>concentration</strong> in the blood, so knowing how that level rises and falls explains why doses, timings
+    and routes are chosen as they are, and why they must change when a patient’s kidneys or liver are not working well.
+  </p>
+
+  <h2 id="adme">Absorption, distribution, metabolism, excretion</h2>
+  <table>
+    <thead><tr><th>Stage</th><th>What happens</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>Absorption</td><td>The drug moves from where it was given into the blood.</td><td>Mainly the small intestine for tablets; none is needed for an injection into a vein.</td></tr>
+      <tr><td>Distribution</td><td>The blood carries the drug around the body and it moves into the tissues.</td><td>Blood, then fluid around cells, muscle, fat and organs.</td></tr>
+      <tr><td>Metabolism</td><td>Enzymes change the drug, usually into an inactive form that is easier to remove.</td><td>Mainly the liver.</td></tr>
+      <tr><td>Excretion</td><td>The drug or its products leave the body.</td><td>Mainly the kidneys (urine); also bile and faeces.</td></tr>
+    </tbody>
+  </table>
+  <p>Metabolism and excretion together are called <strong>elimination</strong>.</p>
+
+  <h2 id="bioavailability">Routes and the first-pass effect</h2>
+  <p>
+    <strong>Bioavailability (F)</strong> is the fraction of a dose that reaches the general circulation unchanged. A
+    drug injected into a vein has F = 100%. A tablet must cross the gut wall, and the blood from the gut then travels
+    in the hepatic portal vein to the <strong>liver</strong> before it reaches the rest of the body. If the liver removes
+    much of the drug on this first trip, that is the <strong>first-pass effect</strong>.
+  </p>
+  <p class="eq">F = fraction absorbed × (1 − fraction removed by the liver on the first pass)</p>
+  <p>
+    This is why the tablet dose of some drugs is several times the injection dose, and why some drugs cannot be given as
+    tablets at all. In the simulator, Prolanol loses three quarters of each tablet in the liver (F = 25%), and Fentrex
+    is destroyed in the gut, so it is given only into a vein.
+  </p>
+
+  <h2 id="distribution">Volume of distribution</h2>
+  <p>
+    The <strong>volume of distribution (Vd)</strong> links the amount of drug in the body to the level in the blood:
+  </p>
+  <p class="eq">blood concentration = amount in the body ÷ Vd</p>
+  <p>
+    It is not a real space. A drug that stays in the blood has a small Vd (a few litres); a drug that binds strongly to
+    tissues such as muscle or fat leaves little in the blood, so its Vd can be hundreds of litres, more than the whole
+    body. A large Vd means a larger dose is needed to reach a given blood level, which is why such drugs often need a
+    <strong>loading dose</strong>.
+  </p>
+
+  <h2 id="half-life">Clearance and half-life</h2>
+  <p>
+    <strong>Clearance (CL)</strong> is the volume of blood completely cleared of the drug per unit of time, for example
+    6 L/h. Total clearance is the sum of what the kidneys and the liver each clear. For most drugs the amount removed
+    each hour is proportional to the amount present (<strong>first-order elimination</strong>), so the level falls by
+    the same fraction in each period of time.
+  </p>
+  <p>
+    The <strong>half-life (t½)</strong> is the time for the level to fall by half. It depends on both clearance and
+    volume of distribution:
+  </p>
+  <p class="eq">t½ = 0.693 × Vd ÷ CL</p>
+  <p>
+    After one half-life 50% of the drug is left, after two 25%, after three 12.5%, and after
+    <strong>four to five half-lives</strong> only about 3–6% remains, so the drug is considered gone.
+  </p>
+
+  <h2 id="steady-state">Steady state and accumulation</h2>
+  <p>
+    When doses are repeated before the last one has gone, each dose adds to what is left and the level climbs
+    (<strong>accumulation</strong>). As the level rises, the amount cleared between doses rises too, until it equals
+    each dose. The level then swings between the same <strong>peak</strong> and <strong>trough</strong> each time:
+    <strong>steady state</strong>.
+  </p>
+  <ul>
+    <li>Steady state is reached after about <strong>4–5 half-lives</strong>, whatever the dose. A drug with a 36-hour half-life takes about a week.</li>
+    <li>The average steady-state level depends on the dose rate and clearance: <span class="eq-inline">C<sub>ss</sub> = F × dose ÷ (CL × dosing interval)</span>. Doubling the dose doubles it; halving clearance also doubles it.</li>
+    <li>Giving the same daily amount in smaller, more frequent doses keeps the average the same but makes the peaks lower and the troughs higher. A continuous drip removes the swings altogether.</li>
+  </ul>
+
+  <h2 id="range">The therapeutic range</h2>
+  <p>
+    Below the <strong>minimum effective concentration</strong> a drug does not work; above the
+    <strong>minimum toxic concentration</strong> side effects become likely. The band in between is the
+    <strong>therapeutic range</strong> (or window). Most drugs have a wide range, but some, such as certain heart drugs,
+    antibiotics, anti-epileptics and immunosuppressants, have a <strong>narrow</strong> one: a small rise in level can
+    cause toxicity.
+  </p>
+  <p>
+    For narrow-range drugs, <strong>therapeutic drug monitoring</strong> measures the blood level. Timing matters: a
+    <strong>trough</strong> level is taken just before the next dose, and the result is only meaningful once the drug
+    has reached steady state.
+  </p>
+
+  <h2 id="loading">Loading doses</h2>
+  <p>
+    Waiting five half-lives for steady state is too slow when a drug with a long half-life is needed now. A larger
+    first dose, the <strong>loading dose</strong>, fills the volume of distribution at once:
+  </p>
+  <p class="eq">loading dose = target level × Vd ÷ F</p>
+  <p>
+    The usual <strong>maintenance doses</strong> then replace what is cleared. A loading dose changes how quickly the
+    level gets there, not where it ends up: the steady-state level still depends only on the maintenance dose and
+    clearance.
+  </p>
+
+  <h2 id="organs">Kidney and liver disease</h2>
+  <ul>
+    <li><strong>Kidney impairment</strong> lowers the clearance of drugs that leave unchanged in the urine. The half-life lengthens, the drug takes longer to reach a higher steady state, and toxicity can appear days after starting. The dose is reduced or given less often, guided by kidney function (for example eGFR or creatinine clearance).</li>
+    <li><strong>Liver disease</strong> lowers the clearance of drugs that the liver metabolises. For drugs with a high first-pass effect it also raises bioavailability, because less is removed on the first pass, so blood levels from the same tablet can rise several times.</li>
+    <li>Older age, heart failure (less blood flow to the liver and kidneys) and interacting drugs that block or speed up liver enzymes have similar effects.</li>
+  </ul>
+
+  <h2 id="missed">Missed and extra doses</h2>
+  <p>
+    A missed dose makes the level dip lower than usual, and for a short half-life drug it may fall below the
+    therapeutic range. Doubling the next dose to catch up pushes the peak higher than usual instead. An extra dose
+    raises the peak and takes several half-lives to wash out, which is why giving a dose twice by mistake is a serious
+    medication error for narrow-range drugs. What to do after a missed dose depends on the drug and is set by the
+    prescriber, the product information and local policy.
+  </p>
+
+  <h2 id="relevance">Why it matters in nursing</h2>
+  <ul>
+    <li><strong>Give doses on time.</strong> Regular intervals keep levels inside the range, especially for antibiotics and drugs with short half-lives.</li>
+    <li><strong>Time blood levels correctly.</strong> Take trough samples just before a dose, record the exact time of the last dose and the sample, and remember that levels before steady state can mislead.</li>
+    <li><strong>Watch kidney and liver function.</strong> A rising creatinine or falling urine output can mean a drug is building up. Look for early signs of toxicity and report them.</li>
+    <li><strong>Check the route.</strong> Tablet and injection doses of the same drug can differ greatly because of the first-pass effect; never assume they are interchangeable.</li>
+  </ul>
+
+  <h2 id="terms">Key terms</h2>
+  <dl>
+    <dt>Bioavailability (F)</dt>
+    <dd>The fraction of a dose that reaches the general circulation unchanged.</dd>
+    <dt>First-pass effect</dt>
+    <dd>Loss of a swallowed drug in the gut wall and liver before it reaches the rest of the body.</dd>
+    <dt>Volume of distribution (Vd)</dt>
+    <dd>The volume the drug would need to fill to give the measured blood level: amount in the body ÷ concentration.</dd>
+    <dt>Clearance (CL)</dt>
+    <dd>The volume of blood cleared of the drug per unit time, by the kidneys and the liver together.</dd>
+    <dt>Half-life (t½)</dt>
+    <dd>The time for the blood level to fall by half: 0.693 × Vd ÷ CL.</dd>
+    <dt>Steady state</dt>
+    <dd>The point at which the amount cleared between doses equals each dose, so peaks and troughs repeat; reached after 4–5 half-lives.</dd>
+    <dt>Therapeutic range</dt>
+    <dd>The range of blood levels between the minimum effective and minimum toxic concentrations.</dd>
+    <dt>Loading dose</dt>
+    <dd>A larger first dose that reaches the target level at once.</dd>
+  </dl>
+
+  <h2 id="misconceptions">Common misconceptions</h2>
+  <ul>
+    <li><strong>“A bigger dose reaches steady state sooner.”</strong> The time to steady state depends only on the half-life. A bigger dose reaches a higher steady state in the same time; only a loading dose gets there sooner.</li>
+    <li><strong>“The half-life tells you how long a drug works.”</strong> The effect depends on the level and the therapeutic range. A drug can stop working long before it has gone, or keep working after it has.</li>
+    <li><strong>“The same dose works the same way by mouth and into a vein.”</strong> Absorption and the first-pass effect can make tablet doses much larger than injection doses.</li>
+    <li><strong>“If a level is normal today, it will stay normal.”</strong> If kidney function falls, a drug that was in range can climb into the toxic range over the following days.</li>
+  </ul>
+
+  <div class="callout callout-warn">
+    <p>
+      <strong>Educational model only.</strong> The four drugs in this simulator are fictional, and their numbers are
+      chosen to show typical patterns. It must never be used to calculate, choose or adjust a dose for a real person,
+      and it is not medical advice or clinical guidance. Real dosing depends on the specific medicine, the patient and
+      local protocols, and is decided by qualified professionals using the product information. See our
+      <a href="/disclaimer/">educational and medical disclaimer</a>.
+    </p>
+  </div>
+
+  <h2 id="takeaways">Key takeaways</h2>
+  <ul>
+    <li>ADME: absorption, distribution, metabolism and excretion decide the blood level.</li>
+    <li>Bioavailability is 100% for an injection into a vein; the first-pass effect can make it much lower for tablets.</li>
+    <li>t½ = 0.693 × Vd ÷ CL. Steady state takes 4–5 half-lives, whatever the dose.</li>
+    <li>The average steady-state level is proportional to the dose rate and inversely proportional to clearance.</li>
+    <li>A loading dose reaches the target at once; maintenance doses keep it there.</li>
+    <li>Kidney or liver disease lowers clearance, lengthens the half-life and can make a usual dose toxic.</li>
+  </ul>
+  <p class="muted">
+    Model note: the simulator uses a one-compartment model with first-order absorption and elimination, solved exactly
+    between doses. Liver clearance follows the well-stirred model with a liver blood flow of 90 L/h, so liver disease
+    lowers clearance and raises the bioavailability of high-extraction drugs. Real drugs can take time to spread into
+    the tissues, show saturable (zero-order) elimination or have active metabolites; these are not modelled.
+  </p>
+</SimulatorLayout>
+
+<style>
+  .eq {
+    text-align: center;
+    font-size: 1.05rem;
+  }
+  .eq-inline {
+    white-space: nowrap;
+    font-weight: 600;
+  }
+</style>

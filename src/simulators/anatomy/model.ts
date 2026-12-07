@@ -2,8 +2,9 @@
  * Loads the anatomical models made by tools/anatomy/ (public/models/*.bin).
  * Each file is a gzip stream holding: a 4-byte header length, a JSON header,
  * 16-bit positions and triangle indices (delta-coded, low bytes then high
- * bytes), octahedral normals (one byte per axis) and, for some muscles, a
- * tendon value for each point.
+ * bytes), octahedral normals (one byte per axis), for some muscles a tendon
+ * value for each point, and for some parts named one-byte channels (the
+ * heart's activation times, for example).
  */
 import type * as T from 'three';
 
@@ -19,6 +20,8 @@ export interface PartMeta {
   up?: number;
   /** 1 = the part has tendon values. */
   t?: number;
+  /** Names of the one-byte channels stored for each point. */
+  c?: string[];
   /** Number of vertices and of triangle indices. */
   v: number;
   i: number;
@@ -30,10 +33,14 @@ export interface ModelPart {
   idx: Uint16Array;
   /** How tendon-like each point is, 0–1. */
   ten?: Float32Array;
+  /** Named one-byte values for each point (0–255). */
+  ch?: Record<string, Uint8Array>;
 }
 export interface Model {
   joints: Record<string, V3 | [V3, V3]>;
   parts: ModelPart[];
+  /** The whole file header, for extra data some models carry. */
+  head: Record<string, unknown>;
 }
 
 /** Reports how much of a file has arrived. `total` is 0 if the server does not say. */
@@ -110,7 +117,15 @@ export async function loadModel(url: string, onBytes?: OnBytes): Promise<Model> 
     p.ten = Float32Array.from(data.subarray(n, n + p.meta.v), (b) => b / 255);
     n += p.meta.v;
   }
-  return { joints: head.joints ?? {}, parts };
+  for (const p of parts) {
+    if (!p.meta.c) continue;
+    p.ch = {};
+    for (const name of p.meta.c) {
+      p.ch[name] = data.slice(n, n + p.meta.v);
+      n += p.meta.v;
+    }
+  }
+  return { joints: head.joints ?? {}, parts, head: head as unknown as Record<string, unknown> };
 }
 
 export function toGeometry(THREE: typeof T, part: ModelPart) {

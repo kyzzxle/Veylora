@@ -1,0 +1,227 @@
+---
+import SimulatorLayout from '../../layouts/SimulatorLayout.astro';
+import EcgSim from '../../simulators/ecg/EcgSim.astro';
+import { ecgQuiz } from '../../data/quizzes/ecg';
+
+const toc = [
+  { id: 'overview', label: 'The heart’s electrical system' },
+  { id: 'pacemaker', label: 'The SA node: a natural pacemaker' },
+  { id: 'pathway', label: 'The conduction pathway, step by step' },
+  { id: 'ecg', label: 'What an ECG records' },
+  { id: 'paper', label: 'Reading ECG paper' },
+  { id: 'rate', label: 'Working out the heart rate' },
+  { id: 'method', label: 'Reading a rhythm strip in five steps' },
+  { id: 'rhythms', label: 'Common rhythms at a glance' },
+  { id: 'relevance', label: 'Why it matters in healthcare' },
+  { id: 'terms', label: 'Key terms' },
+  { id: 'misconceptions', label: 'Common misconceptions' },
+  { id: 'takeaways', label: 'Key takeaways' },
+];
+
+const references = [
+  { text: 'Betts, J. G., et al. (2022). Anatomy and Physiology 2e, Chapter 19.2: Cardiac Muscle and Electrical Activity. OpenStax.', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity' },
+  { text: 'Hall, J. E., & Hall, M. E. (2020). Guyton and Hall Textbook of Medical Physiology (14th ed.), Chapters 10–13. Elsevier.' },
+  { text: 'Durrer, D., et al. (1970). Total excitation of the isolated human heart. Circulation, 41(6), 899–912.', url: 'https://doi.org/10.1161/01.CIR.41.6.899' },
+  { text: 'Hampton, J., & Hampton, J. (2019). The ECG Made Easy (9th ed.). Elsevier.' },
+  { text: 'Resuscitation Council UK (2021). Adult Advanced Life Support Guidelines.', url: 'https://www.resus.org.uk/library/2021-resuscitation-guidelines/adult-advanced-life-support-guidelines' },
+  { text: 'BodyParts3D, © The Database Center for Life Science, licensed under CC Attribution 4.0 International (3D heart model).', url: 'https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html' },
+];
+---
+
+<SimulatorLayout
+  branch="anatomy-physiology"
+  topic="cardiac-conduction-ecg"
+  description="Interactive 3D cardiac conduction and ECG simulator: watch the electrical wave spread from the SA node through the AV node, bundle branches and Purkinje fibres in a detailed 3D heart, in time with a live lead II ECG. Explore 14 rhythms, including atrial fibrillation, heart blocks, VT and VF."
+  toc={toc}
+  quiz={ecgQuiz}
+  references={references}
+>
+  <Fragment slot="intro">
+    <p>
+      Every heartbeat starts as a tiny electrical spark. It spreads through the heart in a precise order, and an
+      electrocardiogram (ECG) records it from the skin as a line of bumps and spikes. Watch the wave travel through a
+      detailed 3D heart while the ECG is drawn beside it, then explore what changes in common abnormal rhythms, from atrial
+      fibrillation to heart block and ventricular fibrillation.
+    </p>
+  </Fragment>
+
+  <EcgSim slot="sim" />
+
+  <Fragment slot="instructions">
+    <ol>
+      <li>Press <strong>Start</strong>. The heart muscle glows as the wave of depolarisation passes through it, and the ECG strip below is drawn at the same moment.</li>
+      <li>Choose <strong>¼ speed</strong> or <strong>1/10 speed</strong> to follow the impulse from the SA node, through the AV node and down the bundle branches and Purkinje fibres. Read <strong>Right now</strong> to see which part of the ECG is being drawn and why.</li>
+      <li>Pick a rhythm from <strong>Heart rhythm</strong>. Compare the 3D heart, the ECG and the readouts with the normal rhythm.</li>
+      <li>Change the <strong>SA node rate</strong> and the <strong>AV node delay</strong> to make sinus bradycardia, sinus tachycardia or first-degree AV block.</li>
+      <li><strong>Drag across the ECG strip</strong> to measure an interval with callipers. Pause first to measure a still trace. <strong>Drag the heart</strong> to rotate it and <strong>click</strong> any part to learn about it.</li>
+    </ol>
+  </Fragment>
+
+  <h2 id="overview">The heart’s electrical system</h2>
+  <p>
+    Heart muscle cells contract when they are <strong>depolarised</strong>: when the voltage across their membranes flips
+    from negative to positive. Unlike skeletal muscle, heart muscle does not wait for a nerve. Its cells are joined end
+    to end by <strong>gap junctions</strong>, so a wave of depolarisation passes from each cell to its neighbours. A
+    small set of specialised cells, the <strong>conduction system</strong>, starts each wave and steers it, so that the
+    atria contract first and then the ventricles squeeze from the apex upwards.
+  </p>
+
+  <h2 id="pacemaker">The SA node: a natural pacemaker</h2>
+  <p>
+    The <strong>sinoatrial (SA) node</strong> is a small patch of tissue in the wall of the right atrium, where the
+    superior vena cava enters. Its cells have no stable resting voltage: positive ions slowly leak in until the cell
+    reaches threshold and fires. This makes the SA node fire on its own about <strong>60–100 times a minute</strong> at
+    rest. Sympathetic nerves and adrenaline speed it up; the vagus nerve slows it down.
+  </p>
+  <p>
+    Other parts of the conduction system can also fire on their own, but more slowly: about 40–60 times a minute in the
+    AV junction and 20–40 in the ventricles. Normally the SA node fires first and resets them. If it fails, or if the
+    impulse is blocked, one of these slower <strong>escape</strong> pacemakers takes over.
+  </p>
+
+  <h2 id="pathway">The conduction pathway, step by step</h2>
+  <ol>
+    <li><strong>SA node fires.</strong> The wave spreads across the right atrium at about 1 m/s, and along <strong>Bachmann’s bundle</strong> to the left atrium. This makes the <strong>P wave</strong>, which lasts about 0.1 s.</li>
+    <li><strong>AV node.</strong> The atria and ventricles are separated by a ring of fibrous tissue that does not conduct. The only normal way through is the <strong>atrioventricular (AV) node</strong>, which conducts very slowly (about 0.05 m/s). This delay of about 0.1 s lets the atria finish emptying into the ventricles.</li>
+    <li><strong>Bundle of His and bundle branches.</strong> The impulse passes through the bundle of His to the top of the septum and splits into the <strong>left and right bundle branches</strong>.</li>
+    <li><strong>Purkinje fibres.</strong> A fast network (2–4 m/s) under the inner lining of both ventricles. The septum is activated first, from left to right, then the inner walls from the apex towards the base.</li>
+    <li><strong>Ventricular muscle.</strong> The wave spreads outwards through the wall at about 0.3–1 m/s. All ventricular muscle is activated within about 0.08–0.1 s: the <strong>QRS complex</strong>.</li>
+    <li><strong>Recovery.</strong> The muscle stays depolarised for about 0.25–0.3 s (the ST segment) while it contracts, then <strong>repolarises</strong> (the T wave). The outer wall recovers first.</li>
+  </ol>
+
+  <h2 id="ecg">What an ECG records</h2>
+  <p>
+    Electrodes on the skin pick up the tiny voltages made when large amounts of heart muscle depolarise or repolarise. A
+    <strong>lead</strong> compares two points. In <strong>lead II</strong>, the most common rhythm strip, the positive
+    electrode is on the left leg and the negative one on the right arm. A wave of depolarisation moving towards the
+    positive electrode makes an upward deflection; one moving away makes a downward deflection. In a healthy heart the
+    main wave travels down and to the left, so P waves and QRS complexes point upwards in lead II.
+  </p>
+  <p>
+    A flat line does not mean the heart is doing nothing. The ECG is flat when nothing is <em>changing</em>: during the
+    AV node delay, while all the ventricular muscle is depolarised (the ST segment), and when the heart is at rest. The
+    repolarisation of the atria is real but is hidden inside the much larger QRS complex.
+  </p>
+  <table>
+    <thead><tr><th>Part of the ECG</th><th>What the heart is doing</th><th>Normal length</th></tr></thead>
+    <tbody>
+      <tr><td>P wave</td><td>Atria depolarise</td><td>Up to 120 ms</td></tr>
+      <tr><td>PR interval</td><td>From the start of atrial depolarisation, through the AV node delay, to the start of ventricular depolarisation</td><td>120–200 ms</td></tr>
+      <tr><td>QRS complex</td><td>Ventricles depolarise</td><td>Under 120 ms</td></tr>
+      <tr><td>ST segment</td><td>All ventricular muscle depolarised and contracting</td><td>Flat, at the baseline</td></tr>
+      <tr><td>T wave</td><td>Ventricles repolarise</td><td>—</td></tr>
+      <tr><td>QT interval</td><td>From the start of the QRS to the end of the T wave</td><td>Depends on rate; corrected QTc about 440 ms or less (men), 460 ms or less (women)</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="paper">Reading ECG paper</h2>
+  <p>
+    ECG paper moves at a standard <strong>25 mm per second</strong>. Each small square is 1 mm, which is
+    <strong>0.04 s (40 ms)</strong>; each large square (5 small squares) is <strong>0.2 s</strong>. Five large squares
+    make one second. Upwards, 10 mm (two large squares) is <strong>1 mV</strong>. The strip in the simulator uses the
+    same scale, so you can count squares or use the callipers.
+  </p>
+
+  <h2 id="rate">Working out the heart rate</h2>
+  <ul>
+    <li><strong>The 300 rule</strong> (regular rhythms): 300 ÷ the number of large squares between two R waves. 4 large squares → 75 per minute.</li>
+    <li><strong>The 1500 rule</strong> (more precise): 1500 ÷ the number of small squares between two R waves. 20 small squares → 75 per minute.</li>
+    <li><strong>The 6-second method</strong> (best for irregular rhythms such as atrial fibrillation): count the QRS complexes in a 6-second strip and multiply by 10. The simulator’s strip is exactly 6 seconds wide.</li>
+  </ul>
+
+  <h2 id="method">Reading a rhythm strip in five steps</h2>
+  <ol>
+    <li><strong>Rate:</strong> is it slow (under 60), normal or fast (over 100)?</li>
+    <li><strong>Rhythm:</strong> are the R waves evenly spaced? Regular, regularly irregular (a repeating pattern) or irregularly irregular?</li>
+    <li><strong>P waves:</strong> is there one upright P wave before every QRS, and a QRS after every P wave?</li>
+    <li><strong>PR interval:</strong> is it 120–200 ms, and is it the same every beat?</li>
+    <li><strong>QRS width:</strong> narrow (under 120 ms) means the impulse used the normal bundle branches; wide means it started in the ventricles or a bundle branch is blocked.</li>
+  </ol>
+  <p>Always look at the patient as well as the monitor. A loose electrode or movement can look like a dangerous rhythm.</p>
+
+  <h2 id="rhythms">Common rhythms at a glance</h2>
+  <table>
+    <thead><tr><th>Rhythm</th><th>Rate</th><th>Regular?</th><th>P waves</th><th>PR interval</th><th>QRS</th></tr></thead>
+    <tbody>
+      <tr><td>Normal sinus rhythm</td><td>60–100</td><td>Yes</td><td>One before every QRS</td><td>120–200 ms</td><td>Narrow</td></tr>
+      <tr><td>Sinus bradycardia</td><td>Under 60</td><td>Yes</td><td>Normal</td><td>Normal</td><td>Narrow</td></tr>
+      <tr><td>Sinus tachycardia</td><td>Over 100</td><td>Yes</td><td>Normal</td><td>Normal</td><td>Narrow</td></tr>
+      <tr><td>Atrial fibrillation</td><td>Varies</td><td>Irregularly irregular</td><td>None; wavy baseline</td><td>None</td><td>Narrow</td></tr>
+      <tr><td>Atrial flutter</td><td>Often 150 (2:1) or 75 (4:1)</td><td>Usually</td><td>Sawtooth flutter waves, 300 per minute</td><td>None</td><td>Narrow</td></tr>
+      <tr><td>SVT (AV nodal re-entry)</td><td>150–250</td><td>Yes</td><td>Hidden</td><td>Not measurable</td><td>Narrow</td></tr>
+      <tr><td>First-degree AV block</td><td>Usually normal</td><td>Yes</td><td>Normal</td><td>Over 200 ms, constant</td><td>Narrow</td></tr>
+      <tr><td>Second-degree type I (Wenckebach)</td><td>Usually normal or slow</td><td>Grouped beats</td><td>Some not followed by a QRS</td><td>Gets longer, then a beat drops</td><td>Usually narrow</td></tr>
+      <tr><td>Second-degree type II (Mobitz II)</td><td>Often slow</td><td>Pauses</td><td>Some not followed by a QRS</td><td>Constant, then a beat drops</td><td>Often wide</td></tr>
+      <tr><td>Third-degree (complete) block</td><td>20–60</td><td>Yes, but P and QRS separate</td><td>March through, unrelated to QRS</td><td>Keeps changing</td><td>Narrow or wide</td></tr>
+      <tr><td>Premature ventricular contractions</td><td>Underlying rate</td><td>Early beats</td><td>None before the PVC</td><td>None for the PVC</td><td>Wide and bizarre</td></tr>
+      <tr><td>Ventricular tachycardia</td><td>Over 100</td><td>Usually</td><td>May be seen, unrelated</td><td>None</td><td>Wide</td></tr>
+      <tr><td>Ventricular fibrillation</td><td>None</td><td>Chaotic</td><td>None</td><td>None</td><td>None</td></tr>
+      <tr><td>Asystole</td><td>None</td><td>—</td><td>None (sometimes P waves only)</td><td>None</td><td>None</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="relevance">Why it matters in healthcare</h2>
+  <p>
+    Nurses, paramedics and doctors read rhythm strips every day: on cardiac monitors, during exercise tests and in
+    emergencies. Recognising a dangerous rhythm early saves lives. Heart rhythm is affected by many things that are
+    checked on the ward, including <strong>potassium</strong> and <strong>magnesium</strong> levels in the blood, oxygen
+    levels, body temperature, thyroid hormones and many common medicines (for example beta blockers, digoxin and
+    some antibiotics that lengthen the QT interval).
+  </p>
+  <p>
+    In a cardiac arrest, the rhythm decides the treatment. <strong>Ventricular fibrillation</strong> and
+    <strong>pulseless ventricular tachycardia</strong> are “shockable”: a defibrillator shock can stop the chaotic
+    activity so the SA node can take over again. <strong>Asystole</strong> and <strong>pulseless electrical
+    activity</strong> are not shockable and need CPR and medicines. In all of them, good chest compressions keep blood
+    flowing to the brain until the heart restarts.
+  </p>
+
+  <h2 id="terms">Key terms</h2>
+  <dl>
+    <dt>Depolarisation / repolarisation</dt>
+    <dd>The cell’s membrane voltage flipping from negative to positive (which triggers contraction) and then returning to its resting negative value.</dd>
+    <dt>Automaticity</dt>
+    <dd>The ability of pacemaker cells to fire on their own without a nerve signal.</dd>
+    <dt>Ectopic beat</dt>
+    <dd>A beat that starts anywhere other than the SA node.</dd>
+    <dt>Re-entry</dt>
+    <dd>An impulse that keeps travelling around a loop of tissue, re-activating it each lap. It causes atrial flutter, most SVTs and many VTs.</dd>
+    <dt>AV block</dt>
+    <dd>Delayed or failed conduction from the atria to the ventricles.</dd>
+    <dt>Arrhythmia</dt>
+    <dd>Any heart rhythm other than normal sinus rhythm.</dd>
+  </dl>
+
+  <h2 id="misconceptions">Common misconceptions</h2>
+  <ul>
+    <li><strong>“The ECG shows the heart contracting.”</strong> It shows electrical activity. The heart usually contracts just after, but in pulseless electrical activity the ECG can look organised while the heart pumps no blood.</li>
+    <li><strong>“A flat part of the ECG means the heart is resting.”</strong> During the ST segment all the ventricular muscle is depolarised and contracting hard; the line is flat because nothing is changing.</li>
+    <li><strong>“The T wave shows the ventricles relaxing.”</strong> It shows repolarisation. Relaxation follows it.</li>
+    <li><strong>“A defibrillator restarts a stopped heart.”</strong> A shock stops chaotic activity so the heart’s own pacemaker can take over. It is not used for asystole.</li>
+  </ul>
+
+  <div class="callout callout-warn">
+    <p>
+      <strong>Educational model only.</strong> This simulator shows simplified textbook rhythms in one lead and cannot be
+      used to interpret a real ECG, diagnose a heart condition or decide on treatment. It is not medical advice or clinical
+      guidance. Real patients need a full 12-lead ECG interpreted by a qualified professional, and in an emergency follow
+      your training and local protocols. If you have concerns about your health, speak to a qualified healthcare
+      professional. See our <a href="/disclaimer/">educational and medical disclaimer</a>.
+    </p>
+  </div>
+
+  <h2 id="takeaways">Key takeaways</h2>
+  <ul>
+    <li>SA node → atria (P wave) → AV node delay (PR segment) → bundle of His → bundle branches → Purkinje fibres → ventricles (QRS) → repolarisation (T wave).</li>
+    <li>Small square = 0.04 s, large square = 0.2 s; normal PR 120–200 ms, normal QRS under 120 ms.</li>
+    <li>Narrow QRS: the impulse used the normal pathway. Wide QRS: it started in the ventricles or a bundle branch is blocked.</li>
+    <li>Read every strip in order: rate, rhythm, P waves, PR interval, QRS width.</li>
+    <li>VF and pulseless VT are shockable; asystole is not.</li>
+  </ul>
+  <p class="muted">
+    Model note: the 3D heart is from BodyParts3D (© The Database Center for Life Science, CC BY 4.0), simplified for
+    the web. The order and timing of activation were calculated through the real shape of its walls using textbook
+    conduction speeds. The ECG is a smooth textbook lead II trace whose P wave and QRS last as long as the model’s atria
+    and ventricles take to activate. Real hearts and real ECGs vary from person to person.
+  </p>
+</SimulatorLayout>

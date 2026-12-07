@@ -1,0 +1,177 @@
+---
+import SimShell from '../../components/sim/SimShell.astro';
+import SliderControl from '../../components/sim/SliderControl.astro';
+import ChoiceControl from '../../components/sim/ChoiceControl.astro';
+import ToggleControl from '../../components/sim/ToggleControl.astro';
+import Readout from '../../components/sim/Readout.astro';
+import SimKey from '../../components/sim/SimKey.astro';
+import { DRUGS, DRUG_IDS } from './data';
+---
+
+<SimShell
+  id="pk-sim"
+  label="A body showing a drug being absorbed, carried in the blood, spread into the tissues and removed by the liver and kidneys, beside a graph of the blood level over time with the therapeutic range."
+  hint="Click an organ or the graph to learn more"
+  aspect="16 / 10"
+>
+  <div class="ctrl">
+    <label class="ctrl-label" for="pk-drug">Drug (fictional)</label>
+    <select id="pk-drug" class="select" data-drug>
+      {DRUG_IDS.map((id) => <option value={id}>{DRUGS[id].name}</option>)}
+    </select>
+  </div>
+  <div class="pk-box" aria-live="polite">
+    <p data-drug-about></p>
+    <p class="pk-like" data-drug-like></p>
+    <p class="pk-range" data-drug-range></p>
+  </div>
+
+  <ChoiceControl
+    name="pk-route"
+    label="How it is given"
+    value="oral"
+    options={[
+      { value: 'oral', label: 'Tablet' },
+      { value: 'bolus', label: 'Injection' },
+      { value: 'infusion', label: 'Drip' },
+    ]}
+  />
+  <p class="pk-note" data-route-note></p>
+
+  <div data-intermittent class="pk-group">
+    <SliderControl name="pk-dose" label="Dose" min={50} max={1500} step={50} value={500} />
+    <ChoiceControl
+      name="pk-interval"
+      label="How often"
+      value="6"
+      options={[
+        { value: '4', label: '4 h' },
+        { value: '6', label: '6 h' },
+        { value: '8', label: '8 h' },
+        { value: '12', label: '12 h' },
+        { value: '24', label: '24 h' },
+      ]}
+    />
+  </div>
+  <div data-infusion class="pk-group" hidden>
+    <SliderControl name="pk-rate" label="Drip rate" min={5} max={200} step={5} value={70} />
+  </div>
+  <ToggleControl name="pk-load" label="Start with a loading dose" />
+
+  <SliderControl name="pk-kidney" label="Kidney function" min={10} max={100} step={5} value={100} scale={['Failing', 'Normal']} />
+  <SliderControl name="pk-liver" label="Liver function" min={10} max={100} step={5} value={100} scale={['Failing', 'Normal']} />
+
+  <div class="pk-buttons">
+    <button type="button" class="btn btn-sm" data-miss>Miss the next dose</button>
+    <button type="button" class="btn btn-sm" data-extra>Give an extra dose now</button>
+    <button type="button" class="btn btn-sm" data-stop>Stop the drug</button>
+  </div>
+
+  <ChoiceControl
+    name="pk-speed"
+    label="Speed"
+    value="normal"
+    options={[
+      { value: 'slow', label: 'Slow' },
+      { value: 'normal', label: 'Normal' },
+      { value: 'fast', label: 'Fast' },
+    ]}
+    help="Reset starts again and keeps the last run as a grey line, so you can compare."
+  />
+
+  <div class="pk-box pk-now">
+    <strong>What is happening</strong>
+    <p data-now></p>
+  </div>
+
+  <SimKey
+    items={[
+      { label: 'Drug molecules', color: '#8e5cf0' },
+      { label: 'Changed (metabolised) by the liver', color: '#98a0aa' },
+      { label: 'Therapeutic range', color: '#2fa36b', shape: 'square' },
+      { label: 'Toxic range', color: '#e04b4b', shape: 'square' },
+      { label: 'Steady-state average', color: '#d9902b', shape: 'line' },
+      { label: 'Predicted level (dashed) and previous run (grey)', color: '#8d96a0', shape: 'line' },
+    ]}
+  />
+
+  <Fragment slot="readouts">
+    <Readout name="zone" label="Effect now" key />
+    <Readout name="level" label="Blood level now" />
+    <Readout name="peaks" label="Peak / trough (last dose)" />
+    <Readout name="thalf" label="Half-life" />
+    <Readout name="cl" label="Clearance" />
+    <Readout name="f" label="Bioavailability (F)" />
+    <Readout name="ss" label="Steady state" />
+    <Readout name="fate" label="Where the drug given so far is" />
+  </Fragment>
+</SimShell>
+
+<style>
+  .pk-group {
+    display: grid;
+    gap: var(--sim-gap, 14px);
+  }
+  .pk-box {
+    padding: 12px 14px;
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    font-size: 0.9rem;
+  }
+  .pk-box p {
+    margin: 0;
+    color: var(--text-muted);
+  }
+  .pk-box p + p {
+    margin-top: 6px;
+  }
+  .pk-like {
+    font-size: 0.84rem;
+  }
+  .pk-range {
+    font-weight: 700;
+    color: var(--text) !important;
+  }
+  .pk-note {
+    margin: -6px 0 0;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+  .pk-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pk-now {
+    min-height: 9em;
+  }
+  .pk-now p {
+    margin-top: 4px;
+  }
+  :global(#pk-sim .pk-disabled) {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  [data-intermittent][hidden],
+  [data-infusion][hidden],
+  .pk-buttons [hidden] {
+    display: none;
+  }
+  :global(#pk-sim) {
+    --stage-aspect-mobile: 3 / 5.4;
+  }
+  :global(#pk-sim .sim-canvas) {
+    cursor: pointer;
+  }
+  @media (max-width: 640px) {
+    :global(#pk-sim [data-hint]) {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { mountSim } from '../shared/controller';
+  import { initPk } from './pk';
+  mountSim('#pk-sim', initPk);
+</script>

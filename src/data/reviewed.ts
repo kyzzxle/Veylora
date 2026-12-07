@@ -12,7 +12,7 @@ export const reviewed: Record<string, string> = {
   physics: '2026-12-06',
   astronomy: '2026-12-06',
   mathematics: '2026-12-06',
-  'anatomy-physiology': '2026-12-06',
+  'anatomy-physiology': '2026-12-07',
   zoology: '2026-12-07',
   botany: '2026-12-07',
   'earth-science': '2026-12-07',

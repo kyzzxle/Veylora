@@ -76,8 +76,8 @@ const CLEAN = `
 `;
 
 async function capture(s, url, theme, file, loopFile) {
-  await send('Page.navigate', { url: `${SITE}/_preview-theme/?${theme}` }, s);
-  await sleep(300);
+  // The site follows the system theme when none is saved, and the profile is fresh
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }, { name: 'prefers-color-scheme', value: theme }] }, s);
   await send('Page.navigate', { url: SITE + url }, s);
   // Wait for the page and any 3D models to load
   for (let i = 0; i < 60; i++) {

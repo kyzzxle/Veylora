@@ -2548,4 +2548,82 @@ export const missions: Record<string, Mission[]> = {
         'Plankton absorb mercury and it is not excreted, so each animal that eats many smaller ones stores the mercury of all of them. It is concentrated about five times at each step up the chain: biomagnification. Large fish and herons end up with the most, above the safe-to-eat limit. Big, long-lived animals take a long time to reach balance, so their mercury keeps rising for a while even after the source stops.',
     },
   ],
+  'anatomy-physiology/cardiac-conduction-ecg': [
+    {
+      title: 'Holding the impulse back',
+      predict: 'If the AV node takes longer to pass the impulse on, which part of the ECG will change?',
+      steps: ['Choose Normal sinus rhythm and read the PR interval.', 'Drag “AV node delay (PR interval)” to 280 ms and watch the strip, the PR interval readout and the rhythm name.'],
+      explain: 'Why does a slow AV node lengthen only the PR interval?',
+      answer:
+        'The PR interval grows from 160 ms to 280 ms, and the rhythm becomes first-degree AV block (PR longer than 200 ms). The P wave, QRS and T wave keep their shape, and every P wave is still followed by a QRS. The PR interval is the time from the start of atrial activation to the start of ventricular activation, and most of it is spent waiting in the AV node, so a slower node stretches that gap and nothing else.',
+    },
+    {
+      title: 'Wide or narrow?',
+      predict: 'A beat that starts in the ventricle wall, not in the SA node: will its QRS be narrower or wider than normal?',
+      steps: ['Choose “Sinus rhythm with premature ventricular contractions (PVCs)” and set the speed to 1/10.', 'Press “Trigger an early beat (PVC)” and watch where the wave starts in the 3D heart.', 'Drag across the wide QRS on the strip to measure it, then measure a normal QRS.'],
+      explain: 'Why is the QRS of a PVC wide and the T wave upside down?',
+      answer:
+        'The normal QRS is about 100 ms; the PVC is about 160 ms. A normal beat reaches the ventricles through the bundle branches and Purkinje fibres, which carry the impulse at 2–4 m/s, so the whole muscle is activated almost at once. A PVC starts in the muscle and has to spread from cell to cell at about 0.5 m/s, so activation takes longer and the QRS is wide. Recovery follows the same unusual route, so the T wave points the opposite way to the QRS.',
+    },
+    {
+      title: 'When the bridge is cut',
+      predict: 'In complete heart block the SA node is firing at 75 per minute. What will the heart rate be?',
+      steps: ['Choose “Third-degree (complete) heart block”.', 'Compare the Atrial rate and Heart rate (ventricles) readouts.', 'Watch the AV node at 1/10 speed, then move the SA node rate slider.'],
+      explain: 'Where do the ventricular beats come from?',
+      answer:
+        'The atria keep beating at 75 per minute, but the ventricles beat at only about 38 per minute, and the P waves march through the strip with no link to the QRS complexes. No impulse crosses the AV node, so a backup pacemaker low in the ventricles takes over. Its beats are slow and wide (about 140 ms) and do not change when you move the SA node slider. This is dangerous: the heart rate is too low to keep blood pressure up, and patients usually need a pacemaker.',
+    },
+  ],
+  'anatomy-physiology/acid-base-balance': [
+    {
+      title: 'Breathing away acid',
+      predict: 'Acid lowers bicarbonate from 24 to 12 mmol/L. How low would the pH fall if breathing could not help?',
+      steps: ['Choose Explore and set the speed to 1 s = 1 hour.', 'Set “Metabolic acid or alkali” to −12, switch off “Breathing can compensate” and press Start. Read the pH after a day.', 'Press Reset, set −12 again with breathing compensation on, and compare.'],
+      explain: 'How does breathing protect the pH in a metabolic acidosis?',
+      answer:
+        'Without breathing compensation the pH falls to about 7.10. With it, breathing becomes deep and fast, PaCO₂ falls to about 20 mmHg and the pH settles at about 7.23. pH depends on the ratio of HCO₃⁻ to CO₂, so blowing off CO₂ pulls the ratio back towards 20 to 1. The result fits Winter’s formula: 1.5 × 8 + 8 = 20.',
+    },
+    {
+      title: 'Days, not minutes',
+      predict: 'A trekker arrives at 4,000 m and starts breathing harder. How long until their pH is back near normal?',
+      steps: ['Choose the patient “Trekking to high altitude” and the speed 1 s = 12 hours.', 'Press Start and watch the pH, HCO₃⁻ and the kidney compensation bar for five days.'],
+      explain: 'Why is this compensation so slow?',
+      answer:
+        'After 6 hours the pH is about 7.50 with PaCO₂ about 28 mmHg. Over 3–5 days the kidneys excrete bicarbonate, HCO₃⁻ falls from 24 to about 18 and the pH settles at about 7.43: a fully compensated respiratory alkalosis. Breathing changes CO₂ in minutes, but the kidneys must change how much acid and bicarbonate they excrete every day, which takes days to build up.',
+    },
+    {
+      title: 'A normal pH that hides two problems',
+      predict: 'After an aspirin overdose the pH is 7.43. Is the acid–base balance normal?',
+      steps: ['Choose “Aspirin (salicylate) overdose” and press Start.', 'After about 6 hours, pause and read the pH, PaCO₂, HCO₃⁻ and anion gap.', 'Work out Winter’s formula: 1.5 × HCO₃⁻ + 8.'],
+      explain: 'How do you spot a mixed disorder?',
+      answer:
+        'At 6 hours the pH is about 7.43, but PaCO₂ is about 20 mmHg and HCO₃⁻ about 13 mmol/L, and the anion gap is high. Salicylate drives breathing (a respiratory alkalosis) and makes acids build up (a metabolic acidosis), and the two cancel out in the pH. Winter’s formula predicts a PaCO₂ of about 27.5 for the acidosis alone, so the measured 20 reveals the second problem. A normal pH never proves the balance is normal.',
+    },
+  ],
+  'anatomy-physiology/pharmacokinetics': [
+    {
+      title: 'Why the wait?',
+      predict: 'Cardoxin has a half-life of 36 hours and is taken once a day. How long until its level is in the therapeutic range, and stays there?',
+      steps: ['Choose Cardoxin and press Start. Watch the level for 3 days and note when the troughs stay inside the green band.', 'Switch on “Start with a loading dose” (the simulator starts again) and press Start.', 'Compare the new line with the grey line from the first run.'],
+      explain: 'What did the loading dose change, and what did it not change?',
+      answer:
+        'Without a loading dose the level stays below the range on day 1, first enters it on day 2 and only stays in it from about day 3; it settles after about a week (5 × 36 h). The 675 mg loading dose fills the 300 L volume of distribution at once, so the level is in the range (about 1.0–1.5 mg/L) within an hour. The steady-state level itself is the same in both runs, because it depends only on the maintenance dose and clearance.',
+    },
+    {
+      title: 'When the kidneys slow down',
+      predict: 'The kidneys clear 70% of Cardoxin. What will happen to its level if kidney function falls to 30% and the dose stays the same?',
+      steps: ['Choose Cardoxin and set Kidney function to 30%.', 'Press Start and watch the half-life readout, the dashed predicted line and the level over 10 days.', 'Then try halving the dose to 125 mg, or giving 250 mg every 48 hours instead.'],
+      explain: 'Why does a dose that was safe become toxic, and how can it be fixed?',
+      answer:
+        'Clearance falls from 5.8 to 2.9 L/h, so the half-life almost doubles to about 71 hours. The level keeps climbing for longer and passes the toxic limit of 2.0 mg/L after about 5 days, settling at about 2.2–2.7 mg/L. Halving the dose rate (125 mg daily, or 250 mg every 48 hours) brings the average back to about 1.3 mg/L. Toxicity appears days after the kidneys fail, which is why kidney function and drug levels are monitored.',
+    },
+    {
+      title: 'Tablet or injection?',
+      predict: 'Prolanol is usually given as 150 mg tablets. Would 150 mg injected into a vein give the same level?',
+      steps: ['Choose Prolanol and press Start. Note the peak and trough after a day.', 'Switch “How it is given” to Injection and press Start again, keeping 150 mg.', 'Lower the dose until the injection gives about the same average level as the tablets.'],
+      explain: 'Why must the injection dose be so much smaller?',
+      answer:
+        'The tablets give peaks of about 120 and troughs of about 51 µg/L, inside the range. The same 150 mg injected gives peaks of about 670 µg/L, far into the toxic range. Only 25% of a swallowed dose reaches the blood, because the liver removes 75% on the first pass, so about 40 mg injected gives the same average level (about 90–100 µg/L). Tablet and injection doses are never interchangeable.',
+    },
+  ],
 };

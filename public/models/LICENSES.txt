@@ -1,7 +1,7 @@
 3D ANATOMY MODELS USED ON VEYLORA
 =================================
 
-These three files are gzip files in a custom format. See the notes in
+These four files are gzip files in a custom format. See the notes in
 https://github.com/kyzzxle/Veylora/tree/main/tools/anatomy
 
 Neither source project has endorsed Veylora. The models are provided as they
@@ -9,15 +9,15 @@ are, without any warranty. They are for education only and are not medical
 tools.
 
 
-1. skeleton.bin and muscles.bin
--------------------------------
+1. skeleton.bin, muscles.bin and heart.bin
+------------------------------------------
 Credit:  BodyParts3D, (c) The Database Center for Life Science
          licensed under CC Attribution 4.0 International
 Source:  BodyParts3D 4.0 (isa_BP3D_4.0_obj_99.zip)
          https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html
 License: https://creativecommons.org/licenses/by/4.0/
 
-Changes to both files:
+Changes to all three files:
 - simplified so that they load faster
 - changed to metres, with Y pointing up
 - saved in a smaller format
@@ -27,6 +27,16 @@ Changes to skeleton.bin:
 - the three parts of the sternum were grouped
 - a duplicate hyoid bone was left out
 - joint centres and axes were estimated from the bones and added
+
+Changes to heart.bin:
+- only the heart, the great vessels and the coronary vessels were used
+- the inferior vena cava was cut short with a flat end
+- the heart's conduction system (SA node, AV node, bundle of His, bundle
+  branches and Purkinje fibres) was drawn in by estimating its position from
+  landmarks on the heart, following published anatomy
+- the time at which an electrical wave reaches each point of the heart muscle
+  was calculated and added; these times are a teaching estimate, not
+  measurements
 
 Changes to muscles.bin:
 - duplicates of some parts were left out

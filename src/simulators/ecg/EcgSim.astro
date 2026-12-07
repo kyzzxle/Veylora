@@ -1,0 +1,223 @@
+---
+import SimShell from '../../components/sim/SimShell.astro';
+import SliderControl from '../../components/sim/SliderControl.astro';
+import ChoiceControl from '../../components/sim/ChoiceControl.astro';
+import ToggleControl from '../../components/sim/ToggleControl.astro';
+import Readout from '../../components/sim/Readout.astro';
+import SimKey from '../../components/sim/SimKey.astro';
+import { RHYTHMS } from './data';
+
+const groups = ['Sinus rhythms', 'Atrial rhythms', 'Heart blocks', 'Ventricular rhythms'] as const;
+---
+
+<SimShell
+  id="ecg-sim"
+  label="A 3D heart and a lead II ECG strip. The heart muscle lights up as the electrical wave spreads through it, in time with the ECG trace."
+  loadingText="Loading the 3D heart…"
+  hint="Drag to rotate · click a part · drag on the ECG to measure"
+  aspect="1 / 1"
+  badge="Normal sinus rhythm"
+>
+  <div slot="stage" class="ecg-stage">
+    <div class="ecg-view">
+      <div class="sim-3d" data-three></div>
+      <div class="ecg-labels" data-labels aria-hidden="true"></div>
+      <p class="ecg-no3d" data-no3d hidden>The 3D heart could not be shown in this browser, but the ECG strip below still works.</p>
+    </div>
+    <canvas class="ecg-strip" data-strip role="img" aria-label="Lead II ECG strip, sweeping from left to right like a bedside monitor."></canvas>
+  </div>
+
+  <div class="ctrl">
+    <label class="ctrl-label" for="ecg-rhythm">Heart rhythm</label>
+    <select id="ecg-rhythm" class="select" data-rhythm>
+      {
+        groups.map((g) => (
+          <optgroup label={g}>
+            {Object.entries(RHYTHMS)
+              .filter(([, r]) => r.group === g)
+              .map(([id, r]) => (
+                <option value={id}>{r.name}</option>
+              ))}
+          </optgroup>
+        ))
+      }
+    </select>
+  </div>
+
+  <div class="ecg-info" aria-live="polite">
+    <strong data-info-name>Normal sinus rhythm</strong>
+    <p data-info-what></p>
+    <p class="ecg-sub">On the ECG</p>
+    <ul data-info-clues></ul>
+    <p class="ecg-why" data-info-why></p>
+  </div>
+
+  <div data-when="rate">
+    <SliderControl name="ecg-rate" label="SA node rate" min={30} max={180} step={1} value={75} scale={['Slow', 'Fast']} help="How often the SA node fires, in beats per minute." />
+  </div>
+  <div data-when="pr">
+    <SliderControl name="ecg-pr" label="AV node delay (PR interval)" min={120} max={360} step={10} value={160} help="From the start of the P wave to the start of the QRS. Normal is 120–200 ms." />
+  </div>
+  <div data-when="pvc">
+    <button type="button" class="btn btn-sm" data-add-pvc>Trigger an early beat (PVC)</button>
+  </div>
+
+  <ChoiceControl
+    name="ecg-speed"
+    label="Speed"
+    value="1"
+    options={[
+      { value: '1', label: 'Real time' },
+      { value: '0.25', label: '¼ speed' },
+      { value: '0.1', label: '1/10 speed' },
+    ]}
+    help="Slow it down to watch the wave spread through the heart."
+  />
+
+  <div class="ecg-now" aria-live="off">
+    <strong>Right now</strong>
+    <p data-now></p>
+  </div>
+
+  <ToggleControl name="ecg-see" label="See-through heart walls" checked />
+  <ToggleControl name="ecg-path" label="Show the conduction system" checked />
+  <ToggleControl name="ecg-wlabels" label="Label the waves and intervals" checked />
+  <ToggleControl name="ecg-hlabels" label="Label the heart" checked />
+  <ToggleControl name="ecg-vessels" label="Show the coronary vessels" checked />
+
+  <SimKey
+    items={[
+      { label: 'Resting heart muscle', color: '#a5403f' },
+      { label: 'Wave of depolarisation', color: '#fff3b0' },
+      { label: 'Depolarised muscle', color: '#ffa245' },
+      { label: 'Conduction system', color: '#d9b23c', shape: 'line' },
+      { label: 'Impulse in the conduction system', color: '#fff6c8', shape: 'line' },
+    ]}
+  />
+
+  <Fragment slot="toolbar">
+    <button type="button" class="btn btn-sm" data-clear-cal hidden>Clear measurement</button>
+  </Fragment>
+
+  <Fragment slot="readouts">
+    <Readout name="rhythm" label="Rhythm" key />
+    <Readout name="hr" label="Heart rate (ventricles)" />
+    <Readout name="arate" label="Atrial rate" />
+    <Readout name="pr" label="PR interval" />
+    <Readout name="qrs" label="QRS width" />
+    <Readout name="qt" label="QT (corrected QTc)" />
+    <Readout name="reg" label="Regular?" />
+  </Fragment>
+</SimShell>
+
+<style>
+  .ecg-stage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .ecg-view {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .ecg-strip {
+    display: block;
+    width: 100%;
+    aspect-ratio: 150 / 46;
+    flex: none;
+    border-top: 1px solid var(--border);
+    touch-action: pan-y;
+    cursor: crosshair;
+  }
+  .ecg-labels {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .ecg-labels :global(span) {
+    position: absolute;
+    left: 0;
+    top: 0;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--bg-elev) 86%, transparent);
+    color: var(--text);
+    font-size: 0.74rem;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+  .ecg-labels :global(span.is-path) {
+    background: color-mix(in srgb, #3a2c06 82%, transparent);
+    color: #ffe9a3;
+  }
+  .ecg-labels :global(span[hidden]) {
+    display: none;
+  }
+  .ecg-no3d {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 24px;
+    text-align: center;
+    color: var(--text-muted);
+  }
+  .ecg-info,
+  .ecg-now {
+    padding: 14px;
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    font-size: 0.9rem;
+  }
+  .ecg-info p,
+  .ecg-now p {
+    margin: 4px 0 0;
+    color: var(--text-muted);
+  }
+  .ecg-info ul {
+    margin: 4px 0 0;
+    padding-left: 1.1em;
+    color: var(--text-muted);
+  }
+  .ecg-info li {
+    margin: 2px 0;
+  }
+  .ecg-sub {
+    font-weight: 700;
+    color: var(--text) !important;
+    margin-top: 10px !important;
+  }
+  .ecg-why {
+    margin-top: 10px !important;
+  }
+  .ecg-now {
+    min-height: 7.2em;
+  }
+  [data-when][hidden] {
+    display: none;
+  }
+  :global(#ecg-sim) {
+    --stage-aspect-mobile: 3 / 4.8;
+  }
+
+  @media (max-width: 640px) {
+    :global(#ecg-sim [data-badge]) {
+      display: none;
+    }
+    .ecg-labels :global(span) {
+      font-size: 0.66rem;
+      padding: 1px 6px;
+    }
+  }
+</style>
+
+<script>
+  import { mountSim } from '../shared/controller';
+  import { initEcg } from './ecg';
+  mountSim('#ecg-sim', initEcg);
+</script>

@@ -1,0 +1,108 @@
+import type { QuizQuestion } from '../quiz-types';
+
+export const ecgQuiz: QuizQuestion[] = [
+  {
+    question: 'Where does each normal heartbeat start?',
+    options: ['The AV node', 'The SA node in the wall of the right atrium', 'The bundle of His', 'The apex of the left ventricle'],
+    answer: 1,
+    explanation: 'The sinoatrial (SA) node is the natural pacemaker. Its cells depolarise on their own, about 60–100 times a minute at rest.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'What does the P wave show?',
+    options: ['Ventricular depolarisation', 'Ventricular repolarisation', 'Atrial depolarisation', 'The AV node firing'],
+    answer: 2,
+    explanation: 'The P wave is the wave of depolarisation spreading across the atria. Watch the atria light up in the simulator as the P wave is drawn.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Why is there a short flat line (the PR segment) between the P wave and the QRS complex?',
+    options: [
+      'The heart is resting between beats',
+      'The impulse is delayed in the AV node, giving the atria time to empty into the ventricles',
+      'The ventricles are repolarising',
+      'The ECG machine needs time to reset',
+    ],
+    answer: 1,
+    explanation: 'The AV node slows conduction by about a tenth of a second. The impulse then crosses the bundle of His and bundle branches, which are too small to show on the ECG.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'On standard ECG paper at 25 mm/s, how long is one small square?',
+    options: ['0.02 s', '0.04 s', '0.2 s', '1 s'],
+    answer: 1,
+    explanation: 'One small (1 mm) square is 0.04 s (40 ms) and one large (5 mm) square is 0.2 s. Use the callipers on the strip to check.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'There are 4 large squares between two R waves on a regular strip. What is the heart rate?',
+    options: ['40 per minute', '60 per minute', '75 per minute', '120 per minute'],
+    answer: 2,
+    explanation: '300 ÷ 4 large squares = 75 per minute. Four large squares are 0.8 s, and 60 ÷ 0.8 = 75.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'Which value is a normal PR interval?',
+    options: ['80 ms', '160 ms', '260 ms', '400 ms'],
+    answer: 1,
+    explanation: 'A normal PR interval is 120–200 ms (3–5 small squares). Longer than 200 ms, with every P wave conducted, is first-degree AV block.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Why is the QRS complex of a premature ventricular contraction (PVC) wide?',
+    options: [
+      'The ventricles are larger during a PVC',
+      'The impulse starts in the ventricle muscle and spreads slowly from cell to cell, not through the fast Purkinje fibres',
+      'The AV node delays it',
+      'The atria contract at the same time',
+    ],
+    answer: 1,
+    explanation: 'Purkinje fibres conduct at 2–4 m/s, ordinary muscle at well under 1 m/s. In the simulator, a normal QRS takes about 97 ms and a PVC about 164 ms.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'A strip is irregularly irregular, with no P waves and a wavy baseline. What is the most likely rhythm?',
+    options: ['Atrial flutter', 'Atrial fibrillation', 'Sinus arrhythmia', 'Third-degree heart block'],
+    answer: 1,
+    explanation: 'In atrial fibrillation the atria quiver chaotically, so there are no P waves, and the AV node lets impulses through at random, so the QRS complexes have no pattern.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'The PR interval gets longer with each beat until a P wave is not followed by a QRS, and then the cycle repeats. What is this?',
+    options: ['First-degree AV block', 'Second-degree AV block type I (Wenckebach)', 'Second-degree AV block type II (Mobitz II)', 'Third-degree heart block'],
+    answer: 1,
+    explanation: 'In Wenckebach the AV node tires a little more with each beat until one impulse fails. In Mobitz II the PR interval stays the same before the dropped beat.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'In complete (third-degree) heart block, what keeps the ventricles beating?',
+    options: [
+      'The SA node, through the AV node',
+      'Nothing: the ventricles stop',
+      'A slower backup (escape) pacemaker below the block',
+      'The atria pushing blood through',
+    ],
+    answer: 2,
+    explanation: 'Cells lower in the conduction system can fire on their own, but more slowly: about 40–60 a minute in the AV junction and 20–40 in the ventricles. The P waves and QRS complexes then have no link.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'Which two rhythms are “shockable”, meaning a defibrillator shock is part of the treatment of a cardiac arrest?',
+    options: ['Asystole and sinus bradycardia', 'Ventricular fibrillation and pulseless ventricular tachycardia', 'Atrial fibrillation and atrial flutter', 'First-degree and second-degree AV block'],
+    answer: 1,
+    explanation: 'A shock stops the chaotic or very fast ventricular activity so a normal rhythm can restart. Asystole and pulseless electrical activity are not shockable; they need CPR and medicines.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'Why does a normal T wave point upwards in lead II, the same way as the QRS?',
+    options: [
+      'Because repolarisation is the same as depolarisation',
+      'Because the outer wall of the ventricles repolarises before the inner wall, the reverse of the order of activation',
+      'Because the atria repolarise at the same time',
+      'Because the T wave is caused by the valves closing',
+    ],
+    answer: 1,
+    explanation: 'Repolarisation is the opposite electrical change, travelling in the opposite direction, and two opposites give the same sign. In a PVC the muscle recovers in the order it was activated, so the T wave points the other way.',
+    difficulty: 'Advanced',
+  },
+];
