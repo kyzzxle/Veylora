@@ -427,7 +427,7 @@ export function initGasExchange(root: HTMLElement) {
       const dirW = 1;
       const dirB = st.animal === 'fish' && st.counter ? -1 : 1;
       arrowLine(r.x + r.w - 90, top.y0 + 10, dirW, st.animal === 'fish' ? 'water flow' : '', fs, k);
-      arrowLine(r.x + r.w - 90, bot.y1 - 10, dirB, 'blood flow', fs, k);
+      arrowLine(r.x + r.w - 90, bot.y0 + 14, dirB, 'blood flow', fs, k);
     }
     ctx.font = fs(9.5, 600);
     ctx.fillStyle = pal['text-faint'];

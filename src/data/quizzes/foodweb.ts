@@ -77,4 +77,18 @@ export const foodWebQuiz: QuizQuestion[] = [
     explanation: 'Biomagnification: each predator eats many prey and stores their toxin, so concentrations rise up the food chain, as happened with DDT and birds of prey.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'In the simulator, removing the hawks makes the frogs crash, even though hawks never eat frogs. Why?',
+    options: ['Frogs need hawks for food', 'Snakes increase without hawks, and snakes eat frogs', 'Hawks protect frogs from disease', 'The grass dies'],
+    answer: 1,
+    explanation: 'With no hawks eating them, snakes become more common and eat more frogs. Effects spread through a food web in ways that are hard to predict.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'What is a trophic cascade?',
+    options: ['A waterfall in a habitat', 'A change at one feeding level that ripples down through the levels below', 'The flow of energy from the Sun to plants', 'A food chain with only producers'],
+    answer: 1,
+    explanation: 'Removing wolves lets deer increase, and the deer then eat more trees and grass. The effect cascades down from predators to plants.',
+    difficulty: 'Basic',
+  },
 ];

@@ -55,4 +55,25 @@ export const compareCellsQuiz: QuizQuestion[] = [
     explanation: 'The large central vacuole stores cell sap and maintains turgor in plants. Animal cells have only small vesicles or vacuoles, if any.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'Which structure is found in animal cells but is missing from most plant cells?',
+    options: ['Mitochondria', 'Centrioles', 'Ribosomes', 'Nucleus'],
+    answer: 1,
+    explanation: 'Centrioles help organise cell division in animal cells. Most plant cells divide without them.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'Why do plant cells need mitochondria as well as chloroplasts?',
+    options: ['Mitochondria make chlorophyll', 'Respiration in mitochondria releases energy from glucose, day and night', 'Mitochondria make the cell wall', 'They do not: plant cells have no mitochondria'],
+    answer: 1,
+    explanation: 'Chloroplasts store energy in glucose by photosynthesis. Mitochondria release that energy by respiration, which every living cell needs all the time, including root cells in the dark.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'What does the cell wall do that the cell membrane does not?',
+    options: ['Controls exactly what enters and leaves', 'Supports the cell and stops it bursting when it takes in water', 'Makes proteins', 'Carries out photosynthesis'],
+    answer: 1,
+    explanation: 'The cellulose wall is strong and rigid, so a plant cell can fill with water and become turgid without bursting. The membrane, inside the wall, controls what passes in and out.',
+    difficulty: 'Basic',
+  },
 ];

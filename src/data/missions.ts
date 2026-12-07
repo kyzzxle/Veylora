@@ -1638,4 +1638,264 @@ export const missions: Record<string, Mission[]> = {
         'At 80 mmHg the filtration rate barely changes (about 123 mL/min), because the kidney’s small arteries widen or narrow to keep the pressure in the glomeruli steady (autoregulation). At 60 mmHg this can no longer keep up, and filtration falls to about 61 mL/min. This is why very low blood pressure, as in severe blood loss, can damage the kidneys.',
     },
   ],
+  'zoology/animal-adaptations': [
+    {
+      title: 'Built for the Arctic',
+      predict: 'The starting animal (medium fur, large ears, brown coat, eats seeds) has about a 1 % chance of surviving a year on the tundra. Which change will help it most?',
+      steps: ['Press Reset and read the four bars and “Survive the year”.', 'Change one trait at a time: Fur to Thick, Ears to Small, Coat colour to White, Diet to Meat. Watch which bar each change fixes.', 'Press “Show a well-adapted animal” and read the survival chance.'],
+      explain: 'Why does a successful Arctic animal need several adaptations at once?',
+      answer:
+        'At first the animal is far too cold (about 10 %), finds little food (13 %) and stands out to predators (60 %), so survival is only about 1 %. Thick fur and small ears fix the temperature, a white coat fixes hiding, and a meat diet fixes food. The well-adapted animal survives about 70 % of years. Survival is the product of all four scores, so one weak area drags the whole animal down: like an Arctic fox, it needs all its adaptations together.',
+    },
+    {
+      title: 'Big ears in the desert',
+      predict: 'In a hot desert by day, will large ears help or hurt?',
+      steps: ['Choose Desert, press “Show a well-adapted animal”, then turn off “Active at night”.', 'Read the temperature bar with Ears set to Large.', 'Switch Ears to Small and read it again.'],
+      explain: 'How do large ears help a fennec fox?',
+      answer:
+        'With large ears the temperature score is about 90 %; with small ears it falls to about 51 %, and survival drops from about 34 % to 19 %. Large, thin ears are full of blood vessels and give the body a bigger surface to lose heat from. This is Allen’s rule: animals in hot places tend to have longer ears and limbs, while Arctic animals have small ones to save heat.',
+    },
+    {
+      title: 'Sleep through the winter',
+      predict: 'Hibernation saves energy in a cold winter. Is it still a good idea when the winter is mild?',
+      steps: ['Choose Forest and press “Show a well-adapted animal” (it hibernates). Read the food bar and survival.', 'Turn off “Hibernates in winter” and read them again.', 'Turn hibernation back on, set Temperature to 15 °C, and compare with and without hibernation.'],
+      explain: 'When does hibernating pay off?',
+      answer:
+        'At 8 °C hibernating helps: food rises from about 64 % to 75 % and survival from about 58 % to 68 %, because the animal sleeps through the lean winter instead of searching for scarce food. At 15 °C there is no hard winter, so hibernating wastes feeding time: survival is about 44 % with it and 52 % without. An adaptation helps only in the conditions it evolved for.',
+    },
+  ],
+  'zoology/animal-behavior': [
+    {
+      title: 'Time to fly south',
+      predict: 'What will make the songbirds migrate: cold weather or shorter days?',
+      steps: ['Choose Habitat. Set Temperature to 18 °C and lower Daylight hours to 10.', 'Watch what the flock does, then raise Daylight hours to 14 again.', 'Now keep the days at 14 hours and lower the Temperature to 0 °C.'],
+      explain: 'Why do many animals use day length as a cue?',
+      answer:
+        'At 10 hours of daylight (10.5 or less) the birds migrate south, even though it is still warm. At 14 hours they return and breed again. Cold alone at 0 °C does not make them leave. Day length changes in exactly the same way every year, so it is a reliable calendar, while the weather can change from day to day. In the model only severe cold with very little food also triggers migration.',
+    },
+    {
+      title: 'Body clock in the dark',
+      predict: 'If a mouse lives in constant darkness, will it keep to a 24-hour day?',
+      steps: ['Choose Rhythms and the Nocturnal activity pattern. Let several days build up on the record.', 'Turn on “Constant darkness (no light cue)” and watch the actogram for about 10 days.'],
+      explain: 'What does the drift show?',
+      answer:
+        'The mouse keeps a daily rhythm, but its activity starts a little earlier each day: its body clock runs at about 23.6 hours, so it drifts about 0.4 hours earlier per day, around 4 hours in 10 days. The rhythm continues without light, which proves there is an internal biological clock. Normally daylight resets it slightly each morning to keep it in step with the real day.',
+    },
+    {
+      title: 'Learning to avoid stripes',
+      predict: 'How many bad-tasting striped caterpillars will a young bird need before it learns?',
+      steps: ['Choose Learning and the “Trial & error” experiment.', 'Offer a striped caterpillar, then a plain one. Repeat a few times and read the log.', 'Press “New young bird” and try again.'],
+      explain: 'Why do many poisonous animals have bright warning colours?',
+      answer:
+        'A young bird attacks striped caterpillars about 90 % of the time at first. After one bad-tasting attack this falls to about 27 %, and after two to about 8 %, while it keeps eating plain ones. This is trial-and-error learning. Bright, easy-to-remember patterns (warning colouration) help predators learn quickly, so fewer of the poisonous prey get attacked.',
+    },
+  ],
+  'zoology/animal-classification': [
+    {
+      title: 'A mammal in the sea',
+      predict: 'A dolphin lives in water and has fins. Will the key call it a fish?',
+      steps: ['Choose Dolphin as the animal to classify.', 'Answer each question truthfully: it has a backbone, no feathers, and it has hair (a few whiskers at birth) and feeds its young milk.'],
+      explain: 'Which feature decides that a dolphin is a mammal?',
+      answer:
+        'The key reaches Mammals at the “Hair or fur?” question, before it ever asks about gills. Dolphins breathe air with lungs, have a few hairs at birth and feed their calves milk. Living in water and having a streamlined shape are adaptations, not signs of being a fish: this is convergent evolution.',
+    },
+    {
+      title: 'Counting legs',
+      predict: 'Spiders, crabs and ants all have jointed legs. Will they end up in the same group?',
+      steps: ['Classify the Ant, then the Spider, then the Crab.', 'At each “Six legs?” and “Eight legs?” question, count the legs carefully.'],
+      explain: 'What do the three groups have in common, and how do they differ?',
+      answer:
+        'All three are arthropods: jointed legs and a hard exoskeleton. Ants have six legs (insects), spiders eight (arachnids) and crabs ten, including their claws (crustaceans). Counting legs and body parts is a quick way to split the largest animal phylum.',
+    },
+    {
+      title: 'Not a fish at all',
+      predict: 'A jellyfish and a starfish both have “fish” in their names. Where will they end up?',
+      steps: ['Classify the Jellyfish, then the Starfish (sea star).', 'Watch which questions they answer “no” to, and read the notes when they appear.'],
+      explain: 'Why can a name be misleading?',
+      answer:
+        'Neither has a backbone, so neither is a fish. The jellyfish has no jointed legs, no shell or muscular foot and no segments, but it has stinging tentacles: it is a cnidarian. The starfish answers “no” to every question down the key and lands in echinoderms: spiny skin, five-part symmetry and tube feet. Everyday names often came before scientific classification.',
+    },
+  ],
+  'zoology/animal-locomotion': [
+    {
+      title: 'Holding level flight',
+      predict: 'The pigeon starts with lift at about 94 % of its weight, so it slowly sinks. How fast must it fly to stay level?',
+      steps: ['Press Reset (pigeon, 0.4 kg, 12 m/s, 6°).', 'Raise Air speed in 0.5 m/s steps and watch “Lift compared with weight”.'],
+      explain: 'Why does a small increase in speed help so much?',
+      answer:
+        'At about 12.5 m/s lift reaches about 103 % of weight and the readout shows level flight. Lift grows with the square of speed: 12.5 m/s is only 4 % faster than 12 m/s, but gives about 9 % more lift. That is why birds must fly faster, or flap harder, when they carry a heavy load.',
+    },
+    {
+      title: 'Stall!',
+      predict: 'Tilting the wing up gives more lift. Is there a limit?',
+      steps: ['Press Reset. Raise “Angle of attack” to 15° and read the lift and drag.', 'Raise it to 15.5° or more and read them again.'],
+      explain: 'What happens to the air over the wing?',
+      answer:
+        'At 15° lift is about 236 % of the bird’s weight, so it climbs steeply. Just past 15° the wing stalls: lift falls back to about 94 % of weight and drag more than doubles, to about 0.74 N. The air can no longer follow the curved upper surface, so it breaks away in eddies. Birds land by deliberately stalling just above the ground.',
+    },
+    {
+      title: 'Streamlined or boxy',
+      predict: 'Two 40 cm fish beat their tails 3 times a second. How much faster will the streamlined one swim than the boxy one?',
+      steps: ['Choose Swimming. Press Reset, then read the speed and drag for the Streamlined shape.', 'Switch Body shape to Boxy and read them again.', 'Switch back and turn off the swim bladder.'],
+      explain: 'Why are fast fish like tuna shaped like torpedoes?',
+      answer:
+        'The streamlined fish swims about 0.9 m/s (2.25 body lengths a second); the boxy one only about 0.48 m/s, while facing more drag (0.69 N against 0.24 N). Water is about 800 times denser than air, so shape matters enormously. Without its swim bladder, the fish feels a sinking force of about 0.49 N and must keep swimming to stay up, as sharks do.',
+    },
+  ],
+  'zoology/animal-vs-plant-cell': [
+    {
+      title: 'Spot the differences',
+      predict: 'How many structures do you think only plant cells have?',
+      steps: ['Turn on “Highlight the differences”.', 'Click each highlighted structure in the plant cell and read where it is found.'],
+      explain: 'What do the plant-only structures have in common?',
+      answer:
+        'Four: the cell wall, chloroplasts, the large central vacuole and starch grains. They support the cell and make or store food. A plant cannot move to find food or shelter, so it makes its own sugar by photosynthesis and keeps its shape with a rigid wall and a vacuole full of cell sap.',
+    },
+    {
+      title: 'Both kinds have power stations',
+      predict: 'Plant cells make sugar in chloroplasts. Do they still need mitochondria?',
+      steps: ['Click the mitochondria in the animal cell and read where they are found.', 'Find the mitochondria in the plant cell too.'],
+      explain: 'Why does a plant cell need both chloroplasts and mitochondria?',
+      answer:
+        'Yes: mitochondria are in both kinds of cell. Chloroplasts store the Sun’s energy in glucose, but cells need that energy released by respiration, which happens in the mitochondria, day and night. Roots and other cells that never see light rely on sugar made in the leaves.',
+    },
+    {
+      title: 'Sorting challenge',
+      predict: 'Which will be hardest to sort: the cell membrane, the centrioles or the starch grains?',
+      steps: ['Press “New question” in the sorting challenge.', 'Answer Animal only, Both or Plant only, and read the explanation each time. Aim for 10 correct.'],
+      explain: 'Why do both kinds of cell have a cell membrane, even though plant cells also have a wall?',
+      answer:
+        'Many people say “plant only” for the cell membrane, but every cell has one: the wall is a tough outer layer that lets most substances through, while the membrane controls what enters and leaves. Centrioles are found in animal cells (absent from most plant cells), and starch grains are a plant store: animals store glycogen instead.',
+    },
+  ],
+  'zoology/circulatory-systems': [
+    {
+      title: 'Single or double',
+      predict: 'Will a fish or a mammal send blood to its body at higher pressure?',
+      steps: ['Choose Fish and read the pressure bars and the “Circulation” readout.', 'Choose Mammal and compare.', 'Click “Follow one blood cell” for each animal and count how many times it passes through the heart in one circuit.'],
+      explain: 'Why does a double circulation give higher pressure?',
+      answer:
+        'The fish pushes blood to its body at about 28 mmHg; the mammal at about 93 mmHg. In a fish, blood passes through the heart once and loses much of its pressure squeezing through the gill capillaries before it reaches the body. In a mammal it passes through the heart twice: after the lungs, the left ventricle pumps it again at full pressure.',
+    },
+    {
+      title: 'Three chambers',
+      predict: 'A frog has one ventricle shared by both circuits. Will its body get blood as rich in oxygen as a mammal’s?',
+      steps: ['Choose Frog at rest and read “Oxygen in blood going to the body”.', 'Choose Mammal and compare.'],
+      explain: 'Why is the frog’s blood less oxygen-rich?',
+      answer:
+        'The frog sends blood about 81 % saturated to its body; the mammal about 97 %. In the single ventricle some oxygen-poor blood from the body mixes with oxygen-rich blood from the lungs. This is enough for a cold-blooded animal that also breathes through its skin, but the fully separated four-chambered heart suits warm-blooded, very active animals.',
+    },
+    {
+      title: 'Exercise',
+      predict: 'During hard exercise, will blood leave the lungs with more oxygen, or will the muscles take more out?',
+      steps: ['Choose Mammal and set Activity level to 0. Read the heart rate and both oxygen readouts.', 'Set Activity level to 100 and read them again after a few seconds.'],
+      explain: 'Where does the extra oxygen for exercise come from?',
+      answer:
+        'The heart rate rises from about 60 to about 180 beats per minute. Blood still leaves the lungs about 96–97 % saturated: it cannot carry much more. The difference is in the tissues: returning blood falls from about 70 % to about 32 % saturated, because working muscles take much more oxygen from each litre, while the faster heartbeat delivers more litres each minute.',
+    },
+  ],
+  'zoology/food-webs': [
+    {
+      title: 'Take away the wolves',
+      predict: 'If wolves disappear, what will happen to the oak trees?',
+      steps: ['Press Reset and select the Wolf.', 'Press “Remove wolf” and let about 30 years pass.', 'Read the deer, oak and grass populations.'],
+      explain: 'How can removing a predator harm plants?',
+      answer:
+        'Without wolves, deer rise to about 180 % of normal and rabbits to about 130 %. The extra grazers eat more, so oak falls to about 64 % and grass to about 68 %. This is a trophic cascade: an effect that ripples down the food chain. When wolves returned to Yellowstone, fewer elk let trees regrow along the rivers.',
+    },
+    {
+      title: 'Losing the hawk',
+      predict: 'Hawks eat snakes and songbirds. Which species will suffer most if the hawks go?',
+      steps: ['Press Reset, select the Hawk and remove it.', 'Let about 30 years pass and compare all the populations.'],
+      explain: 'Why does a species the hawk never eats crash?',
+      answer:
+        'Snakes and songbirds both rise, to about 160–170 %. The frog, which hawks never eat, falls to about 16 %: more snakes now eat more frogs. Removing a top predator can harm species far down the web, and it is very hard to predict every effect without a model.',
+    },
+    {
+      title: 'No more grasshoppers',
+      predict: 'If an insecticide wiped out the grasshoppers, which animals would be hit hardest?',
+      steps: ['Press Reset, select the Grasshopper and remove it.', 'Let about 30 years pass and read the frog, songbird and grass populations.'],
+      explain: 'Why do specialists suffer more than generalists?',
+      answer:
+        'Frogs fall to about 52 % and songbirds to about 53 %, because both eat grasshoppers, while grass grows to about 124 % with fewer insects eating it. The frog can only switch to caterpillars, while the fox, which eats many foods, is barely affected. Animals with varied diets cope better when one food disappears.',
+    },
+  ],
+  'zoology/gas-exchange': [
+    {
+      title: 'Countercurrent',
+      predict: 'Will a fish get more oxygen if water and blood flow the same way, or in opposite directions?',
+      steps: ['Choose Fish and read “Oxygen taken up” and “Blood leaving the exchange surface” with Countercurrent flow.', 'Switch to Parallel (compare) and read them again.'],
+      explain: 'Why is countercurrent flow so effective?',
+      answer:
+        'With countercurrent flow the fish takes up 100 % of normal and blood leaves about 93 % saturated, removing about 84 % of the oxygen from the water. With parallel flow uptake falls to about 82 %: blood leaves only about 85 % saturated and only about 69 % of the oxygen is removed. Flowing in opposite directions keeps a concentration gradient all along the lamella, so diffusion never stops.',
+    },
+    {
+      title: 'Why insects are small',
+      predict: 'Insects get oxygen by diffusion along air tubes. What will happen if a flying insect gets bigger?',
+      steps: ['Choose Insect and turn on Flying.', 'Raise “Body size (length of the air tubes)” in steps of 1 and read the oxygen at the tracheole tips.'],
+      explain: 'Why can’t insects grow as large as mammals today?',
+      answer:
+        'At size 1 the tracheole tips get about 130 mmHg of oxygen; at size 4 only about 44 mmHg; at size 5 oxygen runs out before the tips and uptake falls to about 75 %. Diffusion is fast over short distances but very slow over long ones, so tracheae limit an insect’s size. Giant insects lived about 300 million years ago, when the air had more oxygen.',
+    },
+    {
+      title: 'Fick’s law in the lungs',
+      predict: 'At rest, a thickened barrier between the air and blood hardly matters. What about during exercise?',
+      steps: ['Choose Mammal and turn on Active. Read “Oxygen taken up”.', 'Raise Barrier thickness to 3 and read it again.', 'Set thickness back to 1 and lower Exchange surface area to 40.'],
+      explain: 'Which features of the lungs follow from Fick’s law?',
+      answer:
+        'When active, a barrier three times thicker cuts uptake to about 70 % of normal, and a surface area of 40 cuts it to about 81 %. At rest both make little difference, because the lungs have spare capacity. Diffusion is faster across a larger area and a thinner barrier, so lungs have about 70 m² of alveoli with walls one cell thick. Lung diseases that thicken or destroy alveoli show up first during exercise.',
+    },
+  ],
+  'zoology/life-cycles': [
+    {
+      title: 'From 100 eggs',
+      predict: 'Out of 100 butterfly eggs, how many will become adults?',
+      steps: ['Choose Life cycles and the Butterfly. Step through the stages with “Next stage” and read the survival bars.', 'Switch to the Frog and compare how many eggs it lays and how many survive.'],
+      explain: 'Why do butterflies and frogs lay so many eggs?',
+      answer:
+        'About 5 of 100 butterfly eggs become adults; for the frog, about 5 of 1,000 eggs. Most eggs, larvae and tadpoles are eaten or die. On average only about two offspring per pair need to survive to keep the population steady, so animals that give no parental care must lay huge numbers of eggs.',
+    },
+    {
+      title: 'Complete or incomplete',
+      predict: 'Does a grasshopper go through a pupa like a butterfly?',
+      steps: ['Choose the Butterfly and step through its stages.', 'Choose the Grasshopper and step through its stages.'],
+      explain: 'What is the advantage of a larva that looks completely different from the adult?',
+      answer:
+        'No: a grasshopper has incomplete metamorphosis (egg, nymph, adult). Its nymphs look like small, wingless adults and eat the same plants. A butterfly has complete metamorphosis (egg, larva, pupa, adult): the caterpillar is an eating machine and the adult is built for flying and breeding, so the young and the adults do not compete for the same food.',
+    },
+    {
+      title: 'Why have sex?',
+      predict: 'Clones multiply twice as fast. Which population will survive a disease?',
+      steps: ['Choose Strategies and press Start. Watch both populations grow.', 'Press “Disease outbreak” and read what happens to each population.', 'Press “Start new populations” and try again.'],
+      explain: 'Why is sexual reproduction so common if it is slower?',
+      answer:
+        'The clones grow faster, because every individual gives birth, but they are all the same type, so the disease kills almost all of them. The sexual population mixes genes and contains many types, so the disease kills only the most common one and most survive. Variation lets a population survive diseases and other changes.',
+    },
+  ],
+  'zoology/nervous-systems': [
+    {
+      title: 'All or none',
+      predict: 'Will a stronger stimulus make a bigger action potential?',
+      steps: ['Choose Neuron. Set Stimulus strength to 40 % and press Stimulate. Read the voltage.', 'Try 60 % and then 100 %.', 'Turn on “Hold the stimulus on” and compare 60 % with 100 %.'],
+      explain: 'How does the nervous system tell a strong stimulus from a weak one?',
+      answer:
+        'At 40 % the voltage rises a little and fades: it stays below the −55 mV threshold, so no impulse fires. At 60 % and 100 % the action potential is exactly the same size: it is all-or-none. A stronger held stimulus makes impulses more frequent, not bigger. The brain reads stimulus strength from how often impulses arrive.',
+    },
+    {
+      title: 'One synapse or two',
+      predict: 'Which reflex is faster: pulling your hand off a hot object, or the knee-jerk?',
+      steps: ['Choose Reflex arc and the Hot object. Step through with “Next step” and read the time at the Response step.', 'Choose Knee tap and do the same.'],
+      explain: 'Why is the knee-jerk faster?',
+      answer:
+        'The withdrawal reflex responds after about 50 ms; the knee-jerk after about 25 ms. The knee-jerk uses only two neurons and one synapse in the spinal cord, while the withdrawal reflex adds a relay neuron and a second synapse. Each synapse adds a short delay. In both, you only feel it after about 250 ms, when the signal reaches the brain.',
+    },
+    {
+      title: 'No receptor, no response',
+      predict: 'Will a hydra react to a sound?',
+      steps: ['Choose Animals and the Hydra. Choose Sound or vibration and press “Apply stimulus”.', 'Try Touch on the hydra at 60 %.', 'Choose the Cat and try a weak sound (10 %).'],
+      explain: 'What does an animal need to respond to a stimulus?',
+      answer:
+        'The hydra does not respond to sound: it has no receptors for it. It does respond to touch, and its nerve net spreads the signal through its whole body. A cat responds even to a 10 % sound, because its ears are very sensitive. A response needs a receptor to detect the stimulus, a strong enough signal to pass threshold, and a nervous system to coordinate an effector.',
+    },
+  ],
 };

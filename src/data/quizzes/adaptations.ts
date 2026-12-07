@@ -87,4 +87,18 @@ export const adaptationsQuiz: QuizQuestion[] = [
     explanation: 'Adaptations are only advantages in a particular environment. When environments change quickly, well-adapted species can struggle.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'In the simulator, why does a desert animal’s survival rise when it is active at night?',
+    options: ['Night air holds more oxygen', 'It avoids the hottest part of the day and loses less water', 'Predators cannot see at night at all', 'Food only grows at night'],
+    answer: 1,
+    explanation: 'Being nocturnal lets a desert animal rest in a cool burrow by day, so it overheats less and loses less water through sweating and panting.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Survival in the simulator is the product of four scores. Why does one very low score matter so much?',
+    options: ['It does not: the scores are added', 'Multiplying by a small number makes the total small, however good the others are', 'Only the temperature score counts', 'The lowest score is always ignored'],
+    answer: 1,
+    explanation: 'If any score is near zero, the product is near zero. In real life too, an animal that is well camouflaged but cannot keep warm will still die.',
+    difficulty: 'Intermediate',
+  },
 ];

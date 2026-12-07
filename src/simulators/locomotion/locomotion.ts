@@ -147,37 +147,89 @@ export function initLocomotion(root: HTMLElement) {
       }
       const bx = 480;
       const by = 260 + altitude;
-      // the bird, pitched up by the angle of attack, flapping
-      const scale = 0.6 + Math.sqrt(st.wing / 0.07) * 0.4;
+      // the bird (side view), pitched up by the angle of attack, flapping
+      const scale = 1.4 * (0.6 + Math.sqrt(st.wing / 0.07) * 0.4);
+      const span = Math.sqrt(st.wing / 0.07);
+      const flap = Math.sin(t * 9);
       ctx.save();
       ctx.translate(bx, by);
       ctx.rotate((-st.aoa * Math.PI) / 180);
-      ctx.fillStyle = '#5a6b7c';
+      ctx.scale(scale, scale);
+      ctx.lineJoin = 'round';
+      // far wing (behind the body), darker
+      const wing = (dir: number, colour: string) => {
+        const tipY = -dir * 62 * span * (0.35 + 0.65 * flap);
+        ctx.fillStyle = colour;
+        ctx.beginPath();
+        ctx.moveTo(-14, -6);
+        ctx.quadraticCurveTo(-20, tipY * 0.55 - 6, -42, tipY);
+        ctx.quadraticCurveTo(-10, tipY * 0.7, 18, -4);
+        ctx.closePath();
+        ctx.fill();
+        // flight feathers along the trailing edge
+        ctx.strokeStyle = 'rgba(30,40,50,0.35)';
+        ctx.lineWidth = 1.5;
+        for (let i = 1; i < 4; i++) {
+          const u = i / 4;
+          ctx.beginPath();
+          ctx.moveTo(-14 + u * -28, -6 + u * (tipY + 6));
+          ctx.lineTo(-24 + u * -26, -2 + u * (tipY + 2));
+          ctx.stroke();
+        }
+      };
+      wing(1, '#4c5a68');
+      // tail fan
+      ctx.fillStyle = '#4c5a68';
       ctx.beginPath();
-      ctx.ellipse(0, 0, 46 * scale, 15 * scale, 0, 0, Math.PI * 2);
+      ctx.moveTo(-36, -4);
+      ctx.lineTo(-68, -12);
+      ctx.lineTo(-70, 6);
+      ctx.lineTo(-36, 6);
+      ctx.closePath();
       ctx.fill();
+      // body: a streamlined teardrop
+      const bodyG = ctx.createLinearGradient(0, -16, 0, 16);
+      bodyG.addColorStop(0, '#6f8193');
+      bodyG.addColorStop(1, '#c9d3dc');
+      ctx.fillStyle = bodyG;
       ctx.beginPath();
-      ctx.arc(44 * scale, -6 * scale, 12 * scale, 0, Math.PI * 2);
+      ctx.moveTo(-40, 0);
+      ctx.bezierCurveTo(-30, -16, 20, -18, 40, -10);
+      ctx.bezierCurveTo(50, -4, 46, 10, 30, 12);
+      ctx.bezierCurveTo(10, 16, -26, 12, -40, 0);
+      ctx.closePath();
+      ctx.fill();
+      // head
+      ctx.fillStyle = '#5f7184';
+      ctx.beginPath();
+      ctx.arc(44, -10, 12, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = '#f2a541';
       ctx.beginPath();
-      ctx.moveTo(54 * scale, -8 * scale);
-      ctx.lineTo(70 * scale, -4 * scale);
-      ctx.lineTo(54 * scale, -1 * scale);
+      ctx.moveTo(54, -13);
+      ctx.lineTo(70, -8);
+      ctx.lineTo(54, -5);
+      ctx.closePath();
       ctx.fill();
-      const flap = Math.sin(t * 9) * 0.6;
-      ctx.fillStyle = '#7d8fa1';
+      ctx.fillStyle = '#111';
       ctx.beginPath();
-      ctx.moveTo(-5 * scale, -4 * scale);
-      ctx.lineTo(-30 * scale, -70 * scale * Math.cos(flap) * Math.sqrt(st.wing / 0.07));
-      ctx.lineTo(20 * scale, -6 * scale);
+      ctx.arc(48, -13, 2.4, 0, Math.PI * 2);
       ctx.fill();
+      // tucked feet
+      ctx.strokeStyle = '#d08a3a';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(-8, 12);
+      ctx.lineTo(-20, 16);
+      ctx.stroke();
+      // near wing (in front of the body), lighter
+      wing(1, '#8a9cae');
       ctx.restore();
       const sc = 120 / Math.max(f.weight, f.lift, 0.5);
-      forceArrow(bx, by - 25, 0, -f.lift * sc, '#2e9d5b', 'Lift', f.lift, fs);
-      forceArrow(bx, by + 25, 0, f.weight * sc, '#c0392b', 'Weight', f.weight, fs);
-      forceArrow(bx + 70, by, f.thrust * sc * 3, 0, '#2a6fdb', 'Thrust', f.thrust, fs);
-      forceArrow(bx - 70, by, -f.drag * sc * 3, 0, '#8e6bd8', 'Drag', f.drag, fs);
+      forceArrow(bx, by - 40, 0, -f.lift * sc, '#2e9d5b', 'Lift', f.lift, fs);
+      forceArrow(bx, by + 35, 0, f.weight * sc, '#c0392b', 'Weight', f.weight, fs);
+      forceArrow(bx + 110, by, f.thrust * sc * 3, 0, '#2a6fdb', 'Thrust', f.thrust, fs);
+      forceArrow(bx - 110, by, -f.drag * sc * 3, 0, '#8e6bd8', 'Drag', f.drag, fs);
       if (f.stall) {
         ctx.font = fs(22, 800);
         ctx.fillStyle = pal.danger;
@@ -206,22 +258,93 @@ export function initLocomotion(root: HTMLElement) {
       const fy = 240 + altitude;
       const L = 120 + st.length * 120;
       const bodyH = st.shape === 'streamlined' ? L * 0.22 : st.shape === 'average' ? L * 0.32 : L * 0.5;
-      const wag = Math.sin(t * st.beats * Math.PI * 2) * 0.5;
-      ctx.fillStyle = '#f2a541';
+      const wag = Math.sin(t * st.beats * Math.PI * 2);
+      const tailX = fx - L / 2 + (st.shape === 'boxy' ? 0 : 6);
+      // The tail sweeps from side to side. From the side we see the tail fin
+      // edge-on in the middle of each sweep (thin) and face-on at each end (wide).
+      const finW = 46 * (0.25 + 0.75 * Math.abs(wag));
+      ctx.fillStyle = '#d98a2b';
       ctx.beginPath();
-      if (st.shape === 'boxy') ctx.roundRect(fx - L / 2, fy - bodyH / 2, L * 0.85, bodyH, 18);
-      else ctx.ellipse(fx, fy, L / 2, bodyH / 2, 0, 0, Math.PI * 2);
+      ctx.moveTo(tailX, fy - 4);
+      ctx.quadraticCurveTo(tailX - finW * 0.6, fy - 10, tailX - finW, fy - 36);
+      ctx.quadraticCurveTo(tailX - finW * 0.7, fy, tailX - finW, fy + 36);
+      ctx.quadraticCurveTo(tailX - finW * 0.6, fy + 10, tailX, fy + 4);
+      ctx.closePath();
       ctx.fill();
-      // tail fin, beating side to side (seen from the side as up and down)
+      // dorsal and pectoral fins
       ctx.beginPath();
-      ctx.moveTo(fx - L / 2 + 6, fy);
-      ctx.lineTo(fx - L / 2 - 40, fy - 30 + wag * 30);
-      ctx.lineTo(fx - L / 2 - 40, fy + 30 + wag * 30);
+      ctx.moveTo(fx - L * 0.12, fy - bodyH / 2 + 3);
+      ctx.quadraticCurveTo(fx - L * 0.02, fy - bodyH / 2 - 26, fx + L * 0.1, fy - bodyH / 2 + 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#f2a541';
+      if (st.shape === 'boxy') ctx.roundRect(fx - L / 2, fy - bodyH / 2, L * 0.85, bodyH, 18);
+      else {
+        ctx.beginPath();
+        ctx.moveTo(fx + L / 2, fy);
+        ctx.bezierCurveTo(fx + L / 2, fy - bodyH * 0.55, fx - L * 0.2, fy - bodyH * 0.6, fx - L / 2, fy);
+        ctx.bezierCurveTo(fx - L * 0.2, fy + bodyH * 0.6, fx + L / 2, fy + bodyH * 0.55, fx + L / 2, fy);
+      }
+      ctx.fill();
+      // gill cover line and pectoral fin
+      ctx.strokeStyle = 'rgba(120,60,10,0.55)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(fx + L / 2 - 46, fy, bodyH * 0.32, -1.1, 1.1);
+      ctx.stroke();
+      ctx.fillStyle = '#d98a2b';
+      ctx.beginPath();
+      ctx.ellipse(fx + L / 2 - 70, fy + bodyH * 0.12, 16, 6, 0.5 + Math.sin(t * 5) * 0.2, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = '#111';
       ctx.beginPath();
       ctx.arc(fx + L / 2 - 22, fy - bodyH * 0.12, 5, 0, Math.PI * 2);
       ctx.fill();
+      // inset: the same fish seen from above, its body bending side to side
+      {
+        const ix = 110, iy = 70, il = 110;
+        ctx.fillStyle = 'rgba(0,0,0,0.25)';
+        ctx.beginPath();
+        ctx.roundRect(ix - 85, iy - 52, 190, 110, 10);
+        ctx.fill();
+        ctx.fillStyle = '#f2a541';
+        ctx.strokeStyle = '#f2a541';
+        const ph = t * st.beats * Math.PI * 2;
+        const pts: [number, number][] = [];
+        for (let i = 0; i <= 12; i++) {
+          const u = i / 12; // 0 head → 1 tail
+          const amp = 3 + 14 * u * u;
+          pts.push([ix + il / 2 - u * il, iy + Math.sin(ph - u * 4) * amp]);
+        }
+        for (let i = 0; i < pts.length - 1; i++) {
+          const u = i / 12;
+          ctx.lineWidth = 16 * Math.sin(Math.PI * Math.min(0.95, u * 0.9 + 0.12)) + 2;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(pts[i][0], pts[i][1]);
+          ctx.lineTo(pts[i + 1][0], pts[i + 1][1]);
+          ctx.stroke();
+        }
+        const [tx, ty] = pts[12];
+        const [px2, py2] = pts[11];
+        const ang = Math.atan2(ty - py2, tx - px2);
+        ctx.save();
+        ctx.translate(tx, ty);
+        ctx.rotate(ang);
+        ctx.fillStyle = '#d98a2b';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(16, -9);
+        ctx.lineTo(16, 9);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+        ctx.font = fs(10.5, 700);
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.fillText('Seen from above: the tail', ix + 10, iy + 40);
+        ctx.fillText('sweeps from side to side', ix + 10, iy + 53);
+      }
       if (st.bladder) {
         ctx.fillStyle = 'rgba(255,255,255,0.5)';
         ctx.beginPath();
@@ -249,24 +372,78 @@ export function initLocomotion(root: HTMLElement) {
       const phase = t * g.freq * Math.PI * 2;
       const swing = clamp(0.25 + g.fr * 0.12, 0.25, 0.7);
       const bounce = g.fr > 0.5 ? Math.abs(Math.sin(phase)) * 10 : 0;
-      ctx.strokeStyle = '#6b4a2e';
-      ctx.lineWidth = 10;
-      ctx.lineCap = 'round';
+      const hipY = bodyY - bounce;
+      // [hip position, phase]: rear legs at x −60/−40, front legs at +60/+80
       const legs: [number, number][] = g.fr < 2.5 ? [[-60, 0], [-40, Math.PI], [60, Math.PI], [80, 0]] : [[-60, 0], [-40, 0.4], [60, Math.PI], [80, Math.PI + 0.4]];
-      for (const [lx, ph] of legs) {
+      // each leg: upper segment swings from the hip; the lower segment bends at the knee
+      const drawLeg = (lx: number, ph: number, front: boolean, colour: string) => {
         const a = Math.sin(phase + ph) * swing;
+        const lift = Math.max(0, Math.sin(phase + ph + Math.PI / 2)) * 0.5; // knee bends as the foot swings forward
+        const up = legPx * 0.5;
+        const kx = bx + lx + Math.sin(a) * up;
+        const ky = hipY + Math.cos(a) * up;
+        const b = a + (front ? -1 : 1) * lift;
+        ctx.strokeStyle = colour;
+        ctx.lineWidth = front ? 11 : 13;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
         ctx.beginPath();
-        ctx.moveTo(bx + lx, bodyY - bounce);
-        ctx.lineTo(bx + lx + Math.sin(a) * legPx, bodyY - bounce + Math.cos(a) * legPx);
+        ctx.moveTo(bx + lx, hipY);
+        ctx.lineTo(kx, ky);
+        ctx.lineTo(kx + Math.sin(b) * up, ky + Math.cos(b) * up);
         ctx.stroke();
-      }
+        ctx.fillStyle = '#3b2a1a';
+        ctx.beginPath();
+        ctx.ellipse(kx + Math.sin(b) * up + 3, ky + Math.cos(b) * up, 8, 4, 0, 0, Math.PI * 2);
+        ctx.fill();
+      };
+      // far-side legs first (darker), then the body, then near-side legs
+      drawLeg(legs[1][0], legs[1][1], false, '#5a3d24');
+      drawLeg(legs[2][0], legs[2][1], true, '#5a3d24');
+      // tail
+      ctx.strokeStyle = '#7a5634';
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.moveTo(bx - 85, hipY - 30);
+      ctx.quadraticCurveTo(bx - 125, hipY - 20 + Math.sin(phase) * 6, bx - 130, hipY + 15);
+      ctx.stroke();
+      // body with a lighter belly
+      const bodyG = ctx.createLinearGradient(0, hipY - 60, 0, hipY + 10);
+      bodyG.addColorStop(0, '#8a6440');
+      bodyG.addColorStop(1, '#c49a6c');
+      ctx.fillStyle = bodyG;
+      ctx.beginPath();
+      ctx.moveTo(bx - 95, hipY - 20);
+      ctx.bezierCurveTo(bx - 100, hipY - 62, bx + 60, hipY - 66, bx + 95, hipY - 38);
+      ctx.bezierCurveTo(bx + 110, hipY - 20, bx + 90, hipY + 8, bx + 60, hipY + 6);
+      ctx.bezierCurveTo(bx + 10, hipY + 12, bx - 60, hipY + 10, bx - 95, hipY - 20);
+      ctx.closePath();
+      ctx.fill();
+      // neck and head
       ctx.fillStyle = '#8a6440';
       ctx.beginPath();
-      ctx.ellipse(bx + 10, bodyY - 20 - bounce, 100, 34, 0, 0, Math.PI * 2);
+      ctx.moveTo(bx + 70, hipY - 50);
+      ctx.lineTo(bx + 118, hipY - 92);
+      ctx.lineTo(bx + 136, hipY - 72);
+      ctx.lineTo(bx + 96, hipY - 22);
+      ctx.closePath();
       ctx.fill();
       ctx.beginPath();
-      ctx.ellipse(bx + 120, bodyY - 55 - bounce, 30, 22, -0.4, 0, Math.PI * 2);
+      ctx.ellipse(bx + 138, hipY - 84, 30, 17, 0.35, 0, Math.PI * 2);
       ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(bx + 118, hipY - 98);
+      ctx.lineTo(bx + 122, hipY - 122);
+      ctx.lineTo(bx + 132, hipY - 100);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#111';
+      ctx.beginPath();
+      ctx.arc(bx + 140, hipY - 90, 3.2, 0, Math.PI * 2);
+      ctx.arc(bx + 164, hipY - 74, 2.6, 0, Math.PI * 2);
+      ctx.fill();
+      drawLeg(legs[0][0], legs[0][1], false, '#6b4a2e');
+      drawLeg(legs[3][0], legs[3][1], true, '#6b4a2e');
       // leg length marker
       ctx.strokeStyle = pal['text-faint'];
       ctx.lineWidth = 1.5;

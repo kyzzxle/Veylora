@@ -41,7 +41,7 @@ export const NODES: Record<string, QNode> = {
   arthropod: { id: 'arthropod', q: 'Does it have jointed legs and a hard outer skeleton (exoskeleton)?', short: 'Jointed legs?', yes: 'six', no: 'shell' },
   six: { id: 'six', q: 'Does it have exactly six legs?', short: 'Six legs?', yes: 'insects', no: 'eight' },
   eight: { id: 'eight', q: 'Does it have exactly eight legs?', short: 'Eight legs?', yes: 'arachnids', no: 'crustaceans' },
-  shell: { id: 'shell', q: 'Does it have a soft, unsegmented body (often with a shell)?', short: 'Soft body?', yes: 'molluscs', no: 'segments' },
+  shell: { id: 'shell', q: 'Does it have a soft, unsegmented body with a shell or a muscular foot? (An octopus’s arms grew from its foot.)', short: 'Shell or muscular foot?', yes: 'molluscs', no: 'segments' },
   segments: { id: 'segments', q: 'Is its body long and divided into ring-like segments?', short: 'Segmented worm?', yes: 'annelids', no: 'tentacles' },
   tentacles: { id: 'tentacles', q: 'Does it have stinging tentacles?', short: 'Stinging tentacles?', yes: 'cnidarians', no: 'echinoderms' },
 };
@@ -74,8 +74,8 @@ export const ANIMALS: Animal[] = [
   { name: 'Lobster', emoji: '🦞', group: 'crustaceans' },
   { name: 'Octopus', emoji: '🐙', group: 'molluscs', notes: { arthropod: 'An octopus has soft arms with no joints or exoskeleton.', shell: 'An octopus is a mollusc whose shell has been lost during evolution.' } },
   { name: 'Snail', emoji: '🐌', group: 'molluscs' },
-  { name: 'Earthworm', emoji: '🪱', group: 'annelids' },
-  { name: 'Jellyfish', emoji: '🪼', group: 'cnidarians', notes: { backbone: 'Despite the name, a jellyfish is not a fish — it has no backbone.' } },
+  { name: 'Earthworm', emoji: '🪱', group: 'annelids', notes: { shell: 'An earthworm is soft, but it has no shell or muscular foot, and its body is divided into segments.' } },
+  { name: 'Jellyfish', emoji: '🪼', group: 'cnidarians', notes: { backbone: 'Despite the name, a jellyfish is not a fish — it has no backbone.', shell: 'A jellyfish is soft, but it has no shell and no muscular foot: it is a bell of jelly with stinging tentacles.' } },
   { name: 'Starfish (sea star)', emoji: '⭐', group: 'echinoderms', notes: { backbone: 'Despite the name, a starfish is not a fish — it has no backbone.' } },
 ];
 

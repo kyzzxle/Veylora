@@ -77,4 +77,18 @@ export const locomotionQuiz: QuizQuestion[] = [
     explanation: 'v = √(0.5 × 9.81 × 0.9) ≈ 2.1 m/s, close to the speed at which people actually switch to running.',
     difficulty: 'Intermediate',
   },
+  {
+    question: 'In the simulator a pigeon flies at 12 m/s. Roughly how much more lift does it get at 24 m/s, with the same wing tilt?',
+    options: ['Twice as much', 'Three times as much', 'Four times as much', 'The same'],
+    answer: 2,
+    explanation: 'Lift is proportional to speed squared: doubling the speed gives 2² = 4 times as much lift.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'Why does a fish in the simulator need a swim bladder to hover without swimming?',
+    options: ['Fish tissue is slightly denser than water', 'Water pushes fish upwards too strongly', 'It stores food', 'It helps the fish breathe'],
+    answer: 0,
+    explanation: 'Muscle and bone are denser than water, so a fish without a gas-filled swim bladder sinks unless it keeps swimming, as sharks do.',
+    difficulty: 'Intermediate',
+  },
 ];

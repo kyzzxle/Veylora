@@ -75,10 +75,10 @@ export function initLifeCycle(root: HTMLElement) {
   const mutate = (v: number) => (Math.random() < 0.005 ? Math.floor(Math.random() * 3) : v);
   function generation() {
     gen++;
-    // asexual: every individual is a female that leaves two clones
+    // asexual: every individual is a female that leaves three clones
     const na: Ind[] = [];
     for (const p of asex) for (let k = 0; k < 3; k++) na.push(place({ g: [mutate(p.g[0]), mutate(p.g[1])], male: false, x: 0, y: 0 }, true));
-    // sexual: each female mates with a random male and leaves two offspring
+    // sexual: each female mates with a random male and leaves three offspring
     const males = sex.filter((i) => i.male);
     const ns: Ind[] = [];
     if (males.length)

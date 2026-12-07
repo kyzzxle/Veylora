@@ -64,4 +64,25 @@ export const classificationQuiz: QuizQuestion[] = [
       'Classification uses a combination of shared features. Hair and milk-producing glands are defining mammal traits. The platypus and echidnas are monotremes — egg-laying mammals.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'Which group has jointed legs, a hard exoskeleton and three body parts?',
+    options: ['Arachnids', 'Crustaceans', 'Insects', 'Molluscs'],
+    answer: 2,
+    explanation: 'Insects have three body parts (head, thorax, abdomen) and six legs. Arachnids have two body parts and eight legs.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'A jellyfish and a starfish both have no backbone. Which feature puts the jellyfish in the cnidarians?',
+    options: ['A shell', 'Stinging tentacles', 'Tube feet', 'Segments'],
+    answer: 1,
+    explanation: 'Cnidarians such as jellyfish, corals and sea anemones have stinging cells on tentacles around a single opening. Starfish are echinoderms, with tube feet and spiny skin.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'What is a dichotomous key?',
+    options: ['A list of animals in alphabetical order', 'A series of questions, each with two possible answers, that leads to a name or group', 'A family tree of how animals evolved', 'A table of animal sizes'],
+    answer: 1,
+    explanation: '“Dichotomous” means dividing in two. Each yes/no question splits the possibilities until only one group is left.',
+    difficulty: 'Basic',
+  },
 ];
