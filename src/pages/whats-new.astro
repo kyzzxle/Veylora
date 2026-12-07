@@ -1,0 +1,124 @@
+---
+import ProseLayout from '../layouts/ProseLayout.astro';
+import { site } from '../data/site';
+import { siteUpdated, formatDate } from '../data/reviewed';
+---
+
+<ProseLayout
+  title="What's new"
+  eyebrow="Updates"
+  lead={`Every topic on ${site.name} is checked and improved over time. This page lists what changed and when, newest first.`}
+  description={`Changelog for ${site.name}: corrections, new simulator features, missions and quiz updates across all ten science branches, listed by date.`}
+  updated={formatDate(siteUpdated)}
+>
+  <p>
+    Each topic page shows the date it was last reviewed, under the title. A review means the simulator was
+    tested against its sources, mistakes were fixed, and the explanation, missions and quiz were brought up to date.
+    If you spot an error, please <a href="/contact/">tell us</a> and it will be corrected here.
+  </p>
+
+  <h2 id="2026-12-07">7 December 2026</h2>
+
+  <h3><a href="/ecology/">Ecology</a></h3>
+  <ul>
+    <li><a href="/ecology/biodiversity/">Biodiversity</a>: the model now matches field research: plots with more species hold up better in drought, heatwaves and disease.</li>
+    <li><a href="/ecology/pollution/">Pollution</a>: the lake is fully drawn (plankton, fish and a grey heron), and the factory shows mercury fumes while it pollutes.</li>
+    <li><a href="/ecology/population-dynamics/">Populations</a>: the phase plot marks the balance point where both populations stay steady.</li>
+    <li><a href="/ecology/pollution/">Pollution</a> and <a href="/ecology/carbon-cycle/">Carbon Cycle</a>: new layouts that fit phone screens.</li>
+    <li>Missions for every topic; five quizzes raised to 10 questions.</li>
+  </ul>
+
+  <h3><a href="/earth-science/">Earth Science</a></h3>
+  <ul>
+    <li><a href="/earth-science/rock-cycle/">Rock Cycle</a>: the landscape is redrawn, with magma rising through the volcano and a river running along the valley to the sea.</li>
+    <li><a href="/earth-science/volcanoes/">Volcano</a>: a larger side cone with a glowing vent.</li>
+    <li><a href="/earth-science/geological-time/">Geologic Time</a>: the timeline cursor label is no longer covered, and the potassium-40 note explains that only about 11% of decays make argon-40.</li>
+    <li>Missions for every topic; five quizzes raised to 10 questions.</li>
+  </ul>
+
+  <h3><a href="/botany/">Botany</a></h3>
+  <ul>
+    <li><a href="/botany/tropisms/">Tropisms</a>: light behaves like a distant source, and roots stay inside the pot with side roots.</li>
+    <li><a href="/botany/plant-anatomy/">Plant Anatomy</a>: the whole plant is redrawn with pointed leaves, buds, sepals and branched roots.</li>
+    <li><a href="/botany/transpiration/">Transpiration</a>: a clearer potometer, and grease now correctly covers the stomata.</li>
+    <li>Missions for every topic; five quizzes raised to 10 questions.</li>
+  </ul>
+
+  <h3><a href="/zoology/">Zoology</a></h3>
+  <ul>
+    <li><a href="/zoology/animal-locomotion/">Locomotion</a>: birds, fish and four-legged animals are redrawn, and the fish tail now sweeps side to side, with a top view.</li>
+    <li><a href="/zoology/animal-classification/">Classification</a>: a clearer question in the identification key.</li>
+    <li><a href="/zoology/life-cycles/">Life Cycles</a>: the monarch butterfly now moults the correct number of times.</li>
+    <li>Missions for every topic; five quizzes raised to 10 questions.</li>
+  </ul>
+
+  <h2 id="2026-12-06">6 December 2026</h2>
+
+  <h3><a href="/anatomy-physiology/">Anatomy &amp; Physiology</a></h3>
+  <ul>
+    <li><a href="/anatomy-physiology/immune-system/">Immune System</a>: antibody timing now matches real first and second responses.</li>
+    <li><a href="/anatomy-physiology/endocrine-system/">Endocrine System</a>: type 2 diabetes gives realistic blood glucose levels.</li>
+    <li><a href="/anatomy-physiology/neuron-firing/">Neurons</a>: the potassium-channel blocker behaves as it does in experiments.</li>
+    <li><a href="/anatomy-physiology/digestive-system/">Digestion</a> and <a href="/anatomy-physiology/respiratory-system/">Respiration</a>: clearer, more accurate drawings of the stomach, colon and lungs.</li>
+    <li>Missions for every topic; eight quizzes raised to 10 questions.</li>
+  </ul>
+
+  <h3><a href="/mathematics/">Mathematics</a></h3>
+  <ul>
+    <li><a href="/mathematics/graphing-functions/">Graphing Functions</a>: cubic and log functions, intercepts and a tangent line with its slope.</li>
+    <li><a href="/mathematics/probability/">Probability</a>: a 95% range band and a grid of all 36 dice pairs.</li>
+    <li><a href="/mathematics/vector-addition/">Vectors</a> and <a href="/mathematics/geometry-3d/">3D Geometry</a>: automatic zoom, the dot product and measurements labelled on each shape.</li>
+    <li>Missions for every topic; five quizzes raised to 10 questions.</li>
+  </ul>
+
+  <h3><a href="/astronomy/">Astronomy</a></h3>
+  <ul>
+    <li><a href="/astronomy/solar-system/">Solar System</a>: planets follow their real elliptical orbits, using published orbital data.</li>
+    <li><a href="/astronomy/orbits-gravity/">Orbits</a>: exact ellipses, closest and farthest points, and Mercury and comet presets.</li>
+    <li><a href="/astronomy/moon-phases/">Moon Phases</a>: the real near-side surface, earthshine and a southern-hemisphere view.</li>
+    <li>Missions for every topic; five quizzes raised to 10 questions.</li>
+  </ul>
+
+  <h3><a href="/physics/">Physics</a></h3>
+  <ul>
+    <li><a href="/physics/projectile-motion/">Projectile Motion</a>: air resistance depends on each world's air, with ghost balls to compare throws.</li>
+    <li><a href="/physics/pendulum/">Pendulum</a>: the exact period for large swings, a trail and a ruler.</li>
+    <li><a href="/physics/wave-interference/">Wave Interference</a>: a standing-wave mode showing nodes and antinodes.</li>
+    <li>Missions for every topic; five quizzes raised to 10 questions.</li>
+  </ul>
+
+  <h3><a href="/chemistry/">Chemistry</a></h3>
+  <ul>
+    <li><a href="/chemistry/acids-and-bases/">Acids and Bases</a>: a more accurate pH model with weak acids, buffers and a weak-acid titration.</li>
+    <li><a href="/chemistry/atomic-structure/">Atomic Structure</a>: full electron configurations by subshell.</li>
+    <li><a href="/chemistry/balancing-equations/">Balancing Equations</a>: molecules drawn in their real shapes, plus three challenge reactions.</li>
+    <li><a href="/chemistry/reaction-rates/">Reaction Rates</a>: a graph of how molecular energies spread out with temperature.</li>
+    <li>Missions for every topic; short quizzes raised to 10 questions.</li>
+  </ul>
+
+  <h3><a href="/biology/">Biology</a></h3>
+  <ul>
+    <li><a href="/biology/natural-selection/">Natural Selection</a>: a "Be the bird" mode where you hunt the moths yourself.</li>
+    <li><a href="/biology/dna-replication/">DNA Replication</a>: more of the enzymes involved, and the Meselson–Stahl experiment.</li>
+    <li><a href="/biology/cell-structure/">Cell Structure</a>: the cytoskeleton, vesicles and more parts, a "Find it" game, and the chosen part now stands out clearly.</li>
+    <li>Missions for every topic; three quizzes raised to 10 questions.</li>
+  </ul>
+
+  <h3>Across the site</h3>
+  <ul>
+    <li>Missions: guided predict, test and explain tasks with model answers.</li>
+    <li>Use in class: share links for Google Classroom and Microsoft Teams, a QR code, a printable worksheet and a student result card.</li>
+    <li><a href="/progress/">My progress</a>: track finished quizzes and missions. It is saved only on your own device.</li>
+    <li>Quiz answers are now spread evenly over A to D.</li>
+    <li>Each branch page has a written guide with a suggested order for its topics.</li>
+    <li>A calmer design and real preview pictures on every topic card.</li>
+  </ul>
+
+  <h2 id="earlier">Earlier updates</h2>
+  <ul>
+    <li>1 December: the <a href="/anatomy-physiology/skeletal-system/">Skeletal</a> and <a href="/anatomy-physiology/muscular-system/">Muscular System</a> simulators were rebuilt with detailed, credited 3D anatomical models.</li>
+    <li>19 November: site icons for phones and browsers.</li>
+    <li>12 November: the site moved to its own address, and the privacy policy, terms and disclaimer pages were published.</li>
+    <li>4–11 November: the first simulators went live, followed by new Mathematics topics including calculus, matrices, fractals, differential equations and optimization.</li>
+  </ul>
+</ProseLayout>

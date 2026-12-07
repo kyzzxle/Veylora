@@ -21,6 +21,7 @@ import type { QuizQuestion } from '../data/quiz-types';
 import { balanceAnswers } from '../data/quiz-order';
 import { site } from '../data/site';
 import { missions } from '../data/missions';
+import { reviewed, siteUpdated, formatDate } from '../data/reviewed';
 
 export interface Reference {
   text: string;
@@ -44,6 +45,7 @@ if (!ref) throw new Error(`Unknown topic ${branchSlug}/${topicSlug}`);
 const { branch, topic } = ref;
 const related = relatedTopics(ref, 4);
 const isMedical = branch.slug === 'anatomy-physiology';
+const lastReviewed = reviewed[branch.slug] ?? siteUpdated;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -57,6 +59,7 @@ const jsonLd = {
   about: topic.keywords,
   author: { '@type': 'Person', name: site.creator.name, url: `${site.url}/about/` },
   publisher: { '@type': 'Organization', name: site.name },
+  dateModified: lastReviewed,
 };
 ---
 
@@ -75,7 +78,8 @@ const jsonLd = {
         <slot name="intro" />
       </div>
       <p class="sh-byline">
-        Written and built by <a href="/about/">{site.creator.name}</a>{' · '}Sources are listed in the{' '}
+        Written and built by <a href="/about/">{site.creator.name}</a>{' · '}Last reviewed{' '}
+        <a href="/whats-new/"><time datetime={lastReviewed}>{formatDate(lastReviewed)}</time></a>{' · '}Sources are listed in the{' '}
         <a href="#references">references</a>{' · '}<a href="/about/#how-built">How the simulators are made</a>
       </p>
     </div>
