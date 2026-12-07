@@ -65,4 +65,25 @@ export const populationsQuiz: QuizQuestion[] = [
       'Better hunters need fewer rabbits to sustain themselves, so the balance point for rabbits falls. This is a classic and somewhat surprising prediction: the predator’s efficiency, not the prey’s birth rate, sets the prey’s average level.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'In a predator–prey model, which of these is a limiting factor for the rabbit population?',
+    options: ['Only the foxes', 'Predators, food, space and disease', 'Only the weather', 'Nothing: populations grow for ever'],
+    answer: 1,
+    explanation: 'Limiting factors include predation, food supply, space, disease and competition. In the simulator, foxes limit the rabbits, and the carrying-capacity option adds a limit from food and space.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Tick “Limit rabbits with a carrying capacity”. What happens to the predator–prey cycles over time?',
+    options: ['They grow bigger until both species die out', 'They get smaller and the populations settle at a steady balance', 'They stay exactly the same size', 'The foxes always go extinct'],
+    answer: 1,
+    explanation: 'Competition for food slows rabbit growth when rabbits are numerous, which damps the boom-and-bust cycles. Both populations spiral into the balance point on the phase plot.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'With no predators and no limits, a population that doubles every year starts with 100 animals. How many are there after 10 years?',
+    options: ['1,000', 'About 10,000', 'About 100,000', 'About 1,000,000'],
+    answer: 2,
+    explanation: 'Doubling 10 times multiplies by 2¹⁰ = 1,024, so 100 becomes about 102,400. This is exponential growth, which real populations can only keep up for short periods before limits take hold.',
+    difficulty: 'Advanced',
+  },
 ];

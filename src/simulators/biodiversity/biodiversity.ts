@@ -14,6 +14,13 @@
  * Mixed plots also use space and nutrients more fully, so K rises with the
  * number of species (80 % of the maximum for one species, up to 100 %), as
  * long-term grassland experiments have found.
+ * Tolerances are spread evenly across the species (golden-ratio sequence), so
+ * no plot gets a lucky or unlucky set and only the number of species differs.
+ * In a drought or heatwave, a mixed plot also buffers its members: deep and
+ * shallow roots tap water at different depths and a denser canopy shades the
+ * soil, so each species' stress is multiplied by 1 − 0.55 (1 − 1/√n) for n
+ * surviving species. Together these reproduce the finding that more diverse
+ * grassland loses less growth in climate extremes (Isbell et al. 2015).
  */
 import { clamp, fitCanvas, readPalette } from '../shared';
 import { createSimController } from '../shared/controller';
@@ -37,13 +44,22 @@ export function initBiodiversity(root: HTMLElement) {
   // Fixed species traits, so every run is comparable
   let seed = 3;
   const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
-  const traits = NAMES.map((name, i) => ({
-    name,
-    colour: `hsl(${(i * 47 + 95) % 360}, ${i === 0 ? 70 : 55}%, ${i === 0 ? 42 : 50}%)`,
-    r: i === 0 ? 1.2 : 0.6 + rnd() * 0.6,
-    drought: i === 0 ? 0.15 : i === 1 ? 0.85 : rnd(),
-    heat: i === 0 ? 0.25 : i === 2 ? 0.85 : rnd(),
-  }));
+  const PHI = 0.6180339887;
+  const frac = (x: number) => x - Math.floor(x);
+  const traits = NAMES.map((name, i) => {
+    const r = i === 0 ? 1.2 : 0.6 + rnd() * 0.6;
+    // use up the draws the old random tolerances took, so the growth rates stay the same
+    if (i > 0) rnd();
+    if (i > 2) rnd();
+    return {
+      name,
+      colour: `hsl(${(i * 47 + 95) % 360}, ${i === 0 ? 70 : 55}%, ${i === 0 ? 42 : 50}%)`,
+      r,
+      // the ryegrass is poor at both; the others are spread evenly from 0.05 to 0.95
+      drought: i === 0 ? 0.15 : 0.05 + 0.9 * frac(0.1 + i * PHI),
+      heat: i === 0 ? 0.25 : 0.05 + 0.9 * frac(0.45 + i * PHI * PHI),
+    };
+  });
 
   const st = { nC: 16 };
   let plots: { n: number; B: number[]; low: number; history: Point[] }[] = [];
@@ -72,9 +88,11 @@ export function initBiodiversity(root: HTMLElement) {
       for (const p of plots) {
         const K = capacity(p);
         const tot = total(p);
+        const alive = p.B.filter((b) => b > 1).length;
+        const buffer = 1 - 0.55 * (1 - 1 / Math.sqrt(Math.max(1, alive)));
         p.B = p.B.map((b, i) => {
           const tr = traits[i];
-          const stress = on === 'drought' ? 2.5 * (1 - tr.drought) : on === 'heat' ? 2.0 * (1 - tr.heat) : on === 'disease' && i === 0 ? 3 : 0;
+          const stress = on === 'drought' ? 2.5 * (1 - tr.drought) * buffer : on === 'heat' ? 2.0 * (1 - tr.heat) * buffer : on === 'disease' && i === 0 ? 3 : 0;
           return Math.max(SEED, b + (tr.r * b * (1 - tot / K) - stress * b) * h);
         });
         if (event) p.low = Number.isNaN(p.low) ? total(p) : Math.min(p.low, total(p));

@@ -115,11 +115,16 @@ export function initCarbon(root: HTMLElement) {
     fluxes();
   }
 
-  /* ---------- Drawing (design box 1000 × 560) ---------- */
+  /* ---------- Drawing (design box 1000 × 560; on phones the land half sits above the ocean half, 560 × 1140) ---------- */
+  const isStacked = () => size.h > size.w;
   const tf = () => {
-    const k = Math.min(size.w / 1000, size.h / 560);
-    return { k, ox: (size.w - 1000 * k) / 2, oy: (size.h - 560 * k) / 2 };
+    const [bw, bh] = isStacked() ? [560, 1140] : [1000, 560];
+    const k = Math.min(size.w / bw, size.h / bh);
+    return { k, ox: (size.w - bw * k) / 2, oy: (size.h - bh * k) / 2 };
   };
+  // stacked: the ocean half (x 560–1000) is drawn shifted left by 500 and down by 580
+  const OCEAN_DX = -500;
+  const OCEAN_DY = 580;
 
   function render() {
     const { w, h } = size;
@@ -129,128 +134,136 @@ export function initCarbon(root: HTMLElement) {
     ctx.save();
     ctx.translate(ox, oy);
     ctx.scale(k, k);
-    ctx.beginPath();
-    ctx.roundRect(0, 0, 1000, 560, 14);
-    ctx.clip();
-    const fs = (px: number, wt = 650) => font(px / k, wt);
-    const ppm = s.A / 2.12;
-    const haze = clamp((ppm - 280) / 400, 0, 1);
-
-    // Atmosphere: hazier as CO₂ rises
-    const sky = ctx.createLinearGradient(0, 0, 0, 230);
-    sky.addColorStop(0, `rgb(${60 + haze * 60}, ${110 + haze * 20}, ${190 - haze * 90})`);
-    sky.addColorStop(1, `rgb(${160 + haze * 50}, ${200 - haze * 20}, ${235 - haze * 110})`);
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, 1000, 240);
-    // Land: surface, soil, rock with fossil fuels
-    ctx.fillStyle = '#5c8a3c';
-    ctx.fillRect(0, 230, 560, 22);
-    ctx.fillStyle = '#6e4f33';
-    ctx.fillRect(0, 252, 560, 120);
-    ctx.fillStyle = '#4a4440';
-    ctx.fillRect(0, 372, 560, 188);
-    // fossil fuel seams shrink as they are burned
-    const left = s.fossilLeft / 1470;
-    ctx.fillStyle = '#1d1b1a';
-    ctx.fillRect(40, 430, 470 * left, 26);
-    ctx.fillStyle = '#2c241c';
-    ctx.beginPath();
-    ctx.ellipse(300, 505, 200 * left + 10, 26, 0, 0, Math.PI * 2);
-    ctx.fill();
-    // Ocean
-    ctx.fillStyle = '#2f78c4';
-    ctx.fillRect(560, 236, 440, 90);
-    ctx.fillStyle = '#123a6b';
-    ctx.fillRect(560, 326, 440, 234);
-    // Trees: number follows forest area, size follows plant carbon
-    const trees = Math.round(9 * s.area);
-    const scale = clamp(s.P / 450, 0.6, 1.4);
-    for (let i = 0; i < 10; i++) {
-      const x = 40 + i * 30;
-      if (i < trees) {
-        ctx.fillStyle = '#5a3d24';
-        ctx.fillRect(x - 3, 230 - 14 * scale, 6, 14 * scale);
-        ctx.fillStyle = '#2f7a35';
-        ctx.beginPath();
-        ctx.arc(x, 230 - 24 * scale, 13 * scale, 0, Math.PI * 2);
-        ctx.fill();
-      } else {
-        ctx.fillStyle = '#7a5b3a';
-        ctx.fillRect(x - 4, 224, 8, 6);
-      }
-    }
-    // Factory and power station
-    ctx.fillStyle = '#7d828a';
-    ctx.fillRect(400, 180, 90, 50);
-    ctx.fillRect(420, 130, 14, 50);
-    ctx.fillRect(450, 145, 14, 35);
-    const smoke = clamp(f.fossil / 12, 0, 1.6);
-    for (let i = 0; i < 8 * smoke; i++) {
-      const t = (anim * 0.6 + i / 8) % 1;
-      ctx.fillStyle = `rgba(120,120,120,${0.55 * (1 - t)})`;
-      ctx.beginPath();
-      ctx.arc(427 + t * 30 + Math.sin(i) * 6, 125 - t * 90, 8 + t * 16, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Flux arrows: width shows size, moving dashes show direction
-    const flow = (x1: number, y1: number, x2: number, y2: number, gt: number, colour: string, label: string, lx: number, ly: number) => {
-      const wdt = clamp(2 + Math.abs(gt) * 0.5, 2, 14);
-      const [ax, ay, bx, by] = gt >= 0 ? [x1, y1, x2, y2] : [x2, y2, x1, y1];
+    const stacked = isStacked();
+    const panels: [number, number, number, number][] = stacked ? [[0, 0, 0, 560], [OCEAN_DX, OCEAN_DY, 560, 440]] : [[0, 0, 0, 1000]];
+    for (const [px, py, cx, cw] of panels) {
       ctx.save();
-      ctx.setLineDash([10, 8]);
-      ctx.lineDashOffset = -anim * 30;
-      ctx.strokeStyle = colour;
-      ctx.lineWidth = wdt;
+      ctx.translate(px, py);
       ctx.beginPath();
-      ctx.moveTo(ax, ay);
-      ctx.lineTo(bx, by);
-      ctx.stroke();
-      ctx.restore();
-      arrow(ctx, ax + (bx - ax) * 0.82, ay + (by - ay) * 0.82, bx, by, colour, wdt, 12 + wdt);
-      ctx.font = fs(11, 700);
-      ctx.fillStyle = '#ffffff';
-      ctx.textAlign = 'center';
-      ctx.fillText(`${label} ${Math.abs(gt).toFixed(1)}`, lx, ly);
-    };
-    flow(110, 95, 110, 190, f.photo, '#5fd16f', 'Photosynthesis', 100, 84);
-    flow(250, 190, 250, 80, f.presp + f.sresp, '#ffb066', 'Respiration & decay', 262, 66);
-    flow(470, 120, 470, 40, f.fossil, '#9a9a9a', 'Fossil fuels', 470, 30);
-    if (f.land > 0.05) flow(330, 200, 330, 120, f.land, '#e0605a', 'Deforestation', 330, 110);
-    else if (f.land < -0.05) flow(330, 120, 330, 200, -f.land, '#5fd16f', 'Tree planting', 330, 110);
-    flow(780, 120, 780, 230, f.ocean, '#7cc3ff', 'Into ocean', 780, 110);
-    flow(860, 300, 860, 380, f.mix, '#5aa0e8', 'To deep ocean', 900, 400);
-    // Store labels
-    const store = (title: string, gt: number, x: number, y: number) => {
-      const t = `${title}: ${Math.round(gt).toLocaleString()} GtC`;
-      ctx.font = fs(12, 750);
-      const tw = ctx.measureText(t).width;
-      const ph = 22 / k;
-      ctx.globalAlpha = 0.85;
-      ctx.fillStyle = pal['bg-elev'];
+      ctx.roundRect(cx, 0, cw, 560, 14);
+      ctx.clip();
+      const fs = (px: number, wt = 650) => font(px / k, wt);
+      const ppm = s.A / 2.12;
+      const haze = clamp((ppm - 280) / 400, 0, 1);
+
+      // Atmosphere: hazier as CO₂ rises
+      const sky = ctx.createLinearGradient(0, 0, 0, 230);
+      sky.addColorStop(0, `rgb(${60 + haze * 60}, ${110 + haze * 20}, ${190 - haze * 90})`);
+      sky.addColorStop(1, `rgb(${160 + haze * 50}, ${200 - haze * 20}, ${235 - haze * 110})`);
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, 1000, 240);
+      // Land: surface, soil, rock with fossil fuels
+      ctx.fillStyle = '#5c8a3c';
+      ctx.fillRect(0, 230, 560, 22);
+      ctx.fillStyle = '#6e4f33';
+      ctx.fillRect(0, 252, 560, 120);
+      ctx.fillStyle = '#4a4440';
+      ctx.fillRect(0, 372, 560, 188);
+      // fossil fuel seams shrink as they are burned
+      const left = s.fossilLeft / 1470;
+      ctx.fillStyle = '#1d1b1a';
+      ctx.fillRect(40, 430, 470 * left, 26);
+      ctx.fillStyle = '#2c241c';
       ctx.beginPath();
-      ctx.roundRect(x - tw / 2 - 7 / k, y - ph / 2, tw + 14 / k, ph, ph / 2);
+      ctx.ellipse(300, 505, 200 * left + 10, 26, 0, 0, Math.PI * 2);
       ctx.fill();
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = pal['sim-text'];
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(t, x, y + 1);
-      ctx.textBaseline = 'alphabetic';
-    };
-    store(`Atmosphere (${Math.round(ppm)} ppm CO₂)`, s.A, 680, 40);
-    store('Plants', s.P, 110, 268);
-    store('Soils', s.S, 260, 330);
-    store('Fossil fuels left', s.fossilLeft, 280, 400);
-    store('Surface ocean', s.O, 680, 262);
-    store('Deep ocean', s.D, 760, 470);
-    ctx.font = fs(26, 800);
-    ctx.fillStyle = 'rgba(255,255,255,0.9)';
-    ctx.textAlign = 'right';
-    ctx.fillText(String(Math.floor(year)), 985, 210);
-    ctx.font = fs(11, 650);
-    ctx.fillText('Arrows: GtC per year', 985, 228);
-    ctx.textAlign = 'left';
+      // Ocean
+      ctx.fillStyle = '#2f78c4';
+      ctx.fillRect(560, 236, 440, 90);
+      ctx.fillStyle = '#123a6b';
+      ctx.fillRect(560, 326, 440, 234);
+      // Trees: number follows forest area, size follows plant carbon
+      const trees = Math.round(9 * s.area);
+      const scale = clamp(s.P / 450, 0.6, 1.4);
+      for (let i = 0; i < 10; i++) {
+        const x = 40 + i * 30;
+        if (i < trees) {
+          ctx.fillStyle = '#5a3d24';
+          ctx.fillRect(x - 3, 230 - 14 * scale, 6, 14 * scale);
+          ctx.fillStyle = '#2f7a35';
+          ctx.beginPath();
+          ctx.arc(x, 230 - 24 * scale, 13 * scale, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = '#7a5b3a';
+          ctx.fillRect(x - 4, 224, 8, 6);
+        }
+      }
+      // Factory and power station
+      ctx.fillStyle = '#7d828a';
+      ctx.fillRect(400, 180, 90, 50);
+      ctx.fillRect(420, 130, 14, 50);
+      ctx.fillRect(450, 145, 14, 35);
+      const smoke = clamp(f.fossil / 12, 0, 1.6);
+      for (let i = 0; i < 8 * smoke; i++) {
+        const t = (anim * 0.6 + i / 8) % 1;
+        ctx.fillStyle = `rgba(120,120,120,${0.55 * (1 - t)})`;
+        ctx.beginPath();
+        ctx.arc(427 + t * 30 + Math.sin(i) * 6, 125 - t * 90, 8 + t * 16, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Flux arrows: width shows size, moving dashes show direction
+      const flow = (x1: number, y1: number, x2: number, y2: number, gt: number, colour: string, label: string, lx: number, ly: number) => {
+        const wdt = clamp(2 + Math.abs(gt) * 0.5, 2, 14);
+        const [ax, ay, bx, by] = gt >= 0 ? [x1, y1, x2, y2] : [x2, y2, x1, y1];
+        ctx.save();
+        ctx.setLineDash([10, 8]);
+        ctx.lineDashOffset = -anim * 30;
+        ctx.strokeStyle = colour;
+        ctx.lineWidth = wdt;
+        ctx.beginPath();
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(bx, by);
+        ctx.stroke();
+        ctx.restore();
+        arrow(ctx, ax + (bx - ax) * 0.82, ay + (by - ay) * 0.82, bx, by, colour, wdt, 12 + wdt);
+        ctx.font = fs(11, 700);
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${label} ${Math.abs(gt).toFixed(1)}`, lx, ly);
+      };
+      flow(110, 95, 110, 190, f.photo, '#5fd16f', 'Photosynthesis', stacked ? 108 : 100, 84);
+      flow(250, 190, 250, 80, f.presp + f.sresp, '#ffb066', 'Respiration & decay', 262, stacked ? 48 : 66);
+      // label sits to the right of the chimney, clear of the Atmosphere label above
+      flow(478, 178, 478, 50, f.fossil, '#4a4f57', 'Fossil fuels', stacked ? 420 : 590, stacked ? 96 : 150);
+      if (f.land > 0.05) flow(330, 200, 330, 120, f.land, '#e0605a', 'Deforestation', stacked ? 300 : 330, stacked ? 152 : 110);
+      else if (f.land < -0.05) flow(330, 120, 330, 200, -f.land, '#5fd16f', 'Tree planting', 330, 110);
+      flow(780, 120, 780, 230, f.ocean, '#7cc3ff', 'Into ocean', 780, 110);
+      flow(860, 300, 860, 380, f.mix, '#5aa0e8', 'To deep ocean', 900, 400);
+      // Store labels
+      const store = (title: string, gt: number, x: number, y: number) => {
+        const t = `${title}: ${Math.round(gt).toLocaleString()} GtC`;
+        ctx.font = fs(12, 750);
+        const tw = ctx.measureText(t).width;
+        const ph = 22 / k;
+        ctx.globalAlpha = 0.85;
+        ctx.fillStyle = pal['bg-elev'];
+        ctx.beginPath();
+        ctx.roundRect(x - tw / 2 - 7 / k, y - ph / 2, tw + 14 / k, ph, ph / 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = pal['sim-text'];
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(t, x, y + 1);
+        ctx.textBaseline = 'alphabetic';
+      };
+      store(`Atmosphere (${Math.round(ppm)} ppm CO₂)`, s.A, stacked ? 780 : 680, 40);
+      store('Plants', s.P, 110, 268);
+      store('Soils', s.S, 260, 330);
+      store('Fossil fuels left', s.fossilLeft, 280, 400);
+      store('Surface ocean', s.O, stacked ? 720 : 680, 262);
+      store('Deep ocean', s.D, 760, 470);
+      ctx.font = fs(26, 800);
+      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      ctx.textAlign = 'right';
+      ctx.fillText(String(Math.floor(year)), 985, 210);
+      ctx.font = fs(11, 650);
+      ctx.fillText('Arrows: GtC per year', 985, 228);
+      ctx.textAlign = 'left';
+      ctx.restore();
+    }
     ctx.restore();
     updateReadouts();
     drawGraph();
@@ -290,8 +303,12 @@ export function initCarbon(root: HTMLElement) {
   canvas.addEventListener('click', (e) => {
     const r = canvas.getBoundingClientRect();
     const { k, ox, oy } = tf();
-    const x = (e.clientX - r.left - ox) / k;
-    const y = (e.clientY - r.top - oy) / k;
+    let x = (e.clientX - r.left - ox) / k;
+    let y = (e.clientY - r.top - oy) / k;
+    if (isStacked() && y >= OCEAN_DY) {
+      x -= OCEAN_DX;
+      y -= OCEAN_DY;
+    }
     const id = y < 228 ? 'air' : x < 560 ? (y < 252 ? 'plants' : y < 372 ? 'soil' : 'fossil') : y < 326 ? 'ocean' : 'deep';
     sim.showTooltip(e.clientX - r.left, e.clientY - r.top, INFO[id][0], INFO[id][1]);
   });

@@ -87,4 +87,18 @@ export const biodiversityQuiz: QuizQuestion[] = [
     explanation: 'But many different threats occur over time, so higher diversity keeps paying off across droughts, heat, pests and diseases.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'Why are farms that grow only one crop (monocultures) especially vulnerable?',
+    options: ['They use too little water', 'A single pest or disease that attacks that crop can destroy almost everything', 'Monocultures grow too slowly to harvest', 'They attract too many pollinators'],
+    answer: 1,
+    explanation: 'With only one species, nothing else can fill the gap if it fails. The Irish potato famine of the 1840s happened when one disease struck a country relying on very few potato varieties.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'In the simulator, why does a more diverse plot lose less growth in a drought?',
+    options: ['Droughts are shorter in diverse plots', 'Some species tolerate drought and keep growing, and mixed roots use water at different depths', 'Diverse plots receive more rain', 'Diverse plots have no ryegrass'],
+    answer: 1,
+    explanation: 'Different species respond differently to drought, so some keep growing while others struggle (the insurance effect), and a mix of deep and shallow roots and a denser canopy make better use of scarce water (complementarity).',
+    difficulty: 'Intermediate',
+  },
 ];

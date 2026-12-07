@@ -217,7 +217,33 @@ export function initPopulations(root: HTMLElement) {
     const py = niceMax(Math.max(50, ...phase.map((q) => q.y)) * 1.05);
     phaseGraph.opts.x = { min: 0, span: hx, max: hx, format: (v) => `${Math.round(v)}` };
     phaseGraph.opts.y = { min: 0, max: py, step: py / 4, format: (v) => `${Math.round(v)}` };
-    phaseGraph.opts.refs = Pstar > 0 ? [{ value: Hstar, label: 'balance', color: 'text-faint', axis: 'x' }] : [];
+    phaseGraph.opts.refs = [];
+    // The balance point (where neither population changes): the path circles around it
+    phaseGraph.opts.overlay =
+      Pstar > 0
+        ? (g, X, Y) => {
+            const x = X(Hstar);
+            const y = Y(Pstar);
+            const c = getComputedStyle(root).getPropertyValue('--text-muted').trim() || '#888';
+            g.save();
+            g.strokeStyle = c;
+            g.fillStyle = c;
+            g.lineWidth = 1.5;
+            g.beginPath();
+            g.moveTo(x - 6, y);
+            g.lineTo(x + 6, y);
+            g.moveTo(x, y - 6);
+            g.lineTo(x, y + 6);
+            g.stroke();
+            g.beginPath();
+            g.arc(x, y, 3, 0, Math.PI * 2);
+            g.fill();
+            g.font = '600 11px Inter, system-ui, sans-serif';
+            g.textAlign = 'left';
+            g.fillText('Balance point', x + 8, y - 6);
+            g.restore();
+          }
+        : undefined;
     phaseGraph.set('ph', { label: 'Path', color: 'accent', points: phase, legend: false });
     phaseGraph.set('now', { label: 'Now', color: 'sim-solute', points: [{ x: s.H, y: s.P }], type: 'points', legend: false });
     phaseGraph.draw();

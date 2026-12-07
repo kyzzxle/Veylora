@@ -74,4 +74,25 @@ export const climateQuiz: QuizQuestion[] = [
       'By definition, climate sensitivity is the eventual warming for doubled CO₂ — so about 3 °C. The simulator’s “eventual warming” readout shows this value; the actual temperature reaches it only after decades to centuries.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'Why does warming continue for decades even after CO₂ stops rising?',
+    options: ['The Sun is getting brighter', 'The oceans take a long time to heat up, so the surface is still catching up with the extra heat being trapped', 'CO₂ keeps rising on its own', 'Volcanoes add extra heat'],
+    answer: 1,
+    explanation: 'The oceans have an enormous heat capacity. While they warm, Earth still traps more energy than it loses, so the surface keeps warming towards the eventual (equilibrium) warming. This is the ocean lag.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'Which kind of light does CO₂ in the atmosphere mainly absorb?',
+    options: ['Visible sunlight', 'Ultraviolet light from the Sun', 'Infrared (heat) radiation given off by Earth’s surface', 'Radio waves'],
+    answer: 2,
+    explanation: 'Most sunlight passes through the atmosphere and warms the ground. The warm surface gives off infrared radiation, which CO₂ and water vapour absorb and re-emit, partly back down, warming the lower atmosphere.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'The best estimate of climate sensitivity is about 3 °C. Why is it still uncertain?',
+    options: ['Nobody has measured CO₂', 'Feedbacks such as clouds, water vapour and melting ice are hard to pin down', 'The greenhouse effect is unproven', 'Thermometers are not accurate enough'],
+    answer: 1,
+    explanation: 'Doubling CO₂ alone would warm Earth by about 1.2 °C. Feedbacks amplify this: warmer air holds more water vapour, melting ice reflects less sunlight, and clouds change. Clouds are the biggest source of uncertainty; the likely range is about 2.5–4 °C.',
+    difficulty: 'Advanced',
+  },
 ];

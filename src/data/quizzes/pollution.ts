@@ -87,4 +87,18 @@ export const pollutionQuiz: QuizQuestion[] = [
     explanation: 'Methylmercury from a chemical factory biomagnified in fish and shellfish, causing severe neurological disease. It led to an international treaty, the Minamata Convention (2013).',
     difficulty: 'Advanced',
   },
+  {
+    question: 'In the simulator, what happens to water clarity during an algal bloom?',
+    options: ['It improves because algae clean the water', 'It falls because the water fills with algae and turns green and murky', 'It stays the same', 'The lake dries up'],
+    answer: 1,
+    explanation: 'Dense algae block light, so you can see less deep into the water. Plants on the lake bed then lose light and die, adding even more dead matter for bacteria to decompose.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Why does untreated sewage use up oxygen in a lake even before any algae bloom?',
+    options: ['Sewage is cold', 'It contains organic matter that bacteria decompose, using up dissolved oxygen as they respire', 'It blocks the wind', 'Sewage contains no nutrients'],
+    answer: 1,
+    explanation: 'Bacteria breaking down sewage respire and consume oxygen directly (a high biochemical oxygen demand). Sewage also adds nutrients, which then feed algal blooms, a double blow to the lake.',
+    difficulty: 'Intermediate',
+  },
 ];

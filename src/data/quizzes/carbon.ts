@@ -77,4 +77,18 @@ export const carbonQuiz: QuizQuestion[] = [
     explanation: 'Each carbon atom (mass 12) joins two oxygen atoms to make CO₂ (mass 44), so the mass is multiplied by 44/12 ≈ 3.67.',
     difficulty: 'Advanced',
   },
+  {
+    question: 'How does carbon return to the atmosphere from dead plants and animals?',
+    options: ['It cannot: it stays in them for ever', 'Decomposers such as bacteria and fungi respire it as CO₂', 'It evaporates as water vapour', 'Only by volcanic eruptions'],
+    answer: 1,
+    explanation: 'Decomposers break down dead matter and respire, releasing CO₂. In the simulator this is part of the “Respiration & decay” flow from land to air.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Why can the surface ocean absorb less CO₂ the more it has already taken up?',
+    options: ['The water gets warmer and saltier only', 'Its carbonate chemistry buffers: as dissolved carbon rises, each extra unit raises the CO₂ pressure in the water much more', 'Fish breathe out more CO₂', 'Ice blocks the ocean surface'],
+    answer: 1,
+    explanation: 'This is the Revelle buffer factor, about 10: a 1% rise in dissolved carbon raises the CO₂ pressure in seawater by about 10%. The surface ocean “fills up”, and mixing into the deep ocean takes centuries, so the ocean sink weakens.',
+    difficulty: 'Advanced',
+  },
 ];

@@ -40,6 +40,12 @@ import GraphPanel from '../../components/sim/GraphPanel.astro';
   </Fragment>
 </SimShell>
 
+<style>
+  :global(#carbon-sim) {
+    --stage-aspect-mobile: 1 / 2;
+  }
+</style>
+
 <script>
   import { mountSim } from '../shared/controller';
   import { initCarbon } from './carbon';

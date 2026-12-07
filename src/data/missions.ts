@@ -2418,4 +2418,134 @@ export const missions: Record<string, Mission[]> = {
         'It is the strength holding the soil in place divided by the pull of gravity dragging it downslope. Below 1, the slope fails. Steeper slopes pull harder; water in the soil adds weight and pushes the grains apart, weakening friction; roots knit the soil together. That is why landslides follow heavy rain, and why cutting down forests on hillsides is dangerous.',
     },
   ],
+  'ecology/population-dynamics': [
+    {
+      title: 'Who peaks first?',
+      predict: 'Rabbits and foxes both rise and fall. Which population peaks first, and why?',
+      steps: ['Press Start with the default settings and watch the population graph for a few cycles.', 'Compare when the rabbit peaks and the fox peaks happen.'],
+      explain: 'Why do the fox peaks always lag behind the rabbit peaks?',
+      answer:
+        'Rabbits peak first. Plenty of rabbits means plenty of food, so the foxes breed and their numbers climb, but only after a delay. By the time foxes peak, they have eaten so many rabbits that the rabbits are crashing, and then the hungry foxes crash too. With fewer foxes the rabbits recover, and the cycle repeats. Real examples include the lynx and snowshoe hare in Canada.',
+    },
+    {
+      title: 'A world without foxes',
+      predict: 'If there were no foxes at all, how many rabbits would there be after a few decades?',
+      steps: ['Set Starting foxes to 0 and watch the Rabbits readout.', 'Press Reset, tick “Limit rabbits with a carrying capacity”, set foxes to 0 again and compare.'],
+      explain: 'What really stops a population growing for ever?',
+      answer:
+        'With no foxes and no limits, the rabbits grow exponentially: millions within about 12 years, which is impossible in a real meadow. With a carrying capacity, food and space run short, so growth slows and the population levels off at the carrying capacity. Predators, food, space and disease are all limiting factors.',
+    },
+    {
+      title: 'Calming the cycles',
+      predict: 'If the meadow can only feed a limited number of rabbits, will the boom-and-bust cycles get bigger or smaller?',
+      steps: ['Tick “Limit rabbits with a carrying capacity” and press Start.', 'Watch the graph and the phase plot, then read Ecosystem and Balance point.'],
+      explain: 'Why does a limit on the prey steady the whole system?',
+      answer:
+        'The cycles shrink with each turn, and both populations settle at the balance point (here about 250 rabbits and 83 foxes), so the Ecosystem reads “Stable balance”. When rabbits are numerous, competition for food slows their growth, so they cannot boom as high and the foxes cannot overshoot. On the phase plot the loop spirals into the balance point.',
+    },
+  ],
+  'ecology/carbon-cycle': [
+    {
+      title: 'Where does our carbon go?',
+      predict: 'Of all the carbon released by burning fossil fuels since 1850, how much is still in the air?',
+      steps: ['Press Start and let the model run to 2025.', 'Read “Still in the air” and “Taken up by ocean and land”.'],
+      explain: 'Where has the rest gone?',
+      answer:
+        'Roughly half of the carbon emitted is still in the air; the ocean and land plants have absorbed the rest. Carbon dioxide dissolves in the ocean, and higher CO₂ helps plants grow a little faster. Without these sinks, CO₂ would already be far higher than about 420 ppm.',
+    },
+    {
+      title: 'The acid ocean',
+      predict: 'The ocean soaks up CO₂ for us. Is there a cost?',
+      steps: ['Choose Keep rising for future fossil fuel use and run the model to 2100.', 'Watch the Surface ocean pH readout as the years pass.'],
+      explain: 'Why does absorbing CO₂ make the ocean more acidic, and why does it matter?',
+      answer:
+        'Dissolved CO₂ forms carbonic acid, so the ocean’s pH falls from about 8.18 before industry towards 8.0 or lower. pH is logarithmic: a drop of 0.1 means about 26% more hydrogen ions. More acidic water makes it harder for corals, shellfish and plankton to build shells and skeletons of calcium carbonate.',
+    },
+    {
+      title: 'Net zero is not a reset',
+      predict: 'If fossil fuel emissions reach net zero by 2050, will CO₂ fall back to 280 ppm by 2100?',
+      steps: ['Choose Net zero by 2050, raise the Speed and run to 2100.', 'Watch CO₂ in the air after 2050.'],
+      explain: 'Why does CO₂ fall so slowly once emissions stop?',
+      answer:
+        'CO₂ stops rising and starts to fall, but only slowly, ending about 410 ppm in 2100, far above 280. The ocean and plants keep absorbing some of the extra carbon, but the surface ocean fills up and mixing into the deep ocean takes centuries. Much of the warming already caused will last for a very long time, which is why cutting emissions early matters.',
+    },
+  ],
+  'ecology/climate-change': [
+    {
+      title: 'Warming in the pipeline',
+      predict: 'If CO₂ stopped rising today, would the warming stop too?',
+      steps: ['Choose “Concentration frozen at today’s level” and run to 2100.', 'Watch Warming since 1850 and “Warming still to come”.'],
+      explain: 'Why does Earth keep warming after CO₂ stops rising?',
+      answer:
+        'The warming keeps creeping up for decades, because the oceans have a huge heat capacity and take a long time to warm. Earth is still out of balance, trapping more heat than it gives out, until the surface catches up with the eventual warming for that CO₂ level. This hidden warming is the “ocean lag”.',
+    },
+    {
+      title: 'How sensitive is Earth?',
+      predict: 'Scientists are not sure exactly how much warming a doubling of CO₂ causes. Does it make a big difference?',
+      steps: ['Choose Current trend and set the Year to 2100.', 'Move Climate sensitivity from 1.5 °C to 4.5 °C and compare Eventual warming and Paris Agreement goals.'],
+      explain: 'Why is climate sensitivity uncertain, and what does the range mean?',
+      answer:
+        'Climate sensitivity is the eventual warming from doubling CO₂. It is uncertain mainly because of feedbacks such as clouds, water vapour and melting ice; the best estimate is about 3 °C, likely between 2.5 and 4 °C. At the same CO₂ level the eventual warming roughly triples between the low and high ends, so the uncertainty is a reason for more caution, not less.',
+    },
+    {
+      title: 'Holding 1.5 °C',
+      predict: 'Which future keeps warming closest to the Paris goal of 1.5 °C?',
+      steps: ['Run Current trend to 2100 and read Warming since 1850 and Paris Agreement goals.', 'Press Reset, choose Rapid cuts to net zero by about 2050 and compare.'],
+      explain: 'Why do rapid cuts work, and why do they have to be rapid?',
+      answer:
+        'Under the current trend CO₂ keeps rising, and warming passes 1.5 °C and then 2 °C. With rapid cuts CO₂ levels off and starts to fall, so warming stays far lower and levels off. Because CO₂ lasts for centuries, what matters is the total amount emitted: the sooner emissions fall, the less warming is locked in.',
+    },
+  ],
+  'ecology/biodiversity': [
+    {
+      title: 'All eggs in one basket',
+      predict: 'A disease attacks only ryegrass. What happens to each plot?',
+      steps: ['Press Start and wait for all three plots to grow.', 'Press Ryegrass disease and read the lowest growth after the disturbance for each plot.'],
+      explain: 'Why is the single-species plot hit so hard?',
+      answer:
+        'Plot A is all ryegrass, so the disease wipes almost all of it out (down to a few per cent). In Plot B and Plot C, ryegrass is only one species among many, so the others keep growing and fill the gaps: growth barely dips. This is why farms that grow a single crop (monocultures) are vulnerable to pests and disease.',
+    },
+    {
+      title: 'Insurance against drought',
+      predict: 'In a drought, which plot loses the least growth: 1, 4 or 16 species?',
+      steps: ['Press Start, wait for the plots to grow, then press Drought.', 'Compare each plot’s lowest growth, then repeat with Heatwave.'],
+      explain: 'Why do more species give more protection?',
+      answer:
+        'The more species there are, the more likely some of them tolerate drought or heat and keep growing while others struggle. Mixed plants also use water at different soil depths and shade the ground. So the diverse plot falls least and recovers fastest. This is the insurance hypothesis, supported by long-term grassland experiments.',
+    },
+    {
+      title: 'Does it keep getting better?',
+      predict: 'Will doubling the number of species from 10 to 20 make the meadow twice as stable?',
+      steps: ['Set Species in plot C to 2, press Start and then Drought. Note its lowest growth.', 'Repeat with 8 and then 20 species.'],
+      explain: 'Why does each extra species add less benefit?',
+      answer:
+        'The biggest gain comes from the first few species: going from 1 to a handful protects the plot a lot. After that, each new species adds a little less, because the plot already has some tolerant species to step in. Even so, many species matter in real ecosystems, because different species protect against different threats.',
+    },
+  ],
+  'ecology/pollution': [
+    {
+      title: 'Too much of a good thing',
+      predict: 'Fertiliser helps crops grow. What does it do to a lake?',
+      steps: ['Press Farm runoff and watch Algae, Dissolved oxygen and Fish population for a few months.'],
+      explain: 'How can a nutrient kill fish?',
+      answer:
+        'Nitrates and phosphates feed the algae, which bloom and turn the water green and murky. When the algae die, bacteria decompose them and use up the dissolved oxygen. Below about 3 mg/L, fish cannot breathe and die. This chain is called eutrophication.',
+    },
+    {
+      title: 'The lake recovers',
+      predict: 'If the pollution stops, how quickly will the fish come back compared with the oxygen?',
+      steps: ['Run Farm runoff until the fish population crashes.', 'Press Stop all pollution and watch Dissolved oxygen, Algae and Fish population.'],
+      explain: 'Why does the water recover faster than the fish?',
+      answer:
+        'Without the extra nutrients the algae die back and oxygen returns within weeks. But the fish population has to rebuild by breeding, which takes much longer, especially if very few survived. Preventing pollution is far easier than waiting for an ecosystem to recover.',
+    },
+    {
+      title: 'Up the food chain',
+      predict: 'Mercury in the water is tiny. Where in the food chain does it become most concentrated?',
+      steps: ['Press Factory mercury and watch the bars for plankton, small fish, large fish and the fish-eating bird.', 'Press Stop all pollution and keep watching Mercury in large fish.'],
+      explain: 'Why does mercury build up in top predators, and why does it keep rising after the factory stops?',
+      answer:
+        'Plankton absorb mercury and it is not excreted, so each animal that eats many smaller ones stores the mercury of all of them. It is concentrated about five times at each step up the chain: biomagnification. Large fish and herons end up with the most, above the safe-to-eat limit. Big, long-lived animals take a long time to reach balance, so their mercury keeps rising for a while even after the source stops.',
+    },
+  ],
 };

@@ -79,11 +79,105 @@ export function initPollution(root: HTMLElement) {
     }
   }
 
-  /* ---------- Drawing (design box 1000 × 560) ---------- */
+  /* ---------- Drawing (design box 1000 × 560; on phones the chart sits under the lake, 720 × 1000) ---------- */
+  const isStacked = () => size.h > size.w;
   const tf = () => {
-    const k = Math.min(size.w / 1000, size.h / 560);
-    return { k, ox: (size.w - 1000 * k) / 2, oy: (size.h - 560 * k) / 2 };
+    const [bw, bh] = isStacked() ? [720, 1000] : [1000, 560];
+    const k = Math.min(size.w / bw, size.h / bh);
+    return { k, ox: (size.w - bw * k) / 2, oy: (size.h - bh * k) / 2 };
   };
+
+  /** A simple side-view fish; the head points the way it swims (dir = 1 is right). */
+  function drawFish(x: number, y: number, s: number, dir: number, body: string, dead = false) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(dir * s, dead ? -s : s);
+    ctx.fillStyle = body;
+    ctx.beginPath();
+    ctx.moveTo(-9, 0);
+    ctx.lineTo(-18, -7);
+    ctx.lineTo(-15, 0);
+    ctx.lineTo(-18, 7);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(-4, -5);
+    ctx.lineTo(1, -10);
+    ctx.lineTo(5, -5);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 12, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.3)';
+    ctx.beginPath();
+    ctx.ellipse(1, 2.4, 9, 2.4, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,0.25)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(4, 0, 4.5, -1.1, 1.1);
+    ctx.stroke();
+    ctx.fillStyle = '#fff';
+    ctx.beginPath();
+    ctx.arc(7.5, -1.5, 1.8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#111';
+    ctx.beginPath();
+    ctx.arc(7.9, -1.5, 0.9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  /** A grey heron standing with its feet at (x, y), facing right towards the lake. */
+  function drawHeron(x: number, y: number, s: number) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(s, s);
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#c9a03a';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(-3, 0);
+    ctx.lineTo(-1, -24);
+    ctx.moveTo(4, 0);
+    ctx.lineTo(1, -24);
+    ctx.stroke();
+    ctx.fillStyle = '#9aa3ab';
+    ctx.beginPath();
+    ctx.ellipse(-2, -32, 14, 8, -0.35, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#5f676e';
+    ctx.beginPath();
+    ctx.ellipse(-5, -32, 10, 5, -0.35, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#dfe4e8';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(8, -37);
+    ctx.bezierCurveTo(17, -44, 2, -50, 9, -58);
+    ctx.stroke();
+    ctx.fillStyle = '#eef1f3';
+    ctx.beginPath();
+    ctx.arc(10, -59, 3.8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#222';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(8, -61);
+    ctx.lineTo(0, -64);
+    ctx.stroke();
+    ctx.fillStyle = '#e0a030';
+    ctx.beginPath();
+    ctx.moveTo(12.5, -61);
+    ctx.lineTo(27, -57.5);
+    ctx.lineTo(12.5, -57.5);
+    ctx.fill();
+    ctx.fillStyle = '#111';
+    ctx.beginPath();
+    ctx.arc(11.2, -60, 0.9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
 
   function render() {
     const { w, h } = size;
@@ -98,6 +192,20 @@ export function initPollution(root: HTMLElement) {
     ctx.save();
     ctx.clip();
     const fs = (px: number, wt = 650) => font(px / k, wt);
+    const tag = (t: string, x: number, y: number) => {
+      ctx.save();
+      ctx.font = fs(11, 700);
+      const tw = ctx.measureText(t).width;
+      ctx.fillStyle = 'rgba(10,12,20,0.55)';
+      ctx.beginPath();
+      ctx.roundRect(x - tw / 2 - 6 / k, y - 10 / k, tw + 12 / k, 20 / k, 10 / k);
+      ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(t, x, y);
+      ctx.restore();
+    };
 
     // Sky and land
     ctx.fillStyle = '#9fd0f0';
@@ -124,15 +232,34 @@ export function initPollution(root: HTMLElement) {
       ctx.lineTo(20 + i * 18, 150 + i * 6);
       ctx.stroke();
     }
-    ctx.font = fs(11, 700);
-    ctx.fillStyle = '#ffffff';
-    ctx.textAlign = 'left';
-    ctx.fillText('Farmland', 10, 140);
-    // Factory
-    ctx.fillStyle = '#7d828a';
-    ctx.fillRect(630, 120, 70, 55);
-    ctx.fillRect(650, 85, 12, 35);
-    ctx.fillText('Factory', 640, 110);
+    // Factory: a sawtooth-roofed shed with a chimney; dark fumes while it releases mercury
+    if (st.mercury > 0) {
+      for (let i = 0; i < 6; i++) {
+        const t = (anim * 0.5 + i / 6) % 1;
+        ctx.fillStyle = `rgba(110, 110, 120, ${0.5 * (1 - t)})`;
+        ctx.beginPath();
+        ctx.arc(656 - t * 26, 80 - t * 60, 6 + t * 12, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.fillStyle = '#8a8f96';
+    ctx.fillRect(630, 128, 72, 50);
+    ctx.fillStyle = '#6f747b';
+    ctx.beginPath();
+    ctx.moveTo(630, 128);
+    for (let i = 0; i < 3; i++) {
+      ctx.lineTo(630 + i * 24, 112);
+      ctx.lineTo(654 + i * 24, 128);
+    }
+    ctx.fill();
+    ctx.fillStyle = '#a7acb3';
+    ctx.fillRect(649, 78, 14, 40);
+    ctx.fillStyle = '#c0392b';
+    ctx.fillRect(649, 82, 14, 5);
+    ctx.fillStyle = '#d9e4ec';
+    for (let i = 0; i < 4; i++) ctx.fillRect(637 + i * 16, 162, 9, 8);
+    tag('Farmland', 58, 128);
+    tag('Factory', 666, 146);
     // Lake water: greener and murkier as algae grow
     const g = clamp(L.A / 60, 0, 1);
     const water = ctx.createLinearGradient(0, 230, 0, 560);
@@ -192,27 +319,16 @@ export function initPollution(root: HTMLElement) {
     }
     // Fish: number follows the population; belly-up at the surface when oxygen is very low
     const alive = Math.round((fish.length * L.F) / 100);
-    ctx.font = '22px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
-    ctx.textAlign = 'center';
     fish.forEach((f, i) => {
-      if (i < alive) {
-        ctx.save();
-        ctx.translate(f.x, f.y);
-        ctx.scale(-f.dir, 1);
-        ctx.fillText('🐟', 0, 0);
-        ctx.restore();
-      } else if (i < alive + 4 && L.O < 3) {
-        ctx.save();
-        ctx.translate(230 + (i % 10) * 30, 248);
-        ctx.rotate(Math.PI);
-        ctx.globalAlpha = 0.7;
-        ctx.fillText('🐟', 0, 0);
-        ctx.restore();
+      if (i < alive) drawFish(f.x, f.y, i % 3 === 0 ? 1.05 : 0.8, f.dir, i % 2 ? '#7fa8c9' : '#8fb37a');
+      else if (i < alive + 4 && L.O < 3) {
+        ctx.globalAlpha = 0.75;
+        drawFish(230 + (i % 10) * 30, 246, 0.8, i % 2 ? 1 : -1, '#b9c2b4', true);
+        ctx.globalAlpha = 1;
       }
     });
-    // Heron on the shore
-    ctx.font = '30px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
-    ctx.fillText('🦩', 120, 200);
+    // A grey heron, a fish-eating bird, on the shore
+    drawHeron(116, 198, 1.25);
     ctx.restore();
 
     // Oxygen gauge
@@ -227,35 +343,51 @@ export function initPollution(root: HTMLElement) {
     ctx.fillStyle = L.O > 5 ? pal.success : L.O > 3 ? pal.warning : pal.danger;
     ctx.fillRect(gx, 480 - 200 * of, 18, 200 * of);
 
-    /* Bioaccumulation chart (x 740–990) */
-    const bx = 750;
-    const bw = 230;
+    /* Bioaccumulation chart (x 740–990, or full width under the lake on phones) */
+    const stacked = isStacked();
+    const bx = stacked ? 20 : 750;
+    const bw = stacked ? 680 : 230;
+    ctx.save();
+    if (stacked) ctx.translate(0, 520);
     ctx.fillStyle = pal['sim-text'];
     ctx.font = fs(12, 750);
     ctx.fillText('Mercury in living things', bx, 92);
     ctx.font = fs(10.5, 600);
     ctx.fillStyle = pal['text-faint'];
-    ctx.fillText('parts per million (log scale)', bx, 110);
+    ctx.fillText('parts per million (log scale)', bx, stacked ? 120 : 110);
     const levels = ['Plankton', 'Small fish', 'Large fish', 'Fish-eating bird'];
-    const icons = ['🦠', '🐟', '🐠', '🦩'];
     const logX = (ppm: number) => bx + ((Math.log10(clamp(ppm, 0.001, 30)) + 3) / 4.5) * bw;
     // advisory line
     ctx.strokeStyle = pal.danger;
     ctx.setLineDash([4, 4]);
     ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.moveTo(logX(LIMIT), 122);
-    ctx.lineTo(logX(LIMIT), 470);
+    ctx.moveTo(logX(LIMIT), stacked ? 134 : 122);
+    ctx.lineTo(logX(LIMIT), stacked ? 430 : 470);
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle = pal.danger;
-    ctx.fillText('Safe-to-eat limit for fish', bx, 490);
+    ctx.fillText('Safe-to-eat limit for fish', bx, stacked ? 455 : 490);
     L.hg.forEach((ppm, i) => {
-      const y = 130 + i * 82;
-      ctx.font = '20px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
-      ctx.fillText(icons[i], bx, y + 16);
+      const y = stacked ? 146 + i * 76 : 130 + i * 82;
+      if (i === 0) {
+        // plankton: tiny algae cells and a copepod
+        ctx.fillStyle = '#5fbf5a';
+        for (const [px, py, r] of [[bx + 4, y + 4, 3], [bx + 10, y + 10, 2.5], [bx + 5, y + 12, 2]]) {
+          ctx.beginPath();
+          ctx.arc(px, py, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = '#c9a26a';
+        ctx.beginPath();
+        ctx.ellipse(bx + 17, y + 5, 4, 2.5, -0.4, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (i === 1) drawFish(bx + 12, y + 6, 0.55, 1, '#7fa8c9');
+      else if (i === 2) drawFish(bx + 12, y + 6, 0.72, 1, '#5f8a74');
+      else drawHeron(bx + 8, y + 18, 0.36);
       ctx.font = fs(11, 700);
       ctx.fillStyle = pal['sim-text'];
+      ctx.textAlign = 'left';
       ctx.fillText(levels[i], bx + 28, y + 6);
       ctx.fillStyle = 'rgba(128,128,128,0.25)';
       ctx.fillRect(bx, y + 24, bw, 16);
@@ -264,8 +396,11 @@ export function initPollution(root: HTMLElement) {
       ctx.fillStyle = rise < 1.6 ? pal.success : rise < 5 ? pal.warning : pal.danger;
       ctx.fillRect(bx, y + 24, Math.max(2, logX(ppm) - bx), 16);
       ctx.fillStyle = pal['sim-text'];
-      ctx.fillText(ppm < 0.01 ? ppm.toFixed(4) : ppm.toFixed(2), bx + bw - 40, y + 6);
+      ctx.textAlign = 'right';
+      ctx.fillText(ppm < 0.01 ? ppm.toFixed(4) : ppm.toFixed(2), bx + bw, y + 6);
+      ctx.textAlign = 'left';
     });
+    ctx.restore();
     ctx.restore();
     updateReadouts();
     drawGraph();
