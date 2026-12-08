@@ -22,6 +22,7 @@ import { balanceAnswers } from '../data/quiz-order';
 import { site } from '../data/site';
 import { missions } from '../data/missions';
 import { reviewed, siteUpdated, formatDate } from '../data/reviewed';
+import { whyForTopic, whyUrl } from '../data/why';
 
 export interface Reference {
   text: string;
@@ -46,6 +47,7 @@ const { branch, topic } = ref;
 const related = relatedTopics(ref, 4);
 const isMedical = branch.slug === 'anatomy-physiology';
 const lastReviewed = reviewed[branch.slug] ?? siteUpdated;
+const everyday = whyForTopic(`${branch.slug}/${topic.slug}`);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -106,6 +108,18 @@ const jsonLd = {
     <div class="container content-grid">
       <article class="prose" id="explanation">
         <slot />
+        {
+          everyday.length > 0 && (
+            <aside class="everyday" aria-label="Everyday questions">
+              <p class="everyday-label">Everyday question</p>
+              {everyday.map((a) => (
+                <p class="everyday-link">
+                  <a href={whyUrl(a.slug)}>{a.question}</a> {a.teaser}
+                </p>
+              ))}
+            </aside>
+          )
+        }
       </article>
       <aside class="content-side">
         <nav class="toc card" aria-label="On this page">
@@ -303,6 +317,28 @@ const jsonLd = {
   }
   .quiz-wrap {
     max-width: 920px;
+  }
+  .everyday {
+    margin-top: 32px;
+    padding: 16px 20px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--branch, var(--accent));
+    background: var(--surface);
+  }
+  .everyday p {
+    margin: 0;
+  }
+  .everyday .everyday-label {
+    margin-bottom: 4px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .everyday-link a {
+    font-weight: 650;
   }
   .refs {
     font-size: 0.95rem;

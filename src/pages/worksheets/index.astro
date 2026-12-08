@@ -1,0 +1,242 @@
+---
+/**
+ * Every printable worksheet, grouped by branch, with advice for teachers.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Icon from '../../components/Icon.astro';
+import { branches, branchUrl, topicUrl, stats } from '../../data/branches';
+import { missions } from '../../data/missions';
+import { quizzes } from '../../data/quiz-index';
+import { site } from '../../data/site';
+
+const groups = branches
+  .map((branch) => ({
+    branch,
+    topics: branch.topics
+      .filter((t) => t.status === 'live')
+      .map((topic) => {
+        const key = `${branch.slug}/${topic.slug}`;
+        return { topic, key, missions: missions[key]?.length ?? 0, questions: quizzes[key]?.length ?? 0 };
+      }),
+  }))
+  .filter((g) => g.topics.length > 0);
+
+const description = `${stats.live} free printable science worksheets with answer keys. Each one pairs with an interactive simulator: students predict, test and explain, then answer quiz questions. Biology, chemistry, physics, astronomy, anatomy, maths and more.`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Free printable science worksheets with answer keys',
+  description,
+  url: `${site.url}/worksheets/`,
+  isAccessibleForFree: true,
+  inLanguage: 'en',
+  audience: { '@type': 'EducationalAudience', educationalRole: 'teacher' },
+  publisher: { '@type': 'Organization', name: site.name },
+};
+---
+
+<BaseLayout title="Free Printable Science Worksheets with Answer Keys" description={description} jsonLd={jsonLd}>
+  <PageHero
+    title="Printable science worksheets"
+    eyebrow="For teachers and parents"
+    lead={`${stats.live} free worksheets, one for every simulator, each with an answer key. Print them, copy them for your class or save them as PDFs. No sign-up.`}
+    crumbs={[{ label: 'Worksheets' }]}
+  />
+
+  <section class="section-tight">
+    <div class="container">
+      <article class="prose">
+        <h2 id="inside">What is in each worksheet</h2>
+        <ul>
+          <li>
+            <strong>Missions</strong> (most topics): short investigations in three steps. Students write a prediction, test it
+            with the simulator, then explain what they saw in their own words.
+          </li>
+          <li>
+            <strong>Check your understanding</strong>: the topic’s quiz as circle-the-answer questions, from basic recall to
+            questions that need some reasoning.
+          </li>
+          <li>
+            <strong>Answer key</strong> on a separate page: model answers for every mission and the correct letter with a short
+            explanation for every question.
+          </li>
+          <li>The simulator’s web address is printed at the top, so students can find it quickly.</li>
+        </ul>
+
+        <h2 id="use">How to use them in class</h2>
+        <ol>
+          <li>
+            <strong>Predict before touching anything.</strong> Ask students to fill in the prediction lines first. A wrong
+            prediction is not a failure: being surprised is often what makes the idea stick.
+          </li>
+          <li>
+            <strong>Test it with the simulator.</strong> One device per pair or small group works well. With a single screen,
+            run the simulator on the projector and let the class vote on each prediction before you test it.
+          </li>
+          <li>
+            <strong>Explain in full sentences.</strong> The explain question asks why, not just what happened. Compare the
+            answers with the model answers in the key.
+          </li>
+          <li>
+            <strong>Finish with the quiz</strong> on paper, or online under the simulator for instant feedback on every
+            question.
+          </li>
+        </ol>
+        <p>
+          On each worksheet page you can preview the sheet, show the answer key, and leave out the quiz for a shorter
+          missions-only sheet. To make a PDF, choose <strong>Save as PDF</strong> as the printer. For a quick warm-up instead,
+          try the <a href="/daily/">daily science challenge</a>.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <div class="container">
+    <AdSlot position="top" />
+  </div>
+
+  <section class="section-tight ws-list-section" aria-labelledby="all-title">
+    <div class="container">
+      <h2 id="all-title">All worksheets</h2>
+      <nav class="ws-jump" aria-label="Jump to a branch">
+        {groups.map(({ branch }) => <a class="chip hue" style={`--hue:${branch.hue}`} href={`#${branch.slug}`}>{branch.shortName}</a>)}
+      </nav>
+      {
+        groups.map(({ branch, topics }) => (
+          <section class="ws-branch hue" style={`--hue:${branch.hue}`} aria-labelledby={branch.slug}>
+            <h3 id={branch.slug}>
+              <span class="ws-branch-icon" aria-hidden="true">
+                <Icon name={branch.icon} size={20} />
+              </span>
+              {branch.name}
+            </h3>
+            <ul class="ws-rows">
+              {topics.map(({ topic, key, missions: m, questions }) => (
+                <li class="ws-row">
+                  <div class="ws-row-text">
+                    <a class="ws-row-title" href={`/worksheets/${key}/`}>
+                      {topic.title}
+                    </a>
+                    <span class="ws-row-meta">
+                      {topic.level} · {m > 0 ? `${m} missions + ` : ''}
+                      {questions} questions · answer key
+                    </span>
+                  </div>
+                  <div class="ws-row-links">
+                    <a class="btn btn-sm" href={`/worksheets/${key}/`}>
+                      Worksheet
+                    </a>
+                    <a class="ws-sim-link" href={topicUrl(branch, topic)}>
+                      Simulator
+                    </a>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p class="ws-branch-more">
+              <a href={branchUrl(branch)}>All {branch.name} simulators</a>
+            </p>
+          </section>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ws-list-section h2 {
+    margin-bottom: 12px;
+  }
+  .ws-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .ws-jump a {
+    text-decoration: none;
+    color: var(--branch);
+    background: var(--branch-soft);
+    border-color: transparent;
+  }
+  .ws-branch {
+    margin-bottom: 36px;
+    scroll-margin-top: calc(var(--header-h) + 16px);
+  }
+  .ws-branch h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.35rem;
+    margin-bottom: 10px;
+    scroll-margin-top: calc(var(--header-h) + 16px);
+  }
+  .ws-branch-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--branch-soft);
+    color: var(--branch);
+  }
+  .ws-rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .ws-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    padding: 12px 16px;
+  }
+  .ws-row + .ws-row {
+    border-top: 1px solid var(--border);
+  }
+  .ws-row-text {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  .ws-row-title {
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .ws-row-title:hover {
+    color: var(--branch);
+    text-decoration: underline;
+  }
+  .ws-row-meta {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .ws-row-links {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: none;
+  }
+  .ws-sim-link {
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  .ws-branch-more {
+    margin: 10px 0 0;
+    font-size: 0.92rem;
+  }
+  @media (max-width: 560px) {
+    .ws-row {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

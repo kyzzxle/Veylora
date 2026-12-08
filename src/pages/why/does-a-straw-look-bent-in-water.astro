@@ -1,0 +1,100 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Choose <strong>Snell’s law</strong>. Set the top medium to <strong>Air</strong> and the bottom medium to <strong>Water</strong>.',
+  'Drag the laser around the circle and watch the beam change direction at the surface. Compare the two angles.',
+  'Press <strong>Swap the media</strong> so the light travels from water into air, as it does from the straw to your eye.',
+  'Make the angle steeper, past about 49°, and watch the light stop escaping: total internal reflection.',
+];
+
+const faq = [
+  {
+    q: 'What is refraction?',
+    a: 'Refraction is the change in direction of light when it crosses from one material into another, such as from water into air, at an angle. It happens because light travels at different speeds in different materials.',
+  },
+  {
+    q: 'Why does a swimming pool look shallower than it is?',
+    a: 'Light from the bottom bends away from the vertical as it leaves the water, so the bottom appears raised. Looking straight down, water appears only about three-quarters of its real depth, so a 2 m deep pool can look about 1.5 m deep.',
+  },
+  {
+    q: 'What is the refractive index of water?',
+    a: 'About 1.33. This means light travels about 1.33 times faster in a vacuum (and almost the same in air) than in water: roughly 225,000 km/s instead of 300,000 km/s.',
+  },
+];
+
+const references = [
+  { text: 'Ling, S. J., Moebs, W., & Sanny, J. (2016). University Physics Volume 3, Chapter 1: The Nature of Light (reflection, refraction, total internal reflection). OpenStax.', url: 'https://openstax.org/books/university-physics-volume-3/pages/1-introduction' },
+  { text: 'Urone, P. P., & Hinrichs, R. (2020). College Physics 2e, Chapter 25: Geometric Optics. OpenStax.', url: 'https://openstax.org/books/college-physics-2e/pages/25-introduction-to-geometric-optics' },
+];
+---
+
+<WhyLayout
+  slug="does-a-straw-look-bent-in-water"
+  description="Why does a straw or a pencil look bent or broken in a glass of water? A simple explanation of refraction, why pools look shallow and total internal reflection, with an optics simulator."
+  short="Light changes direction, or refracts, when it passes from water into air, because it travels faster in air. Light from the underwater part of the straw bends as it leaves the water, but your brain assumes light always travels in straight lines. So it sees that part of the straw higher up than it really is, and the straw seems to break at the surface."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="speed">Light slows down in water</h2>
+  <p>
+    Light is the fastest thing there is: about 300,000 kilometres per second through empty space, and almost as fast through air.
+    In water it slows to about 225,000 km/s, and in glass to about 200,000 km/s. The number that compares these speeds is the
+    <strong>refractive index</strong>. For water it is about 1.33, because light is 1.33 times faster in a vacuum than in water.
+  </p>
+
+  <h2 id="bending">Changing speed makes light change direction</h2>
+  <p>
+    If light hits the surface of water straight on, it slows down but carries on in the same direction. If it hits at an angle,
+    it changes direction. Imagine pushing a toy car at an angle from a smooth floor onto a thick rug. One front wheel reaches the rug
+    first and slows down while the other is still moving quickly, so the car swings round.
+  </p>
+  <p>
+    The same happens to light. Going from air into water, it bends towards the <strong>normal</strong>, an imaginary line at right
+    angles to the surface. Going from water into air, it bends away from the normal. The rule linking the angles is called
+    <strong>Snell’s law</strong>: n₁ sin θ₁ = n₂ sin θ₂.
+  </p>
+
+  <h2 id="brain">Your brain is fooled</h2>
+  <p>
+    You see the straw because light from it travels to your eye. Light from the part above the water comes straight to you. Light
+    from the part below the water bends as it comes out of the surface. Your brain does not know about the bend. It traces each ray
+    straight back, as if it had travelled in a straight line all the way, and places the underwater part of the straw higher and
+    in a slightly different direction. The straw seems to kink exactly where it enters the water.
+  </p>
+  <p>
+    When you look at a glass from the side, the curved glass and water also act like a lens, so the underwater part can look
+    shifted sideways and wider as well. The straw itself, of course, is perfectly straight.
+  </p>
+
+  <h2 id="shallow">Pools look shallower than they are</h2>
+  <p>
+    The same effect makes the bottom of a pool, a river or a bath appear raised. Looking straight down, water looks only about
+    three-quarters as deep as it really is, so a pool 2 metres deep can look about 1.5 metres deep. This is a real safety issue:
+    rivers and pools are often deeper than they look. It is also why people trying to catch a fish by hand, or with a spear, learn to
+    aim below where the fish appears to be.
+  </p>
+
+  <h2 id="tir">When light cannot get out</h2>
+  <p>
+    Light leaving water bends away from the normal, and the steeper it hits the surface, the more it bends. Beyond about 49° from
+    the normal, it cannot get out at all. Instead it reflects back into the water as if from a perfect mirror. This is called
+    <strong>total internal reflection</strong>. You can see it if you look up at the surface from underwater in a pool: away from
+    straight above, the surface looks silvery. Optical fibres use the same effect to trap light inside thin glass threads and carry
+    internet signals across oceans.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li><strong>“The water bends the straw.”</strong> Nothing happens to the straw. The light coming from it changes direction.</li>
+    <li>
+      <strong>“Light bends because water is thicker.”</strong> It bends because its speed changes at the boundary. Light does not
+      bend at all if it crosses the surface straight on.
+    </li>
+    <li>
+      <strong>“Refraction only happens in water.”</strong> It happens whenever light crosses between materials: glass, diamond,
+      even layers of warm and cool air, which is what causes mirages.
+    </li>
+  </ul>
+</WhyLayout>

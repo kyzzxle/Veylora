@@ -9,6 +9,7 @@
  * printed.
  */
 import Icon from './Icon.astro';
+import Worksheet from './Worksheet.astro';
 import type { Branch, Topic } from '../data/branches';
 import type { QuizQuestion } from '../data/quiz-types';
 import { missions as allMissions } from '../data/missions';
@@ -26,7 +27,6 @@ const url = `${site.url}/${key}/`;
 const shareText = `${topic.title}: interactive simulation on ${site.name}`;
 const classroom = `https://classroom.google.com/share?url=${encodeURIComponent(url)}&title=${encodeURIComponent(shareText)}`;
 const teams = `https://teams.microsoft.com/share?href=${encodeURIComponent(url)}&msgText=${encodeURIComponent(shareText)}`;
-const LETTERS = 'ABCDEFGH';
 ---
 
 <section class="class-kit" data-class-kit data-topic={key} data-title={topic.title} data-url={url} data-missions={missions.length} aria-label="Missions and class tools">
@@ -98,7 +98,7 @@ const LETTERS = 'ABCDEFGH';
         </h2>
         <p class="muted">
           Share this simulator with your class, show a QR code on the board, or print a worksheet{missions.length > 0 && ' with an answer key'}.
-          No sign-up needed.
+          No sign-up needed. <a href={`/worksheets/${key}/`}>Preview the worksheet</a> or see <a href="/worksheets/">all worksheets</a>.
         </p>
         <div class="ck-buttons">
           <a class="btn btn-sm" href={classroom} target="_blank" rel="noopener">Google Classroom</a>
@@ -135,88 +135,7 @@ const LETTERS = 'ABCDEFGH';
   </div>
 
   <!-- Printable worksheet: hidden on screen -->
-  <div class="worksheet" data-worksheet hidden>
-    <header class="ws-head">
-      <p class="ws-site">{site.name} worksheet · {branch.name}</p>
-      <h1>{topic.title}</h1>
-      <p class="ws-lines">Name: ____________________________ Class: ____________ Date: ____________</p>
-      <p>Open the simulator at <strong>{url}</strong></p>
-    </header>
-    {
-      missions.length > 0 && (
-        <section>
-          <h2>Part A: Missions</h2>
-          <p>For each mission, write your prediction first. Then test it with the simulator and explain what happened.</p>
-          {missions.map((m, i) => (
-            <div class="ws-mission">
-              <h3>
-                {i + 1}. {m.title}
-              </h3>
-              <p>
-                <strong>Predict:</strong> {m.predict}
-              </p>
-              <div class="ws-write">{Array.from({ length: 2 }, () => <span class="ws-line" />)}</div>
-              <p>
-                <strong>Try it:</strong> {m.steps.join(' ')}
-              </p>
-              <p>
-                <strong>Explain:</strong> {m.explain}
-              </p>
-              <div class="ws-write">{Array.from({ length: 3 }, () => <span class="ws-line" />)}</div>
-            </div>
-          ))}
-        </section>
-      )
-    }
-    <section>
-      <h2>{missions.length > 0 ? 'Part B: ' : ''}Check your understanding</h2>
-      <p>Circle the best answer.</p>
-      <ol class="ws-quiz">
-        {
-          quiz.map((q) => (
-            <li>
-              <p>{q.question}</p>
-              <ol class="ws-options">
-                {q.options.map((o, j) => (
-                  <li>
-                    <strong>{LETTERS[j]}.</strong> {o}
-                  </li>
-                ))}
-              </ol>
-            </li>
-          ))
-        }
-      </ol>
-    </section>
-    <section class="ws-key">
-      <h2>Answer key</h2>
-      {
-        missions.length > 0 && (
-          <>
-            <h3>Missions (model answers)</h3>
-            <ol>
-              {missions.map((m) => (
-                <li>
-                  <strong>{m.title}:</strong> {m.answer}
-                </li>
-              ))}
-            </ol>
-          </>
-        )
-      }
-      <h3>Check your understanding</h3>
-      <ol>
-        {
-          quiz.map((q) => (
-            <li>
-              <strong>{LETTERS[q.answer]}.</strong> {q.explanation}
-            </li>
-          ))
-        }
-      </ol>
-    </section>
-    <p class="ws-foot">From {site.name}, a free interactive science lab · {site.url.replace('https://', '')}</p>
-  </div>
+  <Worksheet branch={branch} topic={topic} quiz={quiz} missions={missions} />
 </section>
 
 <style>
@@ -415,83 +334,11 @@ const LETTERS = 'ABCDEFGH';
     }
   }
 
-  /* ---------- Printing ---------- */
-  .worksheet {
-    display: none;
-  }
-  @media print {
-    :global(body.printing) > :global(*:not(.print-root)) {
-      display: none !important;
-    }
-    :global(.print-root) {
-      display: block !important;
-      color: #000;
-      background: #fff;
-      font: 11.5pt/1.45 'Inter Variable', Arial, sans-serif;
-    }
-    :global(.print-root h1) {
-      font-size: 20pt;
-      margin: 4pt 0 8pt;
-    }
-    :global(.print-root h2) {
-      font-size: 14pt;
-      margin: 16pt 0 6pt;
-      break-after: avoid;
-    }
-    :global(.print-root h3) {
-      font-size: 12pt;
-      margin: 10pt 0 4pt;
-      break-after: avoid;
-    }
-    :global(.print-root p) {
-      margin: 0 0 6pt;
-    }
-    :global(.print-root .ws-site) {
-      font-size: 9pt;
-      color: #444;
-    }
-    :global(.print-root .ws-lines) {
-      margin: 10pt 0;
-    }
-    :global(.print-root .ws-mission),
-    :global(.print-root .ws-quiz > li) {
-      break-inside: avoid;
-    }
-    :global(.print-root .ws-write) {
-      margin-bottom: 8pt;
-    }
-    :global(.print-root .ws-line) {
-      display: block;
-      height: 24pt;
-      border-bottom: 1px solid #888;
-    }
-    :global(.print-root .ws-options) {
-      list-style: none;
-      padding-left: 12pt;
-    }
-    :global(.print-root .ws-key) {
-      display: none;
-    }
-    :global(.print-root.with-key .ws-key) {
-      display: block;
-      break-before: page;
-    }
-    :global(.print-root.key-only) > :global(:not(.ws-key):not(.ws-head):not(.ws-foot)) {
-      display: none;
-    }
-    :global(.print-root.key-only .ws-key) {
-      break-before: auto;
-    }
-    :global(.print-root .ws-foot) {
-      margin-top: 16pt;
-      font-size: 9pt;
-      color: #444;
-    }
-  }
 </style>
 
 <script>
   import { loadProgress, updateTopic } from '../scripts/progress';
+  import { printWorksheet } from '../scripts/worksheet';
 
   for (const kit of document.querySelectorAll<HTMLElement>('[data-class-kit]')) {
     const key = kit.dataset.topic!;
@@ -573,28 +420,9 @@ const LETTERS = 'ABCDEFGH';
       }
     });
 
-    /* Printing */
+    /* Printing (see src/scripts/worksheet.ts) */
     kit.querySelectorAll<HTMLButtonElement>('[data-print]').forEach((btn) =>
-      btn.addEventListener('click', () => {
-        const sheet = $('[data-worksheet]')!;
-        const root = sheet.cloneNode(true) as HTMLElement;
-        root.hidden = false;
-        root.classList.add('print-root', btn.dataset.print === 'key' ? 'key-only' : 'no-key');
-        if (btn.dataset.print === 'key') root.classList.add('with-key');
-        document.body.append(root);
-        document.body.classList.add('printing');
-        const tidy = () => {
-          root.remove();
-          document.body.classList.remove('printing');
-          window.removeEventListener('afterprint', tidy);
-        };
-        window.addEventListener('afterprint', tidy);
-        window.print();
-        // Some browsers do not fire afterprint; tidy up anyway
-        setTimeout(() => {
-          if (!matchMedia('print').matches && root.isConnected) tidy();
-        }, 1000);
-      }),
+      btn.addEventListener('click', () => printWorksheet($('[data-worksheet]')!, btn.dataset.print === 'key' ? 'key' : 'worksheet')),
     );
 
     /* Result card */

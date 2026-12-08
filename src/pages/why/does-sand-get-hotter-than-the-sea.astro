@@ -1,0 +1,121 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Choose the activity <strong>Heat different materials</strong>.',
+  'Predict which of the four samples (water, sand, aluminium and iron) will warm up fastest.',
+  'Press <strong>Start</strong> to heat all four with identical heaters for 60 seconds, then compare water with sand.',
+  'Change the <strong>Mass of each sample</strong> or the <strong>Heater power</strong> and check whether the order ever changes.',
+];
+
+const faq = [
+  {
+    q: 'Is the sea warmer than the sand at night?',
+    a: 'Often, yes. Dry sand stores little heat, so it cools quickly after sunset, while the sea gives up its stored heat very slowly. By early morning the water can feel warmer than the beach.',
+  },
+  {
+    q: 'Why is wet sand cooler than dry sand?',
+    a: 'Wet sand contains water, which needs a lot of energy to warm up, and some of the Sun’s energy is used to evaporate that water instead of heating the sand. Both effects keep it cooler.',
+  },
+  {
+    q: 'What is specific heat capacity?',
+    a: 'It is the energy needed to warm 1 kilogram of a substance by 1 °C. Water needs about 4,180 joules; dry sand needs only about 830 joules, so the same energy warms sand about five times as much.',
+  },
+  {
+    q: 'Why is the sea warmest at the end of summer?',
+    a: 'The sea stores so much heat that it keeps warming for as long as it gains more energy than it loses. That is why sea temperatures usually peak in late summer or early autumn, weeks after the longest day.',
+  },
+];
+
+const references = [
+  { text: 'Urone, P. P., & Hinrichs, R. (2020). Physics, Section 11.2: Heat, Specific Heat, and Heat Transfer. OpenStax.', url: 'https://openstax.org/books/physics/pages/11-2-heat-specific-heat-and-heat-transfer' },
+  { text: 'Urone, P. P., & Hinrichs, R. (2020). Physics, Section 11.1: Temperature and Thermal Energy. OpenStax.', url: 'https://openstax.org/books/physics/pages/11-1-temperature-and-thermal-energy' },
+];
+---
+
+<WhyLayout
+  slug="does-sand-get-hotter-than-the-sea"
+  description="Why does sand get so hot while the sea stays cool? A clear explanation of specific heat capacity, evaporation and mixing, with a simulator to test it yourself."
+  short="Water needs about five times as much energy as dry sand to warm up by the same amount. Sand and sea get roughly the same sunshine, so the sand’s surface heats up quickly while the sea hardly changes. The sea also spreads its heat through deep, moving water and loses some by evaporation, so it stays cool."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="same-sunshine">Same sunshine, very different warming</h2>
+  <p>
+    On a clear summer afternoon the beach and the sea next to it receive almost exactly the same sunshine: roughly 1,000 watts
+    on every square metre at midday. Yet dry sand can become too hot to walk on, sometimes over 50 °C, while the water a few
+    steps away stays pleasantly cool. The sunshine is not the difference. The difference is in how sand and water respond to
+    the energy they receive.
+  </p>
+
+  <h2 id="specific-heat">Specific heat capacity: the energy it takes to warm something</h2>
+  <p>
+    Every material needs a certain amount of energy to warm up. Scientists call the energy needed to raise the temperature of
+    1 kilogram by 1 °C the <strong>specific heat capacity</strong>. Water’s is about 4,180 joules per kilogram per degree.
+    Dry sand’s is only about 830.
+  </p>
+  <p>
+    Give 1 kg of water 41,800 joules of energy and it warms by 10 °C. Give the same energy to 1 kg of dry sand and it warms by
+    about 50 °C. Same energy, five times the temperature rise.
+  </p>
+  <p>
+    Water is unusual. Its molecules cling to each other with hydrogen bonds, and they soak up a lot of energy before they speed
+    up. That gives water one of the highest specific heat capacities of any common substance, which is why it is used in
+    radiators and hot-water bottles: it stores a lot of heat without becoming dangerously hot.
+  </p>
+
+  <h2 id="three-more">Three more reasons the sea stays cool</h2>
+  <p>Specific heat capacity is the biggest reason, but the sea has three more advantages over sand.</p>
+  <ul>
+    <li>
+      <strong>Sunlight goes deep into water.</strong> In clear water, light reaches several metres down, so the energy warms a
+      thick layer a little. Sand is opaque: all the energy is absorbed in the top few millimetres, so a thin layer warms a lot.
+    </li>
+    <li>
+      <strong>Water moves.</strong> Waves, currents and wind keep mixing warm surface water with cooler water below. Sand stays
+      put, and the air between its grains makes it a poor conductor of heat, so the heat stays near the surface. That is why
+      sand a few centimetres down feels cool even when the surface burns your feet.
+    </li>
+    <li>
+      <strong>Water evaporates.</strong> Some of the Sun’s energy turns water into vapour instead of raising its temperature.
+      Evaporation carries that energy away, just as sweat cools your skin.
+    </li>
+  </ul>
+  <p>
+    Here is a surprise: the sea actually absorbs <em>more</em> sunlight than the beach. Pale sand reflects a large part of the
+    light that falls on it, while water absorbs most of the light that enters it. The sea takes in more energy and still stays
+    cooler, which shows how much its heat capacity, depth and mixing matter.
+  </p>
+
+  <h2 id="night">At night it is the other way round</h2>
+  <p>
+    Because sand stores so little heat, it cools quickly once the Sun sets. The sea loses heat very slowly. By early morning the
+    water can be warmer than the sand. The same difference between land and sea drives the wind at the coast. During the day,
+    air over the hot land warms and rises, and cooler air flows in from the sea to replace it: a <strong>sea breeze</strong>.
+    At night the pattern can reverse into a gentler <strong>land breeze</strong> blowing out to sea.
+  </p>
+
+  <h2 id="climate">Why coastal places have milder weather</h2>
+  <p>
+    On a bigger scale, the oceans act like a giant store of heat. Coastal towns and islands usually have cooler summers, milder
+    winters and smaller differences between day and night than places far inland, where dry ground heats and cools quickly.
+    Deserts, with dry sand and rock and little water, can be scorching by day and close to freezing at night.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li>
+      <strong>“The sea is cooler because it is wet.”</strong> Wetness on its own is not the answer. A bucket of sea water left in
+      the sun beside a bucket of dry sand still warms far more slowly, because of its heat capacity.
+    </li>
+    <li>
+      <strong>“The sand gets more sunshine.”</strong> Both get about the same, and the sea absorbs more of it. Sand heats faster
+      because it needs less energy to warm and keeps that energy in a thin layer.
+    </li>
+    <li>
+      <strong>“Hot sand has more heat in it than the sea.”</strong> The opposite. Temperature and heat are different things. The
+      sea holds vastly more heat energy, spread through a huge mass of water, even though each part of it is cooler.
+    </li>
+  </ul>
+</WhyLayout>

@@ -1,0 +1,109 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Press <strong>Start</strong> to grow the seedling, then <strong>drag the lamp</strong> to one side (or press <strong>Left</strong> or <strong>Right</strong>).',
+  'Keep <strong>Show auxin</strong> on and watch where the hormone gathers in the shoot.',
+  'Move the lamp to the other side and watch the tip turn back towards it.',
+  'Switch the <strong>Lamp on</strong> toggle off and <strong>Tilt the pot</strong> to see the shoot and root respond to gravity instead.',
+];
+
+const faq = [
+  {
+    q: 'What is phototropism?',
+    a: 'Phototropism is a plant’s growth towards or away from light. Shoots usually grow towards light (positive phototropism), which helps their leaves catch more light for photosynthesis.',
+  },
+  {
+    q: 'Which hormone makes plants bend towards light?',
+    a: 'Auxin. When one side of a shoot is shaded, auxin moves to that side and makes its cells stretch more, so the shoot curves towards the light.',
+  },
+  {
+    q: 'Why do my houseplants lean towards the window?',
+    a: 'Light reaches them mostly from one side, so they grow towards it. Turning the pot a quarter turn every week or so keeps the plant growing straight.',
+  },
+];
+
+const references = [
+  { text: 'Clark, M. A., Douglas, M., & Choi, J. (2018). Biology 2e, Section 30.6: Plant Sensory Systems and Responses. OpenStax.', url: 'https://openstax.org/books/biology-2e/pages/30-6-plant-sensory-systems-and-responses' },
+];
+---
+
+<WhyLayout
+  slug="do-plants-grow-towards-light"
+  description="Why do plants bend and grow towards light? A simple explanation of phototropism, the hormone auxin and Darwin’s seedling experiment, with a plant growth simulator."
+  short="Light-sensing proteins near the tip of a shoot detect which side is brighter. A growth hormone called auxin then moves to the shaded side, where it makes the cells stretch more. With one side growing longer than the other, the shoot curves towards the light. This response is called phototropism."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="sense">Plants can tell where light is coming from</h2>
+  <p>
+    A plant has no eyes, but its cells contain light-sensitive proteins. The ones that steer growth towards light are called
+    <strong>phototropins</strong>, and they respond mainly to blue light. They are especially active near the tip of a growing
+    shoot. When light comes from one side, the phototropins on the bright side are triggered more than those on the shady side, so
+    the plant can tell which way the light is coming from.
+  </p>
+
+  <h2 id="darwin">Darwin’s seedling experiment</h2>
+  <p>
+    In 1880 Charles Darwin and his son Francis grew canary grass seedlings and lit them from one side. The seedlings bent towards
+    the light. Then they tried covering different parts:
+  </p>
+  <ul>
+    <li>with the very tip covered by a tiny cap, the seedling grew straight up and did not bend;</li>
+    <li>with the tip uncovered but the lower part shielded, it still bent towards the light.</li>
+  </ul>
+  <p>
+    They concluded that the tip senses the light and sends some kind of signal down to the part that bends. In the 1920s the Dutch
+    scientist Frits Went showed that the signal is a chemical, which became known as <strong>auxin</strong>.
+  </p>
+
+  <h2 id="auxin">Auxin makes the shady side stretch</h2>
+  <p>
+    Auxin is a plant hormone that makes shoot cells grow longer. It loosens the cell walls, so the cells can take in water and
+    stretch. When a shoot is lit from one side, auxin is moved across to the shaded side. Cells there stretch more than the cells on
+    the bright side.
+  </p>
+  <p>
+    Picture a strip of cells along each side of the stem. If the strip on the left grows longer than the strip on the right, the
+    stem must curve to the right. So the shoot bends towards the light, not because the bright side grows faster, but because the
+    shady side does.
+  </p>
+
+  <h2 id="why">Why bending helps</h2>
+  <p>
+    Plants make their food by <a href="/biology/photosynthesis/">photosynthesis</a>, which needs light. A seedling that sprouts in
+    the shade of a wall or a bigger plant gains a real advantage by growing towards the brightest gap. Phototropism is one of
+    several <strong>tropisms</strong>, growth responses to a stimulus coming from one direction.
+  </p>
+
+  <h2 id="roots">Roots do something different</h2>
+  <p>
+    Shoots also grow upwards, away from gravity, and roots grow downwards, towards it. This is called
+    <strong>gravitropism</strong>. Auxin is involved here too, but with a twist: in roots, a high level of auxin slows growth. When
+    a root lies on its side, auxin collects on the lower side, those cells grow less, and the root curves downwards. You can see
+    this in any seed that sprouts upside down: the shoot turns up and the root turns down.
+  </p>
+
+  <h2 id="home">Try it at home</h2>
+  <p>
+    Grow some cress or bean seedlings in a box with a hole cut in one side, and they will lean towards the hole within a day or two.
+    Turn the box round and they will bend back. A houseplant on a windowsill does the same, which is why gardeners turn their pots
+    every week or so.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li>
+      <strong>“The plant moves towards the light.”</strong> It does not move like an animal. It bends by growing unevenly, which is
+      why the response takes hours, not seconds.
+    </li>
+    <li>
+      <strong>“The sunny side grows faster.”</strong> It is the shady side that grows faster, because that is where the auxin
+      goes.
+    </li>
+    <li>
+      <strong>“Light pulls the plant.”</strong> Light is only the signal. The plant’s own hormone does the work.
+    </li>
+  </ul>
+</WhyLayout>

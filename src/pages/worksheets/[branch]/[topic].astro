@@ -1,0 +1,145 @@
+---
+/**
+ * One topic's printable worksheet, shown as a sheet of paper so teachers can
+ * read it before printing. The same text is printed from the class tools
+ * under the simulator, so these pages are kept out of search results (noindex)
+ * and carry no adverts.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Worksheet from '../../../components/Worksheet.astro';
+import { liveTopics, type TopicRef } from '../../../data/branches';
+import { missions as allMissions } from '../../../data/missions';
+import { quizzes } from '../../../data/quiz-index';
+
+export function getStaticPaths() {
+  return liveTopics.map((ref) => ({ params: { branch: ref.branch.slug, topic: ref.topic.slug }, props: { ref } }));
+}
+
+const { ref } = Astro.props as { ref: TopicRef };
+const { branch, topic, url } = ref;
+const key = `${branch.slug}/${topic.slug}`;
+const missions = allMissions[key] ?? [];
+const quiz = quizzes[key];
+const parts = [missions.length && `${missions.length} missions`, `${quiz.length} quiz questions`].filter(Boolean).join(' and ');
+---
+
+<BaseLayout
+  title={`${topic.title} Worksheet`}
+  description={`A free printable ${topic.title.toLowerCase()} worksheet with ${parts} and an answer key, for use with the interactive simulator.`}
+  ads={false}
+  noindex
+>
+  <section class="ws-page-head lab-grid hue" style={`--hue:${branch.hue}`}>
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Worksheets', href: '/worksheets/' }, { label: topic.title }]} />
+      <p class="eyebrow">{branch.name} worksheet · {topic.level}</p>
+      <h1>{topic.title}</h1>
+      <p class="lead">
+        {parts.charAt(0).toUpperCase() + parts.slice(1)}, with an answer key. Students use it alongside the{' '}
+        <a href={url}>{topic.title} simulator</a>. Free to print and copy for your class.
+      </p>
+
+      <div class="ws-tools card" data-ws-tools>
+        <div class="ws-buttons">
+          <button type="button" class="btn btn-primary btn-sm" data-ws-print="worksheet">Print worksheet</button>
+          <button type="button" class="btn btn-sm" data-ws-print="key">Print answer key</button>
+          <button type="button" class="btn btn-sm" data-ws-print="both">Print both</button>
+          <a class="btn btn-sm" href={url}>Open the simulator</a>
+        </div>
+        <div class="ws-options-row">
+          {
+            missions.length > 0 && (
+              <label class="ws-check">
+                <input type="checkbox" data-ws-quiz checked /> Include the {quiz.length} quiz questions
+              </label>
+            )
+          }
+          <label class="ws-check">
+            <input type="checkbox" data-ws-key /> Show the answer key below
+          </label>
+        </div>
+        <p class="ws-tip muted">
+          Tip: to make a PDF, choose <strong>Save as PDF</strong> as the printer.
+          {missions.length > 0 && ' Leave out the quiz for a shorter sheet of missions only.'}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight ws-desk">
+    <div class="container">
+      <Worksheet branch={branch} topic={topic} quiz={quiz} missions={missions} paper />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ws-page-head {
+    padding: clamp(28px, 4vw, 48px) 0 clamp(24px, 3vw, 36px);
+    border-bottom: 1px solid var(--border);
+  }
+  .ws-page-head h1 {
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    margin-bottom: 10px;
+  }
+  .ws-page-head .eyebrow {
+    color: var(--branch);
+    margin-bottom: 8px;
+  }
+  .ws-tools {
+    margin-top: 20px;
+    display: grid;
+    gap: 12px;
+    padding: 16px 18px;
+  }
+  .ws-buttons,
+  .ws-options-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+  .ws-buttons {
+    gap: 8px;
+  }
+  .ws-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+  .ws-check input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+  }
+  .ws-tip {
+    margin: 0;
+    font-size: 0.88rem;
+  }
+  .ws-desk {
+    background: var(--surface-3);
+  }
+</style>
+
+<script>
+  import { printWorksheet, type PrintMode } from '../../../scripts/worksheet';
+
+  const sheet = document.querySelector<HTMLElement>('[data-worksheet]')!;
+  const quizBox = document.querySelector<HTMLInputElement>('[data-ws-quiz]');
+  const keyBox = document.querySelector<HTMLInputElement>('[data-ws-key]')!;
+
+  const sync = () => {
+    sheet.classList.toggle('no-quiz', quizBox ? !quizBox.checked : false);
+    sheet.classList.toggle('show-key', keyBox.checked);
+  };
+  quizBox?.addEventListener('change', sync);
+  keyBox.addEventListener('change', sync);
+  sync();
+
+  document.querySelectorAll<HTMLButtonElement>('[data-ws-print]').forEach((btn) =>
+    btn.addEventListener('click', () => printWorksheet(sheet, btn.dataset.wsPrint as PrintMode, { quiz: quizBox ? quizBox.checked : true })),
+  );
+</script>

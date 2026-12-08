@@ -1,0 +1,616 @@
+---
+/**
+ * The daily challenge: one "predict it" question a day from a different
+ * simulator, with a streak saved in this browser. The question is fetched
+ * from /daily/data/<n>.json (see src/data/daily.ts and src/scripts/daily.ts).
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Icon from '../../components/Icon.astro';
+import { DAILY_START, DAILY_DAYS, DAILY_BLOCK } from '../../data/daily';
+import { stats } from '../../data/branches';
+import { site } from '../../data/site';
+
+const description = `A free daily science challenge: one quick question every day from a different interactive simulator. Make your prediction, see the explanation, test it yourself and keep your streak going.`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Daily Science Challenge',
+  description,
+  url: `${site.url}/daily/`,
+  isAccessibleForFree: true,
+  inLanguage: 'en',
+  publisher: { '@type': 'Organization', name: site.name },
+};
+---
+
+<BaseLayout title="Daily Science Challenge" description={description} jsonLd={jsonLd}>
+  <PageHero
+    title="Daily Science Challenge"
+    eyebrow="A new question every day"
+    lead="One quick question a day, each from a different simulator. Make your prediction, find out why, then test it yourself. Come back tomorrow to keep your streak going."
+    crumbs={[{ label: 'Daily challenge' }]}
+  />
+
+  <section class="section-tight dc-section">
+    <div class="container dc-wrap">
+      <div class="card dc-card" data-daily data-start={DAILY_START} data-days={DAILY_DAYS} data-block={DAILY_BLOCK}>
+        <div class="dc-top">
+          <span class="dc-num" data-num>Today’s challenge</span>
+          <span class="dc-streak" data-streak hidden></span>
+        </div>
+        <p class="dc-topic hue" data-topic hidden></p>
+        <h2 class="dc-q" data-q>Loading today’s challenge…</h2>
+        <p class="dc-tip muted" data-tip hidden>Make your prediction first: choose the answer you think is right. You get one try.</p>
+        <div class="dc-options" data-options role="group" aria-label="Answers"></div>
+
+        <div class="dc-result" data-result hidden>
+          <p class="dc-verdict" data-verdict></p>
+          <p class="dc-explain" data-explain></p>
+          <a class="dc-sim hue" data-sim href="/simulations/">
+            <span class="dc-sim-img" data-sim-img hidden>
+              <img class="dc-light" alt="" width="640" height="400" loading="lazy" decoding="async" data-img-light />
+              <img class="dc-dark" alt="" width="640" height="400" loading="lazy" decoding="async" data-img-dark />
+            </span>
+            <span class="dc-sim-text">
+              <span class="dc-sim-kicker">See it for yourself</span>
+              <strong data-sim-title></strong>
+              <span class="dc-sim-go">Open the simulator <Icon name="arrow" size={16} /></span>
+            </span>
+          </a>
+          <div class="dc-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-share>Share my result</button>
+            <a class="btn btn-sm" data-quiz href="/simulations/">Take this topic’s full quiz</a>
+          </div>
+          <p class="dc-next" data-next></p>
+        </div>
+        <p class="dc-status" role="status" aria-live="polite" data-status></p>
+        <noscript><p>The daily challenge needs JavaScript. You can still <a href="/simulations/">explore every simulator</a>.</p></noscript>
+      </div>
+
+      <div class="card dc-stats" data-stats aria-label="Your daily challenge record">
+        <h2 class="dc-stats-title">Your record</h2>
+        <dl class="dc-grid">
+          <div><dt>Played</dt><dd data-stat="played">0</dd></div>
+          <div><dt>Correct</dt><dd data-stat="correct">0</dd></div>
+          <div><dt>Current streak</dt><dd data-stat="current">0</dd></div>
+          <div><dt>Best streak</dt><dd data-stat="best">0</dd></div>
+        </dl>
+        <p class="dc-week-title">The last seven days</p>
+        <ol class="dc-week" data-week></ol>
+        <p class="dc-note">Saved only in this browser. Nothing is sent to us, and there is nothing to sign up for.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight dc-about">
+    <div class="container">
+      <article class="prose">
+        <h2 id="how">How the daily challenge works</h2>
+        <ul>
+          <li>A new question appears every day at midnight, your local time.</li>
+          <li>
+            Each day’s question comes from a different one of our {stats.live} simulators, so over a few months you visit every
+            branch: biology, chemistry, physics, astronomy, the human body, animals, plants, Earth science, ecology and maths.
+          </li>
+          <li>
+            Choose the answer you think is right. You get one try. Then you see the right answer, a short explanation and a link
+            to the simulator, where you can test the idea yourself.
+          </li>
+          <li>
+            Your <strong>streak</strong> counts the days in a row you have played, whether you were right or not. Miss a day and
+            it starts again from one, but your best streak is kept.
+          </li>
+          <li>
+            Your answers are saved only in this browser. If you clear your browsing data or use another device, your record
+            starts again.
+          </li>
+        </ul>
+
+        <h2 id="why-guess">Why guess before you know?</h2>
+        <p>
+          Answering a question before you have learned the answer sounds backwards, but it works. Memory researchers have found
+          that when you commit to an answer and then find out whether you were right, you remember the correct idea better than
+          if you had simply read it, even when your first guess was wrong. Psychologists call this the
+          <strong>pretesting effect</strong>.
+        </p>
+        <p>
+          A surprise helps too. If you expected the bowling ball to land before the feather and then watch them land together
+          on the Moon, you are unlikely to forget it. That is why each challenge asks you to choose first and explains
+          afterwards, and why the simulator link is there: seeing it happen is the best way to make it stick.
+        </p>
+
+        <h2 id="class">Use it as a class warm-up</h2>
+        <p>
+          Put the challenge on the board at the start of a lesson. Ask everyone to vote for an answer, by hands up or on mini
+          whiteboards, and to give one reason. Then reveal the answer, read the explanation together and open the simulator to
+          test it. It takes about five minutes. For a longer activity, every simulator has a
+          <a href="/worksheets/">printable worksheet with an answer key</a>.
+        </p>
+
+        <h2 id="more">Want more than one a day?</h2>
+        <p>
+          Every daily question comes from a simulator’s own quiz, so you can practise any topic whenever you like.
+          <a href="/simulations/">Browse all simulations</a>, or read our answers to
+          <a href="/why/">everyday science questions</a> such as why sand gets hotter than the sea.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <div class="container">
+    <AdSlot position="mid" />
+  </div>
+</BaseLayout>
+
+<style>
+  .dc-section {
+    padding-top: clamp(24px, 4vw, 40px);
+  }
+  .dc-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 24px;
+    align-items: start;
+    max-width: 1080px;
+  }
+  .dc-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 14px;
+  }
+  .dc-num {
+    font-weight: 650;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+  .dc-streak {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 99px;
+    background: var(--warning-soft);
+    color: var(--text);
+    font-weight: 650;
+    font-size: 0.95rem;
+  }
+  .dc-topic {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    padding: 4px 12px;
+    border-radius: 99px;
+    background: var(--branch-soft);
+    color: var(--branch);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .dc-q {
+    font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+    line-height: 1.35;
+    margin: 0 0 8px;
+  }
+  .dc-tip {
+    margin: 0 0 16px;
+    font-size: 0.95rem;
+  }
+  .dc-options {
+    display: grid;
+    gap: 10px;
+  }
+  .dc-options :global(.dc-opt) {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 14px;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text);
+    font: inherit;
+    font-size: 1rem;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+  }
+  .dc-options :global(.dc-opt:hover:not(:disabled)) {
+    border-color: var(--accent);
+    background: var(--surface-2);
+  }
+  .dc-options :global(.dc-opt:active:not(:disabled)) {
+    transform: scale(0.99);
+  }
+  .dc-options :global(.dc-opt:disabled) {
+    cursor: default;
+  }
+  .dc-options :global(.dc-letter) {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--surface-3);
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .dc-options :global(.dc-opt.is-right) {
+    border-color: var(--success);
+    background: var(--success-soft);
+  }
+  .dc-options :global(.dc-opt.is-right .dc-letter) {
+    background: var(--success);
+    color: var(--bg);
+  }
+  .dc-options :global(.dc-opt.is-wrong) {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .dc-options :global(.dc-opt.is-wrong .dc-letter) {
+    background: var(--danger);
+    color: var(--bg);
+  }
+  .dc-options :global(.dc-mark) {
+    margin-left: auto;
+    font-weight: 650;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    align-self: center;
+  }
+  .dc-result {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+  .dc-verdict {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+  .dc-explain {
+    margin: 0 0 16px;
+  }
+  .dc-sim {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+    padding: 12px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+  }
+  .dc-sim:hover {
+    border-color: var(--branch);
+    color: var(--text);
+    transform: translateY(-1px);
+  }
+  .dc-sim:not(:has(.dc-sim-img:not([hidden]))) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dc-sim-img img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: calc(var(--radius) - 4px);
+  }
+  .dc-dark,
+  :global([data-theme='dark']) .dc-light {
+    display: none !important;
+  }
+  :global([data-theme='dark']) .dc-dark {
+    display: block !important;
+  }
+  .dc-sim-text {
+    display: grid;
+    gap: 4px;
+  }
+  .dc-sim-kicker {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--branch);
+  }
+  .dc-sim-text strong {
+    font-size: 1.1rem;
+    line-height: 1.3;
+  }
+  .dc-sim-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .dc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .dc-next {
+    margin: 14px 0 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+  .dc-status {
+    margin: 12px 0 0;
+    min-height: 1.2em;
+    font-size: 0.92rem;
+    color: var(--success);
+  }
+  .dc-status:empty {
+    margin: 0;
+    min-height: 0;
+  }
+  .dc-stats-title {
+    font-size: 1.1rem;
+    margin: 0 0 12px;
+  }
+  .dc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 0 0 16px;
+  }
+  .dc-grid div {
+    padding: 10px 12px;
+    border-radius: var(--radius);
+    background: var(--surface-2);
+  }
+  .dc-grid dt {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .dc-grid dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+  .dc-week-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin: 0 0 6px;
+  }
+  .dc-week {
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+  .dc-week :global(li) {
+    display: grid;
+    place-items: center;
+    gap: 2px;
+    padding: 6px 0;
+    border-radius: 8px;
+    background: var(--surface-2);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+  .dc-week :global(li .dot) {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--border-strong);
+  }
+  .dc-week :global(li.right .dot) {
+    background: var(--success);
+    border-color: var(--success);
+  }
+  .dc-week :global(li.wrong .dot) {
+    background: var(--warning);
+    border-color: var(--warning);
+  }
+  .dc-week :global(li.today) {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  .dc-note {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--text-faint);
+  }
+  .dc-about {
+    padding-top: 0;
+  }
+  @media (max-width: 900px) {
+    .dc-wrap {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 560px) {
+    .dc-sim {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
+
+<script>
+  import { challengeNumber, dailyStats, fetchChallenge, loadDaily, msToMidnight, saveDay, streakText, type DailyEntry } from '../../scripts/daily';
+
+  const card = document.querySelector<HTMLElement>('[data-daily]')!;
+  const $ = <E extends HTMLElement = HTMLElement>(sel: string) => document.querySelector<E>(sel)!;
+  const start = card.dataset.start!;
+  const totalDays = Number(card.dataset.days);
+  const block = Number(card.dataset.block);
+  const LETTERS = 'ABCDEFGH';
+  const today = challengeNumber(start);
+  let entry: DailyEntry | null = null;
+
+  const status = (text: string, error = false) => {
+    const el = $('[data-status]');
+    el.textContent = text;
+    el.style.color = error ? 'var(--danger)' : '';
+  };
+
+  function showStats() {
+    const store = loadDaily();
+    const s = dailyStats(store, today);
+    const set = (k: string, v: string) => ($(`[data-stat="${k}"]`).textContent = v);
+    set('played', String(s.played));
+    set('correct', s.played ? `${s.correct} (${Math.round((s.correct / s.played) * 100)}%)` : '0');
+    set('current', String(s.current));
+    set('best', String(s.best));
+
+    const streak = $('[data-streak]');
+    streak.hidden = s.current === 0;
+    streak.textContent = `🔥 ${streakText(s.current)}${s.playedToday ? '' : ': play today to keep it'}`;
+
+    const week = $('[data-week]');
+    week.innerHTML = '';
+    for (let n = today - 6; n <= today; n++) {
+      const d = store.days[n];
+      const date = new Date();
+      date.setDate(date.getDate() - (today - n));
+      const label = date.toLocaleDateString(undefined, { weekday: 'short' });
+      const li = document.createElement('li');
+      li.className = [d ? (d.c ? 'right' : 'wrong') : '', n === today ? 'today' : ''].join(' ').trim();
+      li.innerHTML = `<span class="dot" aria-hidden="true"></span><span aria-hidden="true">${label.slice(0, 3)}</span>`;
+      const sr = document.createElement('span');
+      sr.className = 'sr-only';
+      sr.textContent = `${date.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}: ${d ? (d.c ? 'answered correctly' : 'played') : n < 1 ? 'before the challenge began' : 'not played'}`;
+      li.append(sr);
+      week.append(li);
+    }
+  }
+
+  function countdown() {
+    const el = $('[data-next]');
+    const tick = () => {
+      if (challengeNumber(start) !== today) {
+        el.innerHTML = 'A new challenge is ready. <button type="button" class="btn btn-sm" data-new>Play it now</button>';
+        el.querySelector('[data-new]')?.addEventListener('click', () => location.reload());
+        return;
+      }
+      const ms = msToMidnight();
+      const h = Math.floor(ms / 3_600_000);
+      const m = Math.floor((ms % 3_600_000) / 60_000);
+      el.textContent = `Next challenge in ${h > 0 ? `${h} h ` : ''}${m} min. Come back tomorrow to keep your streak going.`;
+      setTimeout(tick, 30_000);
+    };
+    tick();
+  }
+
+  function reveal(picked: number) {
+    if (!entry) return;
+    const right = picked === entry.a;
+    $('[data-options]')
+      .querySelectorAll<HTMLButtonElement>('.dc-opt')
+      .forEach((b, i) => {
+        b.disabled = true;
+        b.setAttribute('aria-disabled', 'true');
+        if (i === entry!.a) {
+          b.classList.add('is-right');
+          b.insertAdjacentHTML('beforeend', '<span class="dc-mark">✓ Right answer</span>');
+        } else if (i === picked) {
+          b.classList.add('is-wrong');
+          b.insertAdjacentHTML('beforeend', '<span class="dc-mark">Your answer</span>');
+        }
+      });
+    $('[data-tip]').hidden = true;
+    $('[data-verdict]').textContent = right ? '✅ Correct, well done!' : '🤔 Not this time, but now you know why:';
+    $('[data-explain]').textContent = entry.e;
+    $('[data-result]').hidden = false;
+    countdown();
+    showStats();
+  }
+
+  function render(e: DailyEntry) {
+    entry = e;
+    const url = `/${e.k}/`;
+    $('[data-num]').textContent = `Challenge #${today} · ${new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}`;
+    const topic = $('[data-topic]');
+    topic.hidden = false;
+    topic.style.setProperty('--hue', String(e.h));
+    topic.textContent = `${e.b} · ${e.t}`;
+    $('[data-q]').textContent = e.q;
+    $('[data-tip]').hidden = false;
+
+    const opts = $('[data-options]');
+    opts.innerHTML = '';
+    e.o.forEach((text, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'dc-opt';
+      b.innerHTML = `<span class="dc-letter" aria-hidden="true">${LETTERS[i]}</span><span class="dc-text"></span>`;
+      b.querySelector('.dc-text')!.textContent = text;
+      b.addEventListener('click', () => {
+        if (loadDaily().days[today]) return;
+        saveDay(today, { c: i === e.a, k: e.k, p: i });
+        reveal(i);
+        $('[data-result]').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+      });
+      opts.append(b);
+    });
+
+    const sim = $<HTMLAnchorElement>('[data-sim]');
+    sim.href = url;
+    sim.style.setProperty('--hue', String(e.h));
+    $('[data-sim-title]').textContent = e.t;
+    if (e.p) {
+      $<HTMLImageElement>('[data-img-light]').src = `/previews/${e.k}-light.webp`;
+      $<HTMLImageElement>('[data-img-dark]').src = `/previews/${e.k}-dark.webp`;
+      $('[data-sim-img]').hidden = false;
+    }
+    $<HTMLAnchorElement>('[data-quiz]').href = `${url}#quiz`;
+
+    const saved = loadDaily().days[today];
+    if (saved) reveal(saved.p);
+  }
+
+  async function load() {
+    status('');
+    try {
+      render(await fetchChallenge(today, totalDays, block));
+    } catch {
+      $('[data-q]').textContent = 'Today’s challenge could not be loaded.';
+      status('Check your internet connection, then reload the page.', true);
+    }
+    showStats();
+  }
+
+  $('[data-share]').addEventListener('click', async () => {
+    const s = dailyStats(loadDaily(), today);
+    const d = loadDaily().days[today];
+    const text = [
+      `Veylora Daily Science Challenge #${today}`,
+      d?.c ? '✅ I got it right!' : '🤔 I learned something new today.',
+      s.current > 1 ? `🔥 ${streakText(s.current)}` : '',
+      `${location.origin}/daily/`,
+    ]
+      .filter(Boolean)
+      .join('\n');
+    try {
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+        await navigator.share({ text });
+        return;
+      }
+      await navigator.clipboard.writeText(text);
+      status('Result copied. Paste it into a message to challenge a friend.');
+    } catch (err) {
+      if ((err as Error)?.name !== 'AbortError') status('Sharing is blocked in this browser.', true);
+    }
+  });
+
+  // A visitor who leaves the tab open past midnight gets the new day on return
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && challengeNumber(start) !== today && !$('[data-result]').hidden) countdown();
+  });
+
+  load();
+</script>

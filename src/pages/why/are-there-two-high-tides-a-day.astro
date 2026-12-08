@@ -1,0 +1,102 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Press <strong>Start</strong>, or move <strong>Time of day at the town</strong>, to carry the red town around Earth. Watch its harbour gauge rise and fall twice.',
+  'Under <strong>Tides raised by</strong>, choose <strong>Moon only</strong> and then <strong>Sun only</strong> to compare their bulges.',
+  'Press the <strong>New</strong> and <strong>Full</strong> moon presets, then <strong>First quarter</strong> and <strong>Third quarter</strong>, and compare the tidal range.',
+  'Switch the <strong>Moon’s distance</strong> between Near and Far and watch the range change.',
+];
+
+const faq = [
+  {
+    q: 'How far apart are high tides?',
+    a: 'In most places, about 12 hours 25 minutes. A place takes about 24 hours 50 minutes to come back under the Moon, and it passes through two bulges in that time, so each day’s tides come roughly 50 minutes later than the day before.',
+  },
+  {
+    q: 'What are spring tides and neap tides?',
+    a: 'Spring tides are the extra-high and extra-low tides around new and full moon, when the Sun and the Moon pull in line. Neap tides are the smaller tides around the quarter moons, when they pull at right angles. Spring tides have nothing to do with the season.',
+  },
+  {
+    q: 'Does the Sun cause tides too?',
+    a: 'Yes. The Sun’s tidal effect is a little under half as strong as the Moon’s. The Sun is far more massive, but it is so much farther away that the difference in its pull across Earth is smaller.',
+  },
+];
+
+const references = [
+  { text: 'Fraknoi, A., Morrison, D., & Wolff, S. C. (2022). Astronomy 2e, Section 4.6: Ocean Tides and the Moon. OpenStax.', url: 'https://openstax.org/books/astronomy-2e/pages/4-6-ocean-tides-and-the-moon' },
+  { text: 'NOAA National Ocean Service. Tides and Water Levels: What Causes Tides?', url: 'https://oceanservice.noaa.gov/education/tutorial_tides/' },
+];
+---
+
+<WhyLayout
+  slug="are-there-two-high-tides-a-day"
+  description="Why are there two high tides a day and not one? A clear explanation of the Moon’s tidal pull, the two ocean bulges, and spring and neap tides, with a tides simulator."
+  short="The Moon’s gravity pulls hardest on the side of Earth facing it and most weakly on the far side. This difference stretches the oceans into two bulges: one towards the Moon and one on the opposite side. As Earth turns, a coast passes through both bulges, so most places get two high tides about every 24 hours and 50 minutes."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="difference">It is the difference in pull that matters</h2>
+  <p>
+    The Moon pulls on every part of Earth, but not equally. Gravity gets weaker with distance, and Earth is about 12,700 km
+    across, so the side facing the Moon is pulled a little more strongly than Earth’s centre, and the centre is pulled a little
+    more strongly than the far side.
+  </p>
+  <p>
+    Think of three runners tied loosely together, all being called forward, with the front runner hearing the call loudest and the
+    back runner faintest. The group stretches out: the front runner pulls ahead of the middle, and the back runner falls behind it.
+    Earth’s oceans do the same. Water on the near side is pulled towards the Moon more than Earth’s centre is, and Earth’s centre is
+    pulled away from the water on the far side. The result is two bulges of water, on opposite sides of Earth.
+  </p>
+  <p>
+    This stretching effect is called the <strong>tidal force</strong>. It is tiny: the bulges in the open ocean are well under a
+    metre high. But it acts on whole oceans at once.
+  </p>
+
+  <h2 id="timing">Why 12 hours 25 minutes, not 12 hours</h2>
+  <p>
+    Earth spins once a day underneath the two bulges, which stay roughly lined up with the Moon. A coastal town is carried through
+    one bulge (high tide), then a low, then the other bulge (the second high tide), then another low.
+  </p>
+  <p>
+    Meanwhile the Moon moves along its orbit in the same direction Earth spins. By the time the town has turned once, the Moon has
+    moved on, and it takes about 50 more minutes to catch up. So the full cycle of two highs and two lows takes about 24 hours 50
+    minutes, high tides come about 12 hours 25 minutes apart, and tide times shift later by about 50 minutes each day.
+  </p>
+
+  <h2 id="spring-neap">Spring and neap tides</h2>
+  <p>
+    The Sun raises tides too, a little under half as strong as the Moon’s. Twice a month, at new moon and full moon, the Sun,
+    Earth and Moon line up and their bulges add together. High tides are higher and low tides lower: these are
+    <strong>spring tides</strong>, from an old word meaning to leap up, not from the season.
+  </p>
+  <p>
+    At first and third quarter, the Sun and the Moon pull at right angles. Their bulges partly cancel, giving the smaller
+    <strong>neap tides</strong>. Tides are also a little bigger when the Moon is at the nearest point of its orbit.
+  </p>
+
+  <h2 id="real-coasts">Real coastlines complicate the picture</h2>
+  <p>
+    The simple two-bulge picture would be exact on a planet covered completely by deep ocean. On the real Earth, continents get in
+    the way, and water sloshes around each ocean basin in its own rhythm. That is why tidal ranges vary so much: from a few
+    centimetres in parts of the Mediterranean to more than 15 metres in Canada’s Bay of Fundy. Some places, such as parts of the
+    Gulf of Mexico, get only one high tide a day, and many places get two highs of quite different heights. Tide tables are worked
+    out from years of measurements at each harbour.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li>
+      <strong>“The Moon pulls the water towards it, so there should be one bulge.”</strong> The far-side bulge comes from the
+      difference in pull across Earth, which the one-bulge picture leaves out.
+    </li>
+    <li>
+      <strong>“Spring tides happen in spring.”</strong> They happen twice every month, at new and full moon.
+    </li>
+    <li>
+      <strong>“Only the sea has tides.”</strong> The solid ground rises and falls too, by a few tens of centimetres, but because
+      everything around you moves together, you never notice.
+    </li>
+  </ul>
+</WhyLayout>

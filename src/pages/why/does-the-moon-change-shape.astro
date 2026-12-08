@@ -1,0 +1,110 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  '<strong>Drag the Moon</strong> around its orbit in the left-hand view, or press <strong>Start</strong> to run through a whole month.',
+  'Look at the left-hand view: the Moon is always half lit. Only the view from Earth, on the right, changes.',
+  'Turn on <strong>Show Earth’s shadow</strong>. Does the shadow ever cover the Moon at a crescent or a half moon?',
+  'Switch the <strong>Observer’s hemisphere</strong> to Southern and watch the crescent flip.',
+];
+
+const faq = [
+  {
+    q: 'How long does the Moon take to go through all its phases?',
+    a: 'About 29.5 days, from one new moon to the next. This is a little longer than the 27.3 days the Moon takes to go once around Earth, because Earth moves along its own orbit in the meantime.',
+  },
+  {
+    q: 'Why can I sometimes see the Moon in the daytime?',
+    a: 'The Moon is above the horizon for about half of every day, and for much of the month part of that time is in daylight. It is bright enough to see against a blue sky, especially around the quarter phases.',
+  },
+  {
+    q: 'Is the far side of the Moon always dark?',
+    a: 'No. The far side gets just as much sunlight as the near side. At new moon, when we see none of the lit half, the far side is fully lit. We simply never see it from Earth.',
+  },
+];
+
+const references = [
+  { text: 'Fraknoi, A., Morrison, D., & Wolff, S. C. (2022). Astronomy 2e, Section 4.5: Phases and Motions of the Moon. OpenStax.', url: 'https://openstax.org/books/astronomy-2e/pages/4-5-phases-and-motions-of-the-moon' },
+  { text: 'Fraknoi, A., Morrison, D., & Wolff, S. C. (2022). Astronomy 2e, Section 4.7: Eclipses of the Sun and Moon. OpenStax.', url: 'https://openstax.org/books/astronomy-2e/pages/4-7-eclipses-of-the-sun-and-moon' },
+  { text: 'NASA Science. Moon Phases.', url: 'https://science.nasa.gov/moon/moon-phases/' },
+];
+---
+
+<WhyLayout
+  slug="does-the-moon-change-shape"
+  description="Why does the Moon go from crescent to full and back? A clear explanation of the Moon’s phases, why Earth’s shadow is not the cause, and a simulator to see it for yourself."
+  short="The Moon does not really change shape. It is always a ball, and the Sun always lights up half of it. As the Moon travels around Earth once a month, we see different amounts of that sunlit half: none of it at new moon, all of it at full moon, and part of it in between. Earth’s shadow has nothing to do with it."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="half-lit">Half lit, all the time</h2>
+  <p>
+    The Moon makes no light of its own. We see it because it reflects sunlight, and at any moment the Sun lights exactly half of
+    it: the half facing the Sun. The other half is in darkness. This is true every day of the month, just as it is always day on
+    one half of Earth and night on the other.
+  </p>
+  <p>
+    What changes is our point of view. Depending on where the Moon is in its orbit, we look at that lit half straight on, from the
+    side, or from behind.
+  </p>
+
+  <h2 id="month">A month-long trip around Earth</h2>
+  <p>The cycle of phases takes about 29.5 days. Starting from new moon:</p>
+  <ul>
+    <li>
+      <strong>New moon.</strong> The Moon is between Earth and the Sun. Its lit half faces away from us, so we see nothing, and it
+      is lost in the Sun’s glare anyway.
+    </li>
+    <li><strong>Waxing crescent.</strong> A few days later, a thin sliver of the lit half comes into view in the evening sky.</li>
+    <li>
+      <strong>First quarter</strong>, about a week in. We see half of the Moon’s disc lit. It is called a quarter because the Moon
+      has gone a quarter of the way round its orbit.
+    </li>
+    <li><strong>Waxing gibbous.</strong> More than half is lit, and the lit part keeps growing (waxing).</li>
+    <li>
+      <strong>Full moon</strong>, about two weeks in. Earth is between the Sun and the Moon, so we see the whole lit half. A full
+      moon rises as the Sun sets.
+    </li>
+    <li>
+      <strong>Waning gibbous, third quarter and waning crescent.</strong> The lit part shrinks (wanes) again, until the next new
+      moon. Late in the cycle the crescent is seen in the early morning, before sunrise.
+    </li>
+  </ul>
+
+  <h2 id="not-shadow">Why it is not Earth’s shadow</h2>
+  <p>
+    The most common explanation people give is that Earth’s shadow covers part of the Moon. It cannot be. Earth’s shadow always
+    points directly away from the Sun. At a crescent moon, the Moon is on roughly the same side of Earth as the Sun, nowhere near
+    that shadow.
+  </p>
+  <p>
+    Earth’s shadow does sometimes fall on the Moon, but only at full moon, when the Sun, Earth and Moon line up exactly. That
+    is a <a href="/astronomy/eclipses/">lunar eclipse</a>, and it looks quite different from a phase: the Moon turns a dim copper
+    red, and the edge of the shadow is a curve from a much larger circle.
+  </p>
+
+  <h2 id="flipped">Same Moon, a different view from the south</h2>
+  <p>
+    People in the Northern and Southern Hemispheres see the same phase on the same night, but upside down compared with each
+    other. In the north, a waxing crescent is lit on the right. In Australia, New Zealand or South Africa it is lit on the left.
+    Near the equator the crescent often lies on its back, like a smile.
+  </p>
+
+  <h2 id="same-face">Why we always see the same face</h2>
+  <p>
+    The Moon spins once on its axis in exactly the time it takes to go once around Earth. As a result, the same side always faces
+    us, with its familiar dark patches (old lava plains called maria). This is called being <strong>tidally locked</strong>.
+    The side we never see is often called the dark side, but it is not dark at all: it is fully lit at every new moon.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li><strong>“Earth’s shadow causes the phases.”</strong> Only during a lunar eclipse, at full moon.</li>
+    <li><strong>“The Moon only comes out at night.”</strong> It is often visible in the daytime, especially near the quarters.</li>
+    <li>
+      <strong>“Clouds or the Moon’s own spin cover part of it.”</strong> The phase is purely about how much of the sunlit half
+      faces Earth.
+    </li>
+  </ul>
+</WhyLayout>

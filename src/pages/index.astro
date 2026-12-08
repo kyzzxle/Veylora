@@ -8,6 +8,8 @@ import { branches, liveTopics, getTopic, stats } from '../data/branches';
 import { homeQuiz } from '../data/quizzes/home';
 import { balanceAnswers } from '../data/quiz-order';
 import { site } from '../data/site';
+import { DAILY_START } from '../data/daily';
+import { whyArticles, whyUrl } from '../data/why';
 
 // Hero DNA helix geometry (generated at build time)
 const helix = Array.from({ length: 22 }, (_, i) => {
@@ -60,6 +62,12 @@ const paths = [
   }),
 }));
 
+// Three everyday questions for the homepage
+const homeWhy = ['does-sand-get-hotter-than-the-sea', 'is-summer-hotter-than-winter', 'do-steel-ships-float'].map((slug) => {
+  const a = whyArticles.find((w) => w.slug === slug)!;
+  const [b, t] = a.sim.split('/');
+  return { ...a, ref: getTopic(b, t)! };
+});
 // A hand-picked mix across branches for the homepage
 const popular = [
   'physics/projectile-motion',
@@ -188,6 +196,14 @@ const jsonLd = {
 
   <section class="starters" aria-label="Good places to start">
     <div class="container">
+      <a class="daily-strip" href="/daily/" data-daily-teaser data-start={DAILY_START}>
+        <span class="ds-icon" aria-hidden="true">🔥</span>
+        <span class="ds-text">
+          <strong>Daily Science Challenge</strong>
+          <span data-ds-line>One quick question a day, each from a different simulator. How long a streak can you keep?</span>
+        </span>
+        <span class="btn btn-primary btn-sm ds-go" aria-hidden="true">Play today’s <Icon name="arrow" size={16} /></span>
+      </a>
       <div class="continue" data-continue data-titles={JSON.stringify(Object.fromEntries(liveTopics.map(({ branch, topic }) => [`${branch.slug}/${topic.slug}`, topic.title])))} hidden>
         <p class="sc-title">Continue where you left off</p>
         <div class="continue-row">
@@ -389,6 +405,46 @@ const jsonLd = {
     </div>
   </section>
 
+  <!-- ===================== EVERYDAY QUESTIONS ===================== -->
+  <section class="section-tight why-home" aria-labelledby="why-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Everyday science</p>
+        <h2 id="why-title">Questions you have probably wondered about</h2>
+        <p>Short, clear answers, each with a simulator so you can test the answer yourself.</p>
+      </div>
+      <div class="grid grid-3">
+        {
+          homeWhy.map((a, i) => (
+            <a class="card card-interactive why-home-card hue" style={`--hue:${a.ref.branch.hue}; --reveal-delay:${i * 80}ms`} href={whyUrl(a.slug)} data-reveal>
+              <span class="why-home-branch">
+                <Icon name={a.ref.branch.icon} size={16} /> {a.ref.branch.shortName}
+              </span>
+              <strong>{a.question}</strong>
+              <span class="why-home-teaser">{a.teaser}</span>
+            </a>
+          ))
+        }
+      </div>
+      <p class="why-home-more">
+        <a href="/why/">See all {whyArticles.length} everyday questions <Icon name="arrow" size={16} class="arrow" /></a>
+      </p>
+      <div class="teach card" data-reveal>
+        <div>
+          <h3>Teaching with {site.name}?</h3>
+          <p class="muted">
+            Every simulator has a free printable worksheet with an answer key, and the daily challenge makes a quick warm-up
+            at the start of a lesson.
+          </p>
+        </div>
+        <div class="teach-links">
+          <a class="btn btn-primary btn-sm" href="/worksheets/">Printable worksheets</a>
+          <a class="btn btn-sm" href="/daily/">Daily challenge</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ===================== QUIZ ===================== -->
   <section class="section quiz-section" aria-label="Quick quiz">
     <div class="container narrow" data-reveal>
@@ -420,6 +476,21 @@ const jsonLd = {
 <script>
   import '../scripts/home';
   import { loadProgress } from '../scripts/progress';
+  import { challengeNumber, dailyStats, loadDaily, streakText } from '../scripts/daily';
+
+  // Daily challenge: show the visitor's streak, saved on this device
+  const teaser = document.querySelector<HTMLElement>('[data-daily-teaser]');
+  if (teaser) {
+    const s = dailyStats(loadDaily(), challengeNumber(teaser.dataset.start!));
+    const line = teaser.querySelector<HTMLElement>('[data-ds-line]')!;
+    const go = teaser.querySelector<HTMLElement>('.ds-go');
+    if (s.playedToday) {
+      line.textContent = `✅ Done for today${s.current > 1 ? ` · 🔥 ${streakText(s.current)}` : ''}. A new question appears at midnight.`;
+      if (go) go.firstChild!.textContent = 'See your result ';
+    } else if (s.current > 0) {
+      line.textContent = `🔥 ${streakText(s.current)}. Answer today’s question to keep your streak going.`;
+    }
+  }
 
   // "Continue where you left off", from progress saved on this device
   const box = document.querySelector<HTMLElement>('[data-continue]');
@@ -703,6 +774,110 @@ const jsonLd = {
 
   .starters {
     padding: 28px 0 0;
+  }
+  .daily-strip {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+    padding: 14px 18px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: linear-gradient(100deg, var(--warning-soft), var(--surface) 70%);
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+  }
+  .daily-strip:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
+  .ds-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    font-size: 1.3rem;
+  }
+  .ds-text {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+  }
+  .ds-text span {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+  .ds-go {
+    flex: none;
+  }
+  @media (max-width: 560px) {
+    .daily-strip {
+      flex-wrap: wrap;
+    }
+    .ds-go {
+      width: 100%;
+    }
+  }
+  .why-home-card {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .why-home-card:hover {
+    color: var(--text);
+  }
+  .why-home-card strong {
+    font-size: 1.15rem;
+    line-height: 1.35;
+  }
+  .why-home-branch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--branch);
+  }
+  .why-home-teaser {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+  .why-home-more {
+    margin: 20px 0 28px;
+    font-weight: 600;
+  }
+  .why-home-more a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .teach {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+  }
+  .teach h3 {
+    margin: 0 0 4px;
+    font-size: 1.2rem;
+  }
+  .teach p {
+    margin: 0;
+    max-width: 60ch;
+  }
+  .teach-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
   }
   .continue {
     margin-bottom: 16px;

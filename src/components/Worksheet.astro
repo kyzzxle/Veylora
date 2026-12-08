@@ -1,0 +1,114 @@
+---
+/**
+ * A topic's printable worksheet: the missions (predict, test, explain) with
+ * space to write, the quiz as "circle the best answer", and an answer key.
+ *
+ * Under each simulator it is hidden page text that the "Print worksheet"
+ * buttons copy out and print (see src/scripts/worksheet.ts). On the
+ * /worksheets/ pages it is shown on screen as a sheet of paper.
+ */
+import '../styles/worksheet.css';
+import type { Branch, Topic } from '../data/branches';
+import type { QuizQuestion } from '../data/quiz-types';
+import type { Mission } from '../data/missions';
+import { site } from '../data/site';
+
+interface Props {
+  branch: Branch;
+  topic: Topic;
+  quiz: QuizQuestion[];
+  missions: Mission[];
+  /** Show it on screen as paper instead of keeping it hidden for printing. */
+  paper?: boolean;
+}
+const { branch, topic, quiz, missions, paper = false } = Astro.props;
+const url = `${site.url}/${branch.slug}/${topic.slug}/`;
+const LETTERS = 'ABCDEFGH';
+// On the worksheet pages the page has its own <h1>, so the sheet's title is plain text there
+const Title = paper ? 'p' : 'h1';
+---
+
+<div class:list={['worksheet', paper && 'ws-paper']} data-worksheet hidden={!paper}>
+  <div class="ws-head">
+    <p class="ws-site">{site.name} worksheet · {branch.name}</p>
+    <Title class="ws-title">{topic.title}</Title>
+    <p class="ws-lines">Name: ____________________________ Class: ____________ Date: ____________</p>
+    <p>Open the simulator at <strong>{url}</strong></p>
+  </div>
+  {
+    missions.length > 0 && (
+      <section class="ws-part-missions">
+        <h2>Part A: Missions</h2>
+        <p>For each mission, write your prediction first. Then test it with the simulator and explain what happened.</p>
+        {missions.map((m, i) => (
+          <div class="ws-mission">
+            <h3>
+              {i + 1}. {m.title}
+            </h3>
+            <p>
+              <strong>Predict:</strong> {m.predict}
+            </p>
+            <div class="ws-write">{Array.from({ length: 2 }, () => <span class="ws-line" />)}</div>
+            <p>
+              <strong>Try it:</strong> {m.steps.join(' ')}
+            </p>
+            <p>
+              <strong>Explain:</strong> {m.explain}
+            </p>
+            <div class="ws-write">{Array.from({ length: 3 }, () => <span class="ws-line" />)}</div>
+          </div>
+        ))}
+      </section>
+    )
+  }
+  <section class="ws-part-quiz">
+    <h2>{missions.length > 0 ? 'Part B: ' : ''}Check your understanding</h2>
+    <p>Circle the best answer.</p>
+    <ol class="ws-quiz">
+      {
+        quiz.map((q) => (
+          <li>
+            <p>{q.question}</p>
+            <ol class="ws-options">
+              {q.options.map((o, j) => (
+                <li>
+                  <strong>{LETTERS[j]}.</strong> {o}
+                </li>
+              ))}
+            </ol>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+  <section class="ws-key">
+    <h2>Answer key</h2>
+    {
+      missions.length > 0 && (
+        <div class="ws-key-missions">
+          <h3>Missions (model answers)</h3>
+          <ol>
+            {missions.map((m) => (
+              <li>
+                <strong>{m.title}:</strong> {m.answer}
+              </li>
+            ))}
+          </ol>
+        </div>
+      )
+    }
+    <div class="ws-key-quiz">
+      <h3>Check your understanding</h3>
+      <ol>
+        {
+          quiz.map((q) => (
+            <li>
+              <strong>{LETTERS[q.answer]}.</strong> {q.explanation}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+  <p class="ws-foot">From {site.name}, a free interactive science lab · {site.url.replace('https://', '')}</p>
+</div>

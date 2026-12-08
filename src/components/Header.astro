@@ -69,6 +69,7 @@ const isActive = (href: string) => path === href || path === href.replace(/\/$/,
               </a>
             </div>
           </li>
+          <li><a class="nav-link" href="/daily/" aria-current={isActive('/daily/') ? 'page' : undefined}>Daily challenge</a></li>
           <li><a class="nav-link" href="/about/" aria-current={isActive('/about/') ? 'page' : undefined}>About</a></li>
           <li><a class="nav-link" href="/contact/" aria-current={isActive('/contact/') ? 'page' : undefined}>Contact</a></li>
         </ul>

@@ -1,0 +1,117 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'In <strong>Drop race</strong>, choose the bowling ball as <strong>A</strong> and the feather as <strong>B</strong>, and turn <strong>Air resistance</strong> off.',
+  'Make your prediction with <strong>A first</strong>, <strong>B first</strong> or <strong>Same time</strong> to drop them.',
+  'Turn air resistance back on and race them again. Then race flat paper against crumpled paper.',
+  'Move the experiment to the <strong>Moon</strong> and compare how long the drop takes.',
+];
+
+const faq = [
+  {
+    q: 'Do heavier objects fall faster?',
+    a: 'Not without air. Every object speeds up at the same rate, about 9.8 m/s every second on Earth. In air, a heavy object of the same size and shape as a light one can fall slightly faster over a long drop, because air resistance slows the light one more.',
+  },
+  {
+    q: 'What does g = 9.8 m/s² mean?',
+    a: 'It means a falling object’s speed increases by about 9.8 metres per second every second, if air resistance is small. After 1 second it is moving at 9.8 m/s, after 2 seconds at 19.6 m/s, and so on.',
+  },
+  {
+    q: 'Why do skydivers stop speeding up?',
+    a: 'As they fall faster, air resistance grows until it balances their weight. Then the forces cancel and they fall at a steady speed called terminal velocity, roughly 200 km/h for a spread-out skydiver.',
+  },
+];
+
+const references = [
+  { text: 'Ling, S. J., Sanny, J., & Moebs, W. (2016). University Physics Volume 1, Section 3.5: Free Fall. OpenStax.', url: 'https://openstax.org/books/university-physics-volume-1/pages/3-5-free-fall' },
+  { text: 'Urone, P. P., & Hinrichs, R. (2020). Physics, Section 3.2: Representing Acceleration with Equations and Graphs. OpenStax.', url: 'https://openstax.org/books/physics/pages/3-2-representing-acceleration-with-equations-and-graphs' },
+  { text: 'NASA. (n.d.). The Apollo 15 Hammer-Feather Drop. NASA Space Science Data Coordinated Archive.', url: 'https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html' },
+];
+---
+
+<WhyLayout
+  slug="do-heavy-and-light-objects-fall-at-the-same-speed"
+  description="Why does a bowling ball fall at the same speed as a tennis ball, and why do feathers fall slowly? A simple explanation of gravity, mass and air resistance, with a drop simulator."
+  short="Gravity pulls harder on a heavy object, but a heavy object is also harder to speed up, by exactly the same amount. The two effects cancel, so without air every object speeds up at the same rate: about 9.8 metres per second, every second, on Earth. In everyday life it is air resistance, not weight, that makes a feather or a sheet of paper fall slowly."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="surprise">The answer that surprises most people</h2>
+  <p>
+    Ask people which lands first, a bowling ball or a tennis ball dropped together from the same height, and most will say the
+    bowling ball. For nearly 2,000 years most scholars agreed. The Greek philosopher Aristotle taught that heavier objects fall
+    faster, in proportion to their weight.
+  </p>
+  <p>
+    Around 1600, Galileo Galilei argued that this could not be right. One of his arguments needs no equipment at all. Tie a
+    light stone to a heavy one. If light things fall more slowly, the light stone should hold the heavy one back, so the pair
+    falls more slowly than the heavy stone alone. But the pair is heavier than the heavy stone, so it should fall faster. Both
+    cannot be true. The only way out is that weight does not change how fast things fall. Galileo backed this up by timing balls
+    rolling down ramps.
+  </p>
+
+  <h2 id="cancel">Twice the pull, but twice as hard to move</h2>
+  <p>
+    Gravity really does pull harder on heavier objects. That pull is what we call weight. A 6 kg bowling ball is pulled down
+    with about 59 newtons; a 60 g tennis ball with only about 0.59 newtons, a hundred times less.
+  </p>
+  <p>
+    But a heavier object is also harder to get moving. Newton’s second law says that the acceleration of an object equals the
+    force on it divided by its mass: <strong>a = F ÷ m</strong>. The bowling ball has a hundred times the pull, but also a
+    hundred times the mass to speed up. Divide one by the other and the answer is the same for both: about 9.8 m/s². Scientists
+    call this the acceleration due to gravity, <strong>g</strong>.
+  </p>
+  <p>So, with no air in the way, every falling object follows the same timetable:</p>
+  <ul>
+    <li>after 1 second: moving at 9.8 m/s, having fallen 4.9 m;</li>
+    <li>after 2 seconds: moving at 19.6 m/s, having fallen 19.6 m;</li>
+    <li>after 3 seconds: moving at 29.4 m/s, having fallen 44.1 m.</li>
+  </ul>
+  <p>Notice that falling objects do not move at a steady speed. They keep speeding up.</p>
+
+  <h2 id="air">So why does a feather fall slowly?</h2>
+  <p>
+    Because of the air. As anything falls, it has to push air out of the way, and the air pushes back. This
+    <strong>air resistance</strong> depends on the object’s size, shape and speed, not on its weight. For a feather, the air’s
+    push soon becomes as big as its tiny weight, and it stops speeding up. For a bowling ball, the same push is tiny compared with
+    its weight, so it hardly matters.
+  </p>
+  <p>
+    You can prove that it is the air and not the weight with two identical sheets of paper. Crumple one into a ball and drop
+    them together. They have exactly the same mass, but the crumpled one lands first, because it meets much less air.
+  </p>
+
+  <h2 id="moon">A hammer and a feather on the Moon</h2>
+  <p>
+    The Moon has no air, which makes it the perfect place to test the idea. In 1971, at the end of the Apollo 15 mission,
+    astronaut David Scott held up a geology hammer and a falcon feather and let go of both at once. On live television they fell
+    side by side and hit the ground together. They fell more slowly than they would on Earth, because the Moon’s gravity is about
+    one-sixth as strong, but they fell <em>together</em>, just as Galileo predicted.
+  </p>
+
+  <h2 id="heavier-wins">Does the heavier object ever win?</h2>
+  <p>
+    In air, sometimes. If two balls are the same size and shape but one is much heavier, air resistance slows them by about the
+    same force, and that force matters less to the heavier ball. Over a long drop the heavier ball pulls ahead. From the height of
+    a table or a window, though, the difference is far too small to notice, which is why the bowling ball and the tennis ball seem
+    to land together. It is also why heavier skydivers fall a little faster than lighter ones in the same position.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li>
+      <strong>“Heavy things fall faster because gravity pulls them harder.”</strong> Gravity does pull them harder, but they need
+      exactly that much more pull to speed up at the same rate.
+    </li>
+    <li>
+      <strong>“There is no gravity on the Moon.”</strong> There is: about one-sixth of Earth’s. That is why the astronauts’ hammer
+      fell at all.
+    </li>
+    <li>
+      <strong>“Falling objects fall at a steady speed.”</strong> Without air they keep speeding up. Only air resistance can bring
+      them to a steady speed.
+    </li>
+  </ul>
+</WhyLayout>

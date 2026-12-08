@@ -1,0 +1,118 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Press the <strong>Jun solstice</strong> and <strong>Dec solstice</strong> buttons and compare the noon sunlight panels for the two hemispheres.',
+  'Set <strong>Latitude to compare</strong> to roughly where you live, then read the day length and the height of the noon Sun.',
+  'Check the <strong>Earth–Sun distance</strong> readout in January and in July. Which month is closer?',
+  'Press <strong>No tilt</strong> and run through the year. What happens to the seasons?',
+];
+
+const faq = [
+  {
+    q: 'When is Earth closest to the Sun?',
+    a: 'In early January, at about 147 million kilometres. Earth is farthest away, about 152 million kilometres, in early July. The difference is only about 3%, far too small to cause the seasons.',
+  },
+  {
+    q: 'Why is it summer in Australia at Christmas?',
+    a: 'In December the Southern Hemisphere is tilted towards the Sun, so it gets high noon sunshine and long days, while the Northern Hemisphere is tilted away and has winter.',
+  },
+  {
+    q: 'Would there be seasons if Earth were not tilted?',
+    a: 'Almost none. Every place would have about 12 hours of daylight all year and the noon Sun would reach the same height every day. The small change in distance from the Sun would make only a tiny difference.',
+  },
+  {
+    q: 'Why are the hottest days weeks after the longest day?',
+    a: 'Oceans and land keep warming for as long as they gain more energy by day than they lose at night. That continues for several weeks after the solstice, so midsummer heat usually peaks in July or August in the north.',
+  },
+];
+
+const references = [
+  { text: 'Fraknoi, A., Morrison, D., & Wolff, S. C. (2022). Astronomy 2e, Section 4.2: The Seasons. OpenStax.', url: 'https://openstax.org/books/astronomy-2e/pages/4-2-the-seasons' },
+  { text: 'NASA Space Place. What Causes the Seasons?', url: 'https://spaceplace.nasa.gov/seasons/' },
+];
+---
+
+<WhyLayout
+  slug="is-summer-hotter-than-winter"
+  description="Why is summer hotter than winter? Not because Earth is closer to the Sun. A clear explanation of Earth’s tilt, the height of the Sun and day length, with a seasons simulator."
+  short="Because Earth’s axis is tilted by about 23.4°. In summer your half of Earth leans towards the Sun: the Sun climbs higher in the sky, its light hits the ground more directly, and the days are longer. In winter your half leans away. It is not because Earth is closer to the Sun. Earth is actually closest to the Sun in early January."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="tilt">The tilt that makes the seasons</h2>
+  <p>
+    Earth spins around an imaginary line through the North and South Poles, its axis. That axis is not upright compared with
+    Earth’s path around the Sun. It leans over by about 23.4°, and it keeps pointing the same way in space all year, towards the
+    North Star.
+  </p>
+  <p>
+    So as Earth travels around the Sun, the Northern Hemisphere leans towards the Sun for part of the year (around June) and
+    away from it for the other part (around December). The Southern Hemisphere does the opposite. The tilt itself does not
+    change; what changes is which half of Earth is leaning sunward.
+  </p>
+
+  <h2 id="high-sun">A high Sun gives more concentrated sunlight</h2>
+  <p>
+    Shine a torch straight down onto a table and you get a small, bright circle. Tilt the torch and the same light spreads into
+    a long, dimmer oval. Sunlight works the same way. When the Sun is high in the sky, its light hits the ground almost straight
+    on and each square metre receives a lot of energy. When the Sun is low, the same light is spread over a much larger area.
+  </p>
+  <p>
+    At a latitude of 40° north (roughly Madrid, Beijing or New York), the noon Sun climbs to about 73° above the horizon at the
+    June solstice but only about 27° at the December solstice. Each square metre of ground gets roughly twice as much sunlight
+    at a June noon as at a December noon.
+  </p>
+
+  <h2 id="long-days">Longer days add up</h2>
+  <p>
+    The tilt also changes how long the Sun is up. At 40° north there are about 15 hours of daylight around the June solstice and
+    only a little over 9 hours around the December solstice. Longer days mean more hours of heating and fewer hours of cooling
+    at night. Stronger sunlight for more hours makes summer; weaker sunlight for fewer hours makes winter.
+  </p>
+
+  <h2 id="distance">It is not about distance</h2>
+  <p>
+    Earth’s orbit is very nearly a circle. Earth is closest to the Sun in early January, at about 147 million kilometres, and
+    farthest in early July, at about 152 million kilometres. If distance caused the seasons, the whole planet would have summer
+    in January. Instead, January is winter in London and Tokyo and summer in Sydney and Buenos Aires. Two hemispheres with
+    opposite seasons at the same moment can only be explained by the tilt.
+  </p>
+
+  <h2 id="around-the-world">Seasons around the world</h2>
+  <ul>
+    <li>
+      <strong>Near the equator</strong>, the noon Sun is always high and days are always close to 12 hours long, so temperatures
+      change little through the year. Many tropical places have wet and dry seasons instead.
+    </li>
+    <li>
+      <strong>In the middle latitudes</strong>, where most people live, the four seasons are clear.
+    </li>
+    <li>
+      <strong>Near the poles</strong>, the effect is extreme: weeks of midnight sun in summer, when the Sun never sets, and weeks of
+      polar night in winter, when it never rises.
+    </li>
+  </ul>
+
+  <h2 id="lag">Why the hottest weather comes later</h2>
+  <p>
+    The longest day in the north is around 21 June, yet the hottest weather usually comes in July or August. Land and especially
+    oceans store heat, so they keep warming as long as they gain more energy each day than they lose. This delay is called
+    <strong>seasonal lag</strong>, and it happens for the same reason that
+    <a href="/why/does-sand-get-hotter-than-the-sea/">the sea stays warm long after the beach has cooled</a>.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li><strong>“Summer happens when Earth is closest to the Sun.”</strong> Earth is closest in January.</li>
+    <li>
+      <strong>“The tilted half is closer to the Sun, so it is warmer.”</strong> The leaning half is only a few thousand kilometres
+      closer, out of 150 million. It is the angle of the sunlight and the length of the day that matter.
+    </li>
+    <li>
+      <strong>“The axis wobbles back and forth during the year.”</strong> The axis keeps pointing the same way. Earth’s position
+      around the Sun is what changes.
+    </li>
+  </ul>
+</WhyLayout>

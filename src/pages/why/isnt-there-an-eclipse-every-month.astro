@@ -1,0 +1,117 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Press the <strong>New moon</strong> and <strong>Full moon</strong> presets. Is there an eclipse?',
+  'Press <strong>Side-on (no eclipses)</strong> and watch the side view: the Moon passes above or below the shadows.',
+  'Press <strong>Lined up (eclipse season)</strong> and try new moon and full moon again.',
+  'Set the Moon’s distance to <strong>Varies</strong> and press <strong>Start</strong>. Watch the eclipses gather into eclipse seasons.',
+];
+
+const faq = [
+  {
+    q: 'How many eclipses are there each year?',
+    a: 'Between four and seven, counting both solar and lunar eclipses. There are always at least two solar eclipses a year, though most are partial and each is seen from only part of Earth.',
+  },
+  {
+    q: 'Why does the Moon turn red in a lunar eclipse?',
+    a: 'Some sunlight still reaches the Moon by bending through Earth’s atmosphere. On the way, the air scatters away most of the blue light, so the light that arrives is red, like the light of all the world’s sunrises and sunsets at once.',
+  },
+  {
+    q: 'Is it safe to look at an eclipse?',
+    a: 'A lunar eclipse is completely safe to watch with your eyes, binoculars or a telescope. A solar eclipse is not: never look at the Sun, even when it is mostly covered, without proper eclipse glasses or a solar filter that meets the ISO 12312-2 standard.',
+  },
+];
+
+const references = [
+  { text: 'Fraknoi, A., Morrison, D., & Wolff, S. C. (2022). Astronomy 2e, Section 4.7: Eclipses of the Sun and Moon. OpenStax.', url: 'https://openstax.org/books/astronomy-2e/pages/4-7-eclipses-of-the-sun-and-moon' },
+  { text: 'NASA Science. Eclipses: types of solar and lunar eclipses.', url: 'https://science.nasa.gov/eclipses/' },
+  { text: 'Espenak, F., & Meeus, J. Five Millennium Canon of Solar Eclipses (NASA/TP-2006-214141). NASA Goddard Space Flight Center.', url: 'https://eclipse.gsfc.nasa.gov/' },
+  { text: 'American Astronomical Society. Solar Eclipse Safety (ISO 12312-2 solar viewers).', url: 'https://eclipse.aas.org/eye-safety' },
+];
+---
+
+<WhyLayout
+  slug="isnt-there-an-eclipse-every-month"
+  description="The Moon goes around Earth every month, so why don’t we get a solar eclipse at every new moon and a lunar eclipse at every full moon? A clear explanation with an eclipse simulator."
+  short="The Moon’s orbit is tilted by about 5° compared with Earth’s path around the Sun. At most new and full moons, the Moon passes a little above or below the line between the Sun and Earth, so the shadows miss. Eclipses only happen when a new or full moon falls near one of the two points where the orbits cross, which happens during two eclipse seasons each year."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="line-up">An eclipse needs a perfect line-up</h2>
+  <p>There are two kinds of eclipse, and each needs the Sun, Earth and Moon in a straight line:</p>
+  <ul>
+    <li>
+      A <strong>solar eclipse</strong> happens when the Moon passes between the Sun and Earth and its shadow falls on Earth. That
+      can only happen at <strong>new moon</strong>.
+    </li>
+    <li>
+      A <strong>lunar eclipse</strong> happens when Earth passes between the Sun and the Moon and Earth’s shadow falls on the Moon.
+      That can only happen at <strong>full moon</strong>.
+    </li>
+  </ul>
+  <p>
+    There is a new moon and a full moon every 29.5 days. If the Moon’s orbit lay flat in the same plane as Earth’s orbit, we would
+    get a solar eclipse every month and a lunar eclipse every month too. We do not, because it does not.
+  </p>
+
+  <h2 id="tilt">A tilted orbit</h2>
+  <p>
+    The Moon’s orbit is tilted by about 5° to Earth’s orbit. Five degrees does not sound like much, but the Sun and the Moon each
+    look only about half a degree wide in our sky. So at most new moons the Moon passes the Sun several Moon-widths above or below
+    it, and its shadow misses Earth completely. At most full moons the Moon passes above or below Earth’s shadow.
+  </p>
+
+  <h2 id="nodes">Nodes and eclipse seasons</h2>
+  <p>
+    The Moon’s tilted orbit crosses the plane of Earth’s orbit at two points, called <strong>nodes</strong>. An eclipse can only
+    happen when a new or full moon takes place close to a node, because only then are the Sun, Earth and Moon truly in line.
+  </p>
+  <p>
+    As Earth travels around the Sun, the line joining the two nodes points towards the Sun twice a year, about six months apart.
+    Each time, there is a window of about five weeks when eclipses are possible: an <strong>eclipse season</strong>. Every eclipse
+    season contains at least one solar eclipse, and usually a lunar eclipse about two weeks before or after it. Outside the eclipse
+    seasons, new and full moons come and go without any eclipse at all.
+  </p>
+  <p>
+    The line of nodes slowly turns, making a full circle in about 18.6 years, so the eclipse seasons drift about three weeks earlier
+    each year instead of always falling in the same months.
+  </p>
+
+  <h2 id="rare">Why total solar eclipses feel so rare</h2>
+  <p>
+    There are always at least two solar eclipses a year, but the Moon’s darkest shadow, the <strong>umbra</strong>, covers only a
+    narrow path on Earth, usually less than about 270 km wide. Only people inside that path see a total eclipse. On average, any
+    particular place sees one only once every few hundred years. A lunar eclipse is different: it can be seen from the whole night
+    side of Earth, so far more people see lunar eclipses than total solar ones.
+  </p>
+
+  <h2 id="total-annular">Total or annular?</h2>
+  <p>
+    The Sun is about 400 times wider than the Moon, but it is also about 400 times farther away, so they look almost exactly the
+    same size in the sky. The Moon’s distance from Earth varies a little during each orbit. When an eclipse happens with the Moon
+    near its closest, it covers the Sun completely: a <strong>total eclipse</strong>. When the Moon is near its farthest, it looks
+    slightly too small and leaves a bright ring of sunlight around its edge: an <strong>annular eclipse</strong>.
+  </p>
+
+  <h2 id="safety">Watching safely</h2>
+  <p>
+    Never look at the Sun during a partial or annular solar eclipse without certified eclipse glasses or a proper solar filter.
+    Ordinary sunglasses are not enough. A pinhole projector, made from a card with a small hole, is a safe and easy way to watch.
+    Lunar eclipses are completely safe to look at.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li><strong>“There is an eclipse every full moon.”</strong> Only when the full moon falls near a node.</li>
+    <li>
+      <strong>“The phases of the Moon are small eclipses.”</strong> Phases come from how much of the Moon’s lit half we see, not
+      from any shadow. See <a href="/why/does-the-moon-change-shape/">why the Moon changes shape</a>.
+    </li>
+    <li>
+      <strong>“Eclipses happen at random.”</strong> They follow the eclipse seasons so precisely that astronomers can predict them
+      thousands of years ahead.
+    </li>
+  </ul>
+</WhyLayout>

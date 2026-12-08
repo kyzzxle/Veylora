@@ -2,7 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import { allTopics, branches, branchUrl } from '../data/branches';
+import { allTopics, branches, branchUrl, getTopic } from '../data/branches';
+import { whyArticles, whyUrl } from '../data/why';
 
 const index = allTopics.map(({ branch, topic, url }) => ({
   t: topic.title,
@@ -13,8 +14,23 @@ const index = allTopics.map(({ branch, topic, url }) => ({
   bu: branchUrl(branch),
   u: url,
   live: topic.status === 'live',
-  lvl: topic.level,
+  lvl: topic.level as string,
 }));
+// Everyday "Why…?" questions are searched alongside the simulators
+for (const a of whyArticles) {
+  const ref = getTopic(...(a.sim.split('/') as [string, string]))!;
+  index.push({
+    t: a.question,
+    s: a.teaser,
+    k: `why everyday ${ref.topic.title} ${ref.topic.keywords.join(' ')}`,
+    b: ref.branch.name,
+    bs: ref.branch.shortName,
+    bu: '/why/',
+    u: whyUrl(a.slug),
+    live: true,
+    lvl: 'Everyday question',
+  });
+}
 const branchIndex = branches.map((b) => ({ n: b.name, u: branchUrl(b), d: b.tagline }));
 const suggestions = ['osmosis', 'cell', 'gravity', 'DNA', 'circuits', 'climate', 'heart', 'probability'];
 ---
@@ -102,7 +118,7 @@ const suggestions = ['osmosis', 'cell', 'gravity', 'DNA', 'circuits', 'climate',
       html.push(`<li class="result card ${item.live ? 'card-interactive' : ''}">
         <div class="r-meta"><a class="r-branch" href="${item.bu}">${esc(item.bs)}</a>
         <span class="chip">${esc(item.lvl)}</span>
-        <span class="chip ${item.live ? 'chip-live' : 'chip-planned'}">${item.live ? 'Live' : 'In development'}</span></div>
+        ${item.lvl === 'Everyday question' ? '' : `<span class="chip ${item.live ? 'chip-live' : 'chip-planned'}">${item.live ? 'Live' : 'In development'}</span>`}</div>
         <h2>${title}</h2><p>${esc(item.s)}</p></li>`);
     }
     if (!n) html.push(`<li class="result card"><p><a href="/simulations/">Browse all simulations →</a></p></li>`);

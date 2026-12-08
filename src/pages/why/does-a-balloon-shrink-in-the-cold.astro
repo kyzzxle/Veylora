@@ -1,0 +1,111 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Press <strong>Start</strong> and watch the particles hit the walls. Each flash is a collision.',
+  'Choose <strong>Charles</strong>. The pressure is now held steady and the piston is free to move, like the rubber of a balloon.',
+  'Move the <strong>Temperature (heater)</strong> slider down and watch the particles slow and the piston sink.',
+  'Press <strong>Record point</strong> at several temperatures and compare your points with the dashed prediction line.',
+];
+
+const faq = [
+  {
+    q: 'What is Charles’s law?',
+    a: 'Charles’s law says that if the pressure and amount of a gas stay the same, its volume is proportional to its temperature measured in kelvin. Double the kelvin temperature and the volume doubles.',
+  },
+  {
+    q: 'Why do car tyres lose pressure in cold weather?',
+    a: 'A tyre’s volume cannot change much, so when the air inside cools, its pressure falls instead. Cooling from 20 °C to 0 °C lowers the pressure of the air inside by about 7%, which is why tyres often need topping up when winter arrives.',
+  },
+  {
+    q: 'Will a shrunken balloon go back to normal?',
+    a: 'Yes. The air is all still inside. As it warms up, its particles speed up again and the balloon grows back to its original size, as long as the cold did not damage the rubber.',
+  },
+];
+
+const references = [
+  { text: 'Flowers, P., et al. (2019). Chemistry 2e, Section 9.2: Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law. OpenStax.', url: 'https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law' },
+  { text: 'Flowers, P., et al. (2019). Chemistry 2e, Section 9.5: The Kinetic-Molecular Theory. OpenStax.', url: 'https://openstax.org/books/chemistry-2e/pages/9-5-the-kinetic-molecular-theory' },
+];
+---
+
+<WhyLayout
+  slug="does-a-balloon-shrink-in-the-cold"
+  description="Why does a balloon shrink when it gets cold and grow again when it warms up? A simple explanation of gas particles, temperature and Charles’s law, with a gas laws simulator."
+  short="The air inside a balloon is made of tiny, fast-moving particles that keep the balloon blown up by constantly hitting the rubber. When the air cools, the particles slow down, so they hit the rubber less hard and less often. The stretchy rubber squeezes the gas into a smaller space. Warm it up again and the balloon grows back."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="collisions">A balloon is held up by collisions</h2>
+  <p>
+    Air is mostly nitrogen and oxygen molecules, far too small to see, racing about in every direction. At room temperature a
+    typical molecule moves at around 500 metres per second, faster than a passenger jet. Inside a balloon, trillions upon trillions
+    of them hit the rubber every second. Each hit is a tiny push; together they make the gas <strong>pressure</strong> that holds
+    the balloon out against the squeeze of the stretched rubber and the air outside.
+  </p>
+
+  <h2 id="colder">Colder means slower</h2>
+  <p>
+    Temperature is a measure of how fast the particles are moving, on average. Cool the gas and the particles slow down. Slower
+    particles hit the rubber less often and with less force, so the pressure inside drops. The rubber, which is always trying to
+    shrink, pulls in until the particles, now packed a little closer together, hit often enough to balance it again. The balloon
+    ends up smaller.
+  </p>
+  <p>
+    None of the air escapes, and the particles themselves do not shrink. The same number of particles simply take up less space
+    because they are moving more slowly.
+  </p>
+
+  <h2 id="charles">Charles’s law puts numbers on it</h2>
+  <p>
+    In the 1780s the French scientist Jacques Charles found that, at a steady pressure, the volume of a gas rises and falls in step
+    with its temperature. The rule only works neatly if temperature is measured in <strong>kelvin</strong>, which starts at
+    absolute zero (−273 °C), the point where particles would have no motion energy left to lose:
+  </p>
+  <p><strong>V₁ ÷ T₁ = V₂ ÷ T₂</strong> (temperatures in kelvin)</p>
+  <p>
+    Take a 3-litre balloon from a room at 20 °C (293 K) and put it in a freezer at −18 °C (255 K). Its new volume is about
+    3 × 255 ÷ 293 ≈ 2.6 litres, around 13% smaller. In practice the rubber changes the result a little, but the effect is easy to
+    see.
+  </p>
+  <p>
+    Dip a balloon in liquid nitrogen, at −196 °C, and it collapses almost flat. Part of the reason is that some of the air in it
+    turns to liquid. Take it out and it reinflates as it warms.
+  </p>
+
+  <h2 id="kelvin">Why kelvin and not Celsius?</h2>
+  <p>
+    Warming a gas from 10 °C to 20 °C does not double its volume, even though the number in Celsius doubles. In kelvin those
+    temperatures are 283 K and 293 K, only about 3.5% apart, and the volume grows by about 3.5%. Kelvin counts from the true zero of
+    particle motion, so it is the scale that gas laws follow.
+  </p>
+
+  <h2 id="everyday">Where else you can see it</h2>
+  <ul>
+    <li>
+      <strong>Tyres and footballs</strong> go softer in winter. They cannot shrink much, so the pressure inside drops instead.
+    </li>
+    <li>
+      <strong>Hot-air balloons</strong> work the other way round: heating the air makes it expand, so it becomes less dense than
+      the cooler air around it and rises.
+    </li>
+    <li>
+      <strong>A sealed plastic bottle</strong> taken from a warm room into the cold often crumples slightly as the air inside
+      contracts.
+    </li>
+  </ul>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li><strong>“The air leaks out in the cold.”</strong> It is all still there, taking up less space.</li>
+    <li>
+      <strong>“The particles get smaller when they cool.”</strong> The particles stay the same size; they move more slowly and end
+      up closer together.
+    </li>
+    <li>
+      <strong>“Cold gets into the balloon.”</strong> Cold is not a substance. The balloon shrinks because heat flows out of the air
+      inside, slowing its particles.
+    </li>
+  </ul>
+</WhyLayout>

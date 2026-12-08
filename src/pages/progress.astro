@@ -8,6 +8,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import { branches, liveTopics, stats } from '../data/branches';
 import { missions } from '../data/missions';
+import { DAILY_START } from '../data/daily';
 
 const topics = Object.fromEntries(
   liveTopics.map(({ branch, topic, url }) => [
@@ -30,6 +31,7 @@ const branchList = branches.map((b) => ({ slug: b.slug, name: b.name, total: b.t
         <div class="card pp-stat"><span data-stat="topics">0</span> of {stats.live} simulators explored</div>
         <div class="card pp-stat"><span data-stat="missions">0</span> missions finished</div>
         <div class="card pp-stat"><span data-stat="quizzes">0</span> quizzes finished</div>
+        <a class="card pp-stat pp-daily" href="/daily/" data-daily-stat data-start={DAILY_START}><span data-stat="daily">0</span> day daily challenge streak</a>
       </div>
 
       <p class="pp-empty card" data-empty>
@@ -68,6 +70,12 @@ const branchList = branches.map((b) => ({ slug: b.slug, name: b.name, total: b.t
   .pp-stat {
     padding: 18px 20px;
     color: var(--text-muted);
+  }
+  a.pp-daily {
+    text-decoration: none;
+  }
+  a.pp-daily:hover {
+    border-color: var(--border-strong);
   }
   .pp-stat span {
     display: block;
@@ -148,6 +156,15 @@ const branchList = branches.map((b) => ({ slug: b.slug, name: b.name, total: b.t
 
 <script>
   import { clearProgress, loadProgress } from '../scripts/progress';
+  import { challengeNumber, dailyStats, loadDaily } from '../scripts/daily';
+
+  // Daily challenge streak (kept separately; "Clear my progress" leaves it alone)
+  const dailyBox = document.querySelector<HTMLElement>('[data-daily-stat]');
+  if (dailyBox) {
+    const d = dailyStats(loadDaily(), challengeNumber(dailyBox.dataset.start!));
+    dailyBox.querySelector('[data-stat="daily"]')!.textContent = String(d.current);
+    dailyBox.lastChild!.textContent = ` day${d.current === 1 ? '' : 's'} in a row in the daily challenge${d.best > d.current ? ` (best ${d.best})` : ''}`;
+  }
 
   const page = document.querySelector<HTMLElement>('[data-progress-page]')!;
   const topics = JSON.parse(page.dataset.topics!) as Record<string, { title: string; url: string; branch: string; missions: number }>;

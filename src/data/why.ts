@@ -1,0 +1,107 @@
+/**
+ * Everyday "Why…?" questions. Each one is a short article at /why/<slug>/
+ * (src/pages/why/<slug>.astro) that answers a question people really ask and
+ * sends readers to the simulator where they can test the answer.
+ *
+ * To add one: write the page with WhyLayout, then add it here. The index page,
+ * the related links and the link under the matching simulator come from this
+ * list.
+ */
+export interface WhyArticle {
+  slug: string;
+  question: string;
+  /** One or two sentences for cards and links. */
+  teaser: string;
+  /** The simulator that demonstrates the answer, as "branch/topic". */
+  sim: string;
+  /** First published, YYYY-MM-DD. */
+  published: string;
+}
+
+export const whyArticles: WhyArticle[] = [
+  {
+    slug: 'does-sand-get-hotter-than-the-sea',
+    question: 'Why does sand get hotter than the sea?',
+    teaser: 'Same sunshine, very different temperatures. The answer is specific heat capacity, plus three things the sea does that sand cannot.',
+    sim: 'physics/heat-temperature',
+    published: '2026-12-08',
+  },
+  {
+    slug: 'do-heavy-and-light-objects-fall-at-the-same-speed',
+    question: 'Why do heavy and light objects fall at the same speed?',
+    teaser: 'Gravity pulls harder on heavy things, but they are harder to speed up by exactly the same amount. Air is what slows a feather.',
+    sim: 'physics/free-fall',
+    published: '2026-12-08',
+  },
+  {
+    slug: 'does-the-moon-change-shape',
+    question: 'Why does the Moon change shape?',
+    teaser: 'Half of the Moon is always lit. Over a month we see different amounts of that lit half, and Earth’s shadow has nothing to do with it.',
+    sim: 'astronomy/moon-phases',
+    published: '2026-12-08',
+  },
+  {
+    slug: 'is-summer-hotter-than-winter',
+    question: 'Why is summer hotter than winter?',
+    teaser: 'Not because Earth is closer to the Sun: it is closest in January. The tilt of Earth’s axis changes the height of the Sun and the length of the day.',
+    sim: 'astronomy/seasons',
+    published: '2026-12-08',
+  },
+  {
+    slug: 'do-steel-ships-float',
+    question: 'Why do steel ships float?',
+    teaser: 'Steel is about eight times as dense as water, yet a ship weighing thousands of tonnes floats. Archimedes worked out why.',
+    sim: 'physics/fluids-buoyancy',
+    published: '2026-12-08',
+  },
+  {
+    slug: 'are-there-two-high-tides-a-day',
+    question: 'Why are there two high tides a day?',
+    teaser: 'The Moon pulls the near side of Earth more than the far side, stretching the oceans into two bulges that coasts pass through each day.',
+    sim: 'astronomy/tides',
+    published: '2026-12-08',
+  },
+  {
+    slug: 'does-a-straw-look-bent-in-water',
+    question: 'Why does a straw look bent in water?',
+    teaser: 'Light changes direction when it leaves water, but your brain assumes it travelled in a straight line. The same trick makes pools look shallow.',
+    sim: 'physics/geometric-optics',
+    published: '2026-12-08',
+  },
+  {
+    slug: 'does-a-balloon-shrink-in-the-cold',
+    question: 'Why does a balloon shrink in the cold?',
+    teaser: 'The air inside does not leak away. Its particles slow down and push less on the rubber, so the gas takes up less space.',
+    sim: 'chemistry/gas-laws',
+    published: '2026-12-08',
+  },
+  {
+    slug: 'do-plants-grow-towards-light',
+    question: 'Why do plants grow towards light?',
+    teaser: 'A plant senses which side is brighter, then a hormone makes the cells on the shady side grow longer, so the stem curves towards the light.',
+    sim: 'botany/tropisms',
+    published: '2026-12-08',
+  },
+  {
+    slug: 'isnt-there-an-eclipse-every-month',
+    question: 'Why isn’t there an eclipse every month?',
+    teaser: 'The Moon goes around Earth every month, but its orbit is tilted, so it usually passes above or below the Sun. Eclipses wait for the right season.',
+    sim: 'astronomy/eclipses',
+    published: '2026-12-08',
+  },
+];
+
+export const whyUrl = (slug: string) => `/why/${slug}/`;
+
+export const getWhy = (slug: string) => whyArticles.find((a) => a.slug === slug);
+
+/** Questions answered with the simulator "branch/topic". */
+export const whyForTopic = (key: string) => whyArticles.filter((a) => a.sim === key);
+
+/** Other questions to read next: same branch first, then the following ones in the list. */
+export function relatedWhy(slug: string, limit = 3): WhyArticle[] {
+  const i = whyArticles.findIndex((a) => a.slug === slug);
+  const branch = whyArticles[i]?.sim.split('/')[0];
+  const rest = [...whyArticles.slice(i + 1), ...whyArticles.slice(0, Math.max(0, i))];
+  return [...rest.filter((a) => a.sim.startsWith(`${branch}/`)), ...rest.filter((a) => !a.sim.startsWith(`${branch}/`))].slice(0, limit);
+}
