@@ -44,6 +44,15 @@ export function factorText(p: number, a: number) {
   return a === 0 ? x : `(${x} ${a < 0 ? MINUS : '+'} ${Math.abs(a)})`;
 }
 
+/** "(x + 3)(x − 2)", "x(x + 2)" or "x × 2x" for (px + a)(qx + b). */
+export function productText(p: number, a: number, q: number, b: number) {
+  const f1 = factorText(p, a), f2 = factorText(q, b);
+  if (!a && !b) return `${f1} × ${f2}`;
+  if (!a) return `${f1}${f2}`;
+  if (!b) return `${f2}${f1}`;
+  return `${f1}${f2}`;
+}
+
 const PUZZLES: Record<string, { p: number; A: number; B: number; C: number }> = {
   '1': { p: 1, A: 1, B: 5, C: 6 },
   '2': { p: 1, A: 1, B: 7, C: 12 },
@@ -298,7 +307,7 @@ export function initTiles(root: HTMLElement) {
       ];
       if (k.pairs) lines.push(`A green x strip and a red x strip cancel: ${k.pairs} zero pair${k.pairs > 1 ? 's' : ''}.`);
       return {
-        title: `${factorText(p, a)}${factorText(q, b)}`,
+        title: productText(p, a, q, b),
         lines,
         result: t >= 0.86 ? `= ${polyText(k.A, B, k.C)}` : '= ?',
         tone: C_X,
@@ -312,7 +321,7 @@ export function initTiles(root: HTMLElement) {
         if (mine.C !== pz.C) lines.push(`The unit squares make ${mine.C}, but ${pz.C} are needed. Which two numbers multiply to ${pz.C}${pz.p > 1 ? ' (with the 2)' : ''}?`);
         if (B !== pz.B) lines.push(`The x strips add to ${B}, but ${pz.B} are needed.`);
       }
-      return { title: polyText(pz.A, pz.B, pz.C), lines, result: ok ? `= ${factorText(pz.p, st.m)}${factorText(1, st.n)}` : `≠ ${factorText(pz.p, st.m)}${factorText(1, st.n)}`, tone: ok ? C_X : S.pal.warning };
+      return { title: polyText(pz.A, pz.B, pz.C), lines, result: ok ? `= ${productText(pz.p, st.m, 1, st.n)}` : `≠ ${productText(pz.p, st.m, 1, st.n)}`, tone: ok ? C_X : S.pal.warning };
     }
     const { sa: a, sb: b } = st;
     if (st.kind === 'sq')
@@ -366,7 +375,9 @@ export function initTiles(root: HTMLElement) {
       y += 10;
     }
     s.lines.forEach((l, i) => (y = wrap(l, panel.x, y, panel.w, 15, i === s.lines.length - 1 ? S.pal['sim-text'] : S.pal['text-muted']) + 3));
-    S.text(s.result, panel.x + panel.w / 2, P ? 975 : 548, { px: P ? 24 : 21, weight: 800, mono: true, color: s.tone });
+    const fs = P ? 24 : 21;
+    const parts = S.splitAtEquals(s.result, panel.w, fs);
+    parts.forEach((l, i) => S.text(l, panel.x + panel.w / 2, (P ? 975 : 548) - (parts.length - 1 - i) * 30, { px: fs, weight: 800, mono: true, color: s.tone }));
     S.end();
     updateUi();
   }
@@ -397,7 +408,7 @@ export function initTiles(root: HTMLElement) {
     } else if (st.view === 'factor') {
       const { pz, ok, mine } = factorState();
       r('t1', 'Target', polyText(pz.A, pz.B, pz.C));
-      r('t2', 'Your rectangle', `${factorText(pz.p, st.m)}${factorText(1, st.n)}`);
+      r('t2', 'Your rectangle', productText(pz.p, st.m, 1, st.n));
       r('t3', 'Match?', ok ? 'Yes' : 'Not yet', ok ? 'ok' : 'warn');
       r('t4', 'Zero pairs', String(mine.pairs));
     } else {

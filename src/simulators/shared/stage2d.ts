@@ -94,6 +94,16 @@ export function stage2d(canvas: HTMLCanvasElement, onChange: () => void, box: (p
       ctx.font = S.font(px, weight, mono);
       return ctx.measureText(s).width;
     },
+    /**
+     * Split a worked answer such as "A = ½ × 9 × 4 = 18" into lines that fit
+     * maxW, breaking before an "=" sign (the last one first).
+     */
+    splitAtEquals(s: string, maxW: number, px: number, weight = 800, mono = true): string[] {
+      if (S.textWidth(s, px, weight, mono) <= maxW) return [s];
+      const i = s.lastIndexOf(' = ');
+      if (i <= 0) return [s];
+      return [...S.splitAtEquals(s.slice(0, i), maxW, px, weight, mono), s.slice(i + 1)];
+    },
     /** Rounded label "pill" centred on (x, y). */
     pill(s: string, x: number, y: number, bg: string, fg: string, px = 13) {
       ctx.font = S.font(px, 750);

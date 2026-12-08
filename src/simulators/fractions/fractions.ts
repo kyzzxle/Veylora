@@ -54,6 +54,8 @@ export function initFractions(root: HTMLElement) {
   };
   /** Animation time in seconds (meaning depends on the view). */
   let t = 99;
+  /** Seconds per piece when Build counts the shaded pieces. */
+  const buildPer = () => Math.min(0.5, 4 / Math.max(1, st.n));
 
   /* ---------- Drawing helpers ---------- */
   function fracGlyph(n: number | string, d: number | string, x: number, y: number, px: number, color = S.pal['sim-text']) {
@@ -190,6 +192,8 @@ export function initFractions(root: HTMLElement) {
     const P = S.portrait();
     const { n, d } = st;
     const wholes = Math.max(1, Math.ceil(n / d));
+    // While playing, shade the pieces one at a time: 1/d, 2/d, 3/d …
+    const cnt = t >= 99 ? n : clamp(Math.floor(t / buildPer()), 0, n);
     const bx = P ? 50 : 50;
     const W = P ? 580 : 560;
     const by = P ? 250 : 70;
@@ -197,7 +201,7 @@ export function initFractions(root: HTMLElement) {
     S.text('Bars: each bar is one whole', bx, by - 14, { px: 14, align: 'left', color: S.pal['text-faint'] });
     for (let b = 0; b < wholes; b++) {
       const y = by + b * (bh + 14);
-      bar(bx, y, W, bh, d, clamp(n - b * d, 0, d), C_A);
+      bar(bx, y, W, bh, d, clamp(cnt - b * d, 0, d), C_A);
       pieceLabels(bx, y, W, bh, d, '#fff');
     }
     // Circles
@@ -206,11 +210,12 @@ export function initFractions(root: HTMLElement) {
     const gapC = P ? 200 : 170;
     const c0 = bx + r + 6;
     S.text('Circles', bx, cy - r - 16, { px: 14, align: 'left', color: S.pal['text-faint'] });
-    for (let b = 0; b < wholes; b++) circle(c0 + b * gapC, cy, r, d, clamp(n - b * d, 0, d), C_A);
+    for (let b = 0; b < wholes; b++) circle(c0 + b * gapC, cy, r, d, clamp(cnt - b * d, 0, d), C_A);
     // Number line
     const ly = P ? 820 : 520;
     const max = Math.max(1, wholes);
-    numberLine(bx, ly, W - 20, max, d, [{ v: n / d, label: `${n}/${d}`, color: C_A, up: true }]);
+    numberLine(bx, ly, W - 20, max, d, [{ v: cnt / d, label: `${cnt}/${d}`, color: C_A, up: true }]);
+    if (t < 99) S.text(`Counting the pieces: ${cnt} of ${n}`, bx + W / 2, ly - 62, { px: 16, weight: 750, color: C_A });
     // Big fraction and other forms
     const fx = P ? 140 : 815;
     const fy = P ? 92 : 150;
@@ -264,7 +269,7 @@ export function initFractions(root: HTMLElement) {
     ctx.setLineDash([]);
     // Number line
     const ly = P ? 590 : 470;
-    numberLine(bx, ly, W - 20, 1, Math.min(d * k, 48), [{ v: prop / d, label: rows.map((r) => r.label).join(' = '), color: C_A, up: true }]);
+    numberLine(bx, ly, W - 20, 1, d * k, [{ v: prop / d, label: rows.map((r) => r.label).join(' = '), color: C_A, up: true }]);
     // Ladder of equivalent fractions
     const lx = P ? 50 : 700;
     const ly0 = P ? 720 : 90;
@@ -292,11 +297,13 @@ export function initFractions(root: HTMLElement) {
     const y1 = P ? 420 : 120;
     const y2 = P ? 530 : 230;
     const show = st.revealed;
+    // While playing, the bars fill and the points slide along the number line
+    const f = t >= 99 ? 1 : ease(clamp(t / 1.8, 0, 1));
     S.text(`A = ${A[0]}/${A[1]}`, bx, y1 - 12, { px: 16, align: 'left', weight: 750, color: C_A });
     S.text(`B = ${B[0]}/${B[1]}`, bx, y2 - 12, { px: 16, align: 'left', weight: 750, color: C_B });
     if (show) {
-      bar(bx, y1, W, bh, A[1], A[0], C_A);
-      bar(bx, y2, W, bh, B[1], B[0], C_B);
+      bar(bx, y1, W, bh, A[1], Math.round(f * A[0]), C_A);
+      bar(bx, y2, W, bh, B[1], Math.round(f * B[0]), C_B);
       pieceLabels(bx, y1, W, bh, A[1], '#fff');
       pieceLabels(bx, y2, W, bh, B[1], '#fff');
       for (const [v, c] of [
@@ -307,15 +314,15 @@ export function initFractions(root: HTMLElement) {
         ctx.lineWidth = 2;
         ctx.setLineDash([6, 5]);
         ctx.beginPath();
-        ctx.moveTo(bx + v * W, y1 - 4);
-        ctx.lineTo(bx + v * W, y2 + bh + 6);
+        ctx.moveTo(bx + v * f * W, y1 - 4);
+        ctx.lineTo(bx + v * f * W, y2 + bh + 6);
         ctx.stroke();
         ctx.setLineDash([]);
       }
       const ly = P ? 720 : 420;
-      numberLine(bx, ly, W - 20, 1, Math.min(lcm(A[1], B[1]), 48), [
-        { v: va, label: `A ${A[0]}/${A[1]}`, color: C_A, up: true },
-        { v: vb, label: `B ${B[0]}/${B[1]}`, color: C_B, up: false },
+      numberLine(bx, ly, W - 20, 1, lcm(A[1], B[1]), [
+        { v: va * f, label: `A ${A[0]}/${A[1]}`, color: C_A, up: true },
+        { v: vb * f, label: `B ${B[0]}/${B[1]}`, color: C_B, up: false },
       ]);
     } else {
       for (const y of [y1, y2]) {
@@ -334,7 +341,7 @@ export function initFractions(root: HTMLElement) {
     fracGlyph(A[0], A[1], rx - 90, ry + 20, 46, C_A);
     S.text('or', rx, ry + 36, { px: 20, color: S.pal['text-faint'] });
     fracGlyph(B[0], B[1], rx + 90, ry + 20, 46, C_B);
-    if (show) {
+    if (show && f >= 1) {
       const rel = Math.abs(va - vb) < 1e-12 ? '=' : va > vb ? '>' : '<';
       const lines = [
         `Common denominator: ${L}`,
@@ -348,7 +355,7 @@ export function initFractions(root: HTMLElement) {
         const right = (st.guess === '=' && rel === '=') || (st.guess === 'A' && rel === '>') || (st.guess === 'B' && rel === '<');
         S.pill(right ? 'Your prediction was right' : 'Your prediction was not right', P ? 340 : 820, P ? 150 + 5 * 34 + 26 : 240 + 5 * 34 + 10, withAlpha(right ? S.pal.success : S.pal.danger, 0.16), right ? S.pal.success : S.pal.danger, 14);
       }
-    } else S.text('Which is bigger?', rx, P ? 200 : 260, { px: 22, weight: 800 });
+    } else if (!show) S.text('Which is bigger?', rx, P ? 200 : 260, { px: 22, weight: 800 });
   }
 
   function addInfo() {
@@ -493,7 +500,7 @@ export function initFractions(root: HTMLElement) {
       if (n === 0) return `0/${d} means none of the ${d} parts: it is zero.`;
       if (n === d) return `${n}/${d} means all ${d} parts of the whole: it equals 1.`;
       if (n > d) return `${n}/${d} is an improper fraction: more parts than make one whole. ${Math.floor(n / d)} whole${n >= 2 * d ? 's' : ''} and ${n % d}/${d} more, which is the mixed number ${mixed(n, d)}.`;
-      return `The denominator ${d} says the whole is cut into ${d} equal parts; the numerator ${n} says how many of them we have. A bigger denominator means smaller pieces.`;
+      return `The denominator ${d} says the whole is cut into ${d} equal parts; the numerator ${n} says how many of them we have. A bigger denominator means smaller pieces. Press Start to count the pieces one by one.`;
     }
     if (st.view === 'equiv') {
       const p = Math.min(n, d);
@@ -501,7 +508,7 @@ export function initFractions(root: HTMLElement) {
       return `Cutting every piece into ${st.k} makes ${st.k} times as many pieces, each ${st.k} times smaller, so ${p}/${d} = ${p * st.k}/${d * st.k}. The shaded amount never changes. Dividing top and bottom by their greatest common factor ${gcd(p, d)} gives the simplest form ${sn}/${sd}.`;
     }
     if (st.view === 'compare') {
-      if (!st.revealed) return 'Think first: compare the sizes of the pieces (the denominators) and how many pieces there are (the numerators). Which fraction covers more of the bar?';
+      if (!st.revealed) return 'Think first: compare the sizes of the pieces (the denominators) and how many pieces there are (the numerators). Which fraction covers more of the bar? Predict with the buttons, then press Start to watch the bars fill.';
       const A = [Math.min(st.n, st.d), st.d], B = [Math.min(st.n2, st.d2), st.d2];
       const L = lcm(A[1], B[1]);
       return `With the same size pieces (${pieces(L)}), compare the numerators: ${(A[0] * L) / A[1]} and ${(B[0] * L) / B[1]}. A shortcut is cross-multiplying: ${A[0]} × ${B[1]} = ${A[0] * B[1]} and ${B[0]} × ${A[1]} = ${B[0] * A[1]}.`;
@@ -609,12 +616,14 @@ export function initFractions(root: HTMLElement) {
       st.guess = b.dataset.guess as 'A' | 'B' | '=';
       st.revealed = true;
       sim.announce(`You predicted ${b.textContent}.`);
-      sim.requestRender();
+      t = 0;
+      sim.play();
     }),
   );
   root.querySelector('[data-reveal]')?.addEventListener('click', () => {
     st.revealed = true;
-    sim.requestRender();
+    t = 0;
+    sim.play();
   });
   root.querySelector('[data-simplify]')?.addEventListener('click', () => {
     const [sn, sd] = simplest(st.n, st.d);
@@ -633,7 +642,7 @@ export function initFractions(root: HTMLElement) {
 
   function step(dt: number) {
     t += dt;
-    const end = st.view === 'add' ? 3.6 : st.view === 'equiv' ? 2.6 : 0;
+    const end = st.view === 'add' ? 3.6 : st.view === 'equiv' ? 2.6 : st.view === 'compare' ? 2 : st.n * buildPer() + 0.8;
     if (t >= end) {
       t = 99;
       sim.pause();
@@ -645,6 +654,8 @@ export function initFractions(root: HTMLElement) {
     autoplay: false,
     onPlayChange(on) {
       if (on && t >= 99) t = 0;
+      // In Compare, Start reveals the answer and animates it
+      if (on && st.view === 'compare' && !st.revealed) st.revealed = true;
     },
     reset() {
       Object.assign(st, { view: 'build', n: 3, d: 4, n2: 2, d2: 3, k: 2, op: '+', mistake: false, guess: '', revealed: false });

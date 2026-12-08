@@ -519,7 +519,9 @@ export function initArea(root: HTMLElement) {
     const wk = working();
     if (wk) {
       const wy = P ? 955 : st.shape === 'fence' ? 545 : 520;
-      S.text(wk, px + pw / 2, wy, { px: P ? 22 : 21, weight: 800, mono: true, color: C_R });
+      const fs = P ? 22 : 21;
+      const parts = S.splitAtEquals(wk, pw, fs);
+      parts.forEach((l, i) => S.text(l, px + pw / 2, wy - (parts.length - 1 - i) * 30, { px: fs, weight: 800, mono: true, color: C_R }));
       S.text('square units', px + pw / 2, wy + (P ? 28 : 26), { px: 13, color: S.pal['text-faint'] });
     }
     S.end();

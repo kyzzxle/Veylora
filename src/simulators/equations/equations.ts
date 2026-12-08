@@ -104,7 +104,7 @@ export function initEquations(root: HTMLElement) {
   }
   function intro(p: Puzzle) {
     const eq = `${sideText({ x: p.a, u: p.b })} = ${sideText({ x: p.c, u: p.d })}`;
-    if (p.a === p.c && p.b === p.d) return `${eq}: both sides are exactly the same, so it is true for every value of x (an identity). The bags here hold 3, but any weight would balance.`;
+    if (p.a === p.c && p.b === p.d) return `${eq}: both sides are exactly the same, so it is true for every value of x (an identity).${p.a ? ' The bags here hold 3, but any weight would balance.' : ''}`;
     if (p.a === p.c) return `${eq}: the x terms are the same on both sides, so taking them away leaves ${fracText(p.b)} = ${fracText(p.d)}, which is false. No value of x can balance this scale: the equation has no solution.`;
     if (!(st.xVal > 0)) return `${eq} has the solution x = ${fracText(st.xVal)}, which is not a positive number. Real bags cannot weigh zero or less, so a balance cannot show this one, but algebra still solves it: try the same moves on paper.`;
     return `${eq}. Every bag holds the same unknown weight x and every cube weighs 1. The scale is level because the equation is true. Get one bag on its own on one side to find x. Drag items off the pans, or use the buttons.`;
@@ -136,7 +136,7 @@ export function initEquations(root: HTMLElement) {
       const best = fewest(st.start);
       const p = st.start;
       const lhs = p.a * st.xVal + p.b;
-      const sub = (a: number, b: number) => [a ? `${a === 1 ? '' : a}(${fracText(st.xVal)})` : '', b ? fracText(b) : ''].filter(Boolean).join(' + ') || '0';
+      const sub = (a: number, b: number) => [a ? (a === 1 ? fracText(st.xVal) : `${a}(${fracText(st.xVal)})`) : '', b ? fracText(b) : ''].filter(Boolean).join(' + ') || '0';
       msg = `Solved: x = ${fracText(st.xVal)}. Check it in the original equation: ${sub(p.a, p.b)} = ${fracText(lhs)} and ${sub(p.c, p.d)} = ${fracText(p.c * st.xVal + p.d)}, so both sides match. You used ${used} step${used === 1 ? '' : 's'}${used <= best ? ', the fewest possible' : `; it can be done in ${best}`}.`;
       sim.announce(`Solved. x equals ${fracText(st.xVal)}.`);
     }
@@ -721,7 +721,7 @@ export function initEquations(root: HTMLElement) {
     ui.readout('eq-now', `${sideText(st.L)} ${ok && !balanced() ? '≠' : '='} ${sideText(st.R)}`);
     ui.readout('eq-bal', !ok ? 'Cannot balance' : balanced() ? 'Level (equal)' : weight(st.L) > weight(st.R) ? 'Left is heavier' : 'Right is heavier', !ok ? 'bad' : balanced() ? 'ok' : 'bad');
     ui.readout('eq-steps', String(history.length - 1));
-    ui.readout('eq-x', st.guessOn ? `testing ${fracText(st.guess)}` : solved ? fracText(st.xVal) : ok ? '? (find it)' : '—', solved ? 'ok' : null);
+    ui.readout('eq-x', st.guessOn ? `testing ${fracText(st.guess)}` : solved ? fracText(st.xVal) : st.start.a === st.start.c && st.start.b === st.start.d ? 'any value' : ok ? '? (find it)' : '—', solved ? 'ok' : null);
     ui.readout('eq-start', `${sideText({ x: st.start.a, u: st.start.b })} = ${sideText({ x: st.start.c, u: st.start.d })}`);
     canvas.setAttribute('aria-label', `Balance scale. Left pan: ${st.L.x} bags and ${fracText(st.L.u)} cubes. Right pan: ${st.R.x} bags and ${fracText(st.R.u)} cubes. ${ok ? (balanced() ? 'Level.' : 'Tipped.') : ''}`);
   }

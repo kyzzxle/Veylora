@@ -398,7 +398,9 @@ export function initPythagoras(root: HTMLElement) {
     S.pill(s.title, panel.x + panel.w / 2, y + 16, withAlpha(S.pal.accent, 0.18), S.pal.accent, 20);
     y += 66;
     s.lines.forEach((l, i) => (y = wrap(l, panel.x, y, panel.w, 16, i === s.lines.length - 1 ? S.pal['sim-text'] : S.pal['text-muted']) + 4));
-    S.text(s.result, panel.x + panel.w / 2, P ? 965 : 530, { px: P ? 24 : 22, weight: 800, mono: true, color: s.tone });
+    const fs = P ? 24 : 22;
+    const parts = S.splitAtEquals(s.result, panel.w, fs);
+    parts.forEach((l, i) => S.text(l, panel.x + panel.w / 2, (P ? 965 : 530) - (parts.length - 1 - i) * 32, { px: fs, weight: 800, mono: true, color: s.tone }));
     S.end();
     updateUi();
   }
