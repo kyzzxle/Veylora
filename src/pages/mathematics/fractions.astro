@@ -1,0 +1,232 @@
+---
+import SimulatorLayout from '../../layouts/SimulatorLayout.astro';
+import FractionsSim from '../../simulators/fractions/FractionsSim.astro';
+import { fractionsQuiz } from '../../data/quizzes/fractions';
+
+const toc = [
+  { id: 'objectives', label: 'Learning objectives' },
+  { id: 'what', label: 'What a fraction means' },
+  { id: 'models', label: 'Three ways to see a fraction' },
+  { id: 'bigger', label: 'More than one whole' },
+  { id: 'equivalent', label: 'Equivalent fractions' },
+  { id: 'simplify', label: 'Simplifying' },
+  { id: 'compare', label: 'Comparing fractions' },
+  { id: 'add', label: 'Adding and subtracting' },
+  { id: 'forms', label: 'Fractions, decimals and percents' },
+  { id: 'applications', label: 'Real-world uses' },
+  { id: 'misconceptions', label: 'Common misconceptions' },
+  { id: 'model-limits', label: 'What the simulator simplifies' },
+  { id: 'terms', label: 'Important terms' },
+  { id: 'takeaways', label: 'Key takeaways' },
+];
+
+const references = [
+  { text: 'Marecek, L., Anthony-Smith, M., & Honeycutt Mathis, A. (2020). Prealgebra 2e, Chapter 4: Fractions. OpenStax.', url: 'https://openstax.org/books/prealgebra-2e/pages/4-introduction-to-fractions' },
+  { text: 'National Mathematics Advisory Panel. (2008). Foundations for Success: The Final Report of the National Mathematics Advisory Panel. U.S. Department of Education.' },
+  { text: 'Siegler, R. S., et al. (2010). Developing Effective Fractions Instruction for Kindergarten Through 8th Grade (NCEE 2010-4039). Institute of Education Sciences, U.S. Department of Education.' },
+  { text: 'Common Core State Standards Initiative. (2010). Mathematics: Grade 3–5 Number and Operations—Fractions.' },
+];
+---
+
+<SimulatorLayout
+  branch="mathematics"
+  topic="fractions"
+  description="Interactive fractions simulator: build fractions as bars, circles and points on a number line, cut pieces to find equivalent fractions, predict which fraction is bigger and watch why adding fractions needs a common denominator."
+  toc={toc}
+  quiz={fractionsQuiz}
+  references={references}
+>
+  <Fragment slot="intro">
+    <p>
+      Fractions confuse many students because the rules are taught before the pictures. Here the pictures come first. Build a
+      fraction as a bar, a circle and a point on a number line at the same time, cut its pieces smaller to find equivalent
+      fractions, predict which of two fractions is bigger, and watch the pieces line up when you add. Once you can see why the
+      rules work, you will not need to memorise them.
+    </p>
+  </Fragment>
+
+  <FractionsSim slot="sim" />
+
+  <Fragment slot="instructions">
+    <ol>
+      <li>Choose an <strong>activity</strong>. Start with <strong>Build a fraction</strong> and move the <strong>denominator</strong> (how many equal parts make a whole) and <strong>numerator</strong> (how many parts you have) sliders.</li>
+      <li>In <strong>Equivalent fractions</strong>, choose how many smaller pieces to cut every piece into. Press <strong>Start</strong> to watch the cutting again, and <strong>Simplify</strong> to find the simplest form.</li>
+      <li>In <strong>Compare two fractions</strong>, set fractions A and B, then press <strong>A</strong>, <strong>B</strong> or <strong>Equal</strong> to make a prediction before the models are revealed.</li>
+      <li>In <strong>Add and subtract</strong>, choose two fractions and the operation, then press <strong>Start</strong> to watch both bars cut into equal pieces and join. Turn on <strong>Show the common mistake</strong> to see why adding the tops and bottoms fails.</li>
+    </ol>
+  </Fragment>
+
+  <h2 id="objectives">Learning objectives</h2>
+  <ul>
+    <li>Explain the meaning of the numerator and the denominator.</li>
+    <li>Show a fraction as part of a bar, part of a circle and a point on a number line.</li>
+    <li>Convert between improper fractions and mixed numbers.</li>
+    <li>Create equivalent fractions and write a fraction in its simplest form.</li>
+    <li>Compare fractions using common denominators, benchmarks and a number line.</li>
+    <li>Add and subtract fractions with different denominators, and explain why a common denominator is needed.</li>
+  </ul>
+
+  <h2 id="what">What a fraction means</h2>
+  <p>
+    A fraction such as <strong>3/4</strong> describes part of a whole. The bottom number, the <strong>denominator</strong>,
+    says how many <strong>equal</strong> parts the whole is cut into: here, four quarters. The top number, the
+    <strong>numerator</strong>, says how many of those parts we have: three of them. The word “equal” matters: a cake cut into
+    four pieces of different sizes is not cut into quarters.
+  </p>
+  <p>
+    A fraction is also a <strong>number</strong> in its own right, with its own place on the number line, and it is a
+    <strong>division</strong>: 3/4 means 3 ÷ 4 = 0.75. Seeing all three meanings at once is what makes fractions easy to
+    reason about.
+  </p>
+
+  <h2 id="models">Three ways to see a fraction</h2>
+  <ul>
+    <li><strong>Bar (area) model:</strong> a rectangle is cut into equal strips. Bars are easy to line up, which makes them good for comparing and adding.</li>
+    <li><strong>Circle model:</strong> a pizza or pie cut into equal slices. It shows how a fraction relates to one whole, but circles are hard to cut into equal pieces by hand.</li>
+    <li><strong>Number line:</strong> the distance from 0 to 1 is cut into equal steps, and the fraction is a point. This model shows that fractions are numbers that sit between whole numbers, and that 2/4 and 1/2 are the <em>same</em> point.</li>
+  </ul>
+  <p>
+    A useful habit is to ask: “What is the whole, and how many equal parts is it cut into?” The answer to the first part is
+    the bar; the answer to the second is the denominator.
+  </p>
+
+  <h2 id="bigger">More than one whole</h2>
+  <p>
+    When the numerator is bigger than the denominator, the fraction is more than one whole. <strong>7/4</strong> means seven
+    quarters: four of them make one whole, and three quarters are left over. It can be written as the
+    <strong>mixed number 1¾</strong>. To convert, divide the numerator by the denominator: 7 ÷ 4 = 1 remainder 3, giving 1 3/4.
+    To go back, multiply the whole number by the denominator and add the numerator: 1 × 4 + 3 = 7, so 1¾ = 7/4.
+  </p>
+  <p>
+    A fraction with the same top and bottom, such as 4/4, equals exactly 1, and any fraction with numerator 0 equals 0. A
+    denominator can never be 0, because a whole cannot be cut into zero parts.
+  </p>
+
+  <h2 id="equivalent">Equivalent fractions</h2>
+  <p>
+    Cut every quarter of 3/4 in half and you have eight pieces, six of them shaded: 3/4 = 6/8. Nothing about the amount has
+    changed. There are twice as many pieces, but each is half the size. That is the whole secret of
+    <strong>equivalent fractions</strong>:
+  </p>
+  <p><strong>Multiplying the numerator and the denominator by the same number gives the same fraction.</strong></p>
+  <p>
+    So 3/4 = 6/8 = 9/12 = 12/16, and on the number line all of them land on exactly the same point. Adding the same number to
+    the top and bottom does <em>not</em> work: 3/4 and 4/5 are different amounts, because adding changes the size of the
+    pieces and the number shaded in a different way.
+  </p>
+
+  <h2 id="simplify">Simplifying</h2>
+  <p>
+    Going the other way, <strong>simplifying</strong> (or reducing) a fraction means using fewer, bigger pieces. Divide the
+    numerator and denominator by a number that goes into both, ideally their <strong>greatest common factor</strong>. For
+    8/12, the greatest common factor of 8 and 12 is 4, so 8/12 = 2/3. A fraction is in its <strong>simplest form</strong>
+    when the only number that divides both the top and the bottom is 1.
+  </p>
+
+  <h2 id="compare">Comparing fractions</h2>
+  <p>Some comparisons can be done by reasoning alone:</p>
+  <ul>
+    <li><strong>Same denominator:</strong> the pieces are the same size, so more pieces is bigger: 5/8 &gt; 3/8.</li>
+    <li><strong>Same numerator:</strong> the same number of pieces, but smaller pieces when the denominator is bigger: 3/5 &gt; 3/8.</li>
+    <li><strong>Benchmarks:</strong> compare each fraction with 1/2 or 1. 3/7 is less than a half, 5/9 is more, so 5/9 is bigger.</li>
+  </ul>
+  <p>
+    When none of these work, rewrite both fractions with a <strong>common denominator</strong>. To compare 3/5 and 5/8, use
+    40ths: 3/5 = 24/40 and 5/8 = 25/40, so 5/8 is bigger by 1/40. A quick check is <strong>cross-multiplying</strong>:
+    3 × 8 = 24 and 5 × 5 = 25, which gives the same two numerators.
+  </p>
+
+  <h2 id="add">Adding and subtracting</h2>
+  <p>
+    You can only add things of the same kind: 2 apples + 3 apples = 5 apples, but 2 apples + 3 pears is not 5 of anything. In
+    a fraction, the denominator is the kind of thing (quarters, thirds), so fractions can be added directly only when their
+    pieces are the same size:
+  </p>
+  <p><strong>1/5 + 2/5 = 3/5</strong>: one fifth plus two fifths is three fifths. The denominator stays 5.</p>
+  <p>For different denominators, first cut both into pieces of the same size:</p>
+  <ol>
+    <li>Find a <strong>common denominator</strong>, ideally the least common multiple. For 1/3 + 1/4 it is 12.</li>
+    <li>Rewrite each fraction: 1/3 = 4/12 and 1/4 = 3/12.</li>
+    <li>Add the numerators and keep the denominator: 4/12 + 3/12 = 7/12.</li>
+    <li>Simplify if possible, and turn an improper answer into a mixed number if you like.</li>
+  </ol>
+  <p>
+    Subtraction works the same way: 3/4 − 1/6 = 9/12 − 2/12 = 7/12. The simulator shows the take-away by placing the second
+    fraction’s pieces on top of the first and removing both.
+  </p>
+
+  <h2 id="forms">Fractions, decimals and percents</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Fraction</th><th>Decimal</th><th>Percent</th><th>How to think about it</th></tr></thead>
+      <tbody>
+        <tr><td>1/2</td><td>0.5</td><td>50%</td><td>One of two equal parts</td></tr>
+        <tr><td>1/4</td><td>0.25</td><td>25%</td><td>Half of a half</td></tr>
+        <tr><td>3/4</td><td>0.75</td><td>75%</td><td>Three quarters</td></tr>
+        <tr><td>1/5</td><td>0.2</td><td>20%</td><td>Two tenths</td></tr>
+        <tr><td>1/3</td><td>0.333…</td><td>33.3…%</td><td>The decimal repeats forever</td></tr>
+        <tr><td>1/8</td><td>0.125</td><td>12.5%</td><td>Half of a quarter</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    To turn a fraction into a decimal, divide the numerator by the denominator. To turn it into a percent, multiply the
+    decimal by 100, because “per cent” means “out of a hundred”.
+  </p>
+
+  <h2 id="applications">Real-world uses</h2>
+  <ul>
+    <li><strong>Cooking:</strong> doubling ¾ cup of flour gives 1½ cups; halving it gives ⅜ cup.</li>
+    <li><strong>Time:</strong> a quarter of an hour is 15 minutes and three quarters is 45 minutes.</li>
+    <li><strong>Money and shopping:</strong> “a third off” or “20% off” are fractions of the price.</li>
+    <li><strong>Measurement:</strong> rulers in inches are divided into halves, quarters, eighths and sixteenths.</li>
+    <li><strong>Music:</strong> half notes, quarter notes and eighth notes are fractions of a whole note.</li>
+    <li><strong>Probability:</strong> the chance of rolling a six on a fair die is 1/6.</li>
+  </ul>
+
+  <h2 id="misconceptions">Common misconceptions</h2>
+  <ul>
+    <li><strong>“A bigger denominator means a bigger fraction.”</strong> A bigger denominator means <em>smaller</em> pieces: 1/8 is less than 1/3.</li>
+    <li><strong>“To add fractions, add the tops and add the bottoms.”</strong> 1/3 + 1/4 is not 2/7, which is smaller than 1/3 alone. The pieces must be the same size first.</li>
+    <li><strong>“Equivalent fractions are different amounts.”</strong> 2/4 and 1/2 are exactly the same number, at the same point on the number line.</li>
+    <li><strong>“Fractions are always less than 1.”</strong> Improper fractions such as 5/3 are greater than 1.</li>
+    <li><strong>“The pieces just have to add up.”</strong> In a fraction, the parts of the whole must be equal in size.</li>
+  </ul>
+
+  <h2 id="model-limits">What the simulator simplifies</h2>
+  <p>
+    Denominators go up to 12, which covers the fractions used in everyday life and most school problems. When building a
+    fraction you can show up to three wholes; when comparing, adding and subtracting, each fraction is at most one whole, so
+    every answer fits on two bars. Subtractions with a negative answer are explained rather than drawn. The number line marks
+    every small step only when there are not too many to read.
+  </p>
+
+  <h2 id="terms">Important terms</h2>
+  <dl>
+    <dt>Numerator</dt>
+    <dd>The top number of a fraction: how many equal parts you have.</dd>
+    <dt>Denominator</dt>
+    <dd>The bottom number: how many equal parts make one whole.</dd>
+    <dt>Unit fraction</dt>
+    <dd>A fraction with numerator 1, such as 1/5: one equal part.</dd>
+    <dt>Improper fraction</dt>
+    <dd>A fraction whose numerator is at least as large as its denominator, such as 7/4.</dd>
+    <dt>Mixed number</dt>
+    <dd>A whole number and a fraction together, such as 1¾.</dd>
+    <dt>Equivalent fractions</dt>
+    <dd>Fractions that name the same amount, such as 1/2, 2/4 and 3/6.</dd>
+    <dt>Simplest form</dt>
+    <dd>A fraction whose numerator and denominator have no common factor except 1.</dd>
+    <dt>Common denominator</dt>
+    <dd>A shared denominator, usually the least common multiple of the denominators.</dd>
+  </dl>
+
+  <h2 id="takeaways">Key takeaways</h2>
+  <ul>
+    <li>The denominator names the size of the pieces; the numerator counts them.</li>
+    <li>Multiplying or dividing the top and bottom by the same number gives an equivalent fraction.</li>
+    <li>A bigger denominator means smaller pieces.</li>
+    <li>Only fractions with the same denominator can be added or subtracted directly; the denominator does not change.</li>
+    <li>Every fraction is a number with a place on the number line, and a division.</li>
+  </ul>
+</SimulatorLayout>

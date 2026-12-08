@@ -1,0 +1,103 @@
+---
+import SimShell from '../../components/sim/SimShell.astro';
+import ChoiceControl from '../../components/sim/ChoiceControl.astro';
+import SliderControl from '../../components/sim/SliderControl.astro';
+import Readout from '../../components/sim/Readout.astro';
+---
+
+<SimShell
+  id="tiles-sim"
+  label="Algebra tiles: x squared tiles, x strips and unit squares arranged into a rectangle whose sides are the factors."
+  hint={false}
+>
+  <div class="ctrl">
+    <label class="ctrl-label" for="tl-view">Activity</label>
+    <select id="tl-view" class="select" data-view>
+      <option value="expand" selected>Expand: multiply two brackets</option>
+      <option value="factor">Factor: find the rectangle</option>
+      <option value="special">Special products as pictures</option>
+    </select>
+  </div>
+  <p class="tl-note" data-note aria-live="polite"></p>
+
+  <div data-views="expand" class="tl-group">
+    <span class="ctrl-label">First factor (px + a)</span>
+    <SliderControl name="tl-p" label="p (number of x)" min={1} max={3} step={1} value={1} />
+    <SliderControl name="tl-a" label="a (units)" min={-5} max={5} step={1} value={3} />
+    <span class="ctrl-label">Second factor (qx + b)</span>
+    <SliderControl name="tl-q" label="q (number of x)" min={1} max={3} step={1} value={1} />
+    <SliderControl name="tl-b" label="b (units)" min={-5} max={5} step={1} value={2} />
+  </div>
+
+  <div data-views="factor" class="tl-group" hidden>
+    <div class="ctrl">
+      <label class="ctrl-label" for="tl-puzzle">Expression to factor</label>
+      <select id="tl-puzzle" class="select" data-puzzle>
+        <option value="1" selected>x² + 5x + 6</option>
+        <option value="2">x² + 7x + 12</option>
+        <option value="3">x² + 6x + 9</option>
+        <option value="4">x² + 2x − 8</option>
+        <option value="5">x² − 5x + 6</option>
+        <option value="6">x² − 9</option>
+        <option value="7">2x² + 7x + 3</option>
+      </select>
+    </div>
+    <SliderControl name="tl-m" label="m in the first factor (… + m)" min={-6} max={6} step={1} value={1} />
+    <SliderControl name="tl-n" label="n in the second factor (x + n)" min={-6} max={6} step={1} value={1} />
+    <div class="preset-row">
+      <button type="button" class="btn btn-sm" data-hint>Give me a hint</button>
+    </div>
+  </div>
+
+  <div data-views="special" class="tl-group" hidden>
+    <ChoiceControl
+      name="tl-kind"
+      label="Picture"
+      value="sq"
+      options={[
+        { value: 'sq', label: '(a + b)²' },
+        { value: 'diff', label: 'a² − b²' },
+      ]}
+    />
+    <SliderControl name="tl-sa" label="a" min={2} max={8} step={1} value={5} />
+    <SliderControl name="tl-sb" label="b (smaller than a)" min={1} max={7} step={1} value={2} />
+  </div>
+
+  <div data-views="expand special" class="tl-group">
+    <SliderControl name="tl-t" label="Progress (or press Start)" min={0} max={100} step={1} value={100} />
+  </div>
+
+  <Fragment slot="readouts">
+    <Readout name="t1" label="x² tiles" key />
+    <Readout name="t2" label="x strips (net)" />
+    <Readout name="t3" label="Unit squares (net)" />
+    <Readout name="t4" label="Zero pairs" />
+  </Fragment>
+</SimShell>
+
+<style>
+  .tl-group {
+    display: grid;
+    gap: var(--sim-gap, 14px);
+  }
+  .tl-group[hidden] {
+    display: none;
+  }
+  .tl-note {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    font-size: 0.9rem;
+    min-height: 5em;
+  }
+  :global(#tiles-sim) {
+    --stage-aspect-mobile: 680 / 1000;
+  }
+</style>
+
+<script>
+  import { mountSim } from '../shared/controller';
+  import { initTiles } from './tiles';
+  mountSim('#tiles-sim', initTiles);
+</script>

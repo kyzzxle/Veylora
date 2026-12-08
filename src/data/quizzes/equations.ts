@@ -1,0 +1,103 @@
+import type { QuizQuestion } from '../quiz-types';
+
+export const equationsQuiz: QuizQuestion[] = [
+  {
+    question: 'What does the equals sign in 2x + 3 = 11 mean?',
+    options: ['The answer comes next', 'Both sides have the same value', 'Add the two sides together', 'x is equal to 11'],
+    answer: 1,
+    explanation: 'The equals sign says the left side and the right side are two ways of writing the same amount, just like a level balance. It does not mean “and the answer is”.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Solve x + 5 = 9.',
+    options: ['x = 14', 'x = 4', 'x = 5', 'x = 45'],
+    answer: 1,
+    explanation: 'Take 5 from both sides: x + 5 − 5 = 9 − 5, so x = 4. Check: 4 + 5 = 9.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'A balance holds 3 bags on the left and 15 cubes on the right, and it is level. How much does one bag weigh?',
+    options: ['3', '12', '5', '45'],
+    answer: 2,
+    explanation: 'Split each side into 3 equal groups and keep one: one bag balances 15 ÷ 3 = 5 cubes. In algebra, 3x = 15, so x = 5.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'To solve 2x + 3 = 11, which step should come first?',
+    options: ['Divide both sides by 2', 'Subtract 3 from both sides', 'Add 3 to both sides', 'Subtract 2 from both sides'],
+    answer: 1,
+    explanation: 'Undo the operations in reverse order. x was doubled and then 3 was added, so first take 3 from both sides (2x = 8), then divide by 2 (x = 4).',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'A student takes 2 cubes off the left pan only. What happens to the balance, and why?',
+    options: [
+      'It stays level, because cubes are light',
+      'It tips, because only one side changed, so the sides are no longer equal',
+      'It stays level, because the bags adjust',
+      'It tips towards the left, because that side is now lighter',
+    ],
+    answer: 1,
+    explanation: 'Removing weight from one side only makes that side lighter, so the scale tips (the left side rises). To keep the equation true, the same change must be made to the right side.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Solve 3x + 2 = x + 12.',
+    options: ['x = 2.5', 'x = 7', 'x = 10', 'x = 5'],
+    answer: 3,
+    explanation: 'Take x from both sides: 2x + 2 = 12. Take 2 from both sides: 2x = 10. Divide by 2: x = 5. Check: 3(5) + 2 = 17 and 5 + 12 = 17.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'In 2x + 4 = 10, a student divides by 2 and writes x + 4 = 5. What went wrong?',
+    options: [
+      'Nothing; the answer x = 1 is correct',
+      'They should have multiplied by 2',
+      'They divided only part of the left side; every term must be divided, giving x + 2 = 5',
+      'They should have divided the right side by 4',
+    ],
+    answer: 2,
+    explanation: 'Dividing a side by 2 means halving everything on it: (2x + 4) ÷ 2 = x + 2. So x + 2 = 5 and x = 3. Check: 2(3) + 4 = 10.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'Which value is a solution of 4x − 7 = 2x + 5?',
+    options: ['x = 2', 'x = 6', 'x = −1', 'x = 12'],
+    answer: 1,
+    explanation: 'Substitute x = 6: the left side is 24 − 7 = 17 and the right side is 12 + 5 = 17. They match. (Algebra: 2x − 7 = 5, 2x = 12, x = 6.)',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'What happens when you solve 2x + 3 = 2x + 7?',
+    options: [
+      'x = 4',
+      'x = 0',
+      'Every value of x works',
+      'You get 3 = 7, which is false, so there is no solution',
+    ],
+    answer: 3,
+    explanation: 'Taking 2x from both sides leaves 3 = 7, which is never true. Whatever the bags weigh, the right side is always 4 heavier, so the equation has no solution.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'Which equation is true for every value of x (an identity)?',
+    options: ['3(x + 2) = 3x + 6', 'x + 2 = 2x', '3x + 2 = 3x + 6', '2x = 10'],
+    answer: 0,
+    explanation: '3(x + 2) means three lots of x + 2, which is 3x + 6, exactly the right side. Both sides are always equal, so every x is a solution.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'Solve 2x = 7.',
+    options: ['x = 5', 'x = 14', 'x = 3.5', 'There is no solution because 7 is odd'],
+    answer: 2,
+    explanation: 'Divide both sides by 2: x = 7 ÷ 2 = 3.5 (or 3½). Solutions do not have to be whole numbers; on the balance, one cube is cut in half.',
+    difficulty: 'Basic',
+  },
+  {
+    question: '“Three notebooks and a £2 pen cost £11 in total.” If n is the price of one notebook, which equation and answer are correct?',
+    options: ['3 + 2n = 11, n = 4', '3n + 2 = 11, n = 3', 'n + 2 = 11, n = 9', '3n = 11 + 2, n = 13 ÷ 3'],
+    answer: 1,
+    explanation: 'Three notebooks cost 3n, plus £2 for the pen, giving 3n + 2 = 11. Subtract 2 from both sides (3n = 9), then divide by 3: n = £3.',
+    difficulty: 'Intermediate',
+  },
+];

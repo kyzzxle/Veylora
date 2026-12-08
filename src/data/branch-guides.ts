@@ -251,10 +251,15 @@ export const branchGuides: Record<string, BranchGuide> = {
   mathematics: {
     intro: [
       'Mathematics is the language that science uses to describe patterns, change and uncertainty. Graphs, vectors, probability and calculus all appear across the other branches of Veylora. Seeing them move and change makes abstract ideas much easier to understand.',
-      'These simulators let you rotate shapes, drag vectors, transform graphs, run thousands of random trials and watch differential equations unfold. Each topic page includes the key formulas, worked ideas, common mistakes and a quiz.',
+      'The first five topics build the foundations: solving equations on a balance scale, seeing fractions, finding where area formulas come from, proving the Pythagorean theorem with pictures and multiplying with algebra tiles. The rest let you rotate shapes, drag vectors, transform graphs, run thousands of random trials and watch differential equations unfold. Each topic page includes the key formulas, worked ideas, common mistakes and a quiz.',
     ],
     path: [
-      { slug: 'graphing-functions', why: 'Start by seeing how changing an equation changes its graph.' },
+      { slug: 'fractions', why: 'Start with fractions you can see: bars, circles and the number line.' },
+      { slug: 'solving-equations', why: 'Solve equations by keeping a balance scale level.' },
+      { slug: 'area-formulas', why: 'Discover where every area formula comes from by cutting and moving shapes.' },
+      { slug: 'algebra-tiles', why: 'Multiply and factor expressions by building rectangles.' },
+      { slug: 'pythagorean-theorem', why: 'See why a² + b² = c² with squares and a visual proof.' },
+      { slug: 'graphing-functions', why: 'See how changing an equation changes its graph.' },
       { slug: 'geometry-3d', why: 'Explore surface area and volume in three dimensions.' },
       { slug: 'vector-addition', why: 'Add quantities that have both size and direction.' },
       { slug: 'probability', why: 'Run random experiments and watch patterns appear.' },
@@ -266,6 +271,7 @@ export const branchGuides: Record<string, BranchGuide> = {
       { slug: 'fractals', why: 'Finish with the endless patterns made by simple rules.' },
     ],
     skills: [
+      'Reasoning about why formulas and rules work, not just using them',
       'Connecting equations, graphs and tables',
       'Thinking in two and three dimensions',
       'Understanding chance, averages and spread',

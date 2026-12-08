@@ -1,0 +1,99 @@
+---
+import SimShell from '../../components/sim/SimShell.astro';
+import ChoiceControl from '../../components/sim/ChoiceControl.astro';
+import SliderControl from '../../components/sim/SliderControl.astro';
+import ToggleControl from '../../components/sim/ToggleControl.astro';
+import Readout from '../../components/sim/Readout.astro';
+---
+
+<SimShell
+  id="fractions-sim"
+  label="Fraction models: bars, circles and a number line showing the chosen fractions."
+  hint={false}
+>
+  <div class="ctrl">
+    <label class="ctrl-label" for="fr-view">Activity</label>
+    <select id="fr-view" class="select" data-view>
+      <option value="build" selected>Build a fraction</option>
+      <option value="equiv">Equivalent fractions</option>
+      <option value="compare">Compare two fractions</option>
+      <option value="add">Add and subtract</option>
+    </select>
+  </div>
+  <p class="fr-note" data-note aria-live="polite"></p>
+
+  <SliderControl name="fr-d" label="Denominator (equal parts in a whole)" min={1} max={12} step={1} value={4} />
+  <SliderControl name="fr-n" label="Numerator (parts you have)" min={0} max={12} step={1} value={3} />
+
+  <div data-views="equiv" class="fr-group" hidden>
+    <SliderControl name="fr-k" label="Cut every piece into" min={1} max={6} step={1} value={2} />
+  </div>
+  <div data-views="build equiv" class="fr-group">
+    <div class="preset-row">
+      <button type="button" class="btn btn-sm" data-simplify>Simplify</button>
+    </div>
+  </div>
+
+  <div data-views="compare add" class="fr-group" hidden>
+    <SliderControl name="fr-d2" label="Second fraction: denominator" min={1} max={12} step={1} value={3} />
+    <SliderControl name="fr-n2" label="Second fraction: numerator" min={0} max={3} step={1} value={2} />
+  </div>
+
+  <div data-views="compare" class="fr-group" hidden>
+    <span class="ctrl-label">Predict: which is bigger?</span>
+    <div class="preset-row">
+      <button type="button" class="btn btn-sm" data-guess="A">A</button>
+      <button type="button" class="btn btn-sm" data-guess="B">B</button>
+      <button type="button" class="btn btn-sm" data-guess="=">Equal</button>
+      <button type="button" class="btn btn-sm btn-primary" data-reveal>Just show me</button>
+    </div>
+  </div>
+
+  <div data-views="add" class="fr-group" hidden>
+    <ChoiceControl
+      name="fr-op"
+      label="Operation"
+      value="+"
+      options={[
+        { value: '+', label: 'Add +' },
+        { value: '-', label: 'Subtract −' },
+      ]}
+    />
+    <ToggleControl name="fr-mistake" label="Show the common mistake (adding tops and bottoms)" />
+  </div>
+
+  <Fragment slot="readouts">
+    <Readout name="f1" label="Fraction" key />
+    <Readout name="f2" label="Mixed number" />
+    <Readout name="f3" label="Simplest form" />
+    <Readout name="f4" label="Decimal" />
+    <Readout name="f5" label="Percent" />
+  </Fragment>
+</SimShell>
+
+<style>
+  .fr-group {
+    display: grid;
+    gap: var(--sim-gap, 14px);
+  }
+  .fr-group[hidden] {
+    display: none;
+  }
+  .fr-note {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    font-size: 0.9rem;
+    min-height: 6em;
+  }
+  :global(#fractions-sim) {
+    --stage-aspect-mobile: 680 / 1000;
+  }
+</style>
+
+<script>
+  import { mountSim } from '../shared/controller';
+  import { initFractions } from './fractions';
+  mountSim('#fractions-sim', initFractions);
+</script>

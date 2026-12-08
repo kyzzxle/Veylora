@@ -1,0 +1,103 @@
+import type { QuizQuestion } from '../quiz-types';
+
+export const tilesQuiz: QuizQuestion[] = [
+  {
+    question: 'In algebra tiles, what does the long strip that is x long and 1 wide represent?',
+    options: ['x', 'x²', '1', '2x'],
+    answer: 0,
+    explanation: 'Its area is x × 1 = x. The big square (x by x) is x², and the small square (1 by 1) is 1.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Why is multiplying (x + 3)(x + 2) like finding the area of a rectangle?',
+    options: [
+      'The two factors are the side lengths, and the tiles that fill the rectangle add up to the product',
+      'Because every expression is a rectangle',
+      'Because x is always 3',
+      'It is not; areas only work with numbers',
+    ],
+    answer: 0,
+    explanation: 'Just as a 3 × 4 rectangle has area 12, a rectangle with sides x + 3 and x + 2 is filled by x², 5 strips and 6 unit squares: x² + 5x + 6.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'What is (x + 4)(x + 1)?',
+    options: ['x² + 5x + 4', 'x² + 4x + 1', 'x² + 4', '2x + 5'],
+    answer: 0,
+    explanation: 'The rectangle holds one x², 1 + 4 = 5 strips and 4 × 1 = 4 unit squares.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'What is x × x?',
+    options: ['2x', 'x²', 'x', '2x²'],
+    answer: 1,
+    explanation: 'x × x is the area of a square with side x: x². 2x would be x + x, two strips side by side.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'What is (x + 3)(x − 2)?',
+    options: ['x² + x − 6', 'x² − x − 6', 'x² + 5x − 6', 'x² − 6'],
+    answer: 0,
+    explanation: 'x² − 2x + 3x − 6. Two green strips cancel the two red strips as zero pairs, leaving one green strip: x² + x − 6.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'In algebra tiles, what is a zero pair?',
+    options: [
+      'A positive and a negative tile of the same kind, which add to zero',
+      'Two tiles that are both zero',
+      'Any two unit squares',
+      'An x² tile and an x tile',
+    ],
+    answer: 0,
+    explanation: '+x and −x add up to 0, so a green and a red strip cancel. Removing zero pairs is what “collecting like terms” means.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Factor x² + 7x + 12.',
+    options: ['(x + 3)(x + 4)', '(x + 2)(x + 6)', '(x + 1)(x + 12)', '(x + 7)(x + 12)'],
+    answer: 0,
+    explanation: 'The unit squares need two numbers that multiply to 12, and the strips need the same numbers to add to 7: 3 and 4.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'Factor x² + 2x − 8.',
+    options: ['(x + 4)(x − 2)', '(x − 4)(x + 2)', '(x + 8)(x − 1)', '(x + 2)(x + 4)'],
+    answer: 0,
+    explanation: 'We need two numbers that multiply to −8 and add to +2: 4 and −2. Check: (x + 4)(x − 2) = x² − 2x + 4x − 8 = x² + 2x − 8.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'A student writes (x + 5)² = x² + 25. What does the area picture show they forgot?',
+    options: [
+      'The two 5x rectangles: (x + 5)² = x² + 10x + 25',
+      'Nothing; the answer is correct',
+      'That 5² is 10',
+      'That the answer should be 2x + 10',
+    ],
+    answer: 0,
+    explanation: 'A square with side x + 5 contains an x² square, a 25 square and two x × 5 rectangles. Leaving out 2 × 5x is a very common mistake.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'Using a² − b² = (a + b)(a − b), what is 31 × 29?',
+    options: ['899', '900', '901', '889'],
+    answer: 0,
+    explanation: '31 × 29 = (30 + 1)(30 − 1) = 30² − 1² = 900 − 1 = 899.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'Factor x² − 9.',
+    options: ['(x + 3)(x − 3)', '(x − 3)(x − 3)', '(x + 9)(x − 1)', 'It cannot be factored'],
+    answer: 0,
+    explanation: 'x² − 9 is a difference of two squares: x² − 3² = (x + 3)(x − 3). In tiles, the 3 green and 3 red strips cancel completely.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'What is (2x + 1)(x + 3)?',
+    options: ['2x² + 7x + 3', '2x² + 4x + 3', '2x² + 6x + 1', '3x² + 4x + 3'],
+    answer: 0,
+    explanation: 'Two x² squares, 2 × 3 = 6 strips from the x rows and 1 strip from the unit row (7 in total), and 1 × 3 = 3 unit squares.',
+    difficulty: 'Advanced',
+  },
+];

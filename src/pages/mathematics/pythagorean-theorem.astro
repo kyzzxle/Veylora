@@ -1,0 +1,220 @@
+---
+import SimulatorLayout from '../../layouts/SimulatorLayout.astro';
+import PythagorasSim from '../../simulators/pythagoras/PythagorasSim.astro';
+import { pythagorasQuiz } from '../../data/quizzes/pythagoras';
+
+const toc = [
+  { id: 'objectives', label: 'Learning objectives' },
+  { id: 'what', label: 'What the theorem says' },
+  { id: 'squares', label: 'Squares on the sides' },
+  { id: 'proof', label: 'A proof you can see' },
+  { id: 'using', label: 'Using the theorem' },
+  { id: 'converse', label: 'The converse: testing for right angles' },
+  { id: 'triples', label: 'Pythagorean triples' },
+  { id: 'distance', label: 'Distance between two points' },
+  { id: 'history', label: 'A little history' },
+  { id: 'applications', label: 'Real-world uses' },
+  { id: 'misconceptions', label: 'Common misconceptions' },
+  { id: 'model-limits', label: 'What the simulator simplifies' },
+  { id: 'terms', label: 'Important terms' },
+  { id: 'takeaways', label: 'Key takeaways' },
+];
+
+const references = [
+  { text: 'Marecek, L., Anthony-Smith, M., & Honeycutt Mathis, A. (2020). Prealgebra 2e, Section 9.3: Use Properties of Angles, Triangles, and the Pythagorean Theorem. OpenStax.', url: 'https://openstax.org/books/prealgebra-2e/pages/9-3-use-properties-of-angles-triangles-and-the-pythagorean-theorem' },
+  { text: 'Heath, T. L. (Trans.). (1908). The Thirteen Books of Euclid’s Elements, Book I, Propositions 47 and 48. Cambridge University Press.' },
+  { text: 'Robson, E. (2001). Neither Sherlock Holmes nor Babylon: A reassessment of Plimpton 322. Historia Mathematica, 28(3), 167–206.' },
+  { text: 'Common Core State Standards Initiative. (2010). Mathematics: Grade 8 Geometry 8.G.B.6–8 (Understand and apply the Pythagorean Theorem).' },
+];
+---
+
+<SimulatorLayout
+  branch="mathematics"
+  topic="pythagorean-theorem"
+  description="Interactive Pythagorean theorem simulator: build squares on the sides of a triangle, watch a rearrangement proof, find the distance between two points on a grid and work out how high a ladder reaches."
+  toc={toc}
+  quiz={pythagorasQuiz}
+  references={references}
+>
+  <Fragment slot="intro">
+    <p>
+      a² + b² = c² is one of the most famous equations in mathematics, but it is really a statement about
+      <em>squares</em>: the squares you can draw on the sides of a right triangle. Here you can build those squares, count
+      their unit squares, break the theorem by changing the angle, and watch a proof in which four triangles slide around
+      inside a box. Then put the theorem to work finding distances and ladder heights.
+    </p>
+  </Fragment>
+
+  <PythagorasSim slot="sim" />
+
+  <Fragment slot="instructions">
+    <ol>
+      <li>In <strong>Squares on the sides</strong>, change sides <strong>a</strong> and <strong>b</strong>. Compare the areas of the three squares, or try a whole-number triangle such as <strong>3-4-5</strong>.</li>
+      <li>Move the <strong>angle</strong> away from 90°, or press <strong>Start</strong> to sweep it, and watch a² + b² stop matching c².</li>
+      <li>In <strong>Visual proof</strong>, press <strong>Start</strong> to watch four triangles slide inside the big square, and notice what stays the same.</li>
+      <li>In <strong>Distance between two points</strong>, drag points A and B (or press <strong>New points</strong>).</li>
+      <li>In <strong>Ladder against a wall</strong>, change the ladder length and the distance of its foot from the wall.</li>
+    </ol>
+  </Fragment>
+
+  <h2 id="objectives">Learning objectives</h2>
+  <ul>
+    <li>Identify the legs and the hypotenuse of a right triangle.</li>
+    <li>State the Pythagorean theorem and explain it in terms of the areas of squares.</li>
+    <li>Explain a visual rearrangement proof of the theorem.</li>
+    <li>Use the theorem to find a missing side of a right triangle.</li>
+    <li>Use the converse to decide whether a triangle has a right angle.</li>
+    <li>Find the distance between two points on a grid.</li>
+  </ul>
+
+  <h2 id="what">What the theorem says</h2>
+  <p>
+    A <strong>right triangle</strong> has one angle of exactly 90°. The two sides that form the right angle are the
+    <strong>legs</strong>, usually called a and b. The side opposite the right angle is the <strong>hypotenuse</strong>, c.
+    It is always the longest side. The Pythagorean theorem says:
+  </p>
+  <p><strong>In every right triangle, a² + b² = c².</strong></p>
+  <p>
+    In words: the square of the hypotenuse equals the sum of the squares of the other two sides. For a triangle with legs 3
+    and 4, 3² + 4² = 9 + 16 = 25 = 5², so the hypotenuse is 5.
+  </p>
+
+  <h2 id="squares">Squares on the sides</h2>
+  <p>
+    The “squared” in a² is a real square. Build a square on each side of the triangle: the square on side a has area a², and
+    so on. The theorem says the two squares on the legs, put together, have exactly the same area as the square on the
+    hypotenuse. With a 3-4-5 triangle you can count it: 9 unit squares plus 16 unit squares is 25 unit squares.
+  </p>
+  <p>
+    This is how the ancient Greeks thought about it. Euclid did not write a² + b² = c²; he proved that “the square on the
+    hypotenuse is equal to the squares on the other two sides”, meaning their areas.
+  </p>
+
+  <h2 id="proof">A proof you can see</h2>
+  <p>
+    There are hundreds of proofs of the theorem. One of the simplest needs no algebra at all. Take a big square whose sides
+    are a + b long, and four identical copies of the right triangle.
+  </p>
+  <ol>
+    <li><strong>Arrangement 1:</strong> put one triangle in each corner of the big square. The space left in the middle is a tilted square whose sides are all c. Uncovered area: c².</li>
+    <li><strong>Arrangement 2:</strong> slide the same four triangles into two rectangles. Now the uncovered space is two squares: one of side a and one of side b. Uncovered area: a² + b².</li>
+    <li>The big square is the same size both times, and the four triangles cover the same area both times. So the uncovered areas must be equal: <strong>c² = a² + b²</strong>.</li>
+  </ol>
+  <p>
+    The same picture can be checked with algebra: the big square has area (a + b)² = a² + 2ab + b², and the four triangles
+    cover 4 × ½ab = 2ab. What is left is a² + b², which must equal c².
+  </p>
+
+  <h2 id="using">Using the theorem</h2>
+  <p><strong>Finding the hypotenuse.</strong> Square the two legs, add, and take the square root:</p>
+  <p>c = √(a² + b²). With legs 6 and 8: c = √(36 + 64) = √100 = 10.</p>
+  <p><strong>Finding a leg.</strong> Square the hypotenuse, subtract the square of the known leg, and take the square root:</p>
+  <p>
+    b = √(c² − a²). A 5 m ladder with its foot 1.5 m from a wall reaches √(25 − 2.25) = √22.75 ≈ 4.77 m up the wall.
+  </p>
+  <p>
+    A quick check: the hypotenuse must be longer than either leg but shorter than the two legs added together. An answer
+    outside that range means a mistake, often adding the squares when you should subtract.
+  </p>
+
+  <h2 id="converse">The converse: testing for right angles</h2>
+  <p>
+    The theorem also works backwards. If the sides of a triangle satisfy a² + b² = c², the triangle <em>must</em> have a
+    right angle opposite c. Even better, the comparison tells you the type of angle:
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Comparison</th><th>Angle opposite c</th><th>Triangle</th></tr></thead>
+      <tbody>
+        <tr><td>a² + b² = c²</td><td>exactly 90°</td><td>Right</td></tr>
+        <tr><td>a² + b² &gt; c²</td><td>less than 90°</td><td>Acute</td></tr>
+        <tr><td>a² + b² &lt; c²</td><td>more than 90°</td><td>Obtuse</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Builders use this every day. To check that the corner of a wall is square, they measure 3 units along one side and 4
+    along the other; if the diagonal between those points is exactly 5, the corner is a right angle.
+  </p>
+
+  <h2 id="triples">Pythagorean triples</h2>
+  <p>
+    Whole numbers that fit a² + b² = c² are called <strong>Pythagorean triples</strong>. The best known are 3-4-5, 5-12-13,
+    8-15-17 and 7-24-25. Multiplying a triple by any whole number gives another triple, so 6-8-10 and 9-12-15 also work.
+    Most right triangles do not have whole-number sides: a triangle with legs 1 and 1 has a hypotenuse of √2 ≈ 1.414, a
+    number whose decimal digits never end or repeat.
+  </p>
+
+  <h2 id="distance">Distance between two points</h2>
+  <p>
+    To find the straight-line distance between two points on a grid, go across and then up. Those two moves are the legs of
+    a right triangle, and the straight line between the points is its hypotenuse:
+  </p>
+  <p><strong>d = √(Δx² + Δy²)</strong></p>
+  <p>
+    From A(1, 1) to B(7, 5), you go 6 across and 4 up, so d = √(36 + 16) = √52 ≈ 7.21. Walking along the grid lines would
+    take 6 + 4 = 10 steps; the straight line is always shorter. This <strong>distance formula</strong> is the Pythagorean
+    theorem in disguise, and it is how maps, games and GPS systems measure straight-line distance.
+  </p>
+
+  <h2 id="history">A little history</h2>
+  <p>
+    The theorem is named after Pythagoras, a Greek thinker who lived around 570–495 BCE, but the relationship was known much
+    earlier. A Babylonian clay tablet called Plimpton 322, written around 1800 BCE, lists numbers closely related to
+    Pythagorean triples, and the rule was also known in ancient India and China. The first proof that survives in writing is
+    in Euclid’s <em>Elements</em> (around 300 BCE).
+  </p>
+
+  <h2 id="applications">Real-world uses</h2>
+  <ul>
+    <li><strong>Building:</strong> the 3-4-5 check for square corners, and working out the length of roof rafters and stair stringers.</li>
+    <li><strong>Screens:</strong> a TV’s size is its diagonal. A screen 48 inches wide and 27 inches tall measures about 55 inches.</li>
+    <li><strong>Navigation:</strong> a boat that sails 30 km east and 40 km north is 50 km from where it started.</li>
+    <li><strong>Safety:</strong> ladders should lean at about 75°, with the foot about a quarter of the height out from the wall.</li>
+    <li><strong>Computing:</strong> games and maps use the distance formula to find how far apart two things are.</li>
+  </ul>
+
+  <h2 id="misconceptions">Common misconceptions</h2>
+  <ul>
+    <li><strong>“It works for every triangle.”</strong> Only right triangles; for other triangles the two sides do not match.</li>
+    <li><strong>“c is just any side.”</strong> c must be the hypotenuse, the side opposite the right angle and the longest side.</li>
+    <li><strong>“a + b = c.”</strong> The sides do not add; their squares do. 3 + 4 = 7, not 5.</li>
+    <li><strong>“To find a leg, add the squares.”</strong> To find a leg, subtract: b² = c² − a².</li>
+    <li><strong>“√(a² + b²) = a + b.”</strong> Square roots do not split over addition: √(9 + 16) = 5, but 3 + 4 = 7.</li>
+  </ul>
+
+  <h2 id="model-limits">What the simulator simplifies</h2>
+  <p>
+    The squares view uses whole-number sides so the unit squares can be counted, but the theorem holds for any lengths. The
+    angle slider moves in whole degrees, so a² + b² and c² match exactly only at 90°. Points on the distance grid snap to
+    whole numbers. The ladder is treated as a straight line touching a perfectly vertical wall and flat ground, and the safe
+    range of 70–80° is a common guideline rather than a law.
+  </p>
+
+  <h2 id="terms">Important terms</h2>
+  <dl>
+    <dt>Right triangle</dt>
+    <dd>A triangle with one angle of exactly 90°.</dd>
+    <dt>Legs</dt>
+    <dd>The two sides that form the right angle, usually a and b.</dd>
+    <dt>Hypotenuse</dt>
+    <dd>The side opposite the right angle, c; always the longest side.</dd>
+    <dt>Square root (√)</dt>
+    <dd>The number that, multiplied by itself, gives the original number: √25 = 5.</dd>
+    <dt>Converse</dt>
+    <dd>The theorem in reverse: if a² + b² = c², the triangle has a right angle.</dd>
+    <dt>Pythagorean triple</dt>
+    <dd>Three whole numbers that satisfy a² + b² = c², such as 3, 4, 5.</dd>
+    <dt>Distance formula</dt>
+    <dd>d = √(Δx² + Δy²), the straight-line distance between two points.</dd>
+  </dl>
+
+  <h2 id="takeaways">Key takeaways</h2>
+  <ul>
+    <li>In a right triangle, the squares on the two legs together have the same area as the square on the hypotenuse.</li>
+    <li>Rearranging four triangles in an (a + b) square proves it without any algebra.</li>
+    <li>c = √(a² + b²) finds the hypotenuse; b = √(c² − a²) finds a leg.</li>
+    <li>Comparing a² + b² with c² tells you whether an angle is right, acute or obtuse.</li>
+    <li>The distance between two points is the hypotenuse of a right triangle.</li>
+  </ul>
+</SimulatorLayout>

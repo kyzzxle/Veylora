@@ -1,0 +1,222 @@
+---
+import SimulatorLayout from '../../layouts/SimulatorLayout.astro';
+import EquationsSim from '../../simulators/equations/EquationsSim.astro';
+import { equationsQuiz } from '../../data/quizzes/equations';
+
+const toc = [
+  { id: 'objectives', label: 'Learning objectives' },
+  { id: 'what', label: 'What an equation says' },
+  { id: 'balance', label: 'The balance model' },
+  { id: 'rules', label: 'The one rule: same to both sides' },
+  { id: 'method', label: 'A method that always works' },
+  { id: 'both-sides', label: 'x on both sides' },
+  { id: 'checking', label: 'Checking a solution' },
+  { id: 'special', label: 'No solution and every solution' },
+  { id: 'beyond', label: 'Where the balance stops working' },
+  { id: 'applications', label: 'Real-world uses' },
+  { id: 'misconceptions', label: 'Common misconceptions' },
+  { id: 'model-limits', label: 'What the simulator simplifies' },
+  { id: 'terms', label: 'Important terms' },
+  { id: 'takeaways', label: 'Key takeaways' },
+];
+
+const references = [
+  { text: 'Marecek, L., Anthony-Smith, M., & Honeycutt Mathis, A. (2020). Prealgebra 2e, Chapter 8: Solve Linear Equations. OpenStax.', url: 'https://openstax.org/books/prealgebra-2e/pages/8-introduction' },
+  { text: 'Marecek, L., & Anthony-Smith, M. (2020). Elementary Algebra 2e, Section 2.1: Solve Equations Using the Subtraction and Addition Properties of Equality. OpenStax.', url: 'https://openstax.org/books/elementary-algebra-2e/pages/2-1-solve-equations-using-the-subtraction-and-addition-properties-of-equality' },
+  { text: 'Vlassis, J. (2002). The balance model: Hindrance or support for the solving of linear equations with one unknown. Educational Studies in Mathematics, 49(3), 341–359.' },
+  { text: 'Kieran, C. (1981). Concepts associated with the equality symbol. Educational Studies in Mathematics, 12(3), 317–326.' },
+];
+---
+
+<SimulatorLayout
+  branch="mathematics"
+  topic="solving-equations"
+  description="Interactive balance-scale equation solver: put ax + b = cx + d on a balance, take the same from both sides, split both sides into equal groups, test guesses for x and see why the scale tips when you change only one side."
+  toc={toc}
+  quiz={equationsQuiz}
+  references={references}
+>
+  <Fragment slot="intro">
+    <p>
+      An equation is a statement that two amounts are equal, and a balance scale is the perfect picture of it. Put the
+      equation on the scale as mystery bags and cubes, then find the weight hidden in each bag. Take the same away from both
+      sides and the scale stays level; change only one side and it tips. Once you see why, the rules of algebra stop being
+      tricks to memorise and become something you can work out for yourself.
+    </p>
+  </Fragment>
+
+  <EquationsSim slot="sim" />
+
+  <Fragment slot="instructions">
+    <ol>
+      <li>Choose an <strong>equation</strong>, from 1 (easiest) to 7, or <strong>Make your own</strong> with the four sliders.</li>
+      <li>Each purple <strong>bag</strong> holds the unknown weight x. Each orange <strong>cube</strong> weighs 1. The scale is level because the equation is true.</li>
+      <li>Use the <strong>both-sides buttons</strong> to take away or add the same thing on each pan, or to <strong>divide both sides</strong> into equal groups.</li>
+      <li>Try <strong>dragging</strong> a bag or cube off just one pan, or across to the other pan, and watch the scale tip. Drag items from the tray to add them. <strong>Undo</strong> goes back one step.</li>
+      <li>Your goal is <strong>one bag alone</strong> on one side. Then x is revealed and checked. Turn on <strong>Test a guess for x</strong> to put a trial value in every bag instead.</li>
+    </ol>
+  </Fragment>
+
+  <h2 id="objectives">Learning objectives</h2>
+  <ul>
+    <li>Explain what the equals sign means: both sides have the same value.</li>
+    <li>Solve one- and two-step equations by doing the same operation to both sides.</li>
+    <li>Solve equations with the unknown on both sides by first collecting the x terms on one side.</li>
+    <li>Check a solution by substituting it back into the original equation.</li>
+    <li>Recognise equations with no solution and equations that are true for every value.</li>
+    <li>Explain why “moving a term to the other side” without changing it gives a wrong answer.</li>
+  </ul>
+
+  <h2 id="what">What an equation says</h2>
+  <p>
+    The equation <strong>2x + 3 = 11</strong> says: “two lots of some number, plus three more, comes to eleven.” The letter
+    x is the <strong>unknown</strong> (or <strong>variable</strong>), and <strong>solving</strong> the equation means finding
+    the value of x that makes the statement true. Here that value is 4, because 2 × 4 + 3 = 11.
+  </p>
+  <p>
+    The equals sign is the most important symbol in the equation. Many students read it as “and the answer is”, as on a
+    calculator, but in algebra it means <strong>“has the same value as”</strong>. The left side and the right side are two
+    different ways of writing the same amount. That is exactly what a level balance shows.
+  </p>
+
+  <h2 id="balance">The balance model</h2>
+  <p>
+    On the scale, every bag holds the same hidden weight x and every cube weighs 1. The left pan of 2x + 3 = 11 holds two bags
+    and three cubes; the right pan holds eleven cubes. Because the equation is true, the two pans weigh the same and the beam is
+    level. The scale cannot tell you x directly, but it can tell you instantly whether the two sides are still equal after
+    every change you make.
+  </p>
+  <p>
+    That gives a powerful way to think: <strong>any change that keeps the scale level keeps the equation true</strong>. If
+    you can make changes that keep it level and leave a single bag on one side, whatever balances that bag must be its
+    weight.
+  </p>
+
+  <h2 id="rules">The one rule: same to both sides</h2>
+  <p>
+    Every method for solving equations comes from one idea, called the <strong>properties of equality</strong>: if two amounts
+    are equal, they stay equal when you do the same thing to both of them.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Do this to both sides</th><th>On the scale</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Subtract the same number</td><td>Take the same cubes off each pan</td><td>x + 5 = 9 → x = 4</td></tr>
+        <tr><td>Add the same number</td><td>Put the same cubes on each pan</td><td>x − 2 = 6 → x = 8</td></tr>
+        <tr><td>Divide by the same number</td><td>Split each pan into equal groups and keep one</td><td>3x = 15 → x = 5</td></tr>
+        <tr><td>Multiply by the same number</td><td>Make several copies of each pan</td><td>x ÷ 2 = 7 → x = 14</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Each operation is chosen to <strong>undo</strong> something that has been done to x. Adding undoes subtracting and dividing
+    undoes multiplying, so they are called <strong>inverse operations</strong>. To undo “times 2, then add 3”, you work
+    backwards: subtract 3 first, then divide by 2, just as you would take off a coat before a jumper.
+  </p>
+
+  <h2 id="method">A method that always works</h2>
+  <p>For an equation like 3x + 2 = x + 12, solve in this order:</p>
+  <ol>
+    <li><strong>Collect the x terms</strong> on one side by taking the smaller number of x’s from both sides: 3x + 2 − x = x + 12 − x gives 2x + 2 = 12.</li>
+    <li><strong>Collect the numbers</strong> on the other side by taking away the number next to the x’s: 2x + 2 − 2 = 12 − 2 gives 2x = 10.</li>
+    <li><strong>Divide</strong> both sides by the number of x’s: 2x ÷ 2 = 10 ÷ 2 gives x = 5.</li>
+    <li><strong>Check</strong> in the original equation: 3(5) + 2 = 17 and 5 + 12 = 17. Both sides match.</li>
+  </ol>
+  <p>
+    On the scale, those are exactly three moves: one bag off each pan, two cubes off each pan, then split both pans into two
+    equal groups. The simulator counts your steps and tells you when you have found the shortest route.
+  </p>
+
+  <h2 id="both-sides">x on both sides</h2>
+  <p>
+    When the unknown appears on both sides, it is tempting to try to divide straight away, but 3x + 2 = x + 12 cannot be split
+    evenly while there are bags on both pans. Taking the same number of bags from both sides first is always allowed, because
+    every bag weighs the same, so both pans lose the same weight. It is usually easiest to take away the smaller number of
+    x’s, which leaves a positive number of x’s on one side.
+  </p>
+  <p>
+    In equation 7, 2x + 9 = 5x, the larger group of bags is on the right. Taking two bags from both sides leaves 9 = 3x, so
+    x = 3. An unknown can be on either side of the equals sign: “9 = 3x” means exactly the same as “3x = 9”.
+  </p>
+
+  <h2 id="checking">Checking a solution</h2>
+  <p>
+    You can always check an answer by <strong>substitution</strong>: replace x by your value in the original equation and work
+    out each side separately. If both sides give the same number, the value is a solution. If not, something went wrong. The
+    simulator’s <strong>Test a guess for x</strong> mode does this physically: it puts your trial value in every bag. If the
+    left pan is heavier, think about whether your guess was too big or too small (it depends on which side has more bags).
+  </p>
+  <p>
+    Guess and check works, and it is a good way to understand an equation, but it can be slow, and the answer may be a
+    fraction such as 3½ that you would never guess. Doing the same to both sides always gets there.
+  </p>
+
+  <h2 id="special">No solution and every solution</h2>
+  <p>Not every equation has exactly one answer. Try these with <strong>Make your own</strong>:</p>
+  <ul>
+    <li><strong>No solution:</strong> 2x + 3 = 2x + 7. Taking 2x from both sides leaves 3 = 7, which is false whatever x is. The scale tips the same way for every possible weight in the bags.</li>
+    <li><strong>Every value is a solution:</strong> 2x + 3 = 2x + 3. Both sides are identical, so the scale balances whatever the bags hold. An equation that is true for every value is called an <strong>identity</strong>.</li>
+    <li><strong>A fraction:</strong> 2x = 7 gives x = 3½. The simulator splits the seven cubes into two groups of 3½, cutting one cube in half.</li>
+  </ul>
+
+  <h2 id="beyond">Where the balance stops working</h2>
+  <p>
+    Real weights cannot be negative, so equations such as x + 9 = 4 (whose answer is x = −5) cannot be shown on a real
+    balance. Algebra does not mind: subtract 9 from both sides and x = 4 − 9 = −5. Some teachers model negative numbers as
+    helium balloons that pull a pan up, but the idea is the same: whatever you do, do it to both sides. Use the scale to
+    understand why the rule works, then trust the rule when the numbers get harder.
+  </p>
+
+  <h2 id="applications">Real-world uses</h2>
+  <ul>
+    <li><strong>Shopping:</strong> “3 notebooks and a £2 pen cost £11. How much is a notebook?” is 3x + 2 = 11.</li>
+    <li><strong>Phone plans:</strong> comparing “£10 a month plus £2 per gigabyte” with “£20 plus £1 per gigabyte” means solving 10 + 2g = 20 + g, which gives g = 10 gigabytes as the point where both cost the same.</li>
+    <li><strong>Science:</strong> rearranging formulas such as speed = distance ÷ time to find the time uses the same both-sides rule.</li>
+    <li><strong>Recipes and budgets:</strong> working out how many items you can buy, or what amount fills a gap, is an equation in disguise.</li>
+  </ul>
+
+  <h2 id="misconceptions">Common misconceptions</h2>
+  <ul>
+    <li><strong>“Move it to the other side and change the sign.”</strong> It gives the right answer, but it hides what really happens: the same amount is taken from both sides. Students who learn only the shortcut often move terms without changing the sign, or move a multiplier as a subtraction. Drag a cube across in the simulator to see why moving it unchanged tips the scale.</li>
+    <li><strong>“The equals sign means ‘the answer comes next’.”</strong> It means “has the same value as”, so 11 = 2x + 3 is just as valid as 2x + 3 = 11.</li>
+    <li><strong>“Divide only the x term.”</strong> In 2x + 4 = 10, dividing by 2 must halve everything: x + 2 = 5, not x + 4 = 5.</li>
+    <li><strong>“x can only be a whole number.”</strong> Solutions can be fractions, decimals or negative numbers.</li>
+    <li><strong>“If you can’t find x, you did it wrong.”</strong> Some equations really have no solution, and some are true for every x.</li>
+  </ul>
+
+  <h2 id="model-limits">What the simulator simplifies</h2>
+  <p>
+    The equations use only whole-number coefficients and positive solutions so that they fit on a balance, with at most six
+    bags and fifteen cubes on a pan. Dividing is allowed only when the bags can be shared out evenly; the cubes may be cut
+    into fractions. The beam’s tilt grows with the difference in weight but is limited so it never tips over, and it settles
+    with a little wobble like a real scale. Negative numbers and subtraction inside the equation (such as 3x − 2) are left for
+    paper, where the same rules apply.
+  </p>
+
+  <h2 id="terms">Important terms</h2>
+  <dl>
+    <dt>Equation</dt>
+    <dd>A statement that two expressions have the same value, written with an equals sign.</dd>
+    <dt>Variable (unknown)</dt>
+    <dd>A letter, such as x, that stands for a number we do not know yet.</dd>
+    <dt>Solution</dt>
+    <dd>A value of the variable that makes the equation true.</dd>
+    <dt>Coefficient</dt>
+    <dd>The number multiplying a variable: in 3x the coefficient is 3.</dd>
+    <dt>Inverse operations</dt>
+    <dd>Operations that undo each other: addition and subtraction, multiplication and division.</dd>
+    <dt>Substitution</dt>
+    <dd>Replacing a variable by a number to check or evaluate an expression.</dd>
+    <dt>Identity</dt>
+    <dd>An equation that is true for every value of the variable, such as x + 2 = x + 2.</dd>
+  </dl>
+
+  <h2 id="takeaways">Key takeaways</h2>
+  <ul>
+    <li>An equation says two amounts are equal, like a level balance.</li>
+    <li>Doing the same thing to both sides keeps the equation true; changing one side breaks it.</li>
+    <li>Collect the x terms on one side, then the numbers on the other, then divide.</li>
+    <li>Always check a solution by substituting it into the original equation.</li>
+    <li>An equation can have one solution, no solution or infinitely many solutions.</li>
+  </ul>
+</SimulatorLayout>

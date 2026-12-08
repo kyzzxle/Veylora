@@ -1,0 +1,113 @@
+import type { QuizQuestion } from '../quiz-types';
+
+export const areaQuiz: QuizQuestion[] = [
+  {
+    question: 'What does an area of 24 square units mean?',
+    options: [
+      '24 unit squares would cover the shape exactly',
+      'The distance around the shape is 24 units',
+      'The longest side is 24 units',
+      'The shape is 24 units tall',
+    ],
+    answer: 0,
+    explanation: 'Area counts how many 1 × 1 unit squares cover a shape with no gaps or overlaps. The distance around is the perimeter.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'A rectangle is 7 units wide and 3 units tall. What is its area?',
+    options: ['10 square units', '20 square units', '21 square units', '14 square units'],
+    answer: 2,
+    explanation: '3 rows of 7 unit squares: 3 × 7 = 21 square units. (20 is the perimeter: 7 + 3 + 7 + 3.)',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Why does a parallelogram have the same area as a rectangle with the same base and height?',
+    options: [
+      'A triangle can be cut off one end and slid to the other, making that rectangle without adding or losing any area',
+      'Because all four-sided shapes have the same area',
+      'Because its slanted sides are the same length as the height',
+      'It does not; a parallelogram always has more area',
+    ],
+    answer: 0,
+    explanation: 'Cutting along the height and sliding the triangle across turns the parallelogram into a rectangle of base b and height h. Moving pieces never changes area.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'A parallelogram has a base of 8 cm, slanted sides of 5 cm and a height of 4 cm. What is its area?',
+    options: ['40 cm²', '32 cm²', '20 cm²', '26 cm²'],
+    answer: 1,
+    explanation: 'A = b × h = 8 × 4 = 32 cm². The slanted side (5 cm) is not the height; using it would give 40 cm², which is too big.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'Why is the area of a triangle ½ × b × h?',
+    options: [
+      'Two identical triangles fit together into a parallelogram with area b × h',
+      'Because a triangle has three sides instead of four',
+      'Because the height of a triangle is half the base',
+      'It is a rule with no reason behind it',
+    ],
+    answer: 0,
+    explanation: 'Copy the triangle and turn the copy half a turn: together they make a parallelogram of area b × h, so one triangle is half of it.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'A triangle has a base of 10 m and a height of 7 m. What is its area?',
+    options: ['70 m²', '17 m²', '35 m²', '140 m²'],
+    answer: 2,
+    explanation: 'A = ½ × 10 × 7 = 35 m².',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Two triangles have the same base and the same height, but one leans far to the side. How do their areas compare?',
+    options: ['The leaning one is bigger', 'The leaning one is smaller', 'They are equal', 'It depends on the longest side'],
+    answer: 2,
+    explanation: 'Area depends only on the base and the perpendicular height: ½ × b × h. Sliding the top corner sideways keeps both the same, so the area does not change.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'A trapezoid has parallel sides of 6 and 4 units and a height of 5 units. What is its area?',
+    options: ['25 square units', '50 square units', '120 square units', '15 square units'],
+    answer: 0,
+    explanation: 'Two copies make a parallelogram of base 6 + 4 = 10 and height 5, area 50. One trapezoid is half: ½ × 10 × 5 = 25.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'When a circle is cut into many slices and laid out top-to-tail, what are the sides of the near-rectangle?',
+    options: [
+      'Length πr (half the circumference) and height r',
+      'Length 2πr and height r',
+      'Length r and height r',
+      'Length πr and height 2r',
+    ],
+    answer: 0,
+    explanation: 'Half of the curved edge goes along the top and half along the bottom, so each long side is half of 2πr, which is πr. The height is a slice’s straight edge, r. Area = πr × r = πr².',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'If the radius of a circle doubles, what happens to its area?',
+    options: ['It doubles', 'It becomes 4 times as big', 'It stays the same', 'It becomes 8 times as big'],
+    answer: 1,
+    explanation: 'Area = πr². With radius 2r, the area is π(2r)² = 4πr², four times as much.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'Rectangles A (1 × 11) and B (6 × 6) both have a perimeter of 24. Which statement is true?',
+    options: [
+      'They have the same area because the perimeter is the same',
+      'B has much more area: 36 compared with 11',
+      'A has more area because it is longer',
+      'Neither has an area',
+    ],
+    answer: 1,
+    explanation: 'Same perimeter does not mean same area. A covers 1 × 11 = 11 square units and B covers 6 × 6 = 36. For a fixed perimeter, a square encloses the most area of any rectangle.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'A circular table has a radius of 0.5 m. About how much area does its top have?',
+    options: ['About 3.14 m²', 'About 1.57 m²', 'About 0.79 m²', 'About 0.25 m²'],
+    answer: 2,
+    explanation: 'A = π × 0.5² = π × 0.25 ≈ 0.785 m². Squaring 0.5 gives 0.25, not 1.',
+    difficulty: 'Advanced',
+  },
+];

@@ -1,0 +1,223 @@
+---
+import SimulatorLayout from '../../layouts/SimulatorLayout.astro';
+import AreaSim from '../../simulators/area/AreaSim.astro';
+import { areaQuiz } from '../../data/quizzes/area';
+
+const toc = [
+  { id: 'objectives', label: 'Learning objectives' },
+  { id: 'what', label: 'What area measures' },
+  { id: 'rectangle', label: 'Rectangles: counting squares' },
+  { id: 'parallelogram', label: 'Parallelograms: cut and slide' },
+  { id: 'triangle', label: 'Triangles: half a parallelogram' },
+  { id: 'trapezoid', label: 'Trapezoids: two copies' },
+  { id: 'circle', label: 'Circles: slice and unroll' },
+  { id: 'summary', label: 'All the formulas together' },
+  { id: 'perimeter', label: 'Area is not perimeter' },
+  { id: 'applications', label: 'Real-world uses' },
+  { id: 'misconceptions', label: 'Common misconceptions' },
+  { id: 'model-limits', label: 'What the simulator simplifies' },
+  { id: 'terms', label: 'Important terms' },
+  { id: 'takeaways', label: 'Key takeaways' },
+];
+
+const references = [
+  { text: 'Marecek, L., Anthony-Smith, M., & Honeycutt Mathis, A. (2020). Prealgebra 2e, Section 9.4: Use Properties of Rectangles, Triangles, and Trapezoids. OpenStax.', url: 'https://openstax.org/books/prealgebra-2e/pages/9-4-use-properties-of-rectangles-triangles-and-trapezoids' },
+  { text: 'Marecek, L., Anthony-Smith, M., & Honeycutt Mathis, A. (2020). Prealgebra 2e, Section 9.5: Solve Geometry Applications: Circles and Irregular Figures. OpenStax.', url: 'https://openstax.org/books/prealgebra-2e/pages/9-5-solve-geometry-applications-circles-and-irregular-figures' },
+  { text: 'Common Core State Standards Initiative. (2010). Mathematics: Grade 3 Measurement and Data (area), Grade 6 Geometry 6.G.A.1, Grade 7 Geometry 7.G.B.4.' },
+  { text: 'Heath, T. L. (Ed.). (1897). The Works of Archimedes: Measurement of a Circle. Cambridge University Press.' },
+];
+---
+
+<SimulatorLayout
+  branch="mathematics"
+  topic="area-formulas"
+  description="Interactive area simulator: count unit squares, cut and slide a parallelogram, turn a copy of a triangle or trapezoid, and unroll a sliced circle to see where every area formula comes from."
+  toc={toc}
+  quiz={areaQuiz}
+  references={references}
+>
+  <Fragment slot="intro">
+    <p>
+      Area formulas are usually handed out as a list to memorise. In fact, they all grow from one idea: counting unit squares.
+      Here you can cut a parallelogram and slide the piece across, turn a copy of a triangle to make a parallelogram, and unroll a
+      sliced circle into something very close to a rectangle. Watch each shape change and the formula stops being a rule and
+      becomes something you could have worked out yourself.
+    </p>
+  </Fragment>
+
+  <AreaSim slot="sim" />
+
+  <Fragment slot="instructions">
+    <ol>
+      <li>Choose a <strong>shape</strong>. Start with the <strong>rectangle</strong> and press <strong>Start</strong> to count the unit squares row by row.</li>
+      <li>Move to the parallelogram, triangle, trapezoid and circle. Press <strong>Start</strong>, or drag <strong>Rearrange</strong> to move through the cut, slide or turn yourself.</li>
+      <li>Change the <strong>base</strong>, <strong>height</strong> and <strong>slant</strong>. Notice which changes alter the area and which do not.</li>
+      <li>For the circle, increase the <strong>number of slices</strong> and watch the wavy shape become a rectangle.</li>
+      <li>Try the <strong>fence challenge</strong>: 24 units of fence, many different rectangles. Find the one with the most area.</li>
+    </ol>
+  </Fragment>
+
+  <h2 id="objectives">Learning objectives</h2>
+  <ul>
+    <li>Explain area as the number of unit squares needed to cover a shape.</li>
+    <li>Derive the area formula of a parallelogram from the area of a rectangle.</li>
+    <li>Explain why the area of a triangle is half of base × height.</li>
+    <li>Derive the area of a trapezoid from two copies forming a parallelogram.</li>
+    <li>Explain why the area of a circle is πr².</li>
+    <li>Tell the difference between area and perimeter, and show that one does not decide the other.</li>
+  </ul>
+
+  <h2 id="what">What area measures</h2>
+  <p>
+    <strong>Area</strong> is the amount of flat surface inside a shape. We measure it by asking how many
+    <strong>unit squares</strong> (squares 1 unit long on each side) it would take to cover the shape with no gaps and no
+    overlaps. That is why area is given in <strong>square units</strong>: square centimetres (cm²), square metres (m²) or
+    square feet (ft²).
+  </p>
+  <p>
+    Two facts make every formula on this page work. First, if you cut a shape into pieces and move them around without
+    overlapping, the total area stays the same. Second, two identical copies of a shape have twice the area of one. Every
+    derivation below uses only these two facts and the rectangle.
+  </p>
+
+  <h2 id="rectangle">Rectangles: counting squares</h2>
+  <p>
+    A rectangle 6 units wide and 4 units tall can be covered by 4 rows of 6 unit squares. Counting one at a time gives 24,
+    but there is a shortcut: rows × squares in each row, 4 × 6 = 24. That shortcut is the formula
+    <strong>A = b × h</strong> (base times height). It also works for lengths that are not whole numbers: a rectangle
+    2.5 m by 4 m has an area of 10 m², which you can check by counting whole and half squares.
+  </p>
+
+  <h2 id="parallelogram">Parallelograms: cut and slide</h2>
+  <p>
+    A parallelogram is a “leaning” rectangle: opposite sides are parallel, but the corners are not right angles. Cut a right
+    triangle off one end, along a line that goes straight up (the <strong>height</strong>), and slide it to the other end.
+    It fits exactly, and the shape becomes a rectangle with the same base and the same height. Nothing was added or lost, so
+  </p>
+  <p><strong>Area of a parallelogram = b × h</strong></p>
+  <p>
+    The important word is <em>height</em>: the straight-up (perpendicular) distance between the two parallel sides. The
+    slanted side is always longer than the height, and using it gives an answer that is too big. In the simulator, changing
+    the slant changes the shape and the perimeter, but never the area.
+  </p>
+
+  <h2 id="triangle">Triangles: half a parallelogram</h2>
+  <p>
+    Take any triangle and make an identical copy. Turn the copy half a turn (180°) around the middle of one side, and the
+    two triangles fit together into a parallelogram with the same base and height. The parallelogram’s area is b × h, so one
+    triangle is exactly half:
+  </p>
+  <p><strong>Area of a triangle = ½ × b × h</strong></p>
+  <p>
+    This works for every triangle, whether it is right-angled, sharp or leaning far to one side. When the top corner leans
+    beyond the end of the base, the height falls outside the triangle, and the base line has to be extended to meet it.
+    Moving the top corner sideways while keeping the base and height the same never changes the area.
+  </p>
+
+  <h2 id="trapezoid">Trapezoids: two copies</h2>
+  <p>
+    A trapezoid has one pair of parallel sides, of lengths b₁ and b₂. Two identical trapezoids, one turned half a turn, fit
+    together into a parallelogram. Its base is b₁ + b₂ and its height is still h, so its area is (b₁ + b₂) × h. One
+    trapezoid is half of that:
+  </p>
+  <p><strong>Area of a trapezoid = ½ (b₁ + b₂) × h</strong></p>
+  <p>
+    Another way to read this formula: ½ (b₁ + b₂) is the <em>average</em> of the two parallel sides, so a trapezoid has the
+    same area as a rectangle whose width is that average. With b₁ = 6, b₂ = 3 and h = 4, the area is ½ × 9 × 4 = 18.
+  </p>
+
+  <h2 id="circle">Circles: slice and unroll</h2>
+  <p>
+    A circle has no straight sides, so it cannot be cut into rectangles. Instead, cut it into many equal slices like a pizza
+    and lay them out top-to-tail, alternately pointing up and down. Half of the curved edge (half the circumference) ends up
+    along the top and half along the bottom. Since the whole circumference is 2πr, each long side is πr. The short side is
+    a slice’s straight edge: the radius r.
+  </p>
+  <p>
+    With only a few slices the shape is bumpy, but with more and more slices it gets closer and closer to a rectangle
+    πr long and r tall. Its area is πr × r:
+  </p>
+  <p><strong>Area of a circle = πr²</strong></p>
+  <p>
+    The ancient Greek mathematician Archimedes proved this result about 2,200 years ago with a similar idea, comparing the
+    circle with shapes made of ever more pieces. The idea of getting closer and closer to an exact answer with more and more
+    pieces is the seed of the much later mathematics of limits.
+  </p>
+
+  <h2 id="summary">All the formulas together</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Shape</th><th>Area</th><th>Where it comes from</th></tr></thead>
+      <tbody>
+        <tr><td>Rectangle</td><td>b × h</td><td>Rows of unit squares</td></tr>
+        <tr><td>Parallelogram</td><td>b × h</td><td>Cut a triangle and slide it: a rectangle</td></tr>
+        <tr><td>Triangle</td><td>½ × b × h</td><td>Two copies make a parallelogram</td></tr>
+        <tr><td>Trapezoid</td><td>½ (b₁ + b₂) × h</td><td>Two copies make a parallelogram with base b₁ + b₂</td></tr>
+        <tr><td>Circle</td><td>π × r²</td><td>Slices unroll into a πr × r rectangle</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="perimeter">Area is not perimeter</h2>
+  <p>
+    <strong>Perimeter</strong> is the distance around the outside of a shape, measured in units; <strong>area</strong> is the
+    surface inside, measured in square units. They are easy to confuse, and they do not decide each other. In the fence
+    challenge, every rectangle uses the same 24 units of fence, but a 1 × 11 rectangle encloses just 11 square units while a
+    6 × 6 square encloses 36. For a fixed perimeter, the closer a rectangle is to a square, the more area it holds.
+  </p>
+
+  <h2 id="applications">Real-world uses</h2>
+  <ul>
+    <li><strong>Home projects:</strong> how much paint, carpet or tiles to buy for a wall or floor.</li>
+    <li><strong>Gardening and farming:</strong> how much seed or fertiliser a field needs, or how to fence the largest possible pen.</li>
+    <li><strong>Building:</strong> roof panels and sloping walls are often trapezoids and triangles.</li>
+    <li><strong>Food:</strong> a 12-inch pizza has more than twice the area of an 8-inch pizza, because area grows with the square of the radius.</li>
+    <li><strong>Maps:</strong> land areas are estimated by splitting irregular regions into triangles and rectangles.</li>
+  </ul>
+
+  <h2 id="misconceptions">Common misconceptions</h2>
+  <ul>
+    <li><strong>“The height of a parallelogram is its slanted side.”</strong> The height is always measured at right angles to the base.</li>
+    <li><strong>“Triangle area is b × h.”</strong> That is the parallelogram made of two triangles; one triangle is half.</li>
+    <li><strong>“Same perimeter means same area.”</strong> The fence challenge shows very different areas with the same perimeter.</li>
+    <li><strong>“Doubling the radius doubles the area.”</strong> Area depends on r², so doubling r makes the area four times bigger.</li>
+    <li><strong>“Area is in units.”</strong> Area is always in square units, because it counts squares.</li>
+  </ul>
+
+  <h2 id="model-limits">What the simulator simplifies</h2>
+  <p>
+    Lengths are whole numbers so that unit squares can be counted, but every formula works for any positive lengths. For the
+    parallelogram, the slant is kept no longer than the base so that one straight cut is enough; with a longer slant the same
+    idea works with several cuts. The circle uses a finite number of slices, so its unrolled shape is only close to a
+    rectangle; the formula is exact because the shape gets as close as you like with enough slices.
+  </p>
+
+  <h2 id="terms">Important terms</h2>
+  <dl>
+    <dt>Area</dt>
+    <dd>The amount of surface inside a flat shape, measured in square units.</dd>
+    <dt>Unit square</dt>
+    <dd>A square whose sides are 1 unit long; its area is 1 square unit.</dd>
+    <dt>Base</dt>
+    <dd>The side a shape is measured from, usually drawn at the bottom.</dd>
+    <dt>Height</dt>
+    <dd>The perpendicular (straight-up) distance from the base to the opposite side or corner.</dd>
+    <dt>Parallelogram</dt>
+    <dd>A four-sided shape whose opposite sides are parallel.</dd>
+    <dt>Trapezoid</dt>
+    <dd>A four-sided shape with one pair of parallel sides (called a trapezium in British English).</dd>
+    <dt>Radius and circumference</dt>
+    <dd>The radius is the distance from the centre of a circle to its edge; the circumference is the distance around it, 2πr.</dd>
+    <dt>Perimeter</dt>
+    <dd>The total distance around the outside of a shape.</dd>
+  </dl>
+
+  <h2 id="takeaways">Key takeaways</h2>
+  <ul>
+    <li>Area counts unit squares; every formula is a shortcut for that count.</li>
+    <li>Cutting and moving pieces never changes area, so a parallelogram has the same area as a rectangle: b × h.</li>
+    <li>Two copies of a triangle or trapezoid make a parallelogram, so each is half of one.</li>
+    <li>A sliced circle unrolls into a πr × r rectangle, giving πr².</li>
+    <li>Heights are always perpendicular, and area and perimeter measure different things.</li>
+  </ul>
+</SimulatorLayout>

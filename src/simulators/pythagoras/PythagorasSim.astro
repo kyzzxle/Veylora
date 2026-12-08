@@ -1,0 +1,85 @@
+---
+import SimShell from '../../components/sim/SimShell.astro';
+import SliderControl from '../../components/sim/SliderControl.astro';
+import ToggleControl from '../../components/sim/ToggleControl.astro';
+import Readout from '../../components/sim/Readout.astro';
+---
+
+<SimShell
+  id="pythagoras-sim"
+  label="A right triangle with squares on its sides, a rearrangement proof, distance on a grid and a ladder against a wall."
+  hint={false}
+>
+  <div class="ctrl">
+    <label class="ctrl-label" for="py-view">Activity</label>
+    <select id="py-view" class="select" data-view>
+      <option value="squares" selected>Squares on the sides</option>
+      <option value="proof">Visual proof: rearrange</option>
+      <option value="distance">Distance between two points</option>
+      <option value="ladder">Ladder against a wall</option>
+    </select>
+  </div>
+  <p class="py-note" data-note aria-live="polite"></p>
+
+  <div data-views="squares proof" class="py-group">
+    <SliderControl name="py-a" label="Side a" min={1} max={12} step={1} value={3} />
+    <SliderControl name="py-b" label="Side b" min={1} max={12} step={1} value={4} />
+  </div>
+  <div data-views="squares" class="py-group">
+    <SliderControl name="py-g" label="Angle between a and b" min={30} max={150} step={1} value={90} />
+    <span class="ctrl-label">Whole-number right triangles</span>
+    <div class="preset-row">
+      <button type="button" class="btn btn-sm" data-triple="3,4">3-4-5</button>
+      <button type="button" class="btn btn-sm" data-triple="6,8">6-8-10</button>
+      <button type="button" class="btn btn-sm" data-triple="5,12">5-12-13</button>
+      <button type="button" class="btn btn-sm" data-triple="8,6">8-6-10</button>
+    </div>
+    <ToggleControl name="py-grid" label="Show unit squares" checked />
+  </div>
+  <div data-views="proof distance" class="py-group" hidden>
+    <SliderControl name="py-m" label="Progress (or press Start)" min={0} max={100} step={1} value={100} />
+  </div>
+  <div data-views="distance" class="py-group" hidden>
+    <div class="preset-row">
+      <button type="button" class="btn btn-sm" data-random>New points</button>
+    </div>
+  </div>
+  <div data-views="ladder" class="py-group" hidden>
+    <SliderControl name="py-L" label="Ladder length c" min={2} max={10} step={0.5} value={5} />
+    <SliderControl name="py-d" label="Foot distance from wall a" min={0.1} max={9.9} step={0.1} value={1.5} />
+  </div>
+
+  <Fragment slot="readouts">
+    <Readout name="py1" label="a² + b²" key />
+    <Readout name="py2" label="c²" />
+    <Readout name="py3" label="Hypotenuse c" />
+    <Readout name="py4" label="Angle between a and b" />
+  </Fragment>
+</SimShell>
+
+<style>
+  .py-group {
+    display: grid;
+    gap: var(--sim-gap, 14px);
+  }
+  .py-group[hidden] {
+    display: none;
+  }
+  .py-note {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    font-size: 0.9rem;
+    min-height: 5em;
+  }
+  :global(#pythagoras-sim) {
+    --stage-aspect-mobile: 680 / 1000;
+  }
+</style>
+
+<script>
+  import { mountSim } from '../shared/controller';
+  import { initPythagoras } from './pythagoras';
+  mountSim('#pythagoras-sim', initPythagoras);
+</script>

@@ -1118,6 +1118,136 @@ export const missions: Record<string, Mission[]> = {
         'The star gets brighter, not dimmer: about 1.34 times brighter when it is at the Einstein radius and much more when it is almost exactly behind. Lensing focuses extra light toward us. As a dark object drifts past, a background star brightens and fades in a smooth, symmetric curve. This “microlensing” has revealed lone black holes and planets that give off no light.',
     },
   ],
+  'mathematics/solving-equations': [
+    {
+      title: 'Keep it balanced',
+      predict: 'On the scale for 2x + 3 = 11, what will happen if you take one cube off the left pan only?',
+      steps: ['Choose puzzle 3 · 2x + 3 = 11.', 'Drag one cube off the left pan and watch the scale.', 'Press Undo, then press “− 1 from both” instead.'],
+      explain: 'Why must every move be done to both sides?',
+      answer:
+        'Taking a cube from one side only leaves 2x + 2 on the left and 11 on the right, so the scale tips and the two sides are no longer equal. Taking one from both sides gives 2x + 2 = 10, which is still balanced. An equation is a balanced scale: any move that keeps it balanced is allowed, and that is why we “do the same to both sides”.',
+    },
+    {
+      title: 'The fewest moves',
+      predict: 'How few moves do you need to solve 4x + 1 = 2x + 7?',
+      steps: ['Choose puzzle 4 · 4x + 1 = 2x + 7.', 'Press “− x from both” twice, then “− 1 from both” once.', 'Choose 2 and press “Divide both sides by”.'],
+      explain: 'Why does removing the bags from both sides come first?',
+      answer:
+        'Three moves are enough. Taking 2 bags from both sides gives 2x + 1 = 7, so all the unknowns are on one side. Taking 1 cube from both sides gives 2x = 6, and dividing both sides by 2 gives x = 3. Check: 4 × 3 + 1 = 13 and 2 × 3 + 7 = 13. Collecting the unknowns on one side first means you only have to divide once at the end.',
+    },
+    {
+      title: 'Guess and check',
+      predict: 'For 3x + 2 = x + 12, will x = 4 balance the scale?',
+      steps: ['Choose puzzle 5 · 3x + 2 = x + 12.', 'Turn on “Test a guess for x” and set the weight in every bag to 4.', 'Try 5, then solve the puzzle with the buttons to confirm.'],
+      explain: 'Why is solving with moves better than guessing?',
+      answer:
+        'With x = 4 the left pan holds 3 × 4 + 2 = 14 and the right 4 + 12 = 16, so the right side is heavier. With x = 5 both sides hold 17 and the scale balances. Guessing can work for whole numbers, but the moves (− x from both, − 2 from both, divide by 2) find any answer, including fractions, and show why it is the only one.',
+    },
+  ],
+  'mathematics/fractions': [
+    {
+      title: 'Bigger number, bigger fraction?',
+      predict: 'Which is bigger, 1/3 or 1/8? Make your prediction before the models appear.',
+      steps: ['Choose the Compare two fractions activity.', 'Set fraction A to 1/3 and fraction B to 1/8.', 'Press A, B or Equal to make your prediction.'],
+      explain: 'Why can a bigger denominator mean a smaller fraction?',
+      answer:
+        '1/3 is bigger. The denominator says how many equal pieces the whole is cut into: cutting a bar into 8 pieces makes each piece much smaller than cutting it into 3. With the same numerator, the fraction with the smaller denominator is always bigger.',
+    },
+    {
+      title: 'The tempting mistake',
+      predict: 'A classmate says 1/2 + 1/3 = 2/5. Does that look right?',
+      steps: ['Choose Add and subtract and set 1/2 + 1/3.', 'Press Start and watch both bars cut into sixths.', 'Turn on “Show the common mistake”.'],
+      explain: 'How can you tell 2/5 is wrong without any rules?',
+      answer:
+        'The correct answer is 3/6 + 2/6 = 5/6. The mistake gives 2/5 = 0.4, which is less than 1/2 on its own, but adding 1/3 must make the answer bigger. Adding the tops and the bottoms adds pieces of different sizes as if they were the same.',
+    },
+    {
+      title: 'Many names, one point',
+      predict: 'If you cut every piece of 2/3 into 4 smaller pieces, what fraction is shaded? Is it a different amount?',
+      steps: ['Choose Equivalent fractions and set the fraction to 2/3.', 'Set “Cut every piece into” to 4 and watch the cut.', 'Read the Equivalent and Simplest form readouts.'],
+      explain: 'Why do 2/3 and 8/12 land on the same point of the number line?',
+      answer:
+        'There are 4 times as many pieces, each 4 times smaller, so 2/3 becomes 8/12. The shaded length never changes, so both names mark the same point on the number line. Simplifying 8/12 means dividing the top and bottom by their greatest common factor, 4, which gives 2/3 again.',
+    },
+  ],
+  'mathematics/area-formulas': [
+    {
+      title: 'Lean it over',
+      predict: 'A parallelogram has base 6 and height 4. If you lean it further (more slant), will its area change?',
+      steps: ['Choose the parallelogram with base 6 and height 4.', 'Move the slant from 0 to 4 and watch the area and perimeter readouts.', 'Press Start to watch the cut and slide.'],
+      explain: 'Why does the area stay the same when the perimeter grows?',
+      answer:
+        'The area stays 24 square units at every slant, while the perimeter grows from 20 to about 23.3. Cutting the triangle off one end and sliding it to the other always makes the same 6 × 4 rectangle. The slanted sides get longer, but the height, measured straight up, does not change.',
+    },
+    {
+      title: 'Half of what?',
+      predict: 'A triangle has base 6 and height 4. Is its area 24, 12 or 10?',
+      steps: ['Choose the triangle with base 6 and height 4.', 'Press Start to watch the copy turn.', 'Move the top corner with the slant slider and watch the area.'],
+      explain: 'Why is the area half of base × height?',
+      answer:
+        'The area is 12. The copy, turned half a turn, fits against the triangle to make a parallelogram of area 6 × 4 = 24, and the triangle is exactly half of it. Moving the top corner sideways keeps the same base and height, so the area stays 12.',
+    },
+    {
+      title: 'The best fence',
+      predict: 'You have 24 m of fence for a rectangular pen. Which shape holds the most area?',
+      steps: ['Choose Challenge: same fence, different areas.', 'Move the width from 1 to 11, or press Start to try them all.'],
+      explain: 'Does the same perimeter always give the same area?',
+      answer:
+        'No. A 1 × 11 pen holds 11 m², a 2 × 10 pen 20 m², and the 6 × 6 square holds the most: 36 m². For a fixed perimeter, the closer a rectangle is to a square, the more area it encloses.',
+    },
+  ],
+  'mathematics/pythagorean-theorem': [
+    {
+      title: 'Break the theorem',
+      predict: 'For a 3-4 triangle, a² + b² = 25. If the angle between a and b is 120° instead of 90°, will c² be more or less than 25?',
+      steps: ['Choose Squares on the sides and press 3-4-5.', 'Set the angle to 120°, then to 60°.', 'Compare a² + b² with c² each time.'],
+      explain: 'What does this tell you about the converse of the theorem?',
+      answer:
+        'At 120° the hypotenuse is longer and c² is 37, more than 25. At 60° it is shorter and c² is 13, less than 25. Only at exactly 90° is a² + b² = c². So the comparison works as a test: equal means a right angle, a² + b² bigger means acute, smaller means obtuse.',
+    },
+    {
+      title: 'Count the squares',
+      predict: 'For a triangle with legs 5 and 12, how long is the hypotenuse?',
+      steps: ['Choose Squares on the sides and press 5-12-13.', 'With “Show unit squares” on, compare the three square areas.'],
+      explain: 'How do the areas give the length of c?',
+      answer:
+        'The squares on the legs hold 25 and 144 unit squares, 169 in total, which is exactly the square on the hypotenuse. The side of a square of area 169 is √169 = 13. The theorem is really about areas: you square, add, and then take the square root.',
+    },
+    {
+      title: 'How high does it reach?',
+      predict: 'A 5 m ladder stands with its foot 3 m from a wall. How high does it reach?',
+      steps: ['Choose Ladder against a wall and set the length to 5 m.', 'Set the foot distance to 3 m, then to 1.5 m, and read the height and angle.'],
+      explain: 'Which position is safer, and why?',
+      answer:
+        'With the foot 3 m out, the ladder reaches √(25 − 9) = 4 m at an angle of about 53°, too shallow: the foot could slide. With the foot 1.5 m out, it reaches about 4.77 m at about 73°, close to the safe angle of about 75°. The ladder is always the hypotenuse, so the height is found by subtracting squares.',
+    },
+  ],
+  'mathematics/algebra-tiles': [
+    {
+      title: 'Where does 5x come from?',
+      predict: '(x + 3)(x + 2) = x² + ?x + 6. What goes in the middle, and why?',
+      steps: ['Choose Expand and set the factors to (x + 3) and (x + 2).', 'Press Start and count the x strips as they appear.'],
+      explain: 'Why is the middle number the sum and the last number the product?',
+      answer:
+        'The rectangle holds 2 strips from the x row and 3 strips from the unit rows, 5x in total, so (x + 3)(x + 2) = x² + 5x + 6. The strips come from two separate edges of the rectangle, so their numbers add; the unit squares fill a 3 × 2 corner, so their numbers multiply.',
+    },
+    {
+      title: 'The vanishing middle',
+      predict: 'Expand (x + 3)(x − 3). How many x strips will be left at the end?',
+      steps: ['Choose Expand and set a = 3 and b = −3.', 'Press Start and watch the end of the animation.'],
+      explain: 'What happened to the x terms?',
+      answer:
+        'None. There are 3 green strips (+3x) and 3 red strips (−3x), which cancel as 3 zero pairs, leaving x² − 9. Any product (x + a)(x − a) gives x² − a², a difference of two squares.',
+    },
+    {
+      title: 'Find the rectangle',
+      predict: 'x² + 7x + 12 can be written as (x + m)(x + n). Which two numbers are m and n?',
+      steps: ['Choose Factor and the expression x² + 7x + 12.', 'Change m and n until the needed and yours columns match.'],
+      explain: 'How do the unit squares narrow down the choices?',
+      answer:
+        'm and n are 3 and 4 (in either order). The 12 unit squares must form the corner of the rectangle, so m × n = 12: 1 × 12, 2 × 6 or 3 × 4. Only 3 + 4 gives the 7 strips needed, so x² + 7x + 12 = (x + 3)(x + 4).',
+    },
+  ],
   'mathematics/graphing-functions': [
     {
       title: 'Move the vertex',

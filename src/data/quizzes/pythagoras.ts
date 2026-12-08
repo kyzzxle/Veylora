@@ -1,0 +1,113 @@
+import type { QuizQuestion } from '../quiz-types';
+
+export const pythagorasQuiz: QuizQuestion[] = [
+  {
+    question: 'In a right triangle, which side is the hypotenuse?',
+    options: [
+      'The side opposite the right angle, which is always the longest',
+      'The shortest side',
+      'Either of the sides that form the right angle',
+      'The side at the bottom of the drawing',
+    ],
+    answer: 0,
+    explanation: 'The hypotenuse is opposite the 90° angle and is always the longest side. The two sides forming the right angle are the legs.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'What does a² + b² = c² mean in terms of squares drawn on the sides?',
+    options: [
+      'The areas of the squares on the two legs add up to the area of the square on the hypotenuse',
+      'The perimeters of the squares are equal',
+      'All three squares have the same area',
+      'The two short sides add up to the long side',
+    ],
+    answer: 0,
+    explanation: 'a² is the area of the square built on side a. The two smaller squares together have exactly the same area as the square on the hypotenuse.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'A right triangle has legs 6 and 8. How long is the hypotenuse?',
+    options: ['14', '10', '48', '100'],
+    answer: 1,
+    explanation: 'c² = 6² + 8² = 36 + 64 = 100, so c = √100 = 10. (100 is c², not c.)',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'A right triangle has a hypotenuse of 13 and one leg of 5. How long is the other leg?',
+    options: ['8', '12', '√194 ≈ 13.9', '18'],
+    answer: 1,
+    explanation: 'b² = c² − a² = 169 − 25 = 144, so b = 12. To find a leg, subtract; adding would give a side longer than the hypotenuse, which is impossible.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'In the rearrangement proof, why must the uncovered areas be equal in both arrangements?',
+    options: [
+      'Both arrangements use the same big square and the same four triangles, so whatever is left over must be the same area',
+      'Because the triangles change size when they move',
+      'Because c is always 5',
+      'Because the big square gets bigger in the second arrangement',
+    ],
+    answer: 0,
+    explanation: 'The big square has area (a + b)² both times, and the four triangles always cover 4 × ½ab. The leftover is c² in one picture and a² + b² in the other, so they are equal.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'A student says a triangle with legs 3 and 4 has a hypotenuse of 7. What is the mistake?',
+    options: [
+      'They added the sides; it is the squares that add: 9 + 16 = 25, so c = 5',
+      'There is no mistake',
+      'They should have multiplied: 3 × 4 = 12',
+      'The hypotenuse should be 1',
+    ],
+    answer: 0,
+    explanation: 'a + b = c is not the theorem. The squares add: 3² + 4² = 25 = 5². Also, the hypotenuse must be shorter than the two legs together.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'A triangle has sides 7, 8 and 12. What kind of triangle is it?',
+    options: ['Right', 'Acute (all angles less than 90°)', 'Obtuse (one angle more than 90°)', 'It cannot exist'],
+    answer: 2,
+    explanation: '7² + 8² = 49 + 64 = 113, which is less than 12² = 144. When a² + b² < c², the angle opposite the longest side is more than 90°.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'Which set of numbers is a Pythagorean triple?',
+    options: ['4, 5, 6', '5, 12, 13', '2, 3, 4', '6, 7, 8'],
+    answer: 1,
+    explanation: '5² + 12² = 25 + 144 = 169 = 13². The other sets do not satisfy a² + b² = c².',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'What is the distance between the points (1, 2) and (4, 6)?',
+    options: ['7', '5', '25', '√7'],
+    answer: 1,
+    explanation: 'Across 3 and up 4 make the legs of a right triangle: d = √(3² + 4²) = √25 = 5. Walking along the grid would be 3 + 4 = 7.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'A 10 m ladder stands with its foot 6 m from a wall. How high up the wall does it reach?',
+    options: ['4 m', '8 m', '16 m', '11.7 m'],
+    answer: 1,
+    explanation: 'The ladder is the hypotenuse: h = √(10² − 6²) = √(100 − 36) = √64 = 8 m.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'A builder measures 3 m along one wall and 4 m along the other from a corner. The diagonal between the marks is 5.2 m. What does this show?',
+    options: [
+      'The corner is a right angle',
+      'The corner is wider than 90°',
+      'The corner is narrower than 90°',
+      'Nothing; the walls are too short',
+    ],
+    answer: 1,
+    explanation: '3² + 4² = 25 but 5.2² = 27.04. Since a² + b² < c², the angle is more than 90°. Exactly 5 m would mean a right angle.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'A right triangle has legs 1 and 1. What is the length of its hypotenuse?',
+    options: ['2', '1', '√2 ≈ 1.414', '0.5'],
+    answer: 2,
+    explanation: 'c² = 1 + 1 = 2, so c = √2 ≈ 1.414. Not every right triangle has whole-number sides.',
+    difficulty: 'Advanced',
+  },
+];

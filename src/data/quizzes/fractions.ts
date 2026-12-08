@@ -1,0 +1,103 @@
+import type { QuizQuestion } from '../quiz-types';
+
+export const fractionsQuiz: QuizQuestion[] = [
+  {
+    question: 'In the fraction 3/8, what does the 8 tell you?',
+    options: ['How many parts you have', 'How many equal parts make one whole', 'How big the whole is', 'That the fraction is bigger than 3'],
+    answer: 1,
+    explanation: 'The denominator, 8, says the whole is cut into 8 equal parts. The numerator, 3, says how many of those parts you have.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Which fraction is the largest?',
+    options: ['1/8', '1/3', '1/5', '1/10'],
+    answer: 1,
+    explanation: 'All have one piece, so the biggest piece wins. Cutting a whole into only 3 parts makes bigger pieces than cutting it into 5, 8 or 10.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Which fraction is equivalent to 3/4?',
+    options: ['4/5', '6/8', '3/8', '6/4'],
+    answer: 1,
+    explanation: 'Multiply the top and bottom by 2: 3 × 2 = 6 and 4 × 2 = 8. Cutting each quarter in half gives eight pieces, six of them shaded: the same amount.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Why is 4/5 NOT equivalent to 3/4, even though 1 was added to the top and bottom?',
+    options: [
+      'Adding the same number to the top and bottom changes the amount; only multiplying or dividing both keeps it the same',
+      'It is equivalent',
+      'Because 5 is odd',
+      'Because you must add 2, not 1',
+    ],
+    answer: 0,
+    explanation: '3/4 = 0.75 but 4/5 = 0.8. Multiplying both by the same number cuts every piece into equal smaller pieces, which keeps the amount; adding does not.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'What is 12/18 in its simplest form?',
+    options: ['6/9', '4/6', '2/3', '3/2'],
+    answer: 2,
+    explanation: 'The greatest common factor of 12 and 18 is 6. Dividing both by 6 gives 2/3. (6/9 and 4/6 are equivalent but can still be simplified.)',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Write 11/4 as a mixed number.',
+    options: ['2 3/4', '1 1/4', '3 1/4', '2 1/4'],
+    answer: 0,
+    explanation: '11 ÷ 4 = 2 remainder 3: two wholes (8 quarters) and 3 quarters left over, so 11/4 = 2¾.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'Which is bigger, 3/5 or 5/8?',
+    options: ['3/5', '5/8', 'They are equal', 'You cannot compare them'],
+    answer: 1,
+    explanation: 'Using 40ths, 3/5 = 24/40 and 5/8 = 25/40, so 5/8 is bigger by 1/40. Cross-multiplying gives the same numbers: 3 × 8 = 24 and 5 × 5 = 25.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'A student writes 1/3 + 1/4 = 2/7. How can you tell immediately that this is wrong?',
+    options: [
+      '2/7 is smaller than 1/3, but adding 1/4 should make the answer bigger',
+      'The answer should be an improper fraction',
+      'You cannot add fractions with different denominators at all',
+      'It is correct',
+    ],
+    answer: 0,
+    explanation: '2/7 ≈ 0.29 is less than 1/3 ≈ 0.33 on its own. Adding a positive amount cannot make a number smaller. The correct answer is 4/12 + 3/12 = 7/12.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'What is 1/3 + 1/4?',
+    options: ['2/7', '2/12', '7/12', '1/7'],
+    answer: 2,
+    explanation: 'Cut both into twelfths: 1/3 = 4/12 and 1/4 = 3/12. Then 4/12 + 3/12 = 7/12. The denominator stays 12 because the pieces are still twelfths.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'What is 5/6 − 1/4?',
+    options: ['4/2', '7/12', '1/2', '4/10'],
+    answer: 1,
+    explanation: 'The least common denominator of 6 and 4 is 12: 5/6 = 10/12 and 1/4 = 3/12. Then 10/12 − 3/12 = 7/12.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'When adding 2/9 + 5/9, why does the denominator stay 9?',
+    options: [
+      'Because you only add the numerators by rule',
+      'Because the denominator names the size of the pieces, and joining ninths still gives ninths',
+      'Because 9 is the largest number',
+      'It should be 18',
+    ],
+    answer: 1,
+    explanation: 'Two ninths plus five ninths is seven ninths, just as 2 apples plus 5 apples is 7 apples. The pieces do not change size, so the answer is 7/9.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Which decimal and percent are equal to 3/8?',
+    options: ['0.38 and 38%', '0.375 and 37.5%', '0.83 and 83%', '3.8 and 380%'],
+    answer: 1,
+    explanation: '3/8 means 3 ÷ 8 = 0.375. Multiplying by 100 gives 37.5%. (A fraction is not simply its two digits written as a decimal.)',
+    difficulty: 'Advanced',
+  },
+];

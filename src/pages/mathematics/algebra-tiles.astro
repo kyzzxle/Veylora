@@ -1,0 +1,201 @@
+---
+import SimulatorLayout from '../../layouts/SimulatorLayout.astro';
+import TilesSim from '../../simulators/algebra-tiles/TilesSim.astro';
+import { tilesQuiz } from '../../data/quizzes/algebra-tiles';
+
+const toc = [
+  { id: 'objectives', label: 'Learning objectives' },
+  { id: 'tiles', label: 'What the tiles mean' },
+  { id: 'area', label: 'Multiplying is making a rectangle' },
+  { id: 'expanding', label: 'Expanding two brackets' },
+  { id: 'negatives', label: 'Negative tiles and zero pairs' },
+  { id: 'factoring', label: 'Factoring: running it backwards' },
+  { id: 'special', label: 'Special products' },
+  { id: 'why', label: 'Why this matters later' },
+  { id: 'misconceptions', label: 'Common misconceptions' },
+  { id: 'model-limits', label: 'What the simulator simplifies' },
+  { id: 'terms', label: 'Important terms' },
+  { id: 'takeaways', label: 'Key takeaways' },
+];
+
+const references = [
+  { text: 'Marecek, L., Anthony-Smith, M., & Honeycutt Mathis, A. (2020). Elementary Algebra 2e, Section 6.3: Multiply Polynomials. OpenStax.', url: 'https://openstax.org/books/elementary-algebra-2e/pages/6-3-multiply-polynomials' },
+  { text: 'Marecek, L., Anthony-Smith, M., & Honeycutt Mathis, A. (2020). Elementary Algebra 2e, Section 7.2: Factor Trinomials of the Form x² + bx + c. OpenStax.', url: 'https://openstax.org/books/elementary-algebra-2e/pages/7-2-factor-trinomials-of-the-form-x2-bx-c' },
+  { text: 'Heath, T. L. (Trans.). (1908). The Thirteen Books of Euclid’s Elements, Book II, Propositions 4 and 5 (geometric algebra). Cambridge University Press.' },
+  { text: 'Common Core State Standards Initiative. (2010). Mathematics: High School Algebra, Seeing Structure in Expressions (A-SSE.A.2) and Arithmetic with Polynomials (A-APR.A.1).' },
+];
+---
+
+<SimulatorLayout
+  branch="mathematics"
+  topic="algebra-tiles"
+  description="Interactive algebra tiles: multiply two brackets by building a rectangle of x² squares, x strips and unit squares, cancel zero pairs, factor quadratics by finding the rectangle, and see (a + b)² and a² − b² as pictures."
+  toc={toc}
+  quiz={tilesQuiz}
+  references={references}
+>
+  <Fragment slot="intro">
+    <p>
+      “Expand the brackets” and “factorise” are often learned as rules: FOIL, find two numbers that multiply to this and add
+      to that. Algebra tiles show what those rules are really doing. Every expression is an area made of three kinds of tile,
+      multiplying two brackets is building a rectangle, and factoring is finding the rectangle’s sides. Build them here and
+      watch the rules explain themselves.
+    </p>
+  </Fragment>
+
+  <TilesSim slot="sim" />
+
+  <Fragment slot="instructions">
+    <ol>
+      <li>In <strong>Expand</strong>, set the two factors (px + a) and (qx + b). Press <strong>Start</strong> to watch the rectangle fill with tiles.</li>
+      <li>Make <strong>a</strong> or <strong>b</strong> negative and look for <strong>zero pairs</strong>: a green and a red x strip that cancel.</li>
+      <li>In <strong>Factor</strong>, choose an expression, then change <strong>m</strong> and <strong>n</strong> until your rectangle uses exactly the tiles needed. Use <strong>Give me a hint</strong> if you are stuck.</li>
+      <li>In <strong>Special products</strong>, see why (a + b)² is not a² + b², and how a² − b² becomes (a + b)(a − b).</li>
+    </ol>
+  </Fragment>
+
+  <h2 id="objectives">Learning objectives</h2>
+  <ul>
+    <li>Represent x², x and 1 as areas, and model expressions with algebra tiles.</li>
+    <li>Explain multiplying two binomials as finding the area of a rectangle.</li>
+    <li>Expand products such as (x + 3)(x − 2) and combine like terms using zero pairs.</li>
+    <li>Factor quadratic expressions by arranging tiles into a rectangle.</li>
+    <li>Explain the identities (a + b)² = a² + 2ab + b² and a² − b² = (a + b)(a − b) with pictures.</li>
+  </ul>
+
+  <h2 id="tiles">What the tiles mean</h2>
+  <p>
+    Algebra tiles use area to stand for numbers and unknowns. A small <strong>unit square</strong> is 1 by 1, so its area is
+    1. A long <strong>x strip</strong> is x long and 1 wide, so its area is x. A big <strong>x² square</strong> is x by x.
+    The length x is deliberately <em>not</em> a whole number of units: x is unknown, so you cannot measure it with unit
+    squares.
+  </p>
+  <p>
+    The expression 2x² + 3x + 1 is two big squares, three strips and one small square. Red tiles stand for negative
+    amounts, so x² − 2x − 3 is one big square, two red strips and three red units.
+  </p>
+
+  <h2 id="area">Multiplying is making a rectangle</h2>
+  <p>
+    A rectangle that is 3 by 4 has an area of 12: multiplying two lengths gives an area. Algebra works the same way. To
+    multiply (x + 3) by (x + 2), lay one factor along the left side and the other along the top, and fill in the rectangle
+    they make. Each tile inside is the product of the tile at the start of its row and the tile at the top of its column:
+  </p>
+  <ul>
+    <li>x × x = x² (a big square)</li>
+    <li>x × 1 = x (a strip)</li>
+    <li>1 × 1 = 1 (a unit square)</li>
+  </ul>
+
+  <h2 id="expanding">Expanding two brackets</h2>
+  <p>
+    For (x + 3)(x + 2), the rectangle holds one x² square, 2 strips from the x row and 3 strips from the unit rows, and 3 × 2
+    = 6 unit squares:
+  </p>
+  <p><strong>(x + 3)(x + 2) = x² + 2x + 3x + 6 = x² + 5x + 6</strong></p>
+  <p>
+    The two middle terms come from two different parts of the rectangle, which is why the x coefficient is the
+    <em>sum</em> of the two numbers (3 + 2 = 5) and the constant is their <em>product</em> (3 × 2 = 6). The memory aid FOIL
+    (first, outer, inner, last) lists the same four regions of the rectangle, but the picture works for any number of terms,
+    and for factors like (2x + 1)(3x − 4) too.
+  </p>
+
+  <h2 id="negatives">Negative tiles and zero pairs</h2>
+  <p>
+    Sign rules work tile by tile: a positive times a positive is positive, a positive times a negative is negative, and a
+    negative times a negative is positive. In (x + 3)(x − 2), the −2 along the top makes the strips in the x row red, while
+    the +3 down the side makes green strips:
+  </p>
+  <p><strong>(x + 3)(x − 2) = x² − 2x + 3x − 6 = x² + x − 6</strong></p>
+  <p>
+    A green strip (+x) and a red strip (−x) add to zero, so they cancel as a <strong>zero pair</strong>. Two of the three
+    green strips cancel the two red ones, leaving +x. This is “collecting like terms”, done with objects instead of rules.
+  </p>
+
+  <h2 id="factoring">Factoring: running it backwards</h2>
+  <p>
+    <strong>Factoring</strong> undoes expanding. Given the tiles for x² + 5x + 6, can you arrange all of them into one
+    rectangle? If you can, its side lengths are the factors. The unit squares must form the corner block, so their two
+    side lengths multiply to 6, and the strips fill the edges, so those same two numbers add to 5. The numbers 2 and 3 work:
+  </p>
+  <p><strong>x² + 5x + 6 = (x + 2)(x + 3)</strong></p>
+  <p>
+    That is where the familiar rule “find two numbers that multiply to c and add to b” comes from. With a negative constant,
+    such as x² + 2x − 8, one number must be negative: 4 × (−2) = −8 and 4 + (−2) = 2, giving (x + 4)(x − 2). Some
+    expressions, such as x² + x + 1, cannot be made into a rectangle with whole-number sides at all.
+  </p>
+
+  <h2 id="special">Special products</h2>
+  <p>
+    <strong>Perfect squares.</strong> A square with side a + b is made of an a² square, a b² square and two a × b
+    rectangles:
+  </p>
+  <p><strong>(a + b)² = a² + 2ab + b²</strong></p>
+  <p>
+    Forgetting the two rectangles is one of the most common mistakes in algebra. With numbers: (5 + 2)² = 49, but
+    5² + 2² = 29. The missing 20 is 2 × 5 × 2.
+  </p>
+  <p>
+    <strong>Difference of two squares.</strong> Cut a b × b square out of the corner of an a × a square. Cut the leftover L
+    shape into two strips, turn one a quarter turn and put it at the end of the other. They form a rectangle a + b long and
+    a − b wide:
+  </p>
+  <p><strong>a² − b² = (a + b)(a − b)</strong></p>
+  <p>
+    This also gives a mental-maths trick: 21 × 19 = (20 + 1)(20 − 1) = 400 − 1 = 399. Ancient Greek mathematicians proved
+    both of these facts with exactly these pictures; Euclid’s <em>Elements</em>, Book II, is full of algebra drawn as areas.
+  </p>
+
+  <h2 id="why">Why this matters later</h2>
+  <p>
+    Expanding and factoring are the tools used to solve quadratic equations, simplify algebraic fractions and complete the
+    square, which leads to the quadratic formula. Students who see expressions as rectangles find these later steps much
+    easier, because they can check an answer with a quick sketch instead of relying on memory alone.
+  </p>
+
+  <h2 id="misconceptions">Common misconceptions</h2>
+  <ul>
+    <li><strong>“(x + 3)² = x² + 9.”</strong> The square also contains two 3x rectangles: (x + 3)² = x² + 6x + 9.</li>
+    <li><strong>“x × x = 2x.”</strong> x × x is an area, x², a big square; 2x is two strips.</li>
+    <li><strong>“x² and x are like terms.”</strong> They are different shapes and cannot be combined: x² + x is not 2x².</li>
+    <li><strong>“Factoring means dividing by a number.”</strong> Factoring means writing an expression as a product, the sides of a rectangle.</li>
+    <li><strong>“A negative times a negative is negative.”</strong> In tiles, two red sides make a positive tile.</li>
+  </ul>
+
+  <h2 id="model-limits">What the simulator simplifies</h2>
+  <p>
+    The factors use whole numbers from −6 to 6 and at most 3 x-tiles, so that every rectangle fits on screen. In the factor
+    puzzles, the second factor always starts with a single x. Negative factors are shown as red tiles along the sides,
+    which is a convention: a length cannot really be negative, but the sign rule for the tiles inside the rectangle is
+    exactly the sign rule for multiplying numbers.
+  </p>
+
+  <h2 id="terms">Important terms</h2>
+  <dl>
+    <dt>Term</dt>
+    <dd>A part of an expression separated by + or −, such as 3x or −6.</dd>
+    <dt>Coefficient</dt>
+    <dd>The number in front of a variable: in 5x, the coefficient is 5.</dd>
+    <dt>Like terms</dt>
+    <dd>Terms with the same variable part, such as 2x and −3x, which can be combined.</dd>
+    <dt>Binomial</dt>
+    <dd>An expression with two terms, such as x + 3.</dd>
+    <dt>Quadratic</dt>
+    <dd>An expression whose highest power is x², such as x² + 5x + 6.</dd>
+    <dt>Expanding</dt>
+    <dd>Multiplying out brackets to write a product as a sum of terms.</dd>
+    <dt>Factoring</dt>
+    <dd>Writing an expression as a product of simpler expressions.</dd>
+    <dt>Zero pair</dt>
+    <dd>A positive and a negative tile of the same kind, which add up to zero.</dd>
+  </dl>
+
+  <h2 id="takeaways">Key takeaways</h2>
+  <ul>
+    <li>x², x and 1 are areas: a big square, a strip and a small square.</li>
+    <li>Multiplying two brackets builds a rectangle; the tiles inside are the expanded expression.</li>
+    <li>Zero pairs cancel, which is what collecting like terms means.</li>
+    <li>Factoring is finding the sides of the rectangle made by all the tiles.</li>
+    <li>(a + b)² = a² + 2ab + b², not a² + b², and a² − b² = (a + b)(a − b).</li>
+  </ul>
+</SimulatorLayout>

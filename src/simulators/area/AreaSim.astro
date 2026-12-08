@@ -1,0 +1,81 @@
+---
+import SimShell from '../../components/sim/SimShell.astro';
+import SliderControl from '../../components/sim/SliderControl.astro';
+import ToggleControl from '../../components/sim/ToggleControl.astro';
+import Readout from '../../components/sim/Readout.astro';
+---
+
+<SimShell
+  id="area-sim"
+  label="Shapes on a unit grid being cut and rearranged to show where each area formula comes from."
+  hint={false}
+>
+  <div class="ctrl">
+    <label class="ctrl-label" for="ar-shape">Shape</label>
+    <select id="ar-shape" class="select" data-shape>
+      <option value="rect" selected>Rectangle: count the squares</option>
+      <option value="para">Parallelogram: cut and slide</option>
+      <option value="tri">Triangle: copy and turn</option>
+      <option value="trap">Trapezoid: copy and turn</option>
+      <option value="circle">Circle: slice and unroll</option>
+      <option value="fence">Challenge: same fence, different areas</option>
+    </select>
+  </div>
+  <p class="ar-note" data-note aria-live="polite"></p>
+
+  <div data-shapes="rect para tri trap circle" class="ar-group">
+    <SliderControl name="ar-m" label="Rearrange (or press Start)" min={0} max={100} step={1} value={100} />
+  </div>
+  <div data-shapes="rect para tri trap" class="ar-group">
+    <SliderControl name="ar-b" label="Base b (bottom side)" min={1} max={10} step={1} value={6} />
+    <SliderControl name="ar-h" label="Height h" min={1} max={8} step={1} value={4} />
+  </div>
+  <div data-shapes="para tri trap" class="ar-group" hidden>
+    <SliderControl name="ar-s" label="Slant: how far the top is shifted" min={0} max={4} step={1} value={2} />
+  </div>
+  <div data-shapes="trap" class="ar-group" hidden>
+    <SliderControl name="ar-t" label="Top side b₂" min={1} max={8} step={1} value={3} />
+  </div>
+  <div data-shapes="circle" class="ar-group" hidden>
+    <SliderControl name="ar-r" label="Radius r" min={1} max={5} step={1} value={3} />
+    <SliderControl name="ar-n" label="Number of slices" min={4} max={36} step={2} value={12} />
+  </div>
+  <div data-shapes="fence" class="ar-group" hidden>
+    <SliderControl name="ar-w" label="Width w (the fence is always 24)" min={1} max={11} step={1} value={4} />
+  </div>
+  <ToggleControl name="ar-grid" label="Show the unit grid" checked />
+
+  <Fragment slot="readouts">
+    <Readout name="ar-area" label="Area" key />
+    <Readout name="ar-formula" label="Formula" />
+    <Readout name="ar-perim" label="Perimeter" />
+    <Readout name="ar-into" label="Rearranged into" />
+  </Fragment>
+</SimShell>
+
+<style>
+  .ar-group {
+    display: grid;
+    gap: var(--sim-gap, 14px);
+  }
+  .ar-group[hidden] {
+    display: none;
+  }
+  .ar-note {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    font-size: 0.9rem;
+    min-height: 5em;
+  }
+  :global(#area-sim) {
+    --stage-aspect-mobile: 680 / 1000;
+  }
+</style>
+
+<script>
+  import { mountSim } from '../shared/controller';
+  import { initArea } from './area';
+  mountSim('#area-sim', initArea);
+</script>
