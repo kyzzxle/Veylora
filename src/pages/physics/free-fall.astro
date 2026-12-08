@@ -1,0 +1,227 @@
+---
+import SimulatorLayout from '../../layouts/SimulatorLayout.astro';
+import FreeFallSim from '../../simulators/freefall/FreeFallSim.astro';
+import { freeFallQuiz } from '../../data/quizzes/freefall';
+
+const toc = [
+  { id: 'objectives', label: 'Learning objectives' },
+  { id: 'question', label: 'The big question' },
+  { id: 'why-same', label: 'Why mass does not matter' },
+  { id: 'air', label: 'What air changes' },
+  { id: 'speeding-up', label: 'How a falling object speeds up' },
+  { id: 'formulas', label: 'The falling formulas' },
+  { id: 'throw', label: 'Throwing something up' },
+  { id: 'planets', label: 'Gravity on other worlds' },
+  { id: 'history', label: 'Galileo and the feather on the Moon' },
+  { id: 'misconceptions', label: 'Common misconceptions' },
+  { id: 'model-limits', label: 'What the simulator simplifies' },
+  { id: 'terms', label: 'Important terms' },
+  { id: 'takeaways', label: 'Key takeaways' },
+];
+
+const references = [
+  { text: 'Ling, S. J., Sanny, J., & Moebs, W. (2016). University Physics Volume 1, Section 3.5: Free Fall. OpenStax.', url: 'https://openstax.org/books/university-physics-volume-1/pages/3-5-free-fall' },
+  { text: 'Urone, P. P., & Hinrichs, R. (2020). Physics, Section 3.2: Representing Acceleration with Equations and Graphs. OpenStax.', url: 'https://openstax.org/books/physics/pages/3-2-representing-acceleration-with-equations-and-graphs' },
+  { text: 'NASA. (n.d.). The Apollo 15 Hammer-Feather Drop. NASA Space Science Data Coordinated Archive.', url: 'https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html' },
+  { text: 'NASA. (n.d.). Planetary Fact Sheet (surface gravity values). NASA Goddard Space Flight Center.', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/' },
+];
+---
+
+<SimulatorLayout
+  branch="physics"
+  topic="free-fall"
+  description="Interactive free fall simulator: drop a bowling ball, a feather and paper side by side with or without air, on the Moon, Mars, Earth or Jupiter, watch a falling ball speed up with snapshots and graphs, and throw a ball straight up."
+  toc={toc}
+  quiz={freeFallQuiz}
+  references={references}
+>
+  <Fragment slot="intro">
+    <p>
+      Drop a bowling ball and a tennis ball at the same moment. Which one hits the ground first? Most people guess the heavy
+      one, and for about 2,000 years most scientists did too. Here you can test it: race different objects with the air
+      turned on or off, move the experiment to the Moon or Jupiter, and watch exactly how a falling object speeds up. Make a
+      prediction first; being surprised is how the idea sticks.
+    </p>
+  </Fragment>
+
+  <FreeFallSim slot="sim" />
+
+  <Fragment slot="instructions">
+    <ol>
+      <li>In <strong>Drop race</strong>, choose objects <strong>A</strong> and <strong>B</strong>, then press <strong>A first</strong>, <strong>B first</strong> or <strong>Same time</strong> to make a prediction and drop them.</li>
+      <li>Turn <strong>Air resistance</strong> off and race the bowling ball against the feather again. Then try it on the <strong>Moon</strong>.</li>
+      <li>In <strong>Watch it speed up</strong>, press <strong>Start</strong> and look at the gaps between the snapshots and at the two graphs.</li>
+      <li>In <strong>Throw it straight up</strong>, choose a throwing speed and press <strong>Start</strong>. Watch what the velocity does at the top.</li>
+    </ol>
+  </Fragment>
+
+  <h2 id="objectives">Learning objectives</h2>
+  <ul>
+    <li>Predict and explain why objects of different mass fall together when there is no air.</li>
+    <li>Explain how air resistance changes a fall and what terminal speed means.</li>
+    <li>Describe how a falling object’s speed and distance change each second.</li>
+    <li>Use v = g × t and d = ½ g t² to find speed, distance and time.</li>
+    <li>Explain what happens to velocity and acceleration when a ball is thrown straight up.</li>
+    <li>Compare the strength of gravity on different planets.</li>
+  </ul>
+
+  <h2 id="question">The big question</h2>
+  <p>
+    The Greek thinker Aristotle taught that heavy things fall faster than light things, in proportion to their weight. It
+    sounds sensible: a rock falls faster than a leaf. But try the first race in the simulator. A 6 kg bowling ball and a 58 g
+    tennis ball, dropped 20 m on Earth, land only about a tenth of a second apart, even though one is about 100 times
+    heavier. Turn the air off and they land at exactly the same moment. So what is really going on?
+  </p>
+
+  <h2 id="why-same">Why mass does not matter</h2>
+  <p>
+    Gravity pulls on every bit of mass. A bowling ball has about 100 times the mass of a tennis ball, so gravity pulls on it
+    about 100 times harder. But a 100 times heavier object is also 100 times harder to speed up (it has more
+    <strong>inertia</strong>). The bigger pull and the bigger resistance to speeding up cancel exactly. The result is that,
+    with no air in the way, <strong>everything falls with the same acceleration</strong>, called <strong>g</strong>.
+  </p>
+  <p>
+    On Earth, g is about 9.8 m/s². That means a falling object gains about 9.8 metres per second of speed every second: after
+    1 s it is falling at 9.8 m/s, after 2 s at 19.6 m/s, after 3 s at 29.4 m/s, and so on.
+  </p>
+
+  <h2 id="air">What air changes</h2>
+  <p>
+    Air is made of particles that a falling object has to push out of the way, so the air pushes back. This
+    <strong>air resistance</strong> (or drag) acts upward, against the motion, and it grows as the object goes faster.
+  </p>
+  <ul>
+    <li>For a heavy, compact object such as a bowling ball, the air’s push stays small compared with its weight for a long time, so it falls almost as if there were no air.</li>
+    <li>For a light, wide object such as a feather or a flat sheet of paper, the air’s push quickly becomes as big as its weight. The forces then balance, so it stops speeding up and falls at a steady speed called its <strong>terminal speed</strong>.</li>
+  </ul>
+  <p>
+    Crumple the sheet of paper into a ball and it has the same mass but much less area, so the air pushes on it far less and
+    it falls much faster. That is a clue: the difference between a feather and a hammer is mostly the <em>air</em>, not the
+    mass. In the simulator, the red arrow shows the object’s weight and the blue arrow shows the air’s push on the same scale.
+  </p>
+
+  <h2 id="speeding-up">How a falling object speeds up</h2>
+  <p>
+    In <strong>Watch it speed up</strong>, the simulator takes a snapshot of the ball at equal time intervals. The gaps between
+    snapshots get bigger and bigger, because the ball covers more distance in each interval as it goes faster. On Earth, in the
+    first second it falls about 4.9 m, in the next second about 14.7 m, then about 24.5 m. The distances in each equal time
+    interval go up in the pattern <strong>1 : 3 : 5 : 7 …</strong>, the odd numbers. Galileo discovered this pattern in about
+    1604 by rolling balls down gentle ramps, which slowed the motion down enough to time it.
+  </p>
+  <p>
+    The two graphs tell the same story. The <strong>speed–time graph</strong> is a straight line, because the speed goes up by
+    the same amount every second. The <strong>distance–time graph</strong> curves upward, because the distance covered each
+    second keeps growing.
+  </p>
+
+  <h2 id="formulas">The falling formulas</h2>
+  <p>With no air resistance, starting from rest:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>To find</th><th>Formula</th><th>Example on Earth (g = 9.8 m/s²), after 2 s</th></tr></thead>
+      <tbody>
+        <tr><td>Speed</td><td>v = g × t</td><td>9.8 × 2 = 19.6 m/s</td></tr>
+        <tr><td>Distance fallen</td><td>d = ½ × g × t²</td><td>½ × 9.8 × 4 = 19.6 m</td></tr>
+        <tr><td>Time to fall a height h</td><td>t = √(2h ÷ g)</td><td>for 20 m: √(40 ÷ 9.8) ≈ 2.02 s</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Notice that mass appears nowhere in these formulas. That is the whole result of the race, written in symbols. Also notice
+    the t² in the distance formula: fall for twice as long and you fall four times as far. That is why the distance graph
+    curves.
+  </p>
+
+  <h2 id="throw">Throwing something up</h2>
+  <p>
+    Throw a ball straight up at 15 m/s. Gravity takes about 9.8 m/s off its upward speed every second, so after about 1.5 s
+    its speed reaches zero and it is at the top of its flight. Then gravity keeps doing the same thing: it adds 9.8 m/s of
+    downward speed every second, so the ball falls back and lands at the same speed it was thrown.
+  </p>
+  <p>
+    The key idea is that <strong>gravity never switches off</strong>. Going up, coming down and at the very top, the
+    acceleration is the same 9.8 m/s² downward. At the top the velocity is zero for an instant, but the acceleration is not; if
+    it were, the ball would just hang there. The velocity–time graph shows this as one straight line that crosses zero
+    without bending.
+  </p>
+  <p>
+    The highest point is h = v² ÷ 2g. Doubling the throwing speed makes the ball go four times as high.
+  </p>
+
+  <h2 id="planets">Gravity on other worlds</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Place</th><th>g (m/s²)</th><th>Time to fall 20 m (no air)</th></tr></thead>
+      <tbody>
+        <tr><td>Moon</td><td>1.62</td><td>about 5.0 s</td></tr>
+        <tr><td>Mars</td><td>3.71</td><td>about 3.3 s</td></tr>
+        <tr><td>Earth</td><td>9.81</td><td>about 2.0 s</td></tr>
+        <tr><td>Jupiter (at its cloud tops)</td><td>24.79</td><td>about 1.3 s</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    A bigger, more massive world pulls harder, so g is bigger and things fall faster. But on each world, everything still
+    falls together when there is no air. Mass changes how hard gravity pulls (your weight), not how fast you fall.
+  </p>
+
+  <h2 id="history">Galileo and the feather on the Moon</h2>
+  <p>
+    Around 1590, Galileo Galilei argued that Aristotle was wrong. A famous story says he dropped balls of different weights
+    from the Leaning Tower of Pisa; historians are not sure he really did, but his careful ramp experiments showed that falling
+    objects speed up evenly whatever their weight. He also argued with a clever thought experiment: tie a light ball to a heavy
+    one. If light things fall slower, the light ball should hold the heavy one back. But the pair is heavier than either ball,
+    so it should fall faster. Both cannot be true, so mass must not matter.
+  </p>
+  <p>
+    In 1971, astronaut David Scott tested the idea where there is no air at all. Standing on the Moon during the Apollo 15
+    mission, he dropped a hammer and a falcon feather at the same moment. They hit the ground together.
+  </p>
+
+  <h2 id="misconceptions">Common misconceptions</h2>
+  <ul>
+    <li><strong>“Heavier things fall faster.”</strong> Not without air. Differences in real life come from air resistance, which depends on shape and size as well as mass.</li>
+    <li><strong>“Things fall at a constant speed.”</strong> A falling object keeps speeding up until air resistance balances its weight.</li>
+    <li><strong>“At the top of a throw, gravity is zero.”</strong> The velocity is zero for an instant; gravity and the acceleration are not.</li>
+    <li><strong>“There is no gravity in space.”</strong> Gravity reaches far into space; astronauts float because they are falling around Earth together with their spacecraft.</li>
+    <li><strong>“Twice the time means twice the distance.”</strong> Starting from rest, twice the time means four times the distance (d ∝ t²).</li>
+  </ul>
+
+  <h2 id="model-limits">What the simulator simplifies</h2>
+  <p>
+    Each object is treated as falling straight down without spinning or fluttering; a real feather and sheet of paper drift
+    sideways and tumble. Air resistance uses a standard formula in which the push grows with the square of the speed, with
+    typical sizes and shapes for each object. Mars has a very thin atmosphere and the Moon none. Jupiter has no solid surface,
+    so its “ground” is imaginary, and its race uses Earth-like air. The speed-up and throwing activities leave out air
+    resistance completely. Values of g are averages at each world’s surface.
+  </p>
+
+  <h2 id="terms">Important terms</h2>
+  <dl>
+    <dt>Gravity</dt>
+    <dd>The pull that every mass has on every other mass; on Earth it pulls things toward the ground.</dd>
+    <dt>Free fall</dt>
+    <dd>Falling with gravity as the only force acting.</dd>
+    <dt>Acceleration</dt>
+    <dd>How quickly velocity changes, measured in metres per second, per second (m/s²).</dd>
+    <dt>g</dt>
+    <dd>The acceleration of free fall: about 9.8 m/s² on Earth.</dd>
+    <dt>Air resistance (drag)</dt>
+    <dd>The push of the air against a moving object, which grows as the object goes faster.</dd>
+    <dt>Terminal speed</dt>
+    <dd>The steady speed reached when air resistance becomes as large as the object’s weight.</dd>
+    <dt>Weight</dt>
+    <dd>The force of gravity on an object: mass × g, measured in newtons.</dd>
+    <dt>Velocity</dt>
+    <dd>Speed in a particular direction; going up and going down have opposite signs.</dd>
+  </dl>
+
+  <h2 id="takeaways">Key takeaways</h2>
+  <ul>
+    <li>With no air, all objects fall with the same acceleration g, whatever their mass.</li>
+    <li>Air resistance grows with speed and affects light, wide objects most, giving them a low terminal speed.</li>
+    <li>A falling object gains the same amount of speed every second: v = g × t.</li>
+    <li>The distance fallen grows with time squared: d = ½ g t², so the gaps go 1 : 3 : 5 : 7.</li>
+    <li>A ball thrown upward slows, stops for an instant and falls back, with gravity pulling down the whole time.</li>
+  </ul>
+</SimulatorLayout>

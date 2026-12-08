@@ -1,0 +1,222 @@
+---
+import SimulatorLayout from '../../layouts/SimulatorLayout.astro';
+import MotionSim from '../../simulators/motion/MotionSim.astro';
+import { motionQuiz } from '../../data/quizzes/motion';
+
+const toc = [
+  { id: 'objectives', label: 'Learning objectives' },
+  { id: 'speed', label: 'What speed means' },
+  { id: 'triangle', label: 'One formula, three ways' },
+  { id: 'units', label: 'Units and converting them' },
+  { id: 'graphs', label: 'Reading a position–time graph' },
+  { id: 'slope', label: 'Slope is speed' },
+  { id: 'velocity-graph', label: 'The velocity–time graph' },
+  { id: 'average', label: 'Average speed' },
+  { id: 'distance-displacement', label: 'Distance or displacement?' },
+  { id: 'catching-up', label: 'Catching up' },
+  { id: 'misconceptions', label: 'Common misconceptions' },
+  { id: 'model-limits', label: 'What the simulator simplifies' },
+  { id: 'terms', label: 'Important terms' },
+  { id: 'takeaways', label: 'Key takeaways' },
+];
+
+const references = [
+  { text: 'Urone, P. P., & Hinrichs, R. (2020). Physics, Section 2.3: Position vs. Time Graphs. OpenStax.', url: 'https://openstax.org/books/physics/pages/2-3-position-vs-time-graphs' },
+  { text: 'Urone, P. P., & Hinrichs, R. (2020). Physics, Section 2.2: Speed and Velocity. OpenStax.', url: 'https://openstax.org/books/physics/pages/2-2-speed-and-velocity' },
+  { text: 'McDermott, L. C., Rosenquist, M. L., & van Zee, E. H. (1987). Student difficulties in connecting graphs and physics: Examples from kinematics. American Journal of Physics, 55(6), 503–513.' },
+  { text: 'NGSS Lead States. (2013). Next Generation Science Standards: MS-PS2 Motion and Stability: Forces and Interactions; HS-PS2-1.' },
+];
+---
+
+<SimulatorLayout
+  branch="physics"
+  topic="speed-distance-time"
+  description="Interactive speed, distance and time simulator: plan a walk and watch its position–time and velocity–time graphs being drawn, match mystery motion graphs and race two runners to see when one catches the other."
+  toc={toc}
+  quiz={motionQuiz}
+  references={references}
+>
+  <Fragment slot="intro">
+    <p>
+      Speed is the first idea in all of physics: how far something goes in a certain time. It sounds simple, but a graph of a
+      trip can tell you much more than a single number, if you know how to read it. Here you plan a walk and watch your graph
+      being drawn, solve mystery graphs by working out the speed hidden in each part, and race two runners to find exactly
+      when one catches the other.
+    </p>
+  </Fragment>
+
+  <MotionSim slot="sim" />
+
+  <Fragment slot="instructions">
+    <ol>
+      <li>In <strong>Plan a walk</strong>, set a velocity for each 4-second part. Positive is forward, 0 is standing still and negative is walking back. Press <strong>Start</strong>.</li>
+      <li>Watch the footprints (one per second) and the slope triangle on the graph. Which part of the walk gives the steepest line?</li>
+      <li>In <strong>Match the mystery graph</strong>, read the orange graph, set your three velocities and press <strong>Start</strong> to check. Then press <strong>New mystery graph</strong>.</li>
+      <li>In <strong>Race</strong>, set the two speeds and B’s head start, predict the winner, and watch where the two lines cross.</li>
+    </ol>
+  </Fragment>
+
+  <h2 id="objectives">Learning objectives</h2>
+  <ul>
+    <li>Calculate speed, distance or time when the other two are known.</li>
+    <li>Describe a motion from a position–time graph: fast, slow, stopped, forward or back.</li>
+    <li>Find a speed from the slope of a position–time graph.</li>
+    <li>Tell the difference between distance travelled and displacement, and between speed and velocity.</li>
+    <li>Calculate an average speed for a trip with several parts.</li>
+    <li>Work out when and where one moving object catches another.</li>
+  </ul>
+
+  <h2 id="speed">What speed means</h2>
+  <p>
+    Speed tells you how much distance is covered in each unit of time. If you walk 6 metres in 4 seconds, you cover 1.5
+    metres every second, so your speed is 1.5 m/s. Faster means more distance in the same time, or the same distance in less
+    time.
+  </p>
+  <p><strong>speed = distance ÷ time</strong></p>
+  <p>
+    In the simulator, the footprints are dropped once every second. When they are far apart you are moving fast; when they
+    are close together you are slow; when they pile up on the same spot you are standing still.
+  </p>
+
+  <h2 id="triangle">One formula, three ways</h2>
+  <p>The same relationship can be rearranged to find whichever quantity is missing:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>To find</th><th>Use</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Speed</td><td>speed = distance ÷ time</td><td>100 m in 20 s → 5 m/s</td></tr>
+        <tr><td>Distance</td><td>distance = speed × time</td><td>5 m/s for 30 s → 150 m</td></tr>
+        <tr><td>Time</td><td>time = distance ÷ speed</td><td>150 m at 5 m/s → 30 s</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    A quick check is to look at the units: metres ÷ seconds gives m/s, and m/s × seconds gives metres. If the units do not
+    come out right, the formula is the wrong way round.
+  </p>
+
+  <h2 id="units">Units and converting them</h2>
+  <p>
+    Scientists usually measure speed in metres per second (m/s); road signs use kilometres per hour (km/h) or miles per hour.
+    To change m/s into km/h, multiply by 3.6 (because 1 m/s is 3,600 m in an hour, which is 3.6 km). A brisk walk of 1.5 m/s
+    is 5.4 km/h, a sprinter at 10 m/s is going 36 km/h, and a car at 100 km/h is going about 28 m/s.
+  </p>
+
+  <h2 id="graphs">Reading a position–time graph</h2>
+  <p>
+    A position–time graph (also called a distance–time graph) shows where something is at each moment. Time goes along the
+    bottom and position goes up the side. The <em>shape</em> of the line describes the motion:
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Line</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Straight and rising</td><td>Moving forward at a steady speed</td></tr>
+        <tr><td>Steeper</td><td>Moving faster</td></tr>
+        <tr><td>Flat (horizontal)</td><td>Standing still: time passes but position does not change</td></tr>
+        <tr><td>Sloping down</td><td>Moving back toward the start</td></tr>
+        <tr><td>Curving upward</td><td>Speeding up (like the falling ball in <a href="/physics/free-fall/">Falling Objects and Gravity</a>)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    A graph is <em>not</em> a picture of the path. A flat line does not mean walking along flat ground, and a line going up does
+    not mean climbing a hill. It only says how position changes with time.
+  </p>
+
+  <h2 id="slope">Slope is speed</h2>
+  <p>
+    The steepness, or <strong>slope</strong>, of a position–time graph is the speed. To measure it, draw a triangle under part
+    of the line: the slope is the <em>rise</em> (change in position) divided by the <em>run</em> (change in time). That is
+    exactly distance ÷ time.
+  </p>
+  <p>
+    For example, if the line rises 8 m over 4 s, the slope is 8 ÷ 4 = 2 m/s. The simulator draws this triangle for you as you
+    walk. In the mystery graphs, you do it yourself: each part lasts 4 seconds, so count how many metres the line rises or
+    falls, then divide by 4.
+  </p>
+
+  <h2 id="velocity-graph">The velocity–time graph</h2>
+  <p>
+    The lower graph shows <strong>velocity</strong>, which is speed with a direction: positive for forward, negative for back.
+    Each steady part of the walk is a flat line at its velocity. Where the position graph is flat, the velocity graph is at
+    zero. Where the position graph slopes down, the velocity graph is below zero. The area between the velocity line and the
+    zero line is the distance moved in that part: 2 m/s for 4 s is a rectangle of area 8, which is 8 metres.
+  </p>
+
+  <h2 id="average">Average speed</h2>
+  <p>
+    Real trips are rarely at one steady speed. The <strong>average speed</strong> is the total distance travelled divided by
+    the total time, including the time spent stopped. Walk 4 m in 4 s, stop for 4 s, then walk 2 m back in 4 s: you walked 6
+    m in 12 s, an average speed of 0.5 m/s, even though you never actually walked at 0.5 m/s.
+  </p>
+  <p>
+    A common mistake is to average the speeds of the parts. That only works if each part takes the same time. Driving 60 km at
+    60 km/h and then 60 km at 30 km/h takes 1 h + 2 h = 3 h for 120 km: an average of 40 km/h, not 45 km/h.
+  </p>
+
+  <h2 id="distance-displacement">Distance or displacement?</h2>
+  <p>
+    <strong>Distance</strong> is how far you actually walked, counting every step. <strong>Displacement</strong> is how far you
+    ended up from where you started, and in which direction. Walk 4 m forward and 2 m back: the distance is 6 m, but the
+    displacement is only 2 m forward. If you walk all the way back to the start, your displacement is zero, however far you
+    walked. Speed goes with distance; velocity goes with displacement.
+  </p>
+
+  <h2 id="catching-up">Catching up</h2>
+  <p>
+    Runner B starts 30 m ahead at 4 m/s and runner A chases at 6 m/s. Each second, A gains 6 − 4 = 2 m on B. To close a 30 m
+    gap takes 30 ÷ 2 = 15 s, by which time A has run 6 × 15 = 90 m. That is the <strong>relative speed</strong> idea: only the
+    difference in speeds closes a gap.
+  </p>
+  <p>
+    On the graph, the moment of catching up is where the two lines cross: the same position at the same time. If the lines are
+    parallel (same speed), the gap never changes and they never meet. If the crossing would happen beyond the finish line, the
+    runner who started ahead wins.
+  </p>
+
+  <h2 id="misconceptions">Common misconceptions</h2>
+  <ul>
+    <li><strong>“A higher line means faster.”</strong> Height on a position–time graph is position. Speed is how <em>steep</em> the line is.</li>
+    <li><strong>“A flat line means moving at a constant speed.”</strong> On a position–time graph, flat means not moving at all.</li>
+    <li><strong>“The graph shows the shape of the path.”</strong> It shows position against time, not a map of the route.</li>
+    <li><strong>“Average speed is the average of the speeds.”</strong> It is total distance ÷ total time.</li>
+    <li><strong>“Where the lines cross, the runners have the same speed.”</strong> At a crossing they are at the same <em>place</em>; equal speeds would mean equal slopes.</li>
+  </ul>
+
+  <h2 id="model-limits">What the simulator simplifies</h2>
+  <p>
+    The walker changes speed instantly at the start of each part; real people take a moment to speed up and slow down, which
+    would round off the corners of the graphs. Each part uses a steady speed. The runners start at full speed and never tire.
+    Animations play faster than real time so you do not have to wait; the times shown are the real model times.
+  </p>
+
+  <h2 id="terms">Important terms</h2>
+  <dl>
+    <dt>Speed</dt>
+    <dd>Distance travelled per unit of time, such as metres per second.</dd>
+    <dt>Velocity</dt>
+    <dd>Speed in a stated direction; it can be negative when moving backward.</dd>
+    <dt>Distance</dt>
+    <dd>The total length travelled along the way.</dd>
+    <dt>Displacement</dt>
+    <dd>The change in position from start to finish, with a direction.</dd>
+    <dt>Position–time graph</dt>
+    <dd>A graph of where something is at each moment; its slope is the velocity.</dd>
+    <dt>Slope (gradient)</dt>
+    <dd>Rise ÷ run: how steep a line is.</dd>
+    <dt>Average speed</dt>
+    <dd>Total distance ÷ total time for a whole trip.</dd>
+    <dt>Relative speed</dt>
+    <dd>The difference between two speeds; how fast a gap closes or grows.</dd>
+  </dl>
+
+  <h2 id="takeaways">Key takeaways</h2>
+  <ul>
+    <li>Speed = distance ÷ time; rearrange it to find distance or time.</li>
+    <li>On a position–time graph, steep means fast, flat means stopped and sloping down means going back.</li>
+    <li>The slope of a position–time graph is the velocity.</li>
+    <li>Average speed is total distance divided by total time.</li>
+    <li>A chaser closes a gap at the difference of the two speeds; they meet where the graph lines cross.</li>
+  </ul>
+</SimulatorLayout>

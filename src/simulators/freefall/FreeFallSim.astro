@@ -1,0 +1,107 @@
+---
+import SimShell from '../../components/sim/SimShell.astro';
+import SliderControl from '../../components/sim/SliderControl.astro';
+import ToggleControl from '../../components/sim/ToggleControl.astro';
+import ChoiceControl from '../../components/sim/ChoiceControl.astro';
+import Readout from '../../components/sim/Readout.astro';
+
+const objects = [
+  { value: 'bowling', label: 'Bowling ball (6 kg)' },
+  { value: 'hammer', label: 'Hammer (1.2 kg)' },
+  { value: 'tennis', label: 'Tennis ball (58 g)' },
+  { value: 'crumpled', label: 'Crumpled paper (5 g)' },
+  { value: 'paper', label: 'Flat paper (5 g)' },
+  { value: 'feather', label: 'Feather (3 g)' },
+];
+---
+
+<SimShell
+  id="freefall-sim"
+  label="Two objects dropped side by side, a falling ball with snapshots and graphs, and a ball thrown straight up."
+  aspect="5 / 3"
+  hint={false}
+>
+  <div class="ctrl">
+    <label class="ctrl-label" for="ff-view">Activity</label>
+    <select id="ff-view" class="select" data-view>
+      <option value="race" selected>Drop race: which lands first?</option>
+      <option value="speedup">Watch it speed up</option>
+      <option value="throw">Throw it straight up</option>
+    </select>
+  </div>
+  <p class="ff-note" data-note aria-live="polite"></p>
+
+  <ChoiceControl
+    name="ff-place"
+    label="Where?"
+    value="earth"
+    options={[
+      { value: 'moon', label: 'Moon' },
+      { value: 'mars', label: 'Mars' },
+      { value: 'earth', label: 'Earth' },
+      { value: 'jupiter', label: 'Jupiter' },
+    ]}
+  />
+
+  <div data-views="race" class="ff-group">
+    <div class="ctrl">
+      <label class="ctrl-label" for="ff-a">Object A</label>
+      <select id="ff-a" class="select" data-obj="A">
+        {objects.map((o) => <option value={o.value} selected={o.value === 'bowling'}>{o.label}</option>)}
+      </select>
+    </div>
+    <div class="ctrl">
+      <label class="ctrl-label" for="ff-b">Object B</label>
+      <select id="ff-b" class="select" data-obj="B">
+        {objects.map((o) => <option value={o.value} selected={o.value === 'tennis'}>{o.label}</option>)}
+      </select>
+    </div>
+    <ToggleControl name="ff-air" label="Air resistance" checked />
+    <span class="ctrl-label">Predict, then drop</span>
+    <div class="preset-row">
+      <button type="button" class="preset" data-guess="A" aria-pressed="false">A first</button>
+      <button type="button" class="preset" data-guess="B" aria-pressed="false">B first</button>
+      <button type="button" class="preset" data-guess="same" aria-pressed="false">Same time</button>
+    </div>
+  </div>
+  <div data-views="race speedup" class="ff-group">
+    <SliderControl name="ff-h" label="Drop height" min={1} max={100} step={1} value={20} />
+  </div>
+  <div data-views="throw" class="ff-group" hidden>
+    <SliderControl name="ff-u" label="Throwing speed" min={2} max={30} step={1} value={15} />
+  </div>
+
+  <Fragment slot="readouts">
+    <Readout name="ff1" label="A" key />
+    <Readout name="ff2" label="B" />
+    <Readout name="ff3" label="Drop height" />
+    <Readout name="ff4" label="Gravity g" />
+  </Fragment>
+</SimShell>
+
+<style>
+  .ff-group {
+    display: grid;
+    gap: var(--sim-gap, 14px);
+  }
+  .ff-group[hidden] {
+    display: none;
+  }
+  .ff-note {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    font-size: 0.9rem;
+    min-height: 4em;
+  }
+  :global(#freefall-sim) {
+    --stage-aspect-mobile: 680 / 1120;
+  }
+</style>
+
+<script>
+  import { mountSim } from '../shared/controller';
+  import { initFreeFall } from './freefall';
+  mountSim('#freefall-sim', initFreeFall);
+</script>

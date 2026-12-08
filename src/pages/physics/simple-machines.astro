@@ -1,0 +1,232 @@
+---
+import SimulatorLayout from '../../layouts/SimulatorLayout.astro';
+import MachinesSim from '../../simulators/machines/MachinesSim.astro';
+import { machinesQuiz } from '../../data/quizzes/machines';
+
+const toc = [
+  { id: 'objectives', label: 'Learning objectives' },
+  { id: 'machines', label: 'What a simple machine does' },
+  { id: 'seesaw', label: 'The seesaw and turning effects' },
+  { id: 'principle', label: 'The law of the lever' },
+  { id: 'classes', label: 'Three classes of lever' },
+  { id: 'pulleys', label: 'Pulleys' },
+  { id: 'no-free-lunch', label: 'Nothing for free: work in = work out' },
+  { id: 'advantage', label: 'Mechanical advantage' },
+  { id: 'body', label: 'Levers in your body' },
+  { id: 'history', label: 'Archimedes and the lever' },
+  { id: 'misconceptions', label: 'Common misconceptions' },
+  { id: 'model-limits', label: 'What the simulator simplifies' },
+  { id: 'terms', label: 'Important terms' },
+  { id: 'takeaways', label: 'Key takeaways' },
+];
+
+const references = [
+  { text: 'Urone, P. P., & Hinrichs, R. (2020). Physics, Section 9.3: Simple Machines. OpenStax.', url: 'https://openstax.org/books/physics/pages/9-3-simple-machines' },
+  { text: 'Urone, P. P., & Hinrichs, R. (2020). College Physics 2e, Section 9.5: Simple Machines. OpenStax.', url: 'https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines' },
+  { text: 'Heath, T. L. (Ed.). (1897). The Works of Archimedes: On the Equilibrium of Planes, Book I. Cambridge University Press.' },
+  { text: 'NGSS Lead States. (2013). Next Generation Science Standards: 3-PS2-1 and MS-PS2-2 (Forces and Interactions).' },
+];
+---
+
+<SimulatorLayout
+  branch="physics"
+  topic="simple-machines"
+  description="Interactive simple machines simulator: balance a seesaw with turning effects, lift a heavy rock with first-, second- and third-class levers, and raise a crate with one to four pulley ropes to see how machines trade force for distance."
+  toc={toc}
+  quiz={machinesQuiz}
+  references={references}
+>
+  <Fragment slot="intro">
+    <p>
+      A small child can balance a grown-up on a seesaw. One person can lift a car with a jack, or a piano with a few pulleys.
+      How can a small force move a big load? Simple machines do not create strength from nothing; they make a trade. Here you
+      can balance a seesaw, lift a rock with three kinds of lever and raise a crate with pulleys, and discover exactly what you
+      give up to get the extra force.
+    </p>
+  </Fragment>
+
+  <MachinesSim slot="sim" />
+
+  <Fragment slot="instructions">
+    <ol>
+      <li>On the <strong>Seesaw</strong>, change each load and its distance from the pivot. Press a prediction button to let the beam go, or press <strong>Start</strong>.</li>
+      <li>Try to balance a heavy load with a light one. Where must the light one sit?</li>
+      <li>On the <strong>Lever</strong>, choose <strong>Class 1</strong>, <strong>2</strong> or <strong>3</strong> and move the slider. Watch the effort arrow, then press <strong>Start</strong> to compare how far each end moves.</li>
+      <li>On <strong>Pulleys</strong>, choose 1 to 4 supporting ropes and press <strong>Start</strong> to lift the crate 1 m. Compare the pull with the weight, and the rope pulled with the height.</li>
+    </ol>
+  </Fragment>
+
+  <h2 id="objectives">Learning objectives</h2>
+  <ul>
+    <li>Explain that a turning effect depends on both the force and its distance from the pivot.</li>
+    <li>Predict whether a seesaw balances using weight × distance on each side.</li>
+    <li>Identify the fulcrum, load and effort in first-, second- and third-class levers.</li>
+    <li>Calculate the effort needed with a lever or a pulley system.</li>
+    <li>Explain why a machine that reduces force must increase distance.</li>
+    <li>Calculate mechanical advantage.</li>
+  </ul>
+
+  <h2 id="machines">What a simple machine does</h2>
+  <p>
+    A simple machine is a device that changes the size or direction of a force. The six classic simple machines are the
+    lever, the pulley, the wheel and axle, the inclined plane, the wedge and the screw. This topic covers levers and pulleys;
+    the <a href="/physics/inclined-planes/">Inclined Planes</a> topic covers slopes.
+  </p>
+  <p>
+    Every machine has a <strong>load</strong> (the thing you want to move) and an <strong>effort</strong> (the force you
+    apply). A good machine lets a small effort move a big load. The question is: what is the catch?
+  </p>
+
+  <h2 id="seesaw">The seesaw and turning effects</h2>
+  <p>
+    A seesaw is a beam resting on a pivot, called the <strong>fulcrum</strong>. A load on one side tries to turn the beam one
+    way; a load on the other side tries to turn it the other way. How strongly a load turns the beam is called its
+    <strong>turning effect</strong> or <strong>moment</strong>:
+  </p>
+  <p><strong>turning effect = weight × distance from the pivot</strong></p>
+  <p>
+    So distance matters as much as weight. A 30 kg child 2 m from the pivot has a turning effect of 30 × 2 = 60, and so does a
+    20 kg child 3 m from the pivot (20 × 3 = 60). The seesaw balances even though the children have different weights. That is
+    the surprise in the simulator’s starting setup: most people predict the heavier side will go down.
+  </p>
+  <p>
+    Strictly, a turning effect is a force times a distance, measured in newton-metres (N·m), and weight in newtons is mass ×
+    9.81. Because g is the same on both sides it cancels out, so the simulator compares kilograms × metres to keep the numbers
+    simple.
+  </p>
+
+  <h2 id="principle">The law of the lever</h2>
+  <p>A lever balances (or just starts to lift) when the turning effects on both sides are equal:</p>
+  <p><strong>effort × effort arm = load × load arm</strong></p>
+  <p>
+    The <strong>effort arm</strong> is the distance from the fulcrum to where you push, and the <strong>load arm</strong> is the
+    distance from the fulcrum to the load. Rearranged: effort = load × load arm ÷ effort arm. To lift a 981 N rock (100 kg)
+    with a load arm of 1 m and an effort arm of 2 m, you need 981 × 1 ÷ 2 ≈ 491 N, about half. Move the fulcrum closer to the
+    rock and the effort gets smaller still.
+  </p>
+
+  <h2 id="classes">Three classes of lever</h2>
+  <p>Levers are sorted by what is in the middle:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Class</th><th>In the middle</th><th>What it does</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Fulcrum</td><td>Can reduce or increase the force; changes its direction (push down to lift up)</td><td>Seesaw, crowbar, scissors, pliers</td></tr>
+        <tr><td>2</td><td>Load</td><td>Always reduces the effort, because the effort arm is longer</td><td>Wheelbarrow, nutcracker, bottle opener</td></tr>
+        <tr><td>3</td><td>Effort</td><td>Needs more effort than the load, but the load moves farther and faster</td><td>Tweezers, fishing rod, broom, your forearm</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Third-class levers seem useless at first: why would you want a machine that makes the job harder? Because they give speed
+    and range. A small movement of your biceps muscle near the elbow makes your hand move a long way, fast. A fishing rod turns
+    a small flick of the wrist into a big, fast swing at the tip.
+  </p>
+
+  <h2 id="pulleys">Pulleys</h2>
+  <p>
+    A <strong>pulley</strong> is a wheel with a groove for a rope. A single <strong>fixed pulley</strong> at the top only changes
+    the direction of the force: you pull down to lift up, which is easier because you can use your body weight, but you still
+    pull with the full weight of the load.
+  </p>
+  <p>
+    Add a <strong>moving pulley</strong> attached to the load, and the load hangs from two sections of rope. Each section
+    carries half the weight, and your hand pulls one of them, so you need only half the force. With more pulleys in a
+    <strong>block and tackle</strong>, the load hangs from more rope sections:
+  </p>
+  <p><strong>pull needed = weight ÷ number of supporting ropes</strong></p>
+  <p>
+    Count only the rope sections that hold up the moving block and load; the simulator numbers them for you.
+  </p>
+
+  <h2 id="no-free-lunch">Nothing for free: work in = work out</h2>
+  <p>
+    Here is the catch. With 4 supporting ropes, you pull with a quarter of the force, but to lift the crate 1 m, each of the 4
+    rope sections has to get 1 m shorter, so you must pull 4 m of rope. With a lever, the end you push moves much farther than
+    the rock does.
+  </p>
+  <p>
+    Physicists measure this with <strong>work</strong> = force × distance moved, in joules. A simple machine with no friction
+    gives out exactly the work you put in:
+  </p>
+  <p><strong>effort × distance the effort moves = load × distance the load moves</strong></p>
+  <p>
+    So a machine can make the force smaller or larger, but never both the force and the distance smaller. This is the same
+    rule as conservation of energy in <a href="/physics/kinetic-potential-energy/">Energy on a Ramp</a>. Real machines also lose
+    some energy to friction, so you always put in a little more work than you get out.
+  </p>
+
+  <h2 id="advantage">Mechanical advantage</h2>
+  <p>
+    The <strong>mechanical advantage</strong> (MA) says how many times a machine multiplies your force:
+  </p>
+  <p><strong>MA = load ÷ effort</strong></p>
+  <p>
+    For an ideal lever, MA = effort arm ÷ load arm; for an ideal pulley system, MA = the number of supporting ropes. An MA of 4
+    means you lift 4 times the force you apply. An MA less than 1, as in a third-class lever, means you trade force for speed
+    and distance.
+  </p>
+
+  <h2 id="body">Levers in your body</h2>
+  <p>
+    Your skeleton is full of levers. Your bones are the bars, your joints are the fulcrums and your muscles supply the effort.
+    Nodding your head uses a first-class lever (the joint at the top of your spine is in the middle). Standing on tiptoe works
+    like a second-class lever. Lifting something in your hand by bending your elbow is a third-class lever: your biceps pulls
+    with a force several times bigger than the weight in your hand, in exchange for a fast, wide movement. See the
+    <a href="/anatomy-physiology/skeletal-system/">Skeletal System</a> topic for the bones involved.
+  </p>
+
+  <h2 id="history">Archimedes and the lever</h2>
+  <p>
+    The Greek scientist Archimedes, who lived in Syracuse around 287–212 BCE, was the first to write down the law of the lever
+    as a mathematical rule, in his work <em>On the Equilibrium of Planes</em>. He is reported to have said, “Give me a place to
+    stand, and I will move the Earth.” He was right in principle: with a long enough lever, any force can move any load. But
+    to move the Earth even a tiny distance, he would have needed to push his end of the lever an astronomically long way.
+  </p>
+
+  <h2 id="misconceptions">Common misconceptions</h2>
+  <ul>
+    <li><strong>“The heavier side of a seesaw always goes down.”</strong> It depends on weight × distance; a lighter load farther out can win.</li>
+    <li><strong>“Machines reduce the work you do.”</strong> They reduce the force, but you move farther, so the work is the same (or more, with friction).</li>
+    <li><strong>“A single pulley halves the effort.”</strong> A single fixed pulley only changes the direction. You need a moving pulley to share the load.</li>
+    <li><strong>“All levers make lifting easier.”</strong> Third-class levers need more force than the load; they give speed and distance instead.</li>
+    <li><strong>“More pulleys means you pull less rope.”</strong> The opposite: each extra supporting rope means more rope to pull.</li>
+  </ul>
+
+  <h2 id="model-limits">What the simulator simplifies</h2>
+  <p>
+    The seesaw beam, the lever bar, the ropes and the pulley wheels have no weight, and there is no friction at the pivots or
+    pulleys, so the work put in exactly equals the work out. The seesaw only shows which way it tips, not how fast. Forces are
+    worked out for holding the load in balance; a real lift needs a tiny bit more to get it moving. The lever turns through a
+    small angle so the arm lengths stay almost the same.
+  </p>
+
+  <h2 id="terms">Important terms</h2>
+  <dl>
+    <dt>Simple machine</dt>
+    <dd>A device that changes the size or direction of a force, such as a lever or pulley.</dd>
+    <dt>Fulcrum (pivot)</dt>
+    <dd>The point a lever turns around.</dd>
+    <dt>Load</dt>
+    <dd>The weight or force the machine moves.</dd>
+    <dt>Effort</dt>
+    <dd>The force you apply to the machine.</dd>
+    <dt>Turning effect (moment)</dt>
+    <dd>Force × distance from the pivot; how strongly a force turns something.</dd>
+    <dt>Mechanical advantage</dt>
+    <dd>Load ÷ effort: how many times a machine multiplies the force.</dd>
+    <dt>Work</dt>
+    <dd>Force × distance moved in the direction of the force, measured in joules.</dd>
+    <dt>Block and tackle</dt>
+    <dd>A set of fixed and moving pulleys that shares a load between several rope sections.</dd>
+  </dl>
+
+  <h2 id="takeaways">Key takeaways</h2>
+  <ul>
+    <li>A turning effect is weight × distance from the pivot; a beam balances when both sides are equal.</li>
+    <li>For a lever, effort × effort arm = load × load arm.</li>
+    <li>With pulleys, the pull needed is the weight divided by the number of supporting ropes.</li>
+    <li>Machines trade force for distance: work in = work out (ignoring friction).</li>
+    <li>Mechanical advantage = load ÷ effort; third-class levers give speed instead of force.</li>
+  </ul>
+</SimulatorLayout>

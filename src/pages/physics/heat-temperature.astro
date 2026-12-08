@@ -1,0 +1,240 @@
+---
+import SimulatorLayout from '../../layouts/SimulatorLayout.astro';
+import HeatSim from '../../simulators/heat/HeatSim.astro';
+import { heatQuiz } from '../../data/quizzes/heat';
+
+const toc = [
+  { id: 'objectives', label: 'Learning objectives' },
+  { id: 'difference', label: 'Heat and temperature are different' },
+  { id: 'particles', label: 'Temperature is particle motion' },
+  { id: 'scales', label: 'Celsius, Fahrenheit and Kelvin' },
+  { id: 'flow', label: 'Heat flows from hot to cold' },
+  { id: 'mixing', label: 'Predicting a mixture' },
+  { id: 'capacity', label: 'Specific heat capacity' },
+  { id: 'formula', label: 'The heat formula Q = mcΔT' },
+  { id: 'boiling', label: 'Why water stops at 100 °C' },
+  { id: 'real-world', label: 'Heat in everyday life' },
+  { id: 'misconceptions', label: 'Common misconceptions' },
+  { id: 'model-limits', label: 'What the simulator simplifies' },
+  { id: 'terms', label: 'Important terms' },
+  { id: 'takeaways', label: 'Key takeaways' },
+];
+
+const references = [
+  { text: 'Urone, P. P., & Hinrichs, R. (2020). Physics, Section 11.1: Temperature and Thermal Energy. OpenStax.', url: 'https://openstax.org/books/physics/pages/11-1-temperature-and-thermal-energy' },
+  { text: 'Urone, P. P., & Hinrichs, R. (2020). Physics, Section 11.2: Heat, Specific Heat, and Heat Transfer. OpenStax.', url: 'https://openstax.org/books/physics/pages/11-2-heat-specific-heat-and-heat-transfer' },
+  { text: 'Lide, D. R. (Ed.). (2005). CRC Handbook of Chemistry and Physics (86th ed.): specific heat capacities of the elements and common materials. CRC Press.' },
+  { text: 'NGSS Lead States. (2013). Next Generation Science Standards: MS-PS1-4, MS-PS3-4 and HS-PS3-4 (Thermal energy).' },
+];
+---
+
+<SimulatorLayout
+  branch="physics"
+  topic="heat-temperature"
+  description="Interactive heat and temperature simulator: watch particles speed up as temperature rises down to absolute zero, predict the temperature when hot and cold water mix, and heat water, sand, aluminium and iron side by side to see specific heat capacity."
+  toc={toc}
+  quiz={heatQuiz}
+  references={references}
+>
+  <Fragment slot="intro">
+    <p>
+      Why does beach sand burn your feet while the sea stays cool? If you mix a cup of hot water with a cup of cold, what
+      temperature do you get? And what is temperature, really? Here you can see the tiny particles that make up matter speed up
+      as things get hotter, pour hot water into cold and test your prediction, and heat four materials with identical heaters
+      to find out why some warm up much faster than others.
+    </p>
+  </Fragment>
+
+  <HeatSim slot="sim" />
+
+  <Fragment slot="instructions">
+    <ol>
+      <li>In <strong>What temperature really is</strong>, press <strong>Start</strong> and move the <strong>Temperature</strong> slider. Watch the particles as you go toward −273 °C.</li>
+      <li>In <strong>Mix hot and cold water</strong>, set the amounts and temperatures, move <strong>Your prediction</strong> to your guess, then press <strong>Start</strong> to pour.</li>
+      <li>Try equal amounts first, then a lot of cold water with a little hot water.</li>
+      <li>In <strong>Heat different materials</strong>, predict which sample warms fastest, then press <strong>Start</strong> to heat all four for 60 seconds.</li>
+    </ol>
+  </Fragment>
+
+  <h2 id="objectives">Learning objectives</h2>
+  <ul>
+    <li>Explain the difference between heat and temperature.</li>
+    <li>Describe temperature in terms of the motion of particles, and explain absolute zero.</li>
+    <li>Convert between degrees Celsius and kelvin.</li>
+    <li>Explain that heat flows from hotter to colder objects until they reach the same temperature.</li>
+    <li>Predict the final temperature when two amounts of water are mixed.</li>
+    <li>Use Q = m × c × ΔT and explain what specific heat capacity means.</li>
+  </ul>
+
+  <h2 id="difference">Heat and temperature are different</h2>
+  <p>
+    In everyday speech, “heat” and “temperature” mean almost the same thing. In science they are different:
+  </p>
+  <ul>
+    <li><strong>Temperature</strong> tells you how hot or cold something is. It is measured with a thermometer, in degrees Celsius (°C) or kelvin (K).</li>
+    <li><strong>Heat</strong> is energy that moves from a hotter thing to a colder thing because of their temperature difference. It is measured in joules (J).</li>
+  </ul>
+  <p>
+    A bathtub of warm water at 40 °C has a lower temperature than a cup of tea at 80 °C, but it holds far more thermal energy,
+    because it has so much more water. A spark from a sparkler can be over 1,000 °C, yet it barely warms your hand: it is very
+    hot but has very little mass, so it carries very little energy.
+  </p>
+
+  <h2 id="particles">Temperature is particle motion</h2>
+  <p>
+    All matter is made of tiny particles (atoms and molecules) that are constantly moving: zooming around in a gas, sliding past
+    each other in a liquid, jiggling in place in a solid. <strong>Temperature measures the average movement energy of these
+    particles.</strong> Heat something and its particles move faster; cool it and they slow down.
+  </p>
+  <p>
+    The particles in the air around you are moving surprisingly fast: at room temperature, a typical nitrogen molecule travels
+    at about 500 m/s, faster than a passenger jet. It does not get far, though, because it bumps into other particles billions
+    of times every second.
+  </p>
+  <p>
+    Cool something down far enough and its particles have less and less movement energy to give. At
+    <strong>absolute zero</strong>, −273.15 °C, they would have the least energy possible. Nothing can be colder, because you
+    cannot slow particles down below the slowest they can go. Scientists have cooled atoms to within a billionth of a degree of
+    absolute zero, but never all the way.
+  </p>
+
+  <h2 id="scales">Celsius, Fahrenheit and Kelvin</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th></th><th>Celsius (°C)</th><th>Fahrenheit (°F)</th><th>Kelvin (K)</th></tr></thead>
+      <tbody>
+        <tr><td>Absolute zero</td><td>−273.15</td><td>−459.67</td><td>0</td></tr>
+        <tr><td>Water freezes</td><td>0</td><td>32</td><td>273.15</td></tr>
+        <tr><td>Room temperature</td><td>20</td><td>68</td><td>293.15</td></tr>
+        <tr><td>Body temperature</td><td>37</td><td>98.6</td><td>310.15</td></tr>
+        <tr><td>Water boils (at sea level)</td><td>100</td><td>212</td><td>373.15</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    The Kelvin scale starts at absolute zero, so it has no negative numbers. A change of 1 K is the same size as a change of
+    1 °C, so to convert, just add 273.15: K = °C + 273.15. Scientists use kelvin because a temperature in kelvin is directly
+    proportional to the particles’ average movement energy.
+  </p>
+
+  <h2 id="flow">Heat flows from hot to cold</h2>
+  <p>
+    When a hot object touches a cold one, fast particles in the hot object bump into slower particles in the cold one and pass
+    on some of their energy. Energy keeps flowing from hot to cold until both reach the same temperature, called
+    <strong>thermal equilibrium</strong>. Heat never flows on its own from cold to hot.
+  </p>
+  <p>
+    This is why “cold” does not flow into your hand when you hold an ice cube: heat flows out of your hand into the ice. Your
+    hand feels cold because it is losing energy.
+  </p>
+
+  <h2 id="mixing">Predicting a mixture</h2>
+  <p>
+    When hot and cold water mix, no energy is lost (if none escapes to the air or the cup). So the heat given out by the hot
+    water must equal the heat taken in by the cold water. For water, this gives a simple rule: the final temperature is the
+    <strong>weighted average</strong> of the two temperatures, weighted by the amounts:
+  </p>
+  <p><strong>T<sub>final</sub> = (m<sub>hot</sub> × T<sub>hot</sub> + m<sub>cold</sub> × T<sub>cold</sub>) ÷ (m<sub>hot</sub> + m<sub>cold</sub>)</strong></p>
+  <p>
+    With equal amounts, it is exactly halfway: 200 g at 80 °C plus 200 g at 20 °C gives 50 °C. With three times as much cold
+    water, it ends up much closer to the cold temperature: 100 g at 80 °C plus 300 g at 20 °C gives (8,000 + 6,000) ÷ 400 =
+    35 °C. The mixture can never be hotter than the hot water or colder than the cold water.
+  </p>
+
+  <h2 id="capacity">Specific heat capacity</h2>
+  <p>
+    Give the same amount of heat to equal masses of water, sand, aluminium and iron, and their temperatures rise by very
+    different amounts. Each material has a <strong>specific heat capacity</strong>, c: the energy needed to raise the
+    temperature of 1 gram by 1 °C.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Material</th><th>c (J/g°C)</th><th>Warms up…</th></tr></thead>
+      <tbody>
+        <tr><td>Water</td><td>4.18</td><td>very slowly</td></tr>
+        <tr><td>Aluminium</td><td>0.90</td><td>about 4.6 times faster than water</td></tr>
+        <tr><td>Dry sand</td><td>about 0.83</td><td>about 5 times faster than water</td></tr>
+        <tr><td>Iron</td><td>0.45</td><td>about 9 times faster than water</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Water has an unusually high specific heat capacity. It soaks up a lot of energy before its temperature changes much, and it
+    gives that energy back slowly as it cools. That is why the sea stays cool on a hot afternoon while the sand burns your feet,
+    why coastal places have milder weather than places far inland, and why hot-water bottles stay warm for hours.
+  </p>
+
+  <h2 id="formula">The heat formula Q = mcΔT</h2>
+  <p>The heat needed to change a temperature depends on three things:</p>
+  <p><strong>Q = m × c × ΔT</strong></p>
+  <p>
+    Q is the heat in joules, m is the mass in grams, c is the specific heat capacity and ΔT (“delta T”) is the change in
+    temperature. To heat 200 g of water by 10 °C takes 200 × 4.18 × 10 = 8,360 J. A 100 W heater gives 100 J every second, so
+    it would take about 84 seconds. The same heater warms 200 g of iron by 10 °C in under 10 seconds.
+  </p>
+  <p>Rearranged, ΔT = Q ÷ (m × c): more heat means a bigger rise, but more mass or a higher c means a smaller rise.</p>
+
+  <h2 id="boiling">Why water stops at 100 °C</h2>
+  <p>
+    In the materials activity, the water’s temperature stops at 100 °C even though the heater is still on. At its boiling point
+    (at normal air pressure), the extra energy goes into pulling water particles apart into steam instead of making them move
+    faster, so the temperature stays the same until all the water has boiled away. The same happens at 0 °C when ice melts.
+    The energy used this way is called <strong>latent heat</strong>; you can explore changes of state in the
+    <a href="/chemistry/states-of-matter/">States of Matter</a> topic.
+  </p>
+
+  <h2 id="real-world">Heat in everyday life</h2>
+  <ul>
+    <li><strong>Sea breezes:</strong> on sunny days the land heats faster than the sea, warm air rises over the land and cool sea air blows in.</li>
+    <li><strong>Car radiators</strong> use water because it carries a lot of heat away from the engine for each degree it warms.</li>
+    <li><strong>Cooking pans</strong> are made of metals, which heat up quickly; their handles are often plastic or wood, which conduct heat poorly.</li>
+    <li><strong>Sweating</strong> cools you down because evaporating water takes a lot of heat from your skin.</li>
+  </ul>
+
+  <h2 id="misconceptions">Common misconceptions</h2>
+  <ul>
+    <li><strong>“Heat and temperature are the same.”</strong> Temperature is how hot; heat is energy that flows because of a temperature difference.</li>
+    <li><strong>“Cold flows into things.”</strong> Only heat flows, and always from hot to cold.</li>
+    <li><strong>“Mixing always gives the halfway temperature.”</strong> Only for equal amounts of the same substance; more water pulls the result toward its temperature.</li>
+    <li><strong>“Everything heats up at the same rate.”</strong> Materials with a high specific heat capacity, like water, warm up much more slowly.</li>
+    <li><strong>“Particles stop moving when something freezes.”</strong> Particles in ice still vibrate; they only have the least possible energy at absolute zero.</li>
+  </ul>
+
+  <h2 id="model-limits">What the simulator simplifies</h2>
+  <p>
+    The particles are drawn enormously magnified and far fewer than in reality, and they move much more slowly than real
+    particles so you can follow them. Their speed follows the real rule (proportional to the square root of the temperature in
+    kelvin), but the gas is treated as if it never turns liquid or solid. In the mixing and heating activities, no heat escapes
+    to the air, the cup or the container, and every heater delivers all of its energy to its sample. Specific heat capacities
+    are typical values; real sand varies with how dry it is.
+  </p>
+
+  <h2 id="terms">Important terms</h2>
+  <dl>
+    <dt>Temperature</dt>
+    <dd>How hot or cold something is; a measure of the average movement energy of its particles.</dd>
+    <dt>Heat</dt>
+    <dd>Energy that moves from a hotter object to a colder one, measured in joules.</dd>
+    <dt>Thermal energy</dt>
+    <dd>The total energy of the moving particles in an object.</dd>
+    <dt>Absolute zero</dt>
+    <dd>−273.15 °C or 0 K, the lowest possible temperature.</dd>
+    <dt>Kelvin (K)</dt>
+    <dd>A temperature scale that starts at absolute zero; K = °C + 273.15.</dd>
+    <dt>Thermal equilibrium</dt>
+    <dd>When objects in contact reach the same temperature and heat stops flowing between them.</dd>
+    <dt>Specific heat capacity (c)</dt>
+    <dd>The energy needed to raise 1 g of a material by 1 °C.</dd>
+    <dt>Latent heat</dt>
+    <dd>Energy that changes the state of a substance (melting or boiling) without changing its temperature.</dd>
+  </dl>
+
+  <h2 id="takeaways">Key takeaways</h2>
+  <ul>
+    <li>Temperature measures how fast particles move; heat is energy flowing from hot to cold.</li>
+    <li>Absolute zero, −273.15 °C (0 K), is the lowest possible temperature.</li>
+    <li>Heat flows until objects reach the same temperature; the heat lost by one equals the heat gained by the other.</li>
+    <li>Mixing water gives a weighted average, pulled toward whichever amount is larger.</li>
+    <li>Q = m × c × ΔT; water’s high specific heat capacity means it warms and cools slowly.</li>
+  </ul>
+</SimulatorLayout>

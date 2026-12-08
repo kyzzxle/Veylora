@@ -175,10 +175,15 @@ export const branchGuides: Record<string, BranchGuide> = {
   physics: {
     intro: [
       'Physics looks for the simple rules behind how things move and interact, from a swinging pendulum to light bending through a lens. Many of these rules can be written as equations, but equations make more sense when you can see them in action. These simulators show live measurements for every variable, so you can test each relationship yourself.',
-      'You can push objects, launch projectiles, build circuits, collide pucks and aim lasers. Each topic has a study guide with the key formulas, worked ideas and common misconceptions, followed by a quiz.',
+      'The first five topics build the foundations: speed and motion graphs, falling and gravity, energy on a ramp, levers and pulleys, and heat and temperature. Then you can push objects, launch projectiles, build circuits, collide pucks and aim lasers. Each topic has a study guide with the key formulas, worked ideas and common misconceptions, followed by a quiz.',
     ],
     path: [
-      { slug: 'newtons-laws', why: 'Start with forces, mass and acceleration, the basis of mechanics.' },
+      { slug: 'speed-distance-time', why: 'Start with speed and learn to read motion graphs.' },
+      { slug: 'free-fall', why: 'Test whether heavy things really fall faster, and watch gravity speed things up.' },
+      { slug: 'kinetic-potential-energy', why: 'See energy change form while the total stays the same.' },
+      { slug: 'simple-machines', why: 'Find out how levers and pulleys trade force for distance.' },
+      { slug: 'heat-temperature', why: 'Discover what temperature really is and how heat flows.' },
+      { slug: 'newtons-laws', why: 'Go deeper into forces, mass and acceleration, the basis of mechanics.' },
       { slug: 'inclined-planes', why: 'Apply the laws to slopes and friction.' },
       { slug: 'projectile-motion', why: 'Split motion into horizontal and vertical parts.' },
       { slug: 'momentum-collisions', why: 'See what is conserved when objects collide.' },
@@ -190,7 +195,9 @@ export const branchGuides: Record<string, BranchGuide> = {
       { slug: 'circuits', why: 'Finish with current, voltage and resistance in circuits.' },
     ],
     skills: [
+      'Predicting results first, then testing them',
       'Using equations to predict measurements',
+      'Reading motion graphs and finding speed from a slope',
       'Drawing and reading force diagrams',
       'Separating a motion into parts, such as horizontal and vertical',
       'Applying conservation laws',

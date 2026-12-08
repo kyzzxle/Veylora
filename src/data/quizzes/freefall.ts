@@ -1,0 +1,118 @@
+import type { QuizQuestion } from '../quiz-types';
+
+export const freeFallQuiz: QuizQuestion[] = [
+  {
+    question: 'With no air at all, a bowling ball and a feather are dropped from the same height at the same moment. What happens?',
+    options: ['The bowling ball lands first', 'The feather lands first', 'They land at the same time', 'The feather floats and never lands'],
+    answer: 2,
+    explanation: 'With no air, gravity is the only force, and it gives every object the same acceleration g. Astronaut David Scott showed this on the Moon in 1971 with a hammer and a feather.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Why does a feather fall more slowly than a hammer on Earth?',
+    options: [
+      'Gravity does not pull on feathers',
+      'Air resistance is large compared with the feather’s small weight',
+      'Lighter things always fall more slowly, even with no air',
+      'The feather has no mass',
+    ],
+    answer: 1,
+    explanation: 'The difference comes from the air. A feather is light and wide, so the air’s upward push soon balances its weight and it stops speeding up.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'On Earth, g ≈ 9.8 m/s². What does this number mean for a falling object with no air resistance?',
+    options: [
+      'It always falls at 9.8 m/s',
+      'It falls 9.8 m every second',
+      'Its speed increases by about 9.8 m/s every second',
+      'It weighs 9.8 kg',
+    ],
+    answer: 2,
+    explanation: 'g is an acceleration: the speed goes up by 9.8 m/s each second, so after 1 s it is 9.8 m/s, after 2 s 19.6 m/s, and so on.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'A stone is dropped from rest on Earth (g = 9.8 m/s², no air). How fast is it falling after 3 seconds?',
+    options: ['3.3 m/s', '9.8 m/s', '29.4 m/s', '44.1 m/s'],
+    answer: 2,
+    explanation: 'v = g × t = 9.8 × 3 = 29.4 m/s. (44.1 m is how far it has fallen: ½ × 9.8 × 3².)',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'A ball is dropped from rest. If it falls for twice as long, how much farther does it fall (no air)?',
+    options: ['The same distance', 'Twice as far', 'Three times as far', 'Four times as far'],
+    answer: 3,
+    explanation: 'd = ½ g t². Doubling t multiplies t² by 4, so the distance is four times as big.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'Snapshots of a falling ball are taken every 0.5 s. How do the gaps between the snapshots change?',
+    options: [
+      'They stay the same',
+      'They get bigger, in the pattern 1 : 3 : 5 : 7',
+      'They get smaller',
+      'They double each time: 1 : 2 : 4 : 8',
+    ],
+    answer: 1,
+    explanation: 'The ball is speeding up evenly, so each interval covers more distance than the last. The distances in equal times go up as the odd numbers, which Galileo found with ramps.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'What does the speed–time graph of an object in free fall (from rest, no air) look like?',
+    options: ['A horizontal line', 'A straight line sloping upward', 'A curve that gets steeper', 'A line sloping down'],
+    answer: 1,
+    explanation: 'The speed increases by the same amount every second, so the graph is a straight line. Its slope is g.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'A ball is thrown straight up. At the very top of its flight, what is true?',
+    options: [
+      'Its velocity and its acceleration are both zero',
+      'Its velocity is zero but gravity still gives it a downward acceleration of g',
+      'Its acceleration is zero but it is still moving',
+      'Gravity switches off for a moment',
+    ],
+    answer: 1,
+    explanation: 'The ball stops for an instant, but gravity is still pulling. If the acceleration were zero too, the ball would stay at the top.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'A sheet of paper and an identical sheet crumpled into a ball are dropped together on Earth. Which lands first, and why?',
+    options: [
+      'The flat sheet, because it is spread out',
+      'The crumpled ball, because it has less area for the air to push on',
+      'The crumpled ball, because crumpling makes it heavier',
+      'They land together because they have the same mass',
+    ],
+    answer: 1,
+    explanation: 'Both have the same mass and weight, but the crumpled ball meets much less air resistance. This shows the difference between falling objects is about air, not mass.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'The same ball is dropped 20 m on the Moon (g = 1.62 m/s²) and on Earth (g = 9.8 m/s²), with no air. Where does it take longer to land?',
+    options: ['On Earth', 'On the Moon', 'The time is the same', 'It never lands on the Moon'],
+    answer: 1,
+    explanation: 't = √(2h ÷ g). With the smaller g on the Moon, the time is longer: about 5.0 s compared with about 2.0 s on Earth.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'A skydiver reaches a steady terminal speed. What is true about the forces on the skydiver then?',
+    options: [
+      'Gravity has stopped pulling',
+      'Air resistance is bigger than the weight',
+      'Air resistance is equal to the weight, so the forces balance',
+      'There are no forces on the skydiver',
+    ],
+    answer: 2,
+    explanation: 'At terminal speed the upward air resistance equals the downward weight. Balanced forces mean no acceleration, so the speed stays the same.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'Ball X is thrown straight up at 10 m/s and ball Y at 20 m/s (no air). How many times higher does Y go?',
+    options: ['The same height', 'Twice as high', 'Four times as high', 'Half as high'],
+    answer: 2,
+    explanation: 'Height = v² ÷ 2g. Doubling the speed multiplies v² by 4, so Y goes four times as high (about 20.4 m compared with 5.1 m on Earth).',
+    difficulty: 'Advanced',
+  },
+];

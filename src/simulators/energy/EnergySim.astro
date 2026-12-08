@@ -1,0 +1,76 @@
+---
+import SimShell from '../../components/sim/SimShell.astro';
+import SliderControl from '../../components/sim/SliderControl.astro';
+import Readout from '../../components/sim/Readout.astro';
+---
+
+<SimShell
+  id="energy-sim"
+  label="A ball rolling on a track with live bars for height energy, movement energy and heat, and two balls sliding down a steep and a gentle slide."
+  aspect="5 / 3"
+  hint={false}
+>
+  <div class="ctrl">
+    <label class="ctrl-label" for="en-view">Track</label>
+    <select id="en-view" class="select" data-view>
+      <option value="valley" selected>Valley (U shape)</option>
+      <option value="hill">Over the hill</option>
+      <option value="slides">Steep or gentle slide</option>
+    </select>
+  </div>
+  <p class="en-note" data-note aria-live="polite"></p>
+
+  <SliderControl name="en-h" label="Start height" min={1} max={10} step={0.5} value={6} />
+  <div data-views="hill" class="en-group" hidden>
+    <SliderControl name="en-H" label="Hill height" min={1} max={9.5} step={0.5} value={5} />
+    <span class="ctrl-label">Predict, then roll</span>
+    <div class="preset-row">
+      <button type="button" class="preset" data-guess="over" aria-pressed="false">It gets over</button>
+      <button type="button" class="preset" data-guess="back" aria-pressed="false">It rolls back</button>
+    </div>
+  </div>
+  <div data-views="slides" class="en-group" hidden>
+    <span class="ctrl-label">Predict: faster at the bottom?</span>
+    <div class="preset-row">
+      <button type="button" class="preset" data-guess="steep" aria-pressed="false">Steep</button>
+      <button type="button" class="preset" data-guess="gentle" aria-pressed="false">Gentle</button>
+      <button type="button" class="preset" data-guess="same" aria-pressed="false">Same speed</button>
+    </div>
+  </div>
+  <SliderControl name="en-m" label="Mass" min={10} max={100} step={5} value={50} />
+  <SliderControl name="en-mu" label="Friction" min={0} max={0.2} step={0.02} value={0} scale={['none', 'lots']} />
+
+  <Fragment slot="readouts">
+    <Readout name="en1" label="Height" />
+    <Readout name="en2" label="Speed" key />
+    <Readout name="en3" label="Height energy (PE)" />
+    <Readout name="en4" label="Movement energy (KE)" />
+  </Fragment>
+</SimShell>
+
+<style>
+  .en-group {
+    display: grid;
+    gap: var(--sim-gap, 14px);
+  }
+  .en-group[hidden] {
+    display: none;
+  }
+  .en-note {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    font-size: 0.9rem;
+    min-height: 4em;
+  }
+  :global(#energy-sim) {
+    --stage-aspect-mobile: 680 / 1120;
+  }
+</style>
+
+<script>
+  import { mountSim } from '../shared/controller';
+  import { initEnergy } from './energy';
+  mountSim('#energy-sim', initEnergy);
+</script>

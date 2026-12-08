@@ -1,0 +1,103 @@
+import type { QuizQuestion } from '../quiz-types';
+
+export const machinesQuiz: QuizQuestion[] = [
+  {
+    question: 'What is the fulcrum of a lever?',
+    options: ['The load being lifted', 'The point the lever turns around', 'The force you push with', 'The longest part of the bar'],
+    answer: 1,
+    explanation: 'The fulcrum (or pivot) is the fixed point the lever turns around, like the middle of a seesaw.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'The turning effect of a load on a seesaw depends on…',
+    options: ['Its weight only', 'Its distance from the pivot only', 'Its weight and its distance from the pivot', 'Its colour and size'],
+    answer: 2,
+    explanation: 'Turning effect = weight × distance from the pivot. A light load far out can balance a heavy load close in.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'A single fixed pulley at the top of a flagpole is used to raise a flag. What does it do?',
+    options: [
+      'Halves the force needed',
+      'Changes the direction of the force: pull down to lift up',
+      'Doubles the force',
+      'Makes the flag lighter',
+    ],
+    answer: 1,
+    explanation: 'One fixed pulley only changes direction. You still pull with the full weight of the load.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'A 40 kg child sits 1.5 m from the pivot of a seesaw. Where must a 20 kg child sit on the other side to balance?',
+    options: ['0.75 m', '1.5 m', '3 m', '6 m'],
+    answer: 2,
+    explanation: '40 × 1.5 = 60, so the 20 kg child needs 20 × d = 60, giving d = 3 m. Half the weight needs twice the distance.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'On a seesaw, 25 kg sits 2 m from the pivot on the left and 30 kg sits 2 m from the pivot on the right. What happens?',
+    options: ['It balances', 'The left side goes down', 'The right side goes down', 'It spins around'],
+    answer: 2,
+    explanation: 'Left: 25 × 2 = 50. Right: 30 × 2 = 60. The right turning effect is bigger, so the right side goes down.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'A wheelbarrow is a second-class lever. What is in the middle?',
+    options: ['The fulcrum', 'The load', 'The effort', 'Nothing'],
+    answer: 1,
+    explanation: 'The wheel is the fulcrum at one end, your hands lift at the other end, and the load sits in between.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'A crate weighing 800 N hangs from a pulley system with 4 supporting ropes. Ignoring friction, what pull is needed?',
+    options: ['3,200 N', '800 N', '400 N', '200 N'],
+    answer: 3,
+    explanation: 'The weight is shared between 4 ropes: 800 ÷ 4 = 200 N.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'With the same 4-rope pulley system, how much rope must you pull to lift the crate 2 m?',
+    options: ['0.5 m', '2 m', '4 m', '8 m'],
+    answer: 3,
+    explanation: 'Each of the 4 supporting ropes must shorten by 2 m, so you pull 4 × 2 = 8 m of rope. Less force means more distance.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'A crowbar lifts a 1,000 N rock. The load arm is 0.2 m and the effort arm is 1 m. What effort is needed?',
+    options: ['5,000 N', '1,000 N', '200 N', '20 N'],
+    answer: 2,
+    explanation: 'effort = load × load arm ÷ effort arm = 1,000 × 0.2 ÷ 1 = 200 N.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'What is the mechanical advantage of the crowbar in the last question (1,000 N load, 200 N effort)?',
+    options: ['0.2', '5', '200', '1,200'],
+    answer: 1,
+    explanation: 'MA = load ÷ effort = 1,000 ÷ 200 = 5. It is also effort arm ÷ load arm = 1 ÷ 0.2 = 5.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'Your forearm is a third-class lever: the biceps pulls between the elbow and the hand. Why is that useful if it needs more force?',
+    options: [
+      'It does not need more force',
+      'A small muscle movement makes the hand move much farther and faster',
+      'It reduces the work done',
+      'It makes objects lighter',
+    ],
+    answer: 1,
+    explanation: 'Third-class levers trade force for distance and speed. A few centimetres of muscle shortening swings the hand a long way.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'A friend claims a machine lets you lift a load with half the force AND by pulling half as far. Why is that impossible?',
+    options: [
+      'Machines can only change direction',
+      'Work out cannot be more than work in: less force must mean more distance',
+      'Half the force is always impossible',
+      'Only pulleys can do that',
+    ],
+    answer: 1,
+    explanation: 'Work = force × distance. If both were halved, the work in would be a quarter of the work out, creating energy from nothing.',
+    difficulty: 'Advanced',
+  },
+];

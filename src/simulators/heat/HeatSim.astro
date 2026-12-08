@@ -1,0 +1,71 @@
+---
+import SimShell from '../../components/sim/SimShell.astro';
+import SliderControl from '../../components/sim/SliderControl.astro';
+import Readout from '../../components/sim/Readout.astro';
+---
+
+<SimShell
+  id="heat-sim"
+  label="Moving particles in a box with a thermometer, hot water poured into cold water, and four materials warmed by identical heaters."
+  aspect="5 / 3"
+  hint={false}
+>
+  <div class="ctrl">
+    <label class="ctrl-label" for="ht-view">Activity</label>
+    <select id="ht-view" class="select" data-view>
+      <option value="particles" selected>What temperature really is</option>
+      <option value="mix">Mix hot and cold water</option>
+      <option value="materials">Heat different materials</option>
+    </select>
+  </div>
+  <p class="ht-note" data-note aria-live="polite"></p>
+
+  <div data-views="particles" class="ht-group">
+    <SliderControl name="ht-T" label="Temperature" min={-273} max={200} step={1} value={20} />
+  </div>
+  <div data-views="mix" class="ht-group" hidden>
+    <SliderControl name="ht-mh" label="Hot water amount" min={50} max={500} step={50} value={200} />
+    <SliderControl name="ht-th" label="Hot water temperature" min={40} max={100} step={5} value={80} />
+    <SliderControl name="ht-mc" label="Cold water amount" min={50} max={500} step={50} value={200} />
+    <SliderControl name="ht-tc" label="Cold water temperature" min={0} max={35} step={5} value={20} />
+    <SliderControl name="ht-guess" label="Your prediction for the mixture" min={0} max={100} step={1} value={50} />
+  </div>
+  <div data-views="materials" class="ht-group" hidden>
+    <SliderControl name="ht-mass" label="Mass of each sample" min={100} max={500} step={50} value={200} />
+    <SliderControl name="ht-p" label="Heater power" min={50} max={200} step={25} value={100} />
+  </div>
+
+  <Fragment slot="readouts">
+    <Readout name="ht1" label="Temperature" />
+    <Readout name="ht2" label="Kelvin" />
+    <Readout name="ht3" label="Average particle speed" key />
+    <Readout name="ht4" label="Speed compared with 20 °C" />
+  </Fragment>
+</SimShell>
+
+<style>
+  .ht-group {
+    display: grid;
+    gap: var(--sim-gap, 14px);
+  }
+  .ht-group[hidden] {
+    display: none;
+  }
+  .ht-note {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    font-size: 0.9rem;
+    min-height: 4em;
+  }
+  :global(#heat-sim) {
+    --stage-aspect-mobile: 680 / 1120;
+  }
+</style>
+
+<script>
+  import { mountSim } from '../shared/controller';
+  import { initHeat } from './heat';
+  mountSim('#heat-sim', initHeat);
+</script>

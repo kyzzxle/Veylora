@@ -1,0 +1,108 @@
+import type { QuizQuestion } from '../quiz-types';
+
+export const energyQuiz: QuizQuestion[] = [
+  {
+    question: 'A ball rolls down from the top of a ramp. Which energy change happens?',
+    options: [
+      'Movement energy turns into height energy',
+      'Height energy turns into movement energy',
+      'Energy is used up and disappears',
+      'Heat turns into height energy',
+    ],
+    answer: 1,
+    explanation: 'As the ball loses height, its stored height (potential) energy is transferred into movement (kinetic) energy.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'What does the law of conservation of energy say?',
+    options: [
+      'Energy can be created but not destroyed',
+      'Energy is always lost as things move',
+      'Energy cannot be created or destroyed, only transferred from one form to another',
+      'Only height energy is conserved',
+    ],
+    answer: 2,
+    explanation: 'The total amount of energy stays the same. It only moves between forms such as height, movement and heat.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'In which unit is energy measured?',
+    options: ['Newtons (N)', 'Joules (J)', 'Watts (W)', 'Metres per second (m/s)'],
+    answer: 1,
+    explanation: 'Energy is measured in joules. Newtons measure force and watts measure power (joules per second).',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'A 2 kg book sits on a shelf 1.5 m high (g = 9.8 N/kg). How much height energy does it have compared with the floor?',
+    options: ['3 J', '13.1 J', '29.4 J', '14.7 J'],
+    answer: 2,
+    explanation: 'PE = m × g × h = 2 × 9.8 × 1.5 = 29.4 J.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'A 4 kg ball moves at 3 m/s. What is its kinetic energy?',
+    options: ['6 J', '12 J', '18 J', '36 J'],
+    answer: 2,
+    explanation: 'KE = ½ × m × v² = ½ × 4 × 3² = ½ × 4 × 9 = 18 J.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'A car doubles its speed. What happens to its kinetic energy?',
+    options: ['It stays the same', 'It doubles', 'It becomes four times as big', 'It halves'],
+    answer: 2,
+    explanation: 'KE = ½mv². Doubling v multiplies v² by 4, so the kinetic energy is four times as large.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'With no friction, a ball is released from 5 m on a U-shaped track. How high does it rise on the other side?',
+    options: ['Less than 5 m', 'Exactly 5 m', 'More than 5 m', 'It stops at the bottom'],
+    answer: 1,
+    explanation: 'All the movement energy at the bottom turns back into height energy, so it reaches the same 5 m. It cannot go higher without extra energy.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'Friction acts on a rolling ball. What happens to the energy the ball seems to lose?',
+    options: [
+      'It is destroyed',
+      'It is transferred to heat in the ball and the track',
+      'It is turned into height energy',
+      'It goes back into the ball later',
+    ],
+    answer: 1,
+    explanation: 'Friction transfers energy to heat. The total energy is unchanged, but heat spreads out and cannot easily lift the ball again.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'A 10 kg ball and a 50 kg ball roll down the same frictionless track from the same height. Which is faster at the bottom?',
+    options: ['The 10 kg ball', 'The 50 kg ball', 'They have the same speed', 'It depends on the colour'],
+    answer: 2,
+    explanation: 'mgh = ½mv², so the mass cancels and v = √(2gh). The heavier ball has more energy, but it needs more energy for each speed.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'A roller coaster car starts at rest on a 30 m hill. With no friction, which later hill can it NOT get over?',
+    options: ['A 10 m hill', 'A 25 m hill', 'A 29 m hill', 'A 35 m hill'],
+    answer: 3,
+    explanation: 'To climb 35 m it would need more height energy than it started with. Energy cannot appear from nowhere, so the 35 m hill is impossible.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'With no friction, a ball drops through a height of 5 m. About how fast is it moving at the bottom (g = 9.8 m/s²)?',
+    options: ['5 m/s', '9.9 m/s', '49 m/s', '98 m/s'],
+    answer: 1,
+    explanation: 'v = √(2gh) = √(2 × 9.8 × 5) = √98 ≈ 9.9 m/s.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'Two frictionless slides start at the same height: one steep, one gentle. How do the balls compare at the bottom?',
+    options: [
+      'The steep ball is faster and arrives first',
+      'Same speed, but the steep ball arrives first',
+      'The gentle ball is faster',
+      'Same speed and same time',
+    ],
+    answer: 1,
+    explanation: 'Both lose the same height, so both gain the same movement energy and speed. The steep slide is shorter and speeds the ball up more quickly, so it arrives first.',
+    difficulty: 'Advanced',
+  },
+];

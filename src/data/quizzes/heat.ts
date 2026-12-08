@@ -1,0 +1,108 @@
+import type { QuizQuestion } from '../quiz-types';
+
+export const heatQuiz: QuizQuestion[] = [
+  {
+    question: 'What happens to the particles in a substance when its temperature rises?',
+    options: ['They get bigger', 'They move faster', 'They stop moving', 'They turn into heat'],
+    answer: 1,
+    explanation: 'Temperature measures the average movement energy of the particles. Hotter means faster-moving particles; the particles themselves do not grow.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Which way does heat flow on its own?',
+    options: ['From cold to hot', 'From hot to cold', 'From big objects to small ones', 'It does not flow'],
+    answer: 1,
+    explanation: 'Heat always flows from the hotter object to the colder one, until both reach the same temperature.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'What is absolute zero?',
+    options: ['0 °C, where water freezes', '−100 °C', '−273.15 °C, the lowest possible temperature', 'The temperature of outer space'],
+    answer: 2,
+    explanation: 'At −273.15 °C (0 K), particles would have the least possible energy. Nothing can be colder.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'What is 27 °C in kelvin?',
+    options: ['−246 K', '27 K', '300.15 K', '373 K'],
+    answer: 2,
+    explanation: 'K = °C + 273.15, so 27 + 273.15 = 300.15 K.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'You mix 100 g of water at 60 °C with 100 g of water at 20 °C. What is the final temperature (no heat lost)?',
+    options: ['80 °C', '40 °C', '30 °C', '20 °C'],
+    answer: 1,
+    explanation: 'With equal amounts of water, the final temperature is halfway: (60 + 20) ÷ 2 = 40 °C.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'You mix 100 g of water at 80 °C with 300 g of water at 20 °C. What is the final temperature?',
+    options: ['50 °C', '35 °C', '65 °C', '25 °C'],
+    answer: 1,
+    explanation: '(100 × 80 + 300 × 20) ÷ 400 = 14,000 ÷ 400 = 35 °C. There is more cold water, so the result is closer to 20 °C.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'Why does a hand holding an ice cube feel cold?',
+    options: [
+      'Cold flows from the ice into the hand',
+      'Heat flows from the hand into the ice, so the hand loses energy',
+      'The ice has no energy at all',
+      'The particles in the hand stop moving',
+    ],
+    answer: 1,
+    explanation: 'Only heat flows, from hot to cold. Your hand feels cold because it is losing energy to the ice.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'Equal masses of water and iron get the same amount of heat. Which has the bigger temperature rise?',
+    options: ['Water', 'Iron', 'They rise the same', 'Neither changes'],
+    answer: 1,
+    explanation: 'Iron’s specific heat capacity (0.45 J/g°C) is much lower than water’s (4.18 J/g°C), so the same heat raises its temperature about 9 times as much.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'How much heat is needed to warm 500 g of water by 10 °C? (c = 4.18 J/g°C)',
+    options: ['2,090 J', '5,000 J', '20,900 J', '41,800 J'],
+    answer: 2,
+    explanation: 'Q = m × c × ΔT = 500 × 4.18 × 10 = 20,900 J.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'On a sunny day, why does beach sand get much hotter than the sea?',
+    options: [
+      'The sun shines more on sand',
+      'Sand has a much lower specific heat capacity than water, so it warms faster',
+      'The sea is always colder than land',
+      'Sand makes its own heat',
+    ],
+    answer: 1,
+    explanation: 'For each gram, sand needs about one fifth of the energy water needs to warm by 1 °C, so it heats up much faster in the same sunshine.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'A pan of water keeps boiling on a stove, but its temperature stays at 100 °C. Where does the heater’s energy go?',
+    options: [
+      'It is destroyed',
+      'Into turning liquid water into steam',
+      'Back into the stove',
+      'Into making the particles move faster',
+    ],
+    answer: 1,
+    explanation: 'At the boiling point, the energy separates water particles into steam (latent heat) instead of raising the temperature.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'Which holds more thermal energy: a bathtub of water at 40 °C or a cup of tea at 80 °C?',
+    options: [
+      'The cup of tea, because it is hotter',
+      'The bathtub, because it has far more water',
+      'They hold the same energy',
+      'Neither has thermal energy',
+    ],
+    answer: 1,
+    explanation: 'Temperature is how hot; thermal energy also depends on how much material there is. The huge mass of bath water stores much more energy.',
+    difficulty: 'Advanced',
+  },
+];

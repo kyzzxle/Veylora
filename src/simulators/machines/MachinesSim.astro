@@ -1,0 +1,100 @@
+---
+import SimShell from '../../components/sim/SimShell.astro';
+import SliderControl from '../../components/sim/SliderControl.astro';
+import ChoiceControl from '../../components/sim/ChoiceControl.astro';
+import Readout from '../../components/sim/Readout.astro';
+---
+
+<SimShell
+  id="machines-sim"
+  label="A seesaw with two loads, a lever lifting a rock and a crate lifted by pulleys, with force arrows and distances."
+  aspect="5 / 3"
+  hint={false}
+>
+  <div class="ctrl">
+    <label class="ctrl-label" for="mc-view">Machine</label>
+    <select id="mc-view" class="select" data-view>
+      <option value="seesaw" selected>Seesaw: balance the beam</option>
+      <option value="lever">Lever: lift a heavy rock</option>
+      <option value="pulley">Pulleys: raise a crate</option>
+    </select>
+  </div>
+  <p class="mc-note" data-note aria-live="polite"></p>
+
+  <div data-views="seesaw" class="mc-group">
+    <SliderControl name="mc-m1" label="Left load" min={5} max={80} step={5} value={30} />
+    <SliderControl name="mc-d1" label="Left distance from pivot" min={0.5} max={4} step={0.5} value={2} />
+    <SliderControl name="mc-m2" label="Right load" min={5} max={80} step={5} value={20} />
+    <SliderControl name="mc-d2" label="Right distance from pivot" min={0.5} max={4} step={0.5} value={3} />
+    <span class="ctrl-label">Predict, then let go</span>
+    <div class="preset-row">
+      <button type="button" class="preset" data-guess="left" aria-pressed="false">Left goes down</button>
+      <button type="button" class="preset" data-guess="balance" aria-pressed="false">It balances</button>
+      <button type="button" class="preset" data-guess="right" aria-pressed="false">Right goes down</button>
+    </div>
+  </div>
+
+  <div data-views="lever" class="mc-group" hidden>
+    <ChoiceControl
+      name="mc-class"
+      label="Kind of lever"
+      value="1"
+      options={[
+        { value: '1', label: 'Class 1' },
+        { value: '2', label: 'Class 2' },
+        { value: '3', label: 'Class 3' },
+      ]}
+    />
+    <SliderControl name="mc-load" label="Rock" min={20} max={200} step={10} value={100} />
+    <SliderControl name="mc-pos" label="Fulcrum position" min={0.2} max={2.8} step={0.1} value={1} />
+  </div>
+
+  <div data-views="pulley" class="mc-group" hidden>
+    <ChoiceControl
+      name="mc-n"
+      label="Supporting ropes"
+      value="2"
+      options={[
+        { value: '1', label: '1' },
+        { value: '2', label: '2' },
+        { value: '3', label: '3' },
+        { value: '4', label: '4' },
+      ]}
+    />
+    <SliderControl name="mc-crate" label="Crate" min={10} max={200} step={10} value={60} />
+  </div>
+
+  <Fragment slot="readouts">
+    <Readout name="mc1" label="Left turning effect" />
+    <Readout name="mc2" label="Right turning effect" key />
+    <Readout name="mc3" label="Result" />
+    <Readout name="mc4" label="Balance point" />
+  </Fragment>
+</SimShell>
+
+<style>
+  .mc-group {
+    display: grid;
+    gap: var(--sim-gap, 14px);
+  }
+  .mc-group[hidden] {
+    display: none;
+  }
+  .mc-note {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    font-size: 0.9rem;
+    min-height: 4em;
+  }
+  :global(#machines-sim) {
+    --stage-aspect-mobile: 680 / 1120;
+  }
+</style>
+
+<script>
+  import { mountSim } from '../shared/controller';
+  import { initMachines } from './machines';
+  mountSim('#machines-sim', initMachines);
+</script>

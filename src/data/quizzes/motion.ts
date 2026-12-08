@@ -1,0 +1,93 @@
+import type { QuizQuestion } from '../quiz-types';
+
+export const motionQuiz: QuizQuestion[] = [
+  {
+    question: 'A cyclist rides 120 m in 20 s at a steady speed. What is the cyclist’s speed?',
+    options: ['2,400 m/s', '6 m/s', '100 m/s', '0.17 m/s'],
+    answer: 1,
+    explanation: 'speed = distance ÷ time = 120 ÷ 20 = 6 m/s.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'On a position–time graph, what does a flat (horizontal) line mean?',
+    options: ['Moving at a steady speed', 'Standing still', 'Moving very fast', 'Walking on flat ground'],
+    answer: 1,
+    explanation: 'Time passes but the position does not change, so the object is not moving.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'Two lines on the same position–time graph both rise. Line P is steeper than line Q. What does that tell you?',
+    options: ['P is moving faster than Q', 'P is farther from the start', 'P started earlier', 'P is moving backward'],
+    answer: 0,
+    explanation: 'Steepness (slope) is speed. A steeper line covers more distance in each second.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'A car travels at 25 m/s for 8 s. How far does it go?',
+    options: ['3.1 m', '33 m', '200 m', '17 m'],
+    answer: 2,
+    explanation: 'distance = speed × time = 25 × 8 = 200 m.',
+    difficulty: 'Basic',
+  },
+  {
+    question: 'How long does it take to walk 450 m at 1.5 m/s?',
+    options: ['300 s', '675 s', '225 s', '30 s'],
+    answer: 0,
+    explanation: 'time = distance ÷ speed = 450 ÷ 1.5 = 300 s, which is 5 minutes.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'A position–time graph rises 12 m over 4 s. What is the speed for that part?',
+    options: ['48 m/s', '3 m/s', '8 m/s', '0.33 m/s'],
+    answer: 1,
+    explanation: 'Slope = rise ÷ run = 12 m ÷ 4 s = 3 m/s.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'On a position–time graph, the line slopes downward. What is the object doing?',
+    options: ['Slowing down', 'Moving back toward the start', 'Standing still', 'Going downhill'],
+    answer: 1,
+    explanation: 'Its position is getting smaller, so it is moving back toward the starting point. The graph is not a picture of hills.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'You walk 8 m forward, then 3 m back. What are your distance travelled and your displacement?',
+    options: ['Distance 11 m, displacement 5 m forward', 'Distance 5 m, displacement 11 m', 'Both 11 m', 'Both 5 m'],
+    answer: 0,
+    explanation: 'Distance counts every step: 8 + 3 = 11 m. Displacement is where you ended up from the start: 8 − 3 = 5 m forward.',
+    difficulty: 'Intermediate',
+  },
+  {
+    question: 'A walker goes 4 m in 4 s, stands still for 4 s, then walks 8 m in 4 s. What is the average speed for the whole trip?',
+    options: ['1 m/s', '1.5 m/s', '2 m/s', '0.75 m/s'],
+    answer: 0,
+    explanation: 'Average speed = total distance ÷ total time = 12 m ÷ 12 s = 1 m/s. The time standing still counts too.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'A car drives 60 km at 60 km/h, then another 60 km at 30 km/h. What is its average speed?',
+    options: ['45 km/h', '40 km/h', '50 km/h', '90 km/h'],
+    answer: 1,
+    explanation: 'The trip takes 1 h + 2 h = 3 h for 120 km, so the average is 40 km/h. Averaging the two speeds (45) is wrong because the parts take different times.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'Runner B starts 20 m ahead and runs at 5 m/s. Runner A chases at 7 m/s. How long does A take to catch B?',
+    options: ['4 s', '10 s', '20 s', '2.9 s'],
+    answer: 1,
+    explanation: 'A gains 7 − 5 = 2 m every second, so a 20 m gap closes in 20 ÷ 2 = 10 s.',
+    difficulty: 'Advanced',
+  },
+  {
+    question: 'Two runners’ lines on a position–time graph cross. What does the crossing point mean?',
+    options: [
+      'They have the same speed at that moment',
+      'They are at the same place at the same time',
+      'They both stop',
+      'One of them turns around',
+    ],
+    answer: 1,
+    explanation: 'A crossing means the same position at the same time: one catches the other. Equal speeds would show as lines with the same slope.',
+    difficulty: 'Advanced',
+  },
+];

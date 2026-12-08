@@ -1,0 +1,213 @@
+---
+import SimulatorLayout from '../../layouts/SimulatorLayout.astro';
+import EnergySim from '../../simulators/energy/EnergySim.astro';
+import { energyQuiz } from '../../data/quizzes/energy';
+
+const toc = [
+  { id: 'objectives', label: 'Learning objectives' },
+  { id: 'energy', label: 'What energy is' },
+  { id: 'potential', label: 'Height energy (potential energy)' },
+  { id: 'kinetic', label: 'Movement energy (kinetic energy)' },
+  { id: 'conservation', label: 'Energy is never lost' },
+  { id: 'speed', label: 'How fast at the bottom?' },
+  { id: 'hill', label: 'Can it get over the hill?' },
+  { id: 'friction', label: 'Friction and heat' },
+  { id: 'slides', label: 'Steep or gentle?' },
+  { id: 'real-world', label: 'Energy in real life' },
+  { id: 'misconceptions', label: 'Common misconceptions' },
+  { id: 'model-limits', label: 'What the simulator simplifies' },
+  { id: 'terms', label: 'Important terms' },
+  { id: 'takeaways', label: 'Key takeaways' },
+];
+
+const references = [
+  { text: 'Urone, P. P., & Hinrichs, R. (2020). Physics, Section 9.2: Mechanical Energy and Conservation of Energy. OpenStax.', url: 'https://openstax.org/books/physics/pages/9-2-mechanical-energy-and-conservation-of-energy' },
+  { text: 'Ling, S. J., Sanny, J., & Moebs, W. (2016). University Physics Volume 1, Section 8.3: Conservation of Energy. OpenStax.', url: 'https://openstax.org/books/university-physics-volume-1/pages/8-3-conservation-of-energy' },
+  { text: 'Feynman, R. P., Leighton, R. B., & Sands, M. (1963). The Feynman Lectures on Physics, Volume I, Chapter 4: Conservation of Energy. Caltech.', url: 'https://www.feynmanlectures.caltech.edu/I_04.html' },
+  { text: 'NGSS Lead States. (2013). Next Generation Science Standards: MS-PS3-2 and HS-PS3-1 (Energy).' },
+];
+---
+
+<SimulatorLayout
+  branch="physics"
+  topic="kinetic-potential-energy"
+  description="Interactive energy simulator: roll a ball through a valley or over a hill and watch live bars for potential energy, kinetic energy and heat, change mass, height and friction, and compare a steep and a gentle slide."
+  toc={toc}
+  quiz={energyQuiz}
+  references={references}
+>
+  <Fragment slot="intro">
+    <p>
+      Why does a roller coaster’s first hill have to be the tallest? Why can a ball never roll higher than where it started? The
+      answer is one of the most powerful ideas in science: energy can change from one form to another, but the total never
+      changes. Here you can watch that happen. Roll a ball along a track and see live bars for its height energy, its movement
+      energy and the heat made by friction, then use the idea to predict what happens before you press Start.
+    </p>
+  </Fragment>
+
+  <EnergySim slot="sim" />
+
+  <Fragment slot="instructions">
+    <ol>
+      <li>On the <strong>Valley</strong> track, press <strong>Start</strong> and watch the three energy bars and the <strong>Total</strong> bar.</li>
+      <li>Change the <strong>Mass</strong>. Does the ball go any faster? Then add <strong>Friction</strong> and watch the heat bar grow.</li>
+      <li>On <strong>Over the hill</strong>, set the start height and the hill height, then press <strong>It gets over</strong> or <strong>It rolls back</strong> to predict and roll.</li>
+      <li>On <strong>Steep or gentle slide</strong>, predict which ball is faster at the bottom, then try again with friction.</li>
+    </ol>
+  </Fragment>
+
+  <h2 id="objectives">Learning objectives</h2>
+  <ul>
+    <li>Describe potential (height) energy and kinetic (movement) energy.</li>
+    <li>Calculate potential energy with PE = m × g × h and kinetic energy with KE = ½ × m × v².</li>
+    <li>Explain the law of conservation of energy using energy bars.</li>
+    <li>Predict whether an object can reach a given height from where it starts.</li>
+    <li>Explain how friction transfers energy to heat without destroying it.</li>
+    <li>Show that the speed at the bottom of a frictionless slope depends only on the height.</li>
+  </ul>
+
+  <h2 id="energy">What energy is</h2>
+  <p>
+    Energy is what lets things happen: move, heat up, light up or make a sound. It comes in different forms, and it can be
+    transferred from one form to another. Energy is measured in <strong>joules (J)</strong>. One joule is roughly the energy
+    needed to lift an apple (about 100 g) up by 1 metre.
+  </p>
+  <p>This simulator follows three forms:</p>
+  <ul>
+    <li><strong>Height energy</strong> (gravitational potential energy, PE): stored because something is high up.</li>
+    <li><strong>Movement energy</strong> (kinetic energy, KE): carried by anything that is moving.</li>
+    <li><strong>Heat</strong> (thermal energy): made when friction rubs surfaces together.</li>
+  </ul>
+
+  <h2 id="potential">Height energy (potential energy)</h2>
+  <p>
+    Lifting something takes energy, and that energy is stored as long as the object stays up high. Let it go and gravity can
+    turn the stored energy back into movement. The higher and heavier the object, the more energy is stored:
+  </p>
+  <p><strong>PE = m × g × h</strong></p>
+  <p>
+    Here m is the mass in kilograms, g is the strength of gravity (9.81 N/kg on Earth) and h is the height in metres. A 50 kg
+    ball 6 m up stores 50 × 9.81 × 6 ≈ 2,943 J. Double the height and you double the stored energy.
+  </p>
+
+  <h2 id="kinetic">Movement energy (kinetic energy)</h2>
+  <p>Anything that moves has kinetic energy. It depends on the mass and, even more, on the speed:</p>
+  <p><strong>KE = ½ × m × v²</strong></p>
+  <p>
+    Because the speed is squared, doubling the speed gives <em>four</em> times the kinetic energy. That is why a car crash at
+    60 km/h is far more dangerous than one at 30 km/h: there is four times as much energy to get rid of.
+  </p>
+
+  <h2 id="conservation">Energy is never lost</h2>
+  <p>
+    The <strong>law of conservation of energy</strong> says that energy cannot be created or destroyed, only transferred from
+    one form to another. Watch the <strong>Total</strong> bar in the simulator: as the ball rolls down, the blue height energy
+    shrinks and the green movement energy grows by exactly the same amount. At the bottom, almost all the energy is movement
+    energy. As the ball climbs the other side, the movement energy turns back into height energy.
+  </p>
+  <p>
+    With no friction, the ball climbs back to exactly the height it started from, and it keeps swinging forever. It can never
+    go higher, because that would need more height energy than it started with, and there is nowhere for extra energy to come
+    from.
+  </p>
+
+  <h2 id="speed">How fast at the bottom?</h2>
+  <p>
+    At the bottom, all the height energy has become movement energy, so ½mv² = mgh. The mass appears on both sides and
+    cancels, leaving:
+  </p>
+  <p><strong>v = √(2 × g × h)</strong></p>
+  <p>
+    A ball dropped from 5 m reaches about √(2 × 9.81 × 5) ≈ 9.9 m/s, whatever its mass. Try it: change the mass slider and the
+    energy numbers change, but the speed does not. A heavier ball has more height energy to start with, but it also needs more
+    energy to move at each speed. This is the same reason heavy and light objects fall together in
+    <a href="/physics/free-fall/">Falling Objects and Gravity</a>.
+  </p>
+
+  <h2 id="hill">Can it get over the hill?</h2>
+  <p>
+    To get over a hill, the ball needs enough height energy to reach the top. With no friction, the rule is simple: it gets
+    over if it starts higher than the hill, and rolls back if it starts lower. Starting at exactly the hill’s height, it would
+    just reach the top with zero speed.
+  </p>
+  <p>
+    This is why the first hill of a roller coaster is the tallest. The chain lift gives the cars all the energy they will have
+    for the whole ride. Every later hill must be lower, because some energy is always lost to friction and air resistance
+    along the way.
+  </p>
+
+  <h2 id="friction">Friction and heat</h2>
+  <p>
+    Turn up the friction and watch the orange heat bar. Friction does not destroy energy; it transfers some of the movement
+    energy into heat, warming the ball and the track a tiny bit. The total bar stays the same length. But heat spreads out and
+    cannot easily be turned back into height, so each swing is a little lower until the ball comes to rest at the bottom with
+    all its energy turned into heat.
+  </p>
+  <p>
+    Rub your hands together quickly and you can feel this energy transfer: movement energy becomes heat in your skin.
+  </p>
+
+  <h2 id="slides">Steep or gentle?</h2>
+  <p>
+    Two balls slide from the same height, one down a steep slope and one down a gentle one. Most people guess the steep one is
+    faster at the bottom. With no friction, they arrive at exactly the same speed, because they lost the same height and so
+    gained the same movement energy. The steep ball simply gets there sooner.
+  </p>
+  <p>
+    Add friction and things change. The gentle slope is much longer, so friction acts over a greater distance and turns more
+    energy into heat. Now the gentle ball arrives slower. With enough friction, the ball on the gentle slope does not slide at
+    all.
+  </p>
+
+  <h2 id="real-world">Energy in real life</h2>
+  <ul>
+    <li><strong>Hydroelectric dams</strong> store water high up; as it falls, its height energy turns turbines to make electricity.</li>
+    <li><strong>Pole vaulters</strong> turn running speed into height: a faster run-up means a higher jump.</li>
+    <li><strong>Bicycle brakes</strong> turn movement energy into heat, which is why brakes get hot on a long downhill.</li>
+    <li><strong>Pendulum clocks</strong> swap height and movement energy on every swing; see the <a href="/physics/pendulum/">Pendulum</a> topic.</li>
+  </ul>
+
+  <h2 id="misconceptions">Common misconceptions</h2>
+  <ul>
+    <li><strong>“Friction destroys energy.”</strong> It transfers energy to heat. The total is always the same.</li>
+    <li><strong>“Heavier balls roll faster down a slope.”</strong> Without friction, the speed at the bottom depends only on the height.</li>
+    <li><strong>“A steeper slide gives a faster finish.”</strong> With no friction the speeds are equal; only the time differs.</li>
+    <li><strong>“With a good push from the top, it can go higher than the start.”</strong> Only because the push added energy. On its own, a ball can never rise above where it started.</li>
+    <li><strong>“Twice as fast means twice the energy.”</strong> Kinetic energy grows with the square of the speed: twice as fast means four times the energy.</li>
+  </ul>
+
+  <h2 id="model-limits">What the simulator simplifies</h2>
+  <p>
+    The ball is treated as a point that slides without spinning; a real rolling ball also stores some energy in its spin, so
+    it would move a little more slowly. Friction is a single number that steadily removes energy as the ball moves, and air
+    resistance is left out. The ball always stays on the track. Heights are measured from the lowest point of each track, and
+    g is 9.81 m/s².
+  </p>
+
+  <h2 id="terms">Important terms</h2>
+  <dl>
+    <dt>Energy</dt>
+    <dd>What is needed to make something happen, such as moving or heating; measured in joules (J).</dd>
+    <dt>Potential energy (PE)</dt>
+    <dd>Energy stored because of position; for height, PE = m × g × h.</dd>
+    <dt>Kinetic energy (KE)</dt>
+    <dd>Energy of a moving object: KE = ½ × m × v².</dd>
+    <dt>Thermal energy (heat)</dt>
+    <dd>Energy of the random motion of particles; friction transfers energy into it.</dd>
+    <dt>Conservation of energy</dt>
+    <dd>Energy cannot be created or destroyed, only transferred from one form to another.</dd>
+    <dt>Friction</dt>
+    <dd>A force that resists sliding and turns movement energy into heat.</dd>
+    <dt>Joule (J)</dt>
+    <dd>The unit of energy; about the energy to lift 100 g by 1 m on Earth.</dd>
+  </dl>
+
+  <h2 id="takeaways">Key takeaways</h2>
+  <ul>
+    <li>Height energy PE = mgh; movement energy KE = ½mv².</li>
+    <li>As a ball rolls down, height energy becomes movement energy, and back again as it climbs.</li>
+    <li>The total energy never changes; without friction a ball returns to its starting height but never higher.</li>
+    <li>The speed at the bottom, v = √(2gh), depends on the height but not the mass or the steepness.</li>
+    <li>Friction transfers energy to heat, so the ball gradually stops.</li>
+  </ul>
+</SimulatorLayout>

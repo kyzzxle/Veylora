@@ -858,6 +858,136 @@ export const missions: Record<string, Mission[]> = {
         'Pulling the arms in made the person spin much faster, while the angular momentum L stayed the same. No outside torque acts, so L = I ω is conserved: bringing mass closer to the axis reduces I, so ω must increase. The dumbbells make the effect bigger, because they move more mass in and out. Figure skaters and divers use exactly this.',
     },
   ],
+  'physics/speed-distance-time': [
+    {
+      title: 'Read the slope',
+      predict: 'A walk goes forward at 2 m/s, then stops, then walks back at 1 m/s. Sketch what you think its position–time graph looks like.',
+      steps: ['Choose Plan a walk.', 'Set part 1 to 2 m/s, part 2 to 0 m/s and part 3 to −1 m/s.', 'Press Start and compare the graph with your sketch.'],
+      explain: 'How does the graph show fast, stopped and going back?',
+      answer:
+        'The line rises steeply for 4 s (8 m in 4 s, a slope of 2 m/s), is flat for the next 4 s (no change in position) and then slopes down gently (4 m back in 4 s). Steepness is speed, a flat line means standing still, and a line going down means moving back toward the start. The graph is not a picture of the path.',
+    },
+    {
+      title: 'Solve the mystery',
+      predict: 'Mystery graph 2 rises, goes flat, then rises more gently. What speeds made it?',
+      steps: ['Choose Match the mystery graph and press New mystery graph once.', 'Count how many metres the orange line rises in each 4-second part.', 'Set the three velocities and press Start to check.'],
+      explain: 'How did you turn the graph into speeds?',
+      answer:
+        'It rises 8 m in the first 4 s (2 m/s), is flat for 4 s (0 m/s) and rises 4 m in the last 4 s (1 m/s). Speed is the slope: change in position ÷ change in time. Reading slopes is how scientists get speeds from any position–time graph.',
+    },
+    {
+      title: 'Will A catch B?',
+      predict: 'B starts 50 m ahead at 4 m/s and A runs at 6 m/s. Does A win the 100 m race?',
+      steps: ['Choose Race: who catches up?', 'Set A to 6 m/s, B to 4 m/s and the head start to 50 m.', 'Press a prediction button and watch where the lines would cross.'],
+      explain: 'Why does B win even though A is faster?',
+      answer:
+        'A gains 6 − 4 = 2 m every second, so closing a 50 m gap takes 25 s. By then A would have run 150 m, but the race is only 100 m. B finishes after (100 − 50) ÷ 4 = 12.5 s and A after 100 ÷ 6 ≈ 16.7 s, so B wins. The lines would only cross beyond the finish line.',
+    },
+  ],
+  'physics/free-fall': [
+    {
+      title: 'Heavy versus light',
+      predict: 'A bowling ball (6 kg) and a feather (3 g) are dropped from 20 m with no air. Which lands first?',
+      steps: ['Choose Drop race and set A to Bowling ball and B to Feather.', 'Turn Air resistance off.', 'Press your prediction button and watch.'],
+      explain: 'Why does mass not matter without air?',
+      answer:
+        'They land together after about 2.02 s. Gravity pulls 2,000 times harder on the bowling ball, but it is also 2,000 times harder to speed up, so both gain 9.81 m/s of speed every second. Astronaut David Scott showed this on the airless Moon in 1971 with a hammer and a feather.',
+    },
+    {
+      title: 'It is the air, not the mass',
+      predict: 'Turn the air back on and race the flat paper against the crumpled paper. They have exactly the same mass. Which lands first?',
+      steps: ['Turn Air resistance on.', 'Set A to Flat paper and B to Crumpled paper.', 'Make your prediction and watch the blue air-push arrows.'],
+      explain: 'What makes the difference if the masses are equal?',
+      answer:
+        'The crumpled paper lands far sooner. Both have the same weight, but the flat sheet has a much bigger area, so the air pushes up on it much harder. Its air push soon equals its weight and it stops speeding up (terminal speed). Differences in falling come from air resistance, which depends on shape and size.',
+    },
+    {
+      title: 'The top of the throw',
+      predict: 'A ball is thrown straight up at 20 m/s. At the very top, what are its velocity and its acceleration?',
+      steps: ['Choose Throw it straight up and set the throwing speed to 20 m/s.', 'Press Start and pause near the top.', 'Look at the velocity readout, the arrows and the velocity graph.'],
+      explain: 'Why does the ball not stay at the top?',
+      answer:
+        'At the top (after about 2.04 s, 20.4 m up) the velocity is 0, but the acceleration is still 9.81 m/s² downward: the red gravity arrow never changes. The velocity graph is one straight line crossing zero. If the acceleration were zero too, the ball would hang in the air.',
+    },
+  ],
+  'physics/kinetic-potential-energy': [
+    {
+      title: 'Watch the total',
+      predict: 'As the ball rolls down the valley with no friction, what happens to the total energy?',
+      steps: ['Choose Valley, start height 6 m, friction none.', 'Press Start and watch the four bars.', 'Pause at the bottom and at the far side.'],
+      explain: 'Where did the height energy go at the bottom?',
+      answer:
+        'The total stays at 2,943 J (for 50 kg from 6 m). At the bottom almost all of it is movement energy; at the far side it is all height energy again, and the ball reaches 6 m. Energy is transferred between forms, never created or destroyed.',
+    },
+    {
+      title: 'Does mass change the speed?',
+      predict: 'Will a 100 kg ball be faster at the bottom than a 10 kg ball from the same height?',
+      steps: ['Set the mass to 10 kg, press Start and note the speed at the bottom.', 'Set the mass to 100 kg and repeat.'],
+      explain: 'Why are the speeds the same when the energies are not?',
+      answer:
+        'Both reach about √(2 × 9.81 × 6) ≈ 10.8 m/s. The heavier ball has 10 times the height energy, but it also needs 10 times the movement energy for each speed, so the mass cancels: mgh = ½mv² gives v = √(2gh).',
+    },
+    {
+      title: 'Over the hill',
+      predict: 'The ball starts at 6 m and the hill is 5.5 m. With friction 0.06, will it get over?',
+      steps: ['Choose Over the hill, start height 6 m, hill height 5.5 m.', 'Set friction to 0.06.', 'Press It gets over or It rolls back.'],
+      explain: 'Why can starting higher than the hill still fail?',
+      answer:
+        'It rolls back. Friction turns some energy into heat on the way down and along the flat, so by the time it reaches the hill it has less than the 6 m worth of energy it started with: not enough to climb 5.5 m. That is why a roller coaster’s first hill is the tallest, and why later hills must be lower.',
+    },
+  ],
+  'physics/simple-machines': [
+    {
+      title: 'The heavier side goes down?',
+      predict: 'A 30 kg load is 2 m from the pivot and a 20 kg load is 3 m away on the other side. Which side goes down?',
+      steps: ['Choose Seesaw and keep the starting values.', 'Press your prediction button.'],
+      explain: 'Why does the lighter load balance the heavier one?',
+      answer:
+        'It balances. The turning effect is weight × distance: 30 × 2 = 60 on the left and 20 × 3 = 60 on the right. Distance matters as much as weight, which is why a small child sitting at the far end can balance an adult sitting near the middle.',
+    },
+    {
+      title: 'Move the fulcrum',
+      predict: 'With a Class 1 lever and a 200 kg rock, where should the fulcrum go to make lifting easiest?',
+      steps: ['Choose Lever, Class 1, rock 200 kg.', 'Move the fulcrum from 1.5 m down to 0.3 m.', 'Press Start at each position and compare how far each end moves.'],
+      explain: 'What do you give up for the smaller force?',
+      answer:
+        'The closer the fulcrum is to the rock, the smaller the effort: at 0.3 m the effort arm is 9 times the load arm, so you need about 218 N instead of 1,962 N. But your end of the lever moves 9 times as far as the rock. Effort × distance stays equal to load × distance.',
+    },
+    {
+      title: 'More ropes, more rope',
+      predict: 'With 4 supporting ropes, how much rope do you pull to lift a 120 kg crate by 1 m?',
+      steps: ['Choose Pulleys, crate 120 kg.', 'Try 1, 2 and 4 supporting ropes, pressing Start each time.', 'Compare the pull and the rope bars.'],
+      explain: 'Why does the pull fall while the rope pulled grows?',
+      answer:
+        'With 4 ropes you pull 4 m of rope with a force of 1,177 ÷ 4 ≈ 294 N. Each of the 4 rope sections holds a quarter of the weight, but each must also shorten by 1 m. Work in (294 N × 4 m) equals work out (1,177 N × 1 m): a machine trades force for distance.',
+    },
+  ],
+  'physics/heat-temperature': [
+    {
+      title: 'Toward absolute zero',
+      predict: 'What will happen to the particles as you lower the temperature to −273 °C?',
+      steps: ['Choose What temperature really is and press Start.', 'Slowly drag the temperature down from 200 °C to −273 °C.', 'Watch the particles and the average speed readout.'],
+      explain: 'Why can nothing be colder than −273 °C?',
+      answer:
+        'The particles slow down as the temperature falls (their speed is proportional to the square root of the kelvin temperature), and at −273 °C, which is 0 K, the model’s particles stop. (Real particles keep a tiny, unavoidable jiggle, but they have the least energy they can possibly have.) Temperature measures particle movement energy, and there is no less than the least, so absolute zero is the lowest possible temperature.',
+    },
+    {
+      title: 'Not always halfway',
+      predict: '100 g of water at 80 °C is poured into 300 g at 20 °C. Predict the final temperature.',
+      steps: ['Choose Mix hot and cold water.', 'Set hot water to 100 g at 80 °C and cold water to 300 g at 20 °C.', 'Set your prediction, then press Start.'],
+      explain: 'Why is the answer closer to 20 °C?',
+      answer:
+        'It settles at 35 °C. The heat lost by the hot water equals the heat gained by the cold water: 100 × 45 = 300 × 15. There is three times as much cold water, so it only needs to warm a third as much as the hot water cools. The final temperature is a weighted average.',
+    },
+    {
+      title: 'Sand versus sea',
+      predict: 'Equal masses of water and sand get exactly the same heat. Which gets hotter?',
+      steps: ['Choose Heat different materials.', 'Press Start and watch the four thermometers and the graph.', 'Compare the slopes of the water and sand lines.'],
+      explain: 'What does this tell you about a beach on a sunny day?',
+      answer:
+        'The sand warms about 5 times as much as the water, because water’s specific heat capacity (4.18 J/g°C) is about 5 times sand’s (0.83 J/g°C). In the same sunshine, beach sand gets hot quickly while the sea stays cool, and at night the sand cools quickly while the sea stays warm.',
+    },
+  ],
   'astronomy/orbits-gravity': [
     {
       title: 'Just fast enough to escape',
