@@ -1,0 +1,110 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Choose <strong>Waves on a string</strong>. Give wave 1 a high frequency and wave 2 a low one, and set wave 2’s amplitude to zero to look at wave 1 alone.',
+  'Compare the wavelength readout as you change the frequency. A higher frequency gives a shorter wavelength: blue light is the short-wavelength end of the colours we see, red light the long end.',
+  'At home: stir a few drops of milk into a clear glass of water and shine a torch through it in a dark room. From the side the water has a faint blue tint; look through the glass at the torch and its light looks yellow-orange, like a setting Sun.',
+];
+
+const faq = [
+  {
+    q: 'Why is the sky not violet, if violet light scatters even more?',
+    a: 'Air does scatter violet light even more strongly than blue. But sunlight contains less violet than blue, and our eyes are much less sensitive to violet. The mix of scattered colours that reaches us looks sky blue.',
+  },
+  {
+    q: 'Why are sunsets red and orange?',
+    a: 'When the Sun is low, its light crosses far more air to reach you than at midday. Along the way most of the blue is scattered out to the sides, so the light that is left, coming straight from the Sun, is mostly yellow, orange and red.',
+  },
+  {
+    q: 'What colour is the sky on the Moon?',
+    a: 'Black, even in the daytime. The Moon has almost no air, so there is nothing to scatter sunlight across the sky. The Sun shines in a black sky, and stars stay visible.',
+  },
+];
+
+const references = [
+  { text: 'Ling, S. J., Sanny, J., & Moebs, W. (2016). University Physics Volume 3, Section 1.8: Polarization (polarization by scattering and the blue sky). OpenStax.', url: 'https://openstax.org/books/university-physics-volume-3/pages/1-8-polarization' },
+  { text: 'NASA Space Place. Why Is the Sky Blue?', url: 'https://spaceplace.nasa.gov/blue-sky/en/' },
+  { text: 'NOAA SciJinks. Why Is the Sky Blue?', url: 'https://scijinks.gov/blue-sky/' },
+];
+---
+
+<WhyLayout
+  slug="is-the-sky-blue"
+  description="Why is the sky blue, and why are sunsets red? A clear explanation of sunlight’s colours, scattering by air molecules, red sunsets, white clouds and the black sky in space, with a waves simulator."
+  short="Sunlight is a mix of all the colours. As it passes through the air, tiny nitrogen and oxygen molecules scatter some of it in every direction, and they scatter short-wavelength blue light far more strongly than long-wavelength red. So wherever you look in the sky, away from the Sun, you see scattered blue light coming at you from the air itself."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="white">Sunlight is every colour at once</h2>
+  <p>
+    Sunlight looks white, but it is really a mixture of all the colours of the rainbow. You can see them separated when sunlight passes
+    through a glass prism or through raindrops. Light travels as a wave, and each colour has its own <strong>wavelength</strong>: the
+    distance from one wave crest to the next. Red light has the longest waves we can see, about 700 nanometres (millionths of a
+    millimetre). Blue light has much shorter waves, about 450 nanometres, and violet shorter still, about 400.
+  </p>
+
+  <h2 id="scattering">Air molecules scatter blue light most</h2>
+  <p>
+    The air is made mostly of nitrogen and oxygen molecules, which are thousands of times smaller than a wave of light. When a light
+    wave passes one of them, it makes the molecule’s electrons shake back and forth, and the shaking molecule sends out a little of
+    that light again in all directions. This is called <strong>scattering</strong>.
+  </p>
+  <p>
+    Tiny particles do not scatter all colours equally. Scattering by particles much smaller than the wavelength, called
+    <strong>Rayleigh scattering</strong>, becomes much stronger as the wavelength gets shorter: halve the wavelength and the scattering
+    goes up sixteen times. Blue light, with its short waves, is scattered nearly six times more strongly than red light.
+  </p>
+  <p>
+    So as sunlight streams through the atmosphere, a share of its blue light is knocked sideways again and again and spread across the
+    whole sky, while most of the red, orange and yellow light carries straight on. When you look at any part of the sky away from the
+    Sun, the light reaching your eyes is this scattered light, and it is mostly blue. In a sense, the whole sky glows blue.
+  </p>
+
+  <h2 id="violet">Why not violet?</h2>
+  <p>
+    If shorter waves scatter more, the sky ought to look violet. Three things stop it. Sunlight contains less violet light than blue
+    light to begin with. Our eyes are much less sensitive to violet than to blue. And the scattered light is not pure blue but a mix
+    of colours weighted towards the blue end. Our eyes and brain read that mix as the pale blue we call sky blue.
+  </p>
+
+  <h2 id="sunset">Red sunsets: the leftover light</h2>
+  <p>
+    At midday the Sun is high and its light takes a short path through the air. At sunrise and sunset it shines in from the side, so
+    its light crosses many times more air before it reaches you. Along that long path, most of the blue is scattered away to the sides,
+    lighting up the sky for people elsewhere. What is left in the direct beam is mostly yellow, orange and red, so the Sun and the
+    clouds it lights up glow in warm colours. Dust and smoke in the air can make sunsets even redder.
+  </p>
+
+  <h2 id="clouds">Why clouds are white</h2>
+  <p>
+    Cloud droplets are far bigger than air molecules: much larger than a wavelength of light. Particles that big scatter all colours
+    about equally, so the scattered light from a cloud is a mix of every colour, which looks white. A very thick cloud lets little light
+    through from above, so its underside looks grey.
+  </p>
+
+  <h2 id="space">No air, no blue sky</h2>
+  <p>
+    The blue sky is made by air, so where there is no air there is no blue sky. On the Moon, which has almost no atmosphere, the sky is
+    black even in full sunshine. Astronauts in orbit see the Sun as a brilliant white disc in a black sky, with a thin blue layer
+    hugging Earth’s edge: that layer is the atmosphere, glowing with scattered light. Mars has a thin, dusty atmosphere, and the dust
+    changes the picture: its daytime sky looks a dusty orange-brown, and its sunsets look bluish.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li>
+      <strong>“The sky is blue because it reflects the sea.”</strong> The sky is just as blue over deserts and far inland. If anything,
+      it is the other way round: open water often looks blue partly because it reflects the sky.
+    </li>
+    <li>
+      <strong>“Air is blue.”</strong> A small amount of air looks completely clear. Only a very thick layer, many kilometres of it, scatters
+      enough light for the blue to show.
+    </li>
+    <li>
+      <strong>“Blue light is the only light in the sky.”</strong> All colours are scattered a little. Blue simply wins by a large margin,
+      which is why the sky is a pale blue rather than a deep, pure blue.
+    </li>
+  </ul>
+</WhyLayout>

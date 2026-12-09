@@ -89,6 +89,13 @@ export const whyArticles: WhyArticle[] = [
     sim: 'astronomy/eclipses',
     published: '2026-12-08',
   },
+  {
+    slug: 'is-the-sky-blue',
+    question: 'Why is the sky blue?',
+    teaser: 'Air molecules scatter short blue waves of sunlight far more than long red ones, so blue light reaches you from every part of the sky.',
+    sim: 'physics/wave-interference',
+    published: '2026-12-09',
+  },
 ];
 
 export const whyUrl = (slug: string) => `/why/${slug}/`;
