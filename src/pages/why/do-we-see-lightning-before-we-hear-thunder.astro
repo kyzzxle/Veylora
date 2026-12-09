@@ -1,0 +1,110 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Choose <strong>Race: who catches up?</strong>. Give runner A a high speed and runner B a low one, with no head start, and watch the gap between them grow every second. Light and sound race the same way, except light is nearly a million times faster.',
+  'Use the formula from the page: <strong>distance = speed × time</strong>. Sound covers about 343 metres each second, so in 3 seconds it travels about 1 kilometre.',
+  'Next time there is a storm, start counting as soon as you see a flash and stop when you hear the thunder. Divide the seconds by 3 to get the distance in kilometres (or by 5 for miles).',
+];
+
+const faq = [
+  {
+    q: 'How far away can you hear thunder?',
+    a: 'Usually up to about 15 kilometres (10 miles), less in noisy places or hilly ground. Lightning can strike that far from a storm, so if you can hear thunder, you are close enough to be struck.',
+  },
+  {
+    q: 'What is heat lightning?',
+    a: 'It is ordinary lightning from a storm so far away that its thunder fades before it reaches you. You see the flashes lighting up the clouds, but hear nothing.',
+  },
+  {
+    q: 'Why does thunder rumble instead of making one bang?',
+    a: 'A lightning bolt can be several kilometres long. Sound from the nearest part reaches you first and sound from the far end arrives seconds later, and echoes off hills and clouds stretch it out even more.',
+  },
+];
+
+const references = [
+  { text: 'OpenStax. College Physics 2e, Section 17.2: Speed of Sound, Frequency, and Wavelength.', url: 'https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength' },
+  { text: 'NOAA National Severe Storms Laboratory. Severe Weather 101: Lightning Basics.', url: 'https://www.nssl.noaa.gov/education/svrwx101/lightning/' },
+  { text: 'US National Weather Service. Lightning Safety.', url: 'https://www.weather.gov/safety/lightning' },
+];
+---
+
+<WhyLayout
+  slug="do-we-see-lightning-before-we-hear-thunder"
+  description="Why do we see lightning before we hear thunder? A clear explanation of the speed of light and sound, how to work out how far away a storm is, what causes thunder and how to stay safe, with a speed simulator."
+  short="Lightning and thunder happen at the same moment, but they travel to you at very different speeds. Light arrives almost instantly, while sound travels only about 343 metres per second, roughly 1 kilometre every 3 seconds. So the flash reaches you first and the thunder catches up later. Count the seconds between them and divide by 3 to find how many kilometres away the lightning struck."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="same-time">Flash and bang happen together</h2>
+  <p>
+    A lightning bolt is a giant electric spark between a cloud and the ground, or between two parts of a cloud. In a fraction of a
+    second it heats a narrow channel of air to around 30,000 °C, about five times hotter than the surface of the Sun. Air that hot
+    expands violently, faster than the speed of sound, and sends out a shock wave. That shock wave is the thunder. The light and the
+    sound start at exactly the same moment. The difference is how long each one takes to reach you.
+  </p>
+
+  <h2 id="speeds">Light is a million times faster than sound</h2>
+  <p>
+    Light travels at about 300,000 kilometres per second. Across the few kilometres to a storm it arrives in a few millionths of a
+    second, so for us it is instant. Sound is much slower. In air at about 20 °C it travels at roughly
+    <strong>343 metres per second</strong>, which is about 1,235 kilometres per hour. That sounds fast, but it means sound needs about
+    3 seconds to cover 1 kilometre. Light is nearly a million times faster.
+  </p>
+  <p>
+    Speed links distance and time: <strong>distance = speed × time</strong>. If thunder takes 6 seconds to reach you, it has travelled
+    about 343 × 6 ≈ 2,060 metres, so the lightning struck about 2 kilometres away.
+  </p>
+
+  <h2 id="counting">Counting the seconds</h2>
+  <p>
+    This gives a simple rule anyone can use. When you see a flash, count the seconds until you hear the thunder.
+  </p>
+  <ul>
+    <li><strong>Kilometres:</strong> divide the number of seconds by 3. Nine seconds means about 3 km.</li>
+    <li><strong>Miles:</strong> divide by 5. Ten seconds means about 2 miles.</li>
+  </ul>
+  <p>
+    Do it for several flashes. If the gap gets shorter, the storm is coming towards you. If it gets longer, the storm is moving
+    away. The rule is approximate, because sound travels a little faster in warm air and a little slower in cold air (about 331 m/s at
+    0 °C), but it is close enough to be useful.
+  </p>
+
+  <h2 id="rumble">Why thunder rumbles</h2>
+  <p>
+    A single bolt can be several kilometres long and branched. Every part of it makes sound at the same instant, but the parts are at
+    different distances from you. The sound from the nearest part arrives first, followed by sound from parts further away, so a
+    sharp crack turns into a long rumble. Hills, buildings and clouds add echoes. A sharp, sudden crack with almost no gap after the
+    flash means the lightning was very close.
+  </p>
+
+  <h2 id="safety">The counting rule and safety</h2>
+  <p>
+    Lightning can strike well away from the rain, sometimes more than 15 kilometres from the storm. Weather services give simple
+    advice: <strong>when thunder roars, go indoors</strong>. If you can hear thunder at all, you are within striking distance. Shelter
+    in a building or a hard-topped car, not under a tree, and wait about 30 minutes after the last thunder before going back outside.
+  </p>
+
+  <h2 id="other">The same delay elsewhere</h2>
+  <p>
+    You can notice the same effect in other places. At a big sports ground, a person hitting a ball far away seems to do it a moment
+    before you hear the sound. Fireworks burst silently and bang a second or two later. At the start of a race, sprinters used to react
+    to the starting pistol later the further they stood from it, which is why starting signals now come from a speaker behind each
+    runner.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li>
+      <strong>“Thunder happens after the lightning.”</strong> Both happen at the same instant. You only hear thunder later because sound
+      is slow.
+    </li>
+    <li>
+      <strong>“No rain means no danger.”</strong> Lightning can strike far from the rain, out of what looks like a clear sky.
+    </li>
+    <li>
+      <strong>“Each second is a mile.”</strong> It takes about 5 seconds for sound to travel a mile, and about 3 seconds for a kilometre.
+    </li>
+  </ul>
+</WhyLayout>

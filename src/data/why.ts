@@ -96,6 +96,41 @@ export const whyArticles: WhyArticle[] = [
     sim: 'physics/wave-interference',
     published: '2026-12-09',
   },
+  {
+    slug: 'do-we-see-lightning-before-we-hear-thunder',
+    question: 'Why do we see lightning before we hear thunder?',
+    teaser: 'Light reaches you almost instantly, but sound takes about 3 seconds to travel a kilometre. Count the gap and you can tell how far away the storm is.',
+    sim: 'physics/speed-distance-time',
+    published: '2026-12-09',
+  },
+  {
+    slug: 'do-leaves-change-colour-in-autumn',
+    question: 'Why do leaves change colour in autumn?',
+    teaser: 'The yellow and orange are in the leaf all summer, hidden by green chlorophyll. In autumn the green fades away, and some trees add new reds.',
+    sim: 'biology/photosynthesis',
+    published: '2026-12-09',
+  },
+  {
+    slug: 'does-ice-float-on-water',
+    question: 'Why does ice float on water?',
+    teaser: 'Most things shrink when they freeze, but water expands. Its molecules lock into an open honeycomb, so ice is about 9% less dense than water.',
+    sim: 'chemistry/states-of-matter',
+    published: '2026-12-09',
+  },
+  {
+    slug: 'do-volcanoes-erupt',
+    question: 'Why do volcanoes erupt?',
+    teaser: 'Magma is lighter than the rock around it, so it rises. Gas bubbles grow as the pressure drops, like a shaken fizzy drink, and push it out.',
+    sim: 'earth-science/volcanoes',
+    published: '2026-12-09',
+  },
+  {
+    slug: 'does-your-heart-beat-faster-when-you-exercise',
+    question: 'Why does your heart beat faster when you exercise?',
+    teaser: 'Working muscles need far more oxygen. Nerves and adrenaline make the heart beat faster and harder, pumping up to four times as much blood.',
+    sim: 'anatomy-physiology/heart-circulation',
+    published: '2026-12-09',
+  },
 ];
 
 export const whyUrl = (slug: string) => `/why/${slug}/`;

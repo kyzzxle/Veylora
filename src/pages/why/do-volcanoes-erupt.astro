@@ -1,0 +1,118 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Choose <strong>Magma and eruptions</strong> and start from the <strong>basalt</strong> preset. Press <strong>Start</strong> and watch runny magma rise and pour out as lava flows.',
+  'Now pick the <strong>rhyolite</strong> preset, or raise the <strong>Silica</strong> slider. The magma becomes sticky, bubbles are trapped, and the eruption turns explosive.',
+  'Change <strong>Dissolved gas (water)</strong> on its own and see how much difference gas alone makes. Then switch to <strong>3D volcano</strong> and turn on the <strong>Cutaway view</strong> to see the magma chamber and the conduit.',
+];
+
+const faq = [
+  {
+    q: 'How hot is lava?',
+    a: 'Usually between about 700 °C and 1,200 °C. Runny basalt lava, like that in Hawaii and Iceland, is the hottest. Sticky, silica-rich lava is cooler.',
+  },
+  {
+    q: 'Can scientists predict eruptions?',
+    a: 'Often they can tell when a well-watched volcano is getting restless, from small earthquakes, the ground swelling and changes in the gases it gives off. Predicting the exact day and size of an eruption is still very hard.',
+  },
+  {
+    q: 'How many active volcanoes are there?',
+    a: 'About 1,350 volcanoes on land are considered potentially active, and dozens erupt in a typical year. Many more lie hidden under the oceans, along the mid-ocean ridges.',
+  },
+];
+
+const references = [
+  { text: 'US Geological Survey, Volcano Hazards Program. About Volcanoes.', url: 'https://www.usgs.gov/programs/VHP/about-volcanoes' },
+  { text: 'Smithsonian Institution, Global Volcanism Program.', url: 'https://volcano.si.edu/' },
+  { text: 'Earle, S. (2019). Physical Geology, 2nd edition, Chapter 4: Volcanism. BCcampus Open Education.', url: 'https://opentextbc.ca/physicalgeology2ed/part/chapter-4-volcanism/' },
+];
+---
+
+<WhyLayout
+  slug="do-volcanoes-erupt"
+  description="Why do volcanoes erupt? A clear explanation of how magma forms, why it rises, how dissolved gas drives eruptions and why some volcanoes ooze lava while others explode, with a 3D volcano simulator."
+  short="Deep underground, rock melts into magma. Magma is lighter than the solid rock around it, so it rises and collects in a magma chamber a few kilometres below the surface. It also contains dissolved gases, mostly water vapour and carbon dioxide. As magma rises, the pressure on it drops and the gas comes out as bubbles, like opening a shaken fizzy drink. The expanding bubbles push the magma up and out. Runny magma lets gas escape gently, while sticky magma traps it until it bursts out in an explosion."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="melting">Where magma comes from</h2>
+  <p>
+    Earth’s mantle, the thick layer below the crust, is hot but almost entirely solid. Rock there melts only in special places, and
+    usually only partly:
+  </p>
+  <ul>
+    <li>
+      <strong>Where plates pull apart</strong>, such as at mid-ocean ridges and in Iceland, hot mantle rises and the pressure on it
+      drops. Lower pressure lets it melt.
+    </li>
+    <li>
+      <strong>Where one plate dives under another</strong>, water carried down with the sinking plate is released into the mantle above
+      it. Water lowers the melting temperature of rock, so it melts. This makes the volcanoes of the Pacific “Ring of Fire”.
+    </li>
+    <li>
+      <strong>At hotspots</strong>, such as Hawaii, plumes of unusually hot mantle rise from deep inside Earth and melt as they near the
+      surface.
+    </li>
+  </ul>
+  <p>Molten rock underground is called <strong>magma</strong>. Once it reaches the surface, it is called <strong>lava</strong>.</p>
+
+  <h2 id="rising">Why magma rises</h2>
+  <p>
+    Magma is less dense than the solid rock around it, so it is pushed upwards, much as a cork rises through water. It squeezes
+    through cracks and gathers in a <strong>magma chamber</strong>, often a few kilometres beneath the volcano. As more magma arrives,
+    the pressure in the chamber builds, and the ground above can swell by centimetres or more.
+  </p>
+
+  <h2 id="gas">Gas: the engine of an eruption</h2>
+  <p>
+    Magma contains gases dissolved in it, mostly water vapour, with carbon dioxide and sulfur dioxide. Deep down, high pressure keeps
+    them dissolved, just as the gas in a closed bottle of fizzy drink stays hidden in the liquid. As magma rises towards the surface,
+    the pressure on it drops. The gas comes out of solution and forms bubbles, which grow and grow as they rise.
+  </p>
+  <p>
+    Shake a bottle of fizzy drink and open it, and the bubbles push the drink out of the top. Magma behaves the same way. The
+    expanding bubbles make the magma lighter and force it up the volcano’s pipe, or <strong>conduit</strong>, and out of the vent.
+  </p>
+
+  <h2 id="sticky">Runny magma oozes, sticky magma explodes</h2>
+  <p>
+    What happens next depends mainly on how runny the magma is, which geologists call its <strong>viscosity</strong>. The key ingredient
+    is silica. Silica molecules link into chains and networks, so magma with more silica is thicker and stickier.
+  </p>
+  <ul>
+    <li>
+      <strong>Runny, low-silica magma</strong> (basalt) is hot and flows easily. Gas bubbles escape from it gently, so the eruptions pour
+      out rivers of lava or throw up fountains of glowing spatter. Hawaii and Iceland are famous for these <em>effusive</em> eruptions,
+      which build broad, gently sloping shield volcanoes.
+    </li>
+    <li>
+      <strong>Sticky, high-silica magma</strong> (andesite and rhyolite) traps its bubbles. Pressure builds until the magma shatters into
+      ash and pumice in a violent <em>explosive</em> eruption. Mount St Helens in 1980 and Pinatubo in 1991 erupted like this. Layers of
+      ash and lava build steep stratovolcanoes.
+    </li>
+  </ul>
+
+  <h2 id="hazards">Why eruptions are dangerous</h2>
+  <p>
+    Lava flows usually move slowly enough for people to walk away, although they destroy everything in their path. Explosive eruptions
+    are far more dangerous. They can send ash high into the sky, where it disrupts aircraft, and produce pyroclastic flows: avalanches
+    of hot gas, ash and rock that race down the slopes. Volcanic mudflows, called lahars, can travel tens of kilometres along river
+    valleys. Scientists watch active volcanoes for earthquakes, ground swelling and changes in gas to warn people in time.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li>
+      <strong>“Earth is full of liquid lava under the crust.”</strong> The mantle is almost all solid rock. Magma forms only where special
+      conditions let rock partly melt.
+    </li>
+    <li>
+      <strong>“Lava is the deadliest part of an eruption.”</strong> Ash, pyroclastic flows and lahars cause far more harm.
+    </li>
+    <li>
+      <strong>“All volcanoes explode.”</strong> Many erupt gently, with lava flowing out for weeks or months.
+    </li>
+  </ul>
+</WhyLayout>

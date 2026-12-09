@@ -1,0 +1,109 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Press <strong>Solid</strong>, then <strong>Liquid</strong>, and compare the <strong>Average gap to nearest particle</strong> readout. For most substances, as in this model, the particles sit closer together in the solid, so the solid is denser and sinks.',
+  'Switch <strong>Colour particles by</strong> to <strong>Arrangement</strong> and slowly lower the temperature to watch the particles lock into a regular pattern as the substance freezes.',
+  'Water is the famous exception. At home, fill a plastic cup right to the brim with water, cover it loosely and freeze it: the ice bulges up above the rim, because water expands as it freezes.',
+];
+
+const faq = [
+  {
+    q: 'How much of an iceberg is under the water?',
+    a: 'About nine-tenths. Ice is about 92% as dense as seawater, so only about a tenth of an iceberg shows above the surface. That is where the saying “the tip of the iceberg” comes from.',
+  },
+  {
+    q: 'Why do water pipes burst in winter?',
+    a: 'Water expands by about 9% when it freezes. Trapped inside a pipe, the growing ice pushes outwards with enormous force and can split metal or plastic.',
+  },
+  {
+    q: 'Do other solids float on their own liquids?',
+    a: 'Very few. Solid wax, butter, metals and most other substances sink in their own melted liquid. Water is one of a handful of exceptions, along with silicon, gallium, germanium and bismuth.',
+  },
+];
+
+const references = [
+  { text: 'OpenStax. Chemistry 2e, Section 10.1: Intermolecular Forces (hydrogen bonding and the structure of ice).', url: 'https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces' },
+  { text: 'US Geological Survey, Water Science School. Water Density.', url: 'https://www.usgs.gov/special-topics/water-science-school/science/water-density' },
+  { text: 'US Geological Survey, Water Science School. Ice, Snow, and Glaciers and the Water Cycle.', url: 'https://www.usgs.gov/special-topics/water-science-school/science/ice-snow-and-glaciers-and-water-cycle' },
+];
+---
+
+<WhyLayout
+  slug="does-ice-float-on-water"
+  description="Why does ice float on water when most solids sink? A clear explanation of density, hydrogen bonds and the open structure of ice, why lakes freeze from the top, icebergs and burst pipes, with a states of matter simulator."
+  short="Ice floats because it is less dense than liquid water: the same amount of water takes up about 9% more space as ice. When water freezes, its molecules lock into an open, honeycomb-like pattern held together by hydrogen bonds, with more empty space than in the liquid. Most substances do the opposite and shrink when they freeze, which makes water unusual, and very important for life."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="density">Floating is about density</h2>
+  <p>
+    Whether something floats depends on its <strong>density</strong>: how much mass is packed into each bit of space. An object less
+    dense than the liquid around it floats, and an object more dense sinks. Liquid water has a density of about 1.00 gram per cubic
+    centimetre. Ice has a density of about 0.92 g/cm³. Because ice is less dense, it floats, with about nine-tenths of it below the
+    surface and one-tenth above.
+  </p>
+
+  <h2 id="usual">What usually happens when things freeze</h2>
+  <p>
+    In most substances, the particles in a liquid are close together but moving and sliding past one another. When the liquid cools
+    and freezes, the particles slow down and settle into fixed places, usually packed a little more tightly than before. The solid is
+    then denser than the liquid, so it sinks. Melted wax is a good example: a lump of solid wax sinks to the bottom of a pot of melted
+    wax.
+  </p>
+
+  <h2 id="water">Water is different: hydrogen bonds</h2>
+  <p>
+    A water molecule is made of one oxygen atom and two hydrogen atoms, in a bent shape. The oxygen end is slightly negative and the
+    hydrogen ends are slightly positive, so neighbouring molecules attract one another. These attractions are called
+    <strong>hydrogen bonds</strong>.
+  </p>
+  <p>
+    In liquid water, hydrogen bonds constantly form and break, and the molecules can crowd close together. When water freezes, each
+    molecule locks into place with hydrogen bonds to exactly four neighbours. This forces the molecules into a regular, open,
+    six-sided pattern, a bit like a honeycomb, with gaps in the middle of each ring. The same number of molecules now takes up more
+    space. That is why water expands by about 9% when it freezes, and why ice is less dense than the water it came from.
+  </p>
+  <p>
+    The six-sided pattern also explains why snowflakes have six arms.
+  </p>
+
+  <h2 id="lakes">Why lakes freeze from the top down</h2>
+  <p>
+    Water has one more trick. As it cools, it gets denser until about 4 °C, then becomes slightly less dense again as it approaches
+    0 °C. In winter, the surface of a lake cools and the denser 4 °C water sinks to the bottom. The colder water stays on top, and
+    eventually freezes there.
+  </p>
+  <p>
+    The floating ice then acts like a lid. It insulates the water below, which stays liquid at around 4 °C all winter, so fish,
+    frogs and plants can survive underneath. If ice sank, lakes and seas in cold places could freeze solid from the bottom up, and life
+    in them would be very different.
+  </p>
+
+  <h2 id="effects">Expanding ice in everyday life</h2>
+  <ul>
+    <li><strong>Burst pipes:</strong> water trapped in a pipe expands as it freezes and can split the pipe.</li>
+    <li><strong>Bottles in the freezer:</strong> a full glass bottle of water or a can of fizzy drink can crack or burst.</li>
+    <li>
+      <strong>Breaking rocks:</strong> water seeps into cracks, freezes and widens them, night after night. This freeze–thaw weathering
+      slowly breaks mountains into scree and makes potholes in roads.
+    </li>
+    <li><strong>Icebergs:</strong> huge blocks of fresh-water ice float in the sea, with most of their bulk hidden below the waterline.</li>
+  </ul>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li>
+      <strong>“Ice floats because it has air bubbles in it.”</strong> Bubbles make ice cloudy, but perfectly clear ice floats too. The
+      reason is the open arrangement of the molecules.
+    </li>
+    <li>
+      <strong>“All solids are denser than their liquids.”</strong> Most are, but water is a well-known exception.
+    </li>
+    <li>
+      <strong>“Water is densest at 0 °C.”</strong> Liquid water is densest at about 4 °C, which is why the bottom of a frozen lake stays
+      at about that temperature.
+    </li>
+  </ul>
+</WhyLayout>

@@ -1,0 +1,113 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Open the <strong>rate lab</strong> and lower the <strong>Light intensity</strong> slider. Watch the oxygen and sugar made fall: shorter, dimmer autumn days give a leaf less light to work with.',
+  'Lower the <strong>Temperature</strong> too and see how the rate drops further. Cool weather slows the reactions inside the chloroplast.',
+  'At home: crush a green leaf with a little rubbing alcohol, then dip a strip of coffee filter paper into the green liquid. As it soaks up the paper, a yellow band can separate from the green: the hidden carotenoids.',
+];
+
+const faq = [
+  {
+    q: 'Why do some trees turn red and others yellow?',
+    a: 'All leaves contain yellow and orange carotenoids. Some trees, such as many maples, also make red anthocyanins in autumn. Trees that do not make anthocyanins turn yellow or orange instead.',
+  },
+  {
+    q: 'Why are some autumns more colourful than others?',
+    a: 'Sunny days and cool, but not freezing, nights produce the brightest reds, because the leaf makes more sugar by day and keeps it trapped overnight. A hard early frost or a very wet, cloudy autumn gives duller colours.',
+  },
+  {
+    q: 'Why do pine trees stay green?',
+    a: 'Most conifers keep their needles for several years. The needles are narrow and covered in wax, so they lose little water and survive freezing, and the tree does not need to drop them before winter.',
+  },
+];
+
+const references = [
+  { text: 'USDA Forest Service. The Science of Fall Colors.', url: 'https://www.fs.usda.gov/visit/fall-colors/science-of-fall-colors' },
+  { text: 'SUNY College of Environmental Science and Forestry. Why Leaves Change Color.', url: 'https://www.esf.edu/pubprog/brochure/leaves/leaves.htm' },
+  { text: 'OpenStax. Biology 2e, Section 8.2: The Light-Dependent Reactions of Photosynthesis.', url: 'https://openstax.org/books/biology-2e/pages/8-2-the-light-dependent-reaction-of-photosynthesis' },
+];
+---
+
+<WhyLayout
+  slug="do-leaves-change-colour-in-autumn"
+  description="Why do leaves change colour in autumn? A simple explanation of chlorophyll, the yellow pigments hidden all summer, red anthocyanins, why leaves fall and why some autumns are brighter, with a photosynthesis simulator."
+  short="Leaves are green because they are packed with chlorophyll, the pigment that captures light for photosynthesis. Yellow and orange pigments called carotenoids are in the leaf all summer too, but the green hides them. In autumn, as days shorten and nights cool, the tree stops making chlorophyll and breaks it down. The green fades and the yellows and oranges show through. Some trees also make new red pigments before the leaves fall."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="green">Why leaves are green in summer</h2>
+  <p>
+    A leaf is a food factory. Inside its cells, tiny structures called chloroplasts use the energy of sunlight to turn carbon dioxide
+    and water into sugar, releasing oxygen. This is <strong>photosynthesis</strong>. The light is captured by a pigment called
+    <strong>chlorophyll</strong>. Chlorophyll absorbs mainly red and blue light and reflects green light, so leaves look green.
+  </p>
+  <p>
+    Chlorophyll does not last. Sunlight slowly breaks it down, so all summer the leaf keeps making fresh chlorophyll to replace it.
+    There is so much of it that it hides the other pigments in the leaf.
+  </p>
+
+  <h2 id="hidden">The yellow was there all along</h2>
+  <p>
+    Leaves also contain <strong>carotenoids</strong>, the same family of pigments that make carrots orange and bananas yellow.
+    Carotenoids help chlorophyll by collecting extra light and protecting the leaf from too much sunlight. They are in the leaf from
+    spring onwards, but in summer the chlorophyll is so plentiful that its green covers them up.
+  </p>
+
+  <h2 id="autumn">What changes in autumn</h2>
+  <p>
+    In autumn the days get shorter and the nights get cooler. Trees sense the longer nights. In places with cold winters, a broad,
+    thin leaf would be damaged by frost and would lose water the tree cannot replace from frozen ground, so many trees shed their
+    leaves and rest through the winter.
+  </p>
+  <p>
+    Before it lets go, the tree recycles what it can. It stops making chlorophyll and breaks down the chlorophyll that is left,
+    pulling valuable nutrients such as nitrogen back into its branches and roots for next spring. As the green disappears, the
+    yellow and orange carotenoids, which break down more slowly, are revealed. Nothing has been painted on: the colours were
+    there all summer.
+  </p>
+
+  <h2 id="red">Where the reds come from</h2>
+  <p>
+    Red and purple leaves are different. Those colours come from pigments called <strong>anthocyanins</strong>, which many trees
+    make only in autumn. At the same time as the chlorophyll breaks down, a layer of cells forms where the leaf stalk joins the twig.
+    This layer slowly seals the leaf off, trapping sugar inside it. Bright sunshine and plenty of trapped sugar help the leaf to make
+    anthocyanins. Scientists think they may act like a sunscreen, protecting the leaf while the tree finishes taking back its
+    nutrients.
+  </p>
+  <p>
+    That is why weather matters. A run of sunny days and cool nights gives the most brilliant reds. Cloudy, rainy weather, or an
+    early hard frost that kills the leaves, gives duller colours.
+  </p>
+
+  <h2 id="brown">Brown leaves and falling leaves</h2>
+  <p>
+    Once all the pigments have broken down, what remains are <strong>tannins</strong>, which are brown. That is the colour of most
+    leaves on the ground, and of oak leaves late in autumn. Meanwhile, the sealing layer at the base of the stalk finishes its work.
+    The leaf is held on by just a few strands, and a gust of wind or the weight of rain snaps it off. The scar left on the twig is
+    already sealed, protecting the tree through the winter.
+  </p>
+
+  <h2 id="evergreen">Why some trees stay green</h2>
+  <p>
+    Evergreen trees, such as pines, spruces and holly, keep their leaves through the winter. Their leaves are tough, often narrow, and
+    covered in a waxy layer that stops them drying out or being damaged by frost. They are replaced gradually, a few at a time, over
+    several years. In the tropics, where there is no cold winter, many broad-leaved trees are evergreen too.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li>
+      <strong>“Cold weather paints leaves yellow.”</strong> The yellow is already in the leaf. Shorter days and cooler nights only make
+      the green disappear.
+    </li>
+    <li>
+      <strong>“Leaves die and then fall.”</strong> The tree actively prepares to drop them, taking back nutrients and sealing each stalk
+      first.
+    </li>
+    <li>
+      <strong>“Frost makes the best colours.”</strong> A light chill helps, but a hard frost kills leaves before they colour fully.
+    </li>
+  </ul>
+</WhyLayout>

@@ -1,0 +1,120 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Press <strong>Resting</strong> and read the <strong>Cardiac output</strong>: about 72 beats per minute × 70 mL ≈ 5 litres of blood a minute.',
+  'Press <strong>Running</strong>. The heart rate rises to 150 and each beat pumps more blood, so the output jumps to over 16 litres a minute, more than three times as much.',
+  'Turn on <strong>Follow one blood cell</strong> and compare how quickly it gets round the body at rest and while running. Then try it yourself: count your pulse at your wrist for 15 seconds and multiply by 4, before and after a minute of jogging on the spot.',
+];
+
+const faq = [
+  {
+    q: 'What is a normal resting heart rate?',
+    a: 'For most adults it is between 60 and 100 beats per minute. Children’s hearts beat faster, and very fit athletes can have resting rates in the 40s or 50s.',
+  },
+  {
+    q: 'Why do you breathe faster when you exercise too?',
+    a: 'Your muscles need more oxygen and make more carbon dioxide. Faster, deeper breathing brings more oxygen into the lungs and removes the extra carbon dioxide, while the faster heart carries both to and from the muscles.',
+  },
+  {
+    q: 'Why does regular exercise lower your resting heart rate?',
+    a: 'Training makes the heart muscle stronger, so it pumps more blood with each beat. It then needs fewer beats each minute to supply the body at rest.',
+  },
+];
+
+const references = [
+  { text: 'OpenStax. Anatomy and Physiology 2e, Section 19.4: Cardiac Physiology.', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology' },
+  { text: 'American Heart Association. Target Heart Rates Chart.', url: 'https://www.heart.org/en/healthy-living/fitness/fitness-basics/target-heart-rates' },
+  { text: 'US National Heart, Lung, and Blood Institute. How the Heart Works.', url: 'https://www.nhlbi.nih.gov/health/heart' },
+];
+---
+
+<WhyLayout
+  slug="does-your-heart-beat-faster-when-you-exercise"
+  description="Why does your heart beat faster when you exercise? A clear explanation of oxygen demand, the nervous system, adrenaline, stroke volume and cardiac output, with a heart simulator. General education, not medical advice."
+  short="Working muscles need much more oxygen and fuel than resting ones, and they make more carbon dioxide to get rid of. Blood carries all of these, so the body needs more blood flowing every minute. When you start to exercise, your nervous system and the hormone adrenaline tell the heart to beat faster and to squeeze harder with each beat. Together these can raise the blood pumped from about 5 litres a minute at rest to 20 litres a minute or more."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <div class="callout callout-warn">
+    <p>
+      <strong>For learning only.</strong> This page explains how a healthy body works. It is not medical advice. If you have questions
+      about your own heart or exercise, ask a doctor or nurse. See our <a href="/disclaimer/">medical disclaimer</a>.
+    </p>
+  </div>
+
+  <h2 id="need">Muscles need oxygen</h2>
+  <p>
+    Your muscles get their energy from <strong>cellular respiration</strong>: they combine glucose with oxygen to release energy,
+    producing carbon dioxide and water. A resting muscle needs very little. A muscle working hard, during running, cycling or
+    swimming, can need many times more oxygen every minute, and makes a lot more carbon dioxide and heat that must be carried away.
+  </p>
+  <p>
+    Blood does the carrying. Red blood cells take oxygen from the lungs to the muscles, and blood brings carbon dioxide back to the
+    lungs to be breathed out. To deliver more, the body must push more blood around every minute.
+  </p>
+
+  <h2 id="output">Cardiac output: rate × stroke volume</h2>
+  <p>
+    The amount of blood the heart pumps each minute is called the <strong>cardiac output</strong>. It depends on two things:
+  </p>
+  <ul>
+    <li><strong>Heart rate</strong>: how many times the heart beats each minute.</li>
+    <li><strong>Stroke volume</strong>: how much blood each ventricle pushes out with each beat.</li>
+  </ul>
+  <p>
+    Cardiac output = heart rate × stroke volume. At rest, a typical adult’s heart beats about 70 times a minute and pumps about 70 mL
+    per beat, giving roughly 5 litres a minute: about all the blood in the body, once round every minute. During hard exercise the
+    heart rate may rise to 150 or more and the stroke volume increases too, so the output can reach 20 litres a minute or more. In
+    trained endurance athletes it can be higher still.
+  </p>
+
+  <h2 id="signals">How the heart knows to speed up</h2>
+  <p>
+    The heart has its own built-in pacemaker, a small patch of tissue called the <strong>sinoatrial node</strong>, which sets the
+    rhythm. The brain adjusts that rhythm through the nervous system.
+  </p>
+  <ul>
+    <li>
+      <strong>Nerves:</strong> at rest, a nerve called the vagus nerve gently slows the pacemaker. When exercise starts, this braking
+      eases off and nerves of the “fight or flight” system speed it up and make each contraction stronger. This begins within seconds,
+      even before oxygen runs low.
+    </li>
+    <li>
+      <strong>Adrenaline:</strong> the adrenal glands release the hormone adrenaline into the blood, which also raises heart rate and the
+      force of each beat.
+    </li>
+    <li>
+      <strong>Sensors:</strong> receptors in the muscles, joints and blood vessels detect movement and rising carbon dioxide and send
+      signals to the brain, which keeps the heart rate matched to the effort.
+    </li>
+  </ul>
+  <p>
+    Blood vessels help as well. Vessels supplying the working muscles widen to let more blood in, while vessels to the gut narrow, so
+    the extra blood goes where it is needed most.
+  </p>
+
+  <h2 id="after">After exercise</h2>
+  <p>
+    When you stop, your heart rate does not drop back at once. It stays raised for a few minutes while the body clears extra carbon
+    dioxide and lactate, replaces oxygen and gets rid of heat. How quickly the heart rate falls is one sign of fitness: in fitter
+    people it recovers faster. A commonly used rough guide to the highest heart rate during exercise is 220 minus your age, though
+    real values vary a lot between people.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li>
+      <strong>“The heart only beats faster, it doesn’t beat harder.”</strong> Both happen. Stronger beats push out more blood each time.
+    </li>
+    <li>
+      <strong>“A lower resting heart rate is always a problem.”</strong> In many fit people it is a sign of a strong heart. Any worry about
+      your own heart rate is a question for a doctor.
+    </li>
+    <li>
+      <strong>“The heart speeds up only after you run out of oxygen.”</strong> It starts to speed up within seconds, as soon as you begin
+      moving, guided by the nervous system.
+    </li>
+  </ul>
+</WhyLayout>
