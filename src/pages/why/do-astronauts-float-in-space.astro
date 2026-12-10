@@ -1,0 +1,94 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Press the <strong>Circular</strong> preset and turn on <strong>Show velocity and gravity arrows</strong>. Gravity always points at the star, yet the planet never gets closer: it is falling all the time, but moving sideways fast enough to keep missing.',
+  'Lower the <strong>Launch speed</strong> and launch again. Too slow, and the orbit squashes into an ellipse that dips much closer to the star. That is a fall that only just misses.',
+  'Now press <strong>Escape</strong>. Fast enough, and the planet curves away and never comes back. An orbit sits in between: exactly fast enough to keep falling around, not into, the thing it orbits.',
+];
+
+const faq = [
+  {
+    q: 'Is there really no gravity in space?',
+    a: 'There is gravity everywhere in space. It gets weaker with distance, but slowly: at the height of the International Space Station it is still about 90% as strong as on the ground. Gravity is what keeps the Moon going round the Earth, and the Earth going round the Sun.',
+  },
+  {
+    q: 'Why do people say “zero gravity” then?',
+    a: 'Because that is what it feels like. Scientists prefer the word microgravity, or say that astronauts are weightless. Weight is the push of the floor on you, and in free fall there is no floor pushing.',
+  },
+  {
+    q: 'Can you feel weightless on Earth?',
+    a: 'For a moment, yes. At the top of a roller-coaster drop, or when a lift starts going down quickly, you are briefly falling and feel lighter. Special aircraft fly up-and-down curves to give about 20 to 25 seconds of weightlessness at a time, so astronauts can train.',
+  },
+];
+
+const references = [
+  { text: 'NASA. What Is Microgravity? (Grades 5–8).', url: 'https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/' },
+  { text: 'OpenStax. University Physics Volume 1, Section 13.4: Satellite Orbits and Energy.', url: 'https://openstax.org/books/university-physics-volume-1/pages/13-4-satellite-orbits-and-energy' },
+];
+---
+
+<WhyLayout
+  slug="do-astronauts-float-in-space"
+  description="Why do astronauts float on the International Space Station when Earth's gravity there is still about 90% as strong as on the ground? A clear explanation of free fall, orbits and weightlessness, with an orbits simulator."
+  short="Astronauts do not float because there is no gravity. At the height of the International Space Station, Earth's gravity is still about 90% as strong as on the ground. They float because they are falling all the time. The station and everyone inside it fall together, so nothing presses on anything else. They never hit the ground because they are also moving sideways at about 28,000 kilometres an hour: as they fall, the curved Earth drops away beneath them, so they keep falling around it. That is what an orbit is."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="myth">The common idea: “there's no gravity up there”</h2>
+  <p>
+    Videos from the space station show astronauts drifting, water floating as wobbling balls and pens hanging in the air, so it is
+    natural to think gravity has been switched off. But the station is only about 400 kilometres up. That is roughly the distance from
+    London to Paris, or a few hours' drive. Earth's gravity does not stop at that height. It is about 90% as strong as on the surface,
+    so if you could climb a giant tower all the way up to the station, you would still feel about 90% as heavy as you do on
+    the ground.
+  </p>
+
+  <h2 id="falling">Floating is really falling</h2>
+  <p>
+    Imagine you are in a lift and the cable snaps. You, the lift and everything in it fall at exactly the same rate, because gravity
+    makes all objects fall with the same acceleration. Nothing presses on the floor, so you would feel weightless, and a pen you let go
+    would seem to hang in front of you. (Lifts have brakes, so this does not really happen.)
+  </p>
+  <p>
+    The space station is like that lift, except it never stops falling. The station, the astronauts and every object on board are all
+    falling towards Earth together, so they appear to float compared with one another. Scientists call this <strong>free fall</strong>, and
+    the floating feeling <strong>weightlessness</strong> or <strong>microgravity</strong>.
+  </p>
+
+  <h2 id="sideways">So why don't they crash?</h2>
+  <p>
+    Throw a ball and it curves down to the ground. Throw it faster and it lands further away. Isaac Newton imagined firing a cannonball
+    from a very tall mountain, faster and faster. At one special speed, the ball curves down at exactly the same rate as the round Earth
+    curves away beneath it. It keeps falling, but never lands. It is in orbit.
+  </p>
+  <p>
+    The space station moves sideways at about 28,000 kilometres per hour (about 17,500 miles per hour). At that speed it goes all the
+    way round the Earth in about an hour and a half, so astronauts see around 16 sunrises every day. Gravity bends its path into a
+    circle around the planet. Without gravity it would fly off in a straight line into space.
+  </p>
+
+  <h2 id="everyday">The same idea all around you</h2>
+  <ul>
+    <li><strong>The Moon</strong> is falling around the Earth in the same way, just much further away and more slowly.</li>
+    <li><strong>The Earth</strong> is falling around the Sun once a year.</li>
+    <li>
+      <strong>Roller coasters and trampolines</strong> give a brief taste of it: at the top of a drop, or at the top of a bounce, you are
+      falling freely and feel almost weightless.
+    </li>
+  </ul>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li><strong>“There is no gravity in space.”</strong> Gravity reaches everywhere. It gets weaker with distance, but never reaches zero.</li>
+    <li>
+      <strong>“Astronauts float because they are above the air.”</strong> Air has nothing to do with gravity. The Moon has no air, and things
+      still fall there.
+    </li>
+    <li>
+      <strong>“Orbiting means you have escaped gravity.”</strong> Orbiting only works because of gravity. It is what keeps bending the path
+      round.
+    </li>
+  </ul>
+</WhyLayout>

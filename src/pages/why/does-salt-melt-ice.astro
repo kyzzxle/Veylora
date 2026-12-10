@@ -1,0 +1,87 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Choose <strong>Table salt</strong> and add it with <strong>+10 g</strong>. Watch the salt break apart into tiny particles that spread out among the water molecules. These dissolved particles are what get in the way of freezing.',
+  'Keep adding salt until no more dissolves and the solution is saturated. Fully salty water like this does not freeze until about −21 °C.',
+  'Try it at home: put two ice cubes on separate saucers and sprinkle salt on one. Within minutes the salted cube is wet and pitted. Then lay a piece of thread on another ice cube, sprinkle a little salt over it, wait a minute, and you can lift the cube with the thread as the melted water refreezes.',
+];
+
+const faq = [
+  {
+    q: 'Does salt make ice colder?',
+    a: 'Yes, surprisingly. Melting needs heat, and when salt makes ice melt, that heat is taken from the ice and water themselves. A mixture of ice and salt can get well below 0 °C, which is how old-fashioned ice-cream makers froze the cream.',
+  },
+  {
+    q: 'Why doesn’t the sea freeze as easily as a lake?',
+    a: 'Seawater is salty, so it has to get colder than fresh water before it freezes: about −2 °C instead of 0 °C. That is one reason the open sea rarely freezes except near the poles.',
+  },
+  {
+    q: 'Is road salt bad for the environment?',
+    a: 'It can be. Salt washes off roads into soil, rivers and lakes, where it can harm plants and freshwater life, and it speeds up rusting on cars and bridges. Many places try to use only as much as they need.',
+  },
+];
+
+const references = [
+  { text: 'OpenStax. Chemistry 2e, Section 11.4: Colligative Properties (freezing point depression and de-icing).', url: 'https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties' },
+  { text: 'OpenStax. Chemistry 2e, Section 11.1: The Dissolution Process.', url: 'https://openstax.org/books/chemistry-2e/pages/11-1-the-dissolution-process' },
+];
+---
+
+<WhyLayout
+  slug="does-salt-melt-ice"
+  description="How does salt melt ice on roads when it isn't hot? A clear explanation of freezing point depression, why salty water freezes below 0 °C, why salt makes ice colder, and the limits of road salt, with a solutions simulator."
+  short="Salt does not heat ice. It melts it by changing the temperature at which water freezes. Ice always has a very thin film of liquid water on its surface. Salt dissolves in that water, and the dissolved salt particles get in the way of water molecules locking together into ice. Salty water therefore has to get colder than 0 °C before it can freeze. So at, say, −5 °C, ice touching salty water melts, and the melted water dissolves more salt and keeps the process going."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="puzzle">The puzzle</h2>
+  <p>
+    On a frosty morning, road crews spread salt on icy roads, and within a while the ice turns to slush. But salt is not hot. Sprinkle it on
+    your hand and it does not feel warm at all. So where does the melting come from?
+  </p>
+
+  <h2 id="balance">Ice is always melting and freezing</h2>
+  <p>
+    At 0 °C, ice and water can sit together. Even then, things are busy at the surface: some water molecules are breaking free of the ice,
+    while others are joining it. When the two happen at the same rate, the amount of ice stays the same.
+  </p>
+  <p>
+    Freezing needs water molecules to bump into the ice and lock into place. Melting only needs molecules to break away.
+  </p>
+
+  <h2 id="salt">What salt does</h2>
+  <p>
+    Salt dissolves in the thin layer of liquid water on the ice, splitting into tiny charged particles called ions. These ions crowd among the
+    water molecules, so fewer water molecules reach the ice to join it. Molecules keep breaking away from the ice at the same rate, but fewer
+    join, so overall the ice melts.
+  </p>
+  <p>
+    To make salty water freeze, you have to cool it further than pure water. This is called <strong>freezing point depression</strong>. The
+    more salt dissolved, the lower the freezing point, down to about −21 °C for water holding as much salt as it can.
+  </p>
+
+  <h2 id="limits">Why salt has limits</h2>
+  <ul>
+    <li>
+      <strong>It needs a little liquid water to start.</strong> On very cold, dry ice, salt can sit on top for a long time before it does
+      anything.
+    </li>
+    <li>
+      <strong>It slows down in hard frosts.</strong> The colder it gets, the more slowly salt melts ice. In very cold places, road crews
+      often use other salts, such as calcium chloride, which lower the freezing point further, or spread sand and grit for grip.
+    </li>
+    <li><strong>It washes away.</strong> As the melted water drains off, the salt goes with it, so it may need spreading again.</li>
+  </ul>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li><strong>“Salt heats up the ice.”</strong> It does not give out heat. If anything, the ice and salt mixture gets colder as it melts.</li>
+    <li><strong>“Salt works at any temperature.”</strong> It works best a little below freezing and becomes slow in very cold weather.</li>
+    <li>
+      <strong>“Sugar wouldn't work.”</strong> Any substance dissolved in water lowers its freezing point. Salt is used because it is cheap,
+      dissolves well and splits into two particles, so a little goes a long way.
+    </li>
+  </ul>
+</WhyLayout>

@@ -1,0 +1,88 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Choose the activity <strong>What temperature really is</strong> and move the <strong>Temperature</strong> slider. Temperature is how fast the particles jiggle. A metal spoon and a wooden spoon in the same room have particles jiggling at the same average speed: they are at the same temperature.',
+  'Switch to <strong>Mix hot and cold water</strong> and watch heat flow from the hotter water to the colder water until they reach the same temperature. Your hand and a cool spoon do the same thing: heat flows out of your warmer skin.',
+  'Try it at home: put a metal spoon and a wooden spoon (or a metal and a plastic object) side by side for an hour, then hold one in each hand. The metal feels colder, even though both are at room temperature.',
+];
+
+const faq = [
+  {
+    q: 'Why does a tiled floor feel colder than a carpet?',
+    a: 'For the same reason. The tile and the carpet are at the same temperature, but tile conducts heat away from your bare feet much faster. Carpet is full of trapped air, which is a very poor conductor, so it feels warm.',
+  },
+  {
+    q: 'Does metal always feel colder?',
+    a: 'Only when it is colder than your skin. On a hot sunny day, a metal slide or car bonnet hotter than your skin feels much hotter than wood at the same temperature, because the metal pours heat into you quickly.',
+  },
+  {
+    q: 'Why do saucepans have wooden or plastic handles?',
+    a: 'Wood and plastic are poor conductors of heat, so the handle stays cool enough to hold while the metal pan heats the food quickly.',
+  },
+];
+
+const references = [
+  { text: 'OpenStax. College Physics 2e, Section 14.5: Conduction.', url: 'https://openstax.org/books/college-physics-2e/pages/14-5-conduction' },
+  { text: 'OpenStax. University Physics Volume 2, Section 1.6: Mechanisms of Heat Transfer.', url: 'https://openstax.org/books/university-physics-volume-2/pages/1-6-mechanisms-of-heat-transfer' },
+];
+---
+
+<WhyLayout
+  slug="does-metal-feel-colder-than-wood"
+  description="Why does a metal spoon feel colder than a wooden one when both are at room temperature? A clear explanation of heat conduction, what your skin really senses, tiled floors and saucepan handles, with a heat simulator."
+  short="A metal spoon and a wooden spoon left in the same room are at the same temperature. The metal feels colder because it conducts heat much better. Your hand is warmer than the room, so heat flows out of your skin into whatever you touch. Metal carries that heat away very quickly, so the skin it touches cools down fast. Wood is a poor conductor, so it takes very little heat and your skin stays warm. Your skin does not measure the temperature of the object; it senses how quickly it is losing heat."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="puzzle">The puzzle</h2>
+  <p>
+    Leave a metal spoon and a wooden spoon on a table overnight. In the morning, a thermometer would show them at exactly the same
+    temperature as the room. Yet pick them up and the metal one feels clearly colder. Something must be wrong: either the thermometer or
+    your hand. It is your hand.
+  </p>
+
+  <h2 id="flow">Heat always flows from hot to cold</h2>
+  <p>
+    Your skin is usually at around 30 to 35 °C, while a room is often about 20 °C. When you touch something at room temperature, heat
+    flows from your warmer skin into the cooler object. How fast it flows depends on the material. Passing heat through a material by
+    touch is called <strong>conduction</strong>.
+  </p>
+  <p>
+    Metals are excellent conductors. Their particles are packed closely and they contain electrons that move freely, which carry energy
+    quickly from place to place. Wood, plastic, cloth and especially air are poor conductors, called <strong>insulators</strong>. Steel
+    conducts heat about a hundred times better than wood, and copper or aluminium over a thousand times better.
+  </p>
+
+  <h2 id="skin">What your skin really senses</h2>
+  <p>
+    The nerve endings in your skin that sense warmth and cold respond to the temperature of the skin itself, not of the object. When you
+    hold metal, heat drains from your fingers so fast that the skin there cools quickly, and your nerves report “cold”. When you hold wood,
+    only a little heat leaves, the skin stays close to its normal temperature, and the wood feels neutral or even warm.
+  </p>
+  <p>
+    So your sense of touch is really measuring how fast you are losing (or gaining) heat. That is very useful for avoiding harm, but it is
+    a poor thermometer.
+  </p>
+
+  <h2 id="everyday">Everyday examples</h2>
+  <ul>
+    <li><strong>Tiled floors and carpets:</strong> both at the same temperature, but tiles feel cold under bare feet and carpet feels warm.</li>
+    <li><strong>Saucepans:</strong> a metal base spreads heat to the food quickly, while a wooden or plastic handle stays cool enough to hold.</li>
+    <li><strong>Winter coats:</strong> they keep you warm by trapping air, a very poor conductor, not by making heat.</li>
+    <li><strong>A cold metal bench</strong> in winter feels much colder to sit on than a wooden one beside it.</li>
+  </ul>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li><strong>“Metal is colder than wood.”</strong> Left in the same place, they are at the same temperature. They only feel different.</li>
+    <li>
+      <strong>“Metal gives out cold.”</strong> There is no such thing as cold flowing. Heat flows out of your hand into the metal, which makes
+      your hand cooler.
+    </li>
+    <li>
+      <strong>“A coat warms you up.”</strong> A coat makes no heat. It slows down the heat your body loses, so you stay warm.
+    </li>
+  </ul>
+</WhyLayout>

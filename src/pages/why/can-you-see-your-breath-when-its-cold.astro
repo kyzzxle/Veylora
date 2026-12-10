@@ -1,0 +1,82 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Turn on <strong>Show process names</strong> and turn up the <strong>Sunshine</strong>. Watch water evaporate from the ocean into <strong>Water vapour (invisible gas)</strong>, then rise, cool and condense into clouds. Your breath does the same thing in a single second.',
+  'Watch the <strong>In the air</strong> readout. Most of the water in the air is invisible vapour; only when it condenses does it become droplets you can see.',
+  'Try it at home: breathe slowly onto a cold mirror or window. The fog that appears is the water vapour from your breath turning into tiny droplets on the cold glass.',
+];
+
+const faq = [
+  {
+    q: 'Is the cloud from a kettle steam?',
+    a: 'Not quite. Steam, water as a gas, is invisible. If you look closely at a boiling kettle, there is a small clear gap right at the spout. The white cloud forms a little further out, where the steam cools and condenses into tiny droplets.',
+  },
+  {
+    q: 'Why do glasses fog up when you come indoors in winter?',
+    a: 'The lenses are cold from being outside. Warm, damp indoor air touching them cools down, and its water vapour condenses into tiny droplets on the glass, just like breath on a cold window.',
+  },
+  {
+    q: 'Why do aeroplanes leave white trails?',
+    a: 'Aircraft engines give out hot, moist exhaust. High up, the air is very cold, so the water vapour condenses and freezes into ice crystals, making a long line of cloud called a contrail.',
+  },
+];
+
+const references = [
+  { text: 'OpenStax. College Physics 2e, Section 13.6: Humidity, Evaporation, and Boiling (dew point and condensation).', url: 'https://openstax.org/books/college-physics-2e/pages/13-6-humidity-evaporation-and-boiling' },
+  { text: 'OpenStax. Anatomy and Physiology 2e, Section 22.1: Organs and Structures of the Respiratory System (warming and humidifying air).', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system' },
+];
+---
+
+<WhyLayout
+  slug="can-you-see-your-breath-when-its-cold"
+  description="Why can you see your breath on a cold day but not a warm one? A clear explanation of water vapour, condensation and dew point, why kettle steam and contrails form, and how your breath makes a tiny cloud, with a water cycle simulator."
+  short="The air you breathe out is warm and full of water vapour, an invisible gas. Your airways add the water as the air passes through them. On a cold day, your breath meets much colder air and cools very quickly. Cold air cannot hold as much water vapour as warm air, so some of the vapour condenses into millions of tiny water droplets. Together they scatter light and form a small cloud you can see. On a warm day, your breath does not cool enough for this to happen, so the vapour stays invisible."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="puzzle">The puzzle</h2>
+  <p>
+    You breathe out about the same way all year round. Yet on a cold morning, every breath makes a little white puff, and on a summer
+    afternoon you see nothing at all. The water is in your breath both times. What changes is whether you can see it.
+  </p>
+
+  <h2 id="vapour">Your breath is full of invisible water</h2>
+  <p>
+    As air travels through your nose, throat and lungs, it is warmed to body temperature and picks up moisture from the damp linings of your
+    airways. By the time you breathe out, the air is warm and carrying a lot of water, but as <strong>water vapour</strong>: single water
+    molecules mixed in with the air. Water vapour is a gas, and like the rest of air, it is invisible.
+  </p>
+
+  <h2 id="cooling">Cold air holds less water vapour</h2>
+  <p>
+    How much water vapour air can hold depends on its temperature. Warm air can hold much more than cold air. When moist air cools down
+    far enough, it reaches a temperature called the <strong>dew point</strong>. Below that, there is more water vapour than the air can
+    hold, and some of it <strong>condenses</strong>: the water molecules join together into tiny liquid droplets.
+  </p>
+  <p>
+    On a cold day, your warm, damp breath mixes with the cold air and cools below its dew point within a moment. Millions of droplets form,
+    each far too small to see on its own, but together they scatter light and look white. You have made a tiny cloud. As it spreads out
+    and mixes with more dry air, the droplets evaporate again and the cloud vanishes.
+  </p>
+
+  <h2 id="clouds">Real clouds form the same way</h2>
+  <p>
+    Clouds in the sky are made in the same way. Moist air rises, cools as it goes up, and when it reaches its dew point the vapour condenses
+    into droplets, or into ice crystals if it is cold enough. Fog is simply a cloud that forms near the ground.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li>
+      <strong>“The cloud is water vapour.”</strong> Water vapour is invisible. What you see are tiny droplets of liquid water that formed when
+      the vapour cooled.
+    </li>
+    <li>
+      <strong>“Your breath only has water in it in winter.”</strong> It is always moist. It only becomes visible when the air around you is cold
+      enough to make the vapour condense.
+    </li>
+    <li><strong>“The white cloud from a kettle is steam.”</strong> Real steam is invisible; the white cloud is condensed droplets.</li>
+  </ul>
+</WhyLayout>

@@ -1,0 +1,98 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Choose <strong>Cat (vertebrate)</strong> and the stimulus <strong>Touch</strong>, then press <strong>Apply stimulus</strong>. Step through with <strong>Next step →</strong> to follow the signal from the skin receptor, along a nerve, to the brain and spinal cord.',
+  'Compare the cat with the <strong>Hydra (nerve net)</strong>. A brain is what lets an animal combine signals, make predictions and decide how strongly to react.',
+  'Try it yourself: stroke the sole of your foot or your side lightly with your own fingers, then ask someone else to do exactly the same. Notice how different the two feel.',
+];
+
+const faq = [
+  {
+    q: 'Can anyone tickle themselves?',
+    a: 'In experiments, almost everyone rates their own touch as much less tickly than the same touch from someone else. Researchers have found that a short delay between your movement and the touch can make it feel more tickly, because your brain’s prediction no longer matches.',
+  },
+  {
+    q: 'Why does the brain cancel your own touch?',
+    a: 'Your body is constantly touching itself: your tongue in your mouth, your arms against your sides, your feet in your shoes. Turning down these expected feelings helps the brain notice touches from the outside world, which are more likely to matter.',
+  },
+  {
+    q: 'Does this happen with other senses too?',
+    a: 'Yes. Your eyes jump several times every second, yet the world looks steady, partly because the brain predicts the effect of those movements and allows for them.',
+  },
+];
+
+const references = [
+  { text: 'Blakemore, S.-J., Wolpert, D. M. and Frith, C. D. (1998). Central cancellation of self-produced tickle sensation. Nature Neuroscience 1, 635–640.', url: 'https://doi.org/10.1038/2870' },
+  { text: 'Blakemore, S.-J., Frith, C. D. and Wolpert, D. M. (1999). Spatio-temporal prediction modulates the perception of self-produced stimuli. Journal of Cognitive Neuroscience 11, 551–559.', url: 'https://doi.org/10.1162/089892999563607' },
+  { text: 'Shergill, S. S., Bays, P. M., Frith, C. D. and Wolpert, D. M. (2003). Two eyes for an eye: the neuroscience of force escalation. Science 301, 187.', url: 'https://doi.org/10.1126/science.1085327' },
+];
+---
+
+<WhyLayout
+  slug="cant-you-tickle-yourself"
+  description="Why can't you tickle yourself? A clear explanation of how your brain predicts the feeling of your own movements and turns it down, the experiments that showed it, and what it means for everyday life, with a nervous system simulator."
+  short="Whenever you move, your brain sends a copy of the movement command to the parts that predict what it will feel like. When your own fingers touch your skin, the feeling matches the prediction, so the brain turns it down, and the tickle almost disappears. When someone else tickles you, the brain cannot predict exactly when and where the touch will come, so you feel it at full strength. Experiments have shown that a touch you cause yourself produces less activity in the touch-sensing part of the brain."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="test">Try it right now</h2>
+  <p>
+    Lightly stroke the palm of your hand, the sole of your foot or your side with your own fingers. It probably feels like… not much.
+    Yet the same touch from someone else can make you squirm and laugh. The skin is the same, and the nerves are the same. The difference
+    is in your brain.
+  </p>
+
+  <h2 id="predict">Your brain predicts its own movements</h2>
+  <p>
+    Every time your brain tells a muscle to move, it also makes a quick prediction of what that movement should feel like. Scientists
+    sometimes call this a <strong>copy</strong> of the movement command. When the real feeling arrives from your skin, the brain compares it
+    with the prediction.
+  </p>
+  <ul>
+    <li><strong>If they match</strong> (you touched yourself), the feeling is turned down. It is expected, so it is not news.</li>
+    <li><strong>If they do not match</strong> (someone else touched you), the feeling comes through at full strength, because it might matter.</li>
+  </ul>
+  <p>
+    A tickle depends heavily on surprise, so when the brain knows exactly what is coming, there is very little tickle left.
+  </p>
+
+  <h2 id="experiments">How scientists tested it</h2>
+  <p>
+    In the late 1990s, researchers in London scanned people's brains while their palm was stroked, either by their own movement or by a
+    machine. The self-made touch produced less activity in the part of the brain that handles touch. In the same series of experiments,
+    people consistently rated their own touch as less tickly.
+  </p>
+  <p>
+    In a clever follow-up, people moved a handle that controlled a robot arm, which then stroked their palm. When the robot copied their
+    movement straight away, the touch felt only a little tickly. When the robot added a small delay, of a fraction of a second, or moved in a
+    slightly different direction, the touch felt more and more tickly. The less the feeling matched the brain's prediction, the more it
+    tickled.
+  </p>
+
+  <h2 id="everyday">Why it matters in everyday life</h2>
+  <ul>
+    <li>
+      <strong>Noticing the world:</strong> your body touches itself all day long. Turning those feelings down lets you notice a fly landing on
+      your arm.
+    </li>
+    <li>
+      <strong>Why arguments can escalate:</strong> in a 2003 experiment, pairs of people took turns pressing on each other's finger, each trying
+      to match the force they had just felt. Because each person felt their own press as weaker than it really was, they pressed harder each
+      time, and the force grew by about 40% with every turn.
+    </li>
+  </ul>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li>
+      <strong>“You can't tickle yourself because your skin knows it's you.”</strong> Your skin sends the same signals either way. It is the brain
+      that changes how strongly you feel them.
+    </li>
+    <li>
+      <strong>“It's just because you know it's coming.”</strong> Knowing helps, but timing is key: in experiments, even a fraction-of-a-second
+      delay between your movement and the touch made it more tickly.
+    </li>
+  </ul>
+</WhyLayout>

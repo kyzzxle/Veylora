@@ -131,6 +131,41 @@ export const whyArticles: WhyArticle[] = [
     sim: 'anatomy-physiology/heart-circulation',
     published: '2026-12-09',
   },
+  {
+    slug: 'do-astronauts-float-in-space',
+    question: 'Why do astronauts float if there’s still gravity in space?',
+    teaser: 'At the space station, gravity is still about 90% as strong as on the ground. Astronauts float because they are falling all the time, and moving sideways so fast that they keep missing the Earth.',
+    sim: 'astronomy/orbits-gravity',
+    published: '2026-12-10',
+  },
+  {
+    slug: 'does-metal-feel-colder-than-wood',
+    question: 'Why does metal feel colder than wood at the same temperature?',
+    teaser: 'Both are at room temperature. Metal conducts heat away from your skin much faster, and your skin senses that heat loss as cold.',
+    sim: 'physics/heat-temperature',
+    published: '2026-12-10',
+  },
+  {
+    slug: 'cant-you-tickle-yourself',
+    question: 'Why can’t you tickle yourself?',
+    teaser: 'Your brain predicts what your own touch will feel like and turns it down. Someone else’s touch can’t be predicted, so you feel it at full strength.',
+    sim: 'zoology/nervous-systems',
+    published: '2026-12-10',
+  },
+  {
+    slug: 'does-salt-melt-ice',
+    question: 'Why does salt melt ice on roads?',
+    teaser: 'Salt isn’t hot. It dissolves into the thin film of water on ice and gets in the way of freezing, so salty water must get colder than 0 °C to freeze.',
+    sim: 'chemistry/solutions-and-solubility',
+    published: '2026-12-10',
+  },
+  {
+    slug: 'can-you-see-your-breath-when-its-cold',
+    question: 'Why can you see your breath on a cold day?',
+    teaser: 'Your breath is full of invisible water vapour. Cold air cools it so fast that the vapour condenses into tiny droplets: a little cloud.',
+    sim: 'earth-science/water-cycle',
+    published: '2026-12-10',
+  },
 ];
 
 export const whyUrl = (slug: string) => `/why/${slug}/`;
