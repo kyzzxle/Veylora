@@ -201,6 +201,13 @@ export const whyArticles: WhyArticle[] = [
     sim: 'chemistry/gas-laws',
     published: '2026-12-11',
   },
+  {
+    slug: 'does-a-spinning-skater-speed-up',
+    question: 'Why does a spinning skater speed up when they pull their arms in?',
+    teaser: 'Nobody pushes them. A spinning skater keeps the same amount of spin, so moving mass closer to the middle makes them turn faster.',
+    sim: 'physics/rotational-motion',
+    published: '2026-12-11',
+  },
 ];
 
 export const whyUrl = (slug: string) => `/why/${slug}/`;

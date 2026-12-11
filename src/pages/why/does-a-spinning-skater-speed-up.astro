@@ -1,0 +1,89 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Set <strong>Explore</strong> to <strong>Angular momentum</strong>. A person sits on a spinning stool. Press <strong>Give a spin</strong>, then use the <strong>Arm presets</strong> to switch between <strong>Arms out</strong> and <strong>Arms in</strong>.',
+  'Watch the <strong>Angular velocity ω</strong> and the <strong>Moment of inertia I</strong>. When the arms come in, I drops and ω rises, but <strong>Angular momentum L = I ω</strong> stays the same.',
+  'Tick <strong>Holding 2 kg dumbbells</strong> and try again. With more mass to move in and out, the change in speed is even bigger.',
+  'Try it yourself (slowly and safely): sit on a spinning office chair, hold something a little heavy in each hand with your arms out, ask someone to give you a gentle spin, then pull your arms in. Keep your feet off the floor and stop if you feel dizzy.',
+];
+
+const faq = [
+  {
+    q: 'Where does the extra speed come from?',
+    a: 'From the skater’s own muscles. Pulling the arms in against their tendency to swing outwards takes work, and that work becomes extra rotational energy. The angular momentum stays the same, but the energy of the spin goes up.',
+  },
+  {
+    q: 'How do skaters slow down again?',
+    a: 'They do the opposite: they stretch their arms and a leg out. Spreading the mass away from the middle increases the moment of inertia, so the spin slows down. Friction from the ice then slowly takes the rest of the spin away.',
+  },
+  {
+    q: 'Does this only happen to skaters?',
+    a: 'No. Divers and gymnasts tuck in to flip faster and open out to slow down. A shrinking cloud of gas spins faster as it collapses, which is why young stars and planets spin, and why collapsed stars can spin very fast.',
+  },
+];
+
+const references = [
+  { text: 'Ling SJ, Sanny J, Moebs W. University Physics Volume 1, Section 11.3: Conservation of Angular Momentum. OpenStax, 2016.', url: 'https://openstax.org/books/university-physics-volume-1/pages/11-3-conservation-of-angular-momentum' },
+  { text: 'Urone PP, Hinrichs R. College Physics 2e, Section 10.5: Angular Momentum and Its Conservation (Example 10.14, a spinning skater). OpenStax, 2022.', url: 'https://openstax.org/books/college-physics-2e/pages/10-5-angular-momentum-and-its-conservation' },
+];
+---
+
+<WhyLayout
+  slug="does-a-spinning-skater-speed-up"
+  description="Why does a spinning ice skater speed up when they pull their arms in? A clear explanation of angular momentum and moment of inertia, with a worked example, an office-chair experiment and a rotational motion simulator."
+  short="A spinning skater has a certain amount of spin, called angular momentum, and the ice barely twists them, so that amount stays the same. Angular momentum depends on how fast they turn and on how far their mass is from the middle (the moment of inertia). When the skater pulls their arms in, their mass moves closer to the middle, so the moment of inertia gets smaller. To keep the same angular momentum, they must turn faster. Nobody pushes them: the speed comes from pulling the arms in."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="puzzle">The puzzle</h2>
+  <p>
+    A figure skater starts a slow spin with arms stretched wide. Then they pull their arms in tight, and suddenly they are spinning so fast they
+    become a blur. Their skates are not pushing on the ice, and nobody gives them a shove. So where does the extra speed come from?
+  </p>
+
+  <h2 id="amount">Spin is something you keep</h2>
+  <p>
+    A spinning object has an amount of spin called <strong>angular momentum</strong>. Just as a moving object keeps its momentum unless a force acts
+    on it, a spinning object keeps its angular momentum unless something twists it from outside. That outside twist is called a
+    <strong>torque</strong>.
+  </p>
+  <p>
+    A skater on ice gets almost no twist from outside. The ice is slippery, so there is very little friction, and what friction there is acts
+    right at the point they spin on. So the net torque is tiny, and a skater’s angular momentum stays almost exactly the same during a spin.
+    That is why a skater can spin for quite a long time.
+  </p>
+
+  <h2 id="inertia">Where the mass is matters</h2>
+  <p>
+    Angular momentum is <strong>L = I ω</strong>. Here ω is how fast the skater turns, and I is the <strong>moment of inertia</strong>: a measure of
+    how far the mass is spread out from the middle. Mass far from the middle counts for much more than mass close to it, so arms stretched out give
+    a big moment of inertia, and arms pulled in give a small one.
+  </p>
+  <p>
+    Now put the two ideas together. When the skater pulls their arms in, I gets smaller. But L cannot change. The only way I × ω can stay the same
+    is for ω to get bigger: the skater must spin faster.
+  </p>
+
+  <h2 id="numbers">How much faster?</h2>
+  <p>
+    A worked example in OpenStax College Physics uses a 60 kg skater. With arms out, the moment of inertia is about 2.34 kg·m²; with arms in, about
+    0.363 kg·m², roughly six and a half times smaller. If they start spinning at 0.8 turns per second with arms out, pulling the arms in takes them
+    to about <strong>5.16 turns per second</strong>. Top skaters really do reach spin rates like this.
+  </p>
+
+  <h2 id="energy">The energy comes from the arms</h2>
+  <p>
+    The angular momentum stays the same, but the energy of the spin does not. It goes up. The extra energy comes from the work the skater does
+    pulling their arms in against their tendency to fly outwards. To slow down, the skater spreads their arms and a leg out again, making the moment
+    of inertia bigger, and the spin slows.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li><strong>“The skater pushes harder with their feet.”</strong> The speed-up happens with no push from the ice at all.</li>
+    <li><strong>“Spinning things need a push to keep spinning.”</strong> Only a change in spin needs a twist; with no twist, the spin carries on.</li>
+    <li><strong>“If the spin is kept, the energy is kept too.”</strong> The angular momentum stays the same, but the spin’s energy rises.</li>
+  </ul>
+</WhyLayout>
