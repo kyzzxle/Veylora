@@ -1,0 +1,84 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Turn on <strong>Follow one blood cell</strong> and watch it travel from the lungs to the body and back. Like most diagrams, the simulator colours blood red when it carries plenty of oxygen and blue when it carries less, but the blue is only a label colour: real blood is always red.',
+  'Set the <strong>Activity level</strong> to Running and watch more blood pass through the lungs each minute to pick up oxygen.',
+  'Look at the veins on the inside of your wrist in daylight, then compare them with the skin beside them. The vein is not sending out extra blue light; it is sending back less red light than the skin around it.',
+];
+
+const faq = [
+  {
+    q: 'Is blood blue until it touches air?',
+    a: 'No. Blood taken from a vein flows straight into a sealed tube and never meets the air, yet it is dark red in the tube. Blood that has given up oxygen is a darker, duskier red, not blue.',
+  },
+  {
+    q: 'Why do diagrams show veins in blue?',
+    a: 'It is a colour code that makes it easy to tell blood low in oxygen from blood rich in oxygen at a glance. It is not the real colour.',
+  },
+  {
+    q: 'Why are some veins easier to see than others?',
+    a: 'How a vein looks depends on how wide it is and how deep it lies under the skin, as well as on the skin itself. Wide veins close to the surface, like those on the back of the hand, show up most clearly.',
+  },
+];
+
+const references = [
+  { text: 'OpenStax. Anatomy and Physiology 2e, Section 18.1: An Overview of Blood (bright red when oxygenated, dusky red after releasing oxygen).', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/18-1-an-overview-of-blood' },
+  { text: 'Kienle A, Lilge L, Vitkin IA, Patterson MS, Wilson BC, Hibst R, Steiner R. Why do veins appear blue? A new look at an old question. Applied Optics 35(7):1151–1160, 1996.', url: 'https://doi.org/10.1364/AO.35.001151' },
+  { text: 'Anderson RR, Parrish JA. The optics of human skin. Journal of Investigative Dermatology 77(1):13–19, 1981 (longer, redder wavelengths travel deeper into skin).', url: 'https://doi.org/10.1111/1523-1747.ep12479191' },
+];
+---
+
+<WhyLayout
+  slug="do-veins-look-blue"
+  description="If blood is always red, why do veins look blue through the skin? A clear explanation of blood colour, how red and blue light travel through skin, and how the brain judges colour, with a heart and circulation simulator. General education, not medical advice."
+  short="Blood is always red: bright red when it is full of oxygen and a darker, duskier red after it has given oxygen to the body. Veins look bluish because of the way light travels through skin. Red light goes deeper into skin than blue light, so it reaches the vein and much of it is absorbed by the blood. Over a vein, less red light comes back out than from the skin around it. Your brain judges colour by comparing a spot with its surroundings, so the vein looks blue even though no blue blood is there."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <div class="callout callout-warn">
+    <p>
+      <strong>For learning only.</strong> This page explains how a healthy body works. It is not medical advice. If you have questions about
+      your own veins or skin, ask a doctor or nurse. See our <a href="/disclaimer/">medical disclaimer</a>.
+    </p>
+  </div>
+
+  <h2 id="puzzle">The puzzle</h2>
+  <p>
+    Cut your finger and the blood is red. Yet the veins on your wrist look blue or blue-green. Many people were taught that blood is blue inside
+    the body and only turns red when it meets air. That is a myth. So if the blood inside your veins is red, where does the blue come from?
+  </p>
+
+  <h2 id="red">Blood is always red</h2>
+  <p>
+    Blood gets its colour from <strong>haemoglobin</strong>, the oxygen-carrying pigment in red blood cells. Haemoglobin changes colour with
+    the amount of oxygen it holds. Blood that has just picked up oxygen in the lungs is bright red. Blood that has delivered oxygen to the body
+    is a darker, duskier red. Blood drawn from a vein into a sealed tube never touches air, and it is still red.
+  </p>
+
+  <h2 id="light">Red and blue light travel differently in skin</h2>
+  <p>
+    Daylight contains all colours. When it shines on skin, some light is scattered back out near the surface and some travels deeper before
+    coming back. <strong>Red light travels deeper into skin than blue light.</strong> Blue light is mostly scattered back before it gets very far.
+  </p>
+  <p>
+    So the red light is the light that reaches a vein lying under the skin, and blood absorbs a lot of it. Over a vein, much less red light
+    comes back out than from the skin beside it. Blue light hardly reaches the vein, so it comes back almost as strongly as anywhere else.
+  </p>
+
+  <h2 id="brain">Your brain compares colours</h2>
+  <p>
+    Your eyes and brain do not judge colour in isolation. They compare each spot with what is around it. Next to the surrounding skin, a patch
+    that sends back noticeably less red looks bluish to us. Researchers who measured and modelled the light found that the colour of a vein
+    depends on how skin scatters and absorbs each colour, on how much oxygen the blood carries, on how wide and deep the vein is, and on this
+    way our vision works.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li><strong>“Blood is blue until it meets air.”</strong> Blood is red in a sealed tube that air never reaches.</li>
+    <li><strong>“Veins are blue because of what is in them.”</strong> The blue appearance comes from light and skin, not from the blood’s own colour.</li>
+    <li><strong>“Blue in diagrams shows the real colour.”</strong> It is only a code for blood that carries less oxygen.</li>
+  </ul>
+</WhyLayout>

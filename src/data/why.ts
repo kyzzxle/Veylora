@@ -166,6 +166,41 @@ export const whyArticles: WhyArticle[] = [
     sim: 'earth-science/water-cycle',
     published: '2026-12-10',
   },
+  {
+    slug: 'does-a-mirror-flip-left-and-right',
+    question: 'Why does a mirror flip left and right, but not up and down?',
+    teaser: 'A mirror doesn’t really swap left and right. It flips you front to back. The “swap” comes from picturing yourself turned round to face you.',
+    sim: 'physics/geometric-optics',
+    published: '2026-12-11',
+  },
+  {
+    slug: 'do-we-only-see-one-side-of-the-moon',
+    question: 'Why do we only ever see one side of the Moon?',
+    teaser: 'The Moon does spin: exactly once for every trip around Earth. Earth’s gravity braked its spin until the two matched, so one face always points at us.',
+    sim: 'astronomy/moon-phases',
+    published: '2026-12-11',
+  },
+  {
+    slug: 'do-veins-look-blue',
+    question: 'If blood is red, why do veins look blue?',
+    teaser: 'Blood is always red. Red light travels deeper into skin and is absorbed by the vein, so less red comes back, and next to the skin around it the vein looks blue.',
+    sim: 'anatomy-physiology/heart-circulation',
+    published: '2026-12-11',
+  },
+  {
+    slug: 'is-the-sea-salty',
+    question: 'Why is the sea salty, but rivers aren’t?',
+    teaser: 'Rain slowly dissolves minerals from rocks, and rivers carry tiny amounts to the sea. The Sun evaporates the water but leaves the salt behind, so it builds up.',
+    sim: 'earth-science/rock-cycle',
+    published: '2026-12-11',
+  },
+  {
+    slug: 'does-popcorn-pop',
+    question: 'Why does popcorn pop?',
+    teaser: 'Water sealed inside each kernel turns to steam. The pressure climbs to about 10 times normal air pressure until, at around 180 °C, the hull bursts.',
+    sim: 'chemistry/gas-laws',
+    published: '2026-12-11',
+  },
 ];
 
 export const whyUrl = (slug: string) => `/why/${slug}/`;

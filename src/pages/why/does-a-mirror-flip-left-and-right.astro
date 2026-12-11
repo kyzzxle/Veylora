@@ -1,0 +1,81 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Choose <strong>Ray lab</strong> and keep <strong>Normals and angles</strong> on. Tilt a plane mirror with its blue handle and watch the readouts: the light always leaves at the same angle it arrived, measured from the dashed normal line.',
+  'Turn on <strong>Second mirror</strong> and send the laser off both. Each reflection follows the same simple rule, and nothing in it ever swaps left for right.',
+  'Try it at home: point your right hand straight at a mirror. Your reflection points straight back at you with the hand on the same side of the room. Only the direction towards and away from the mirror has flipped.',
+];
+
+const faq = [
+  {
+    q: 'Why does writing look backwards in a mirror?',
+    a: 'To show a page to the mirror, you turn it round so its front faces the glass. That turn is what reverses the writing. Write on a clear plastic sheet, hold it so you can read it normally, and look past it into the mirror: the reflection reads the right way round.',
+  },
+  {
+    q: 'Why is AMBULANCE written backwards on the front of ambulances?',
+    a: 'So that drivers ahead can read it the right way round in their rear-view mirrors and move aside.',
+  },
+  {
+    q: 'What if I lie on my side in front of a mirror?',
+    a: 'Your head appears on the same side as your real head and your feet on the same side as your feet. The mirror still only flips front and back. Whichever way you turn, nothing swaps except towards and away.',
+  },
+];
+
+const references = [
+  { text: 'OpenStax. University Physics Volume 3, Section 2.1: Images Formed by Plane Mirrors (upright, same size, and each reflection reverses front and back).', url: 'https://openstax.org/books/university-physics-volume-3/pages/2-1-images-formed-by-plane-mirrors' },
+  { text: 'OpenStax. College Physics 2e, Section 25.2: The Law of Reflection.', url: 'https://openstax.org/books/college-physics-2e/pages/25-2-the-law-of-reflection' },
+];
+---
+
+<WhyLayout
+  slug="does-a-mirror-flip-left-and-right"
+  description="Why does a mirror seem to swap left and right but not up and down? A clear explanation of plane mirror images, front-to-back reversal, backwards writing and ambulance signs, with an optics simulator."
+  short="A mirror does not really swap left and right. It reflects each point straight back, so your reflection is reversed front to back: the direction towards the mirror becomes the direction away from it. Your left hand stays on the left side and your head stays at the top. It only feels like a left-right swap because we picture ourselves walking round to stand where the reflection is, and that imaginary turn is what swaps left and right."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="puzzle">The puzzle</h2>
+  <p>
+    Raise your right hand in front of a mirror and the person in the glass seems to raise their left. So a mirror swaps left and right. But
+    then why doesn’t it swap up and down too? Your head never ends up at the bottom. A flat piece of glass does not know which way is up,
+    so how could it treat up and down differently from left and right?
+  </p>
+
+  <h2 id="rule">What a mirror actually does</h2>
+  <p>
+    Light bounces off a flat mirror at the same angle it arrives, measured from a line at right angles to the glass. Follow that rule for
+    every point of an object and you find that its image sits <strong>straight behind the mirror</strong>, exactly as far behind as the
+    object is in front. The image is the same size and the same way up.
+  </p>
+  <p>
+    So a point near your left ear has its image directly behind the glass, still on the left. A point on top of your head has its image
+    still at the top. The only thing that changes is <strong>front and back</strong>: your nose, which points towards the mirror, has an image
+    that points away from it, back towards you.
+  </p>
+
+  <h2 id="turn">Where the left-right swap comes from</h2>
+  <p>
+    When you look at your reflection, your brain treats it as another person facing you. To face you, a real person would have to turn round,
+    and people usually turn round about an up-and-down line through their body. That turn puts their right hand on your left. So you
+    describe the reflection as a turned-round person whose hands are swapped.
+  </p>
+  <p>
+    But the mirror never turned anything round. It flipped you front to back, like pulling a right-hand glove inside out, which turns it into
+    a left-hand glove. A front-to-back flip makes a right hand into a left hand without moving anything sideways.
+  </p>
+
+  <h2 id="writing">Backwards writing</h2>
+  <p>
+    Writing looks backwards in a mirror because you turn the page round to show it to the glass. Write on a clear sheet, hold it so you can
+    read it, and look through it into the mirror: the reflection reads normally, because this time nothing was turned round.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li><strong>“Mirrors swap left and right.”</strong> They reverse front and back. The left-right swap is how we describe a person who has turned round.</li>
+    <li><strong>“Your reflection is on the surface of the mirror.”</strong> The image appears as far behind the glass as you are in front of it.</li>
+    <li><strong>“A mirror treats up and down differently.”</strong> It treats every direction along the glass the same way. Only towards and away is flipped.</li>
+  </ul>
+</WhyLayout>

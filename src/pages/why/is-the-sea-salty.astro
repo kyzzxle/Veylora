@@ -1,0 +1,75 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Pick a <strong>Starting rock</strong> such as granite and choose <strong>Weathering and erosion</strong>. Rain and weather break the rock down, and the dissolved minerals from that weathering are what rivers carry to the sea.',
+  'Follow the rock through <strong>Deposition and burial</strong> and watch <strong>Its journey so far</strong> and <strong>Time taken (rough)</strong>. Rock cycle changes take a very long time, and so did filling the oceans with salt.',
+  'Try it at home: stir a teaspoon of salt into a saucer of water and leave it somewhere warm for a few days. The water evaporates, but the salt is left behind as crystals, just like in the sea.',
+];
+
+const faq = [
+  {
+    q: 'How salty is the sea?',
+    a: 'On average, about 3.5% of the weight of seawater is dissolved salts, about 35 parts per thousand. Two ions, chloride and sodium, make up around 85% of them; magnesium and sulfate make up most of the rest.',
+  },
+  {
+    q: 'Is there salt anywhere else besides rocks?',
+    a: 'Some comes from the seafloor. Seawater seeps into cracks, is heated by magma and comes out of hydrothermal vents carrying dissolved metals. Underwater volcanic eruptions release minerals straight into the ocean too.',
+  },
+  {
+    q: 'Does the sea keep getting saltier?',
+    a: 'Salt keeps arriving, but some is also taken out. NOAA notes that many of the dissolved ions are used by living things in the ocean and removed from the water, while others build up over time.',
+  },
+];
+
+const references = [
+  { text: 'NOAA National Ocean Service. Why is the ocean salty?', url: 'https://oceanservice.noaa.gov/facts/whysalty.html' },
+  { text: 'U.S. Geological Survey (USGS). Why is the ocean salty?', url: 'https://www.usgs.gov/faqs/why-ocean-salty' },
+];
+---
+
+<WhyLayout
+  slug="is-the-sea-salty"
+  description="Why is the sea salty when rivers are fresh? A clear explanation of how rain weathers rocks, how rivers carry dissolved salts to the ocean, why evaporation leaves the salt behind, and where else sea salt comes from, with a rock cycle simulator."
+  short="Rain is slightly acidic, because it dissolves a little carbon dioxide from the air. As it falls on land, it slowly breaks down rocks and dissolves tiny amounts of minerals, which are carried as salts by streams and rivers to the sea. River water contains so little salt that it tastes fresh. In the sea, the Sun evaporates water, but the salt cannot evaporate, so it stays behind. Over an enormous length of time, that salt has built up until about 3.5% of the weight of seawater is dissolved salts."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="puzzle">The puzzle</h2>
+  <p>
+    Rivers pour fresh water into the sea every second of every day. Yet the sea is salty enough that you cannot drink it. If the sea is fed by
+    fresh rivers, where did all that salt come from, and why don’t the rivers taste of it?
+  </p>
+
+  <h2 id="rain">It starts with rain and rock</h2>
+  <p>
+    As rain falls through the air, it dissolves a little carbon dioxide and becomes very slightly acidic, a weak carbonic acid. When it lands,
+    it wears rocks down physically, and the weak acid also slowly breaks down the minerals in them chemically. Some of that rock material
+    dissolves and is carried away in the water as charged particles called <strong>ions</strong>.
+  </p>
+
+  <h2 id="rivers">Rivers carry it, a little at a time</h2>
+  <p>
+    The runoff drains into streams and rivers, and the rivers carry those dissolved salts all the way to the sea. River water does contain salt,
+    but only in tiny amounts, far too little to taste. That is why rivers seem fresh.
+  </p>
+
+  <h2 id="evaporation">The sea keeps the salt</h2>
+  <p>
+    Once the water reaches the sea, the Sun goes to work. It evaporates water from the ocean surface, and that water vapour later falls again
+    as rain. But salt cannot evaporate. When seawater evaporates, only the water leaves, and the salt stays behind. Fresh water keeps leaving,
+    salt keeps arriving, and over an immensely long time the sea has become salty.
+  </p>
+  <p>
+    Rocks on land are the main source, but not the only one. Seawater that seeps into cracks in the seafloor is heated by magma and comes back
+    out of vents carrying dissolved metals, and underwater volcanoes add minerals directly.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li><strong>“Rivers have no salt.”</strong> They carry small amounts of dissolved salts, too little to taste, and that is where most sea salt comes from.</li>
+    <li><strong>“Sea salt is just ordinary table salt.”</strong> Sodium and chloride make up about 85% of the dissolved ions, but there are others, such as magnesium and sulfate.</li>
+    <li><strong>“Evaporation takes salt into the clouds.”</strong> Only water evaporates; the salt is left behind in the sea.</li>
+  </ul>
+</WhyLayout>

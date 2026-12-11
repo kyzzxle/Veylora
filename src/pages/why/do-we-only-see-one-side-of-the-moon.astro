@@ -1,0 +1,81 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Drag <strong>Day of lunar cycle</strong> slowly through a whole month. The lit part changes, but the dark patches on the Moon (the maria) stay in the same place, because the same face is always turned towards us.',
+  'Turn on <strong>Show line of sight from Earth</strong> and watch the Moon go round its orbit. To keep the same face towards Earth all the way round, the Moon has to turn once for every orbit.',
+  'Try it at home: walk in a circle around a chair while always facing it. By the time you are back where you started, you have turned round once completely, even though the chair only ever saw your front.',
+];
+
+const faq = [
+  {
+    q: 'Is there a dark side of the Moon?',
+    a: 'No. The far side is the side we never see, but it gets just as much sunlight as the near side. When we see a new Moon, the far side is in full sunshine. Because the Moon spins, the Sun rises and sets on every part of it.',
+  },
+  {
+    q: 'Can we see exactly half of the Moon?',
+    a: 'A little more. The Moon’s orbit is not a perfect circle and is slightly tilted, so over time it seems to rock gently, a wobble called libration. Across many months, this lets us peek a little way round its edges, so we see slightly more than half of its surface from Earth.',
+  },
+  {
+    q: 'Do other moons do this?',
+    a: 'Yes. All of the solar system’s large moons are tidally locked to their planets, and NASA notes that many planets around other stars may be tidally locked to their stars.',
+  },
+];
+
+const references = [
+  { text: 'OpenStax. Astronomy 2e, Section 4.5: Phases and Motions of the Moon (synchronous rotation and the “dark side” misunderstanding).', url: 'https://openstax.org/books/astronomy-2e/pages/4-5-phases-and-motions-of-the-moon' },
+  { text: 'NASA Science. Tidal Locking (how Earth’s gravity slowed the Moon’s spin).', url: 'https://science.nasa.gov/moon/tidal-locking/' },
+];
+---
+
+<WhyLayout
+  slug="do-we-only-see-one-side-of-the-moon"
+  description="Why do we always see the same side of the Moon? A clear explanation of the Moon’s spin, synchronous rotation and tidal locking, why there is no dark side, and libration, with a Moon phases simulator."
+  short="The Moon does spin, but it turns exactly once for every trip around Earth, about every 27.3 days. Because its spin and its orbit take the same time, the same face always points towards us. This is called synchronous rotation, or tidal locking. Long ago the Moon spun faster, but Earth’s gravity pulled on a slight bulge in the Moon and slowly braked its spin until the two matched. The far side is not dark: it gets as much sunlight as the side we see."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="puzzle">The puzzle</h2>
+  <p>
+    Look at the full Moon and you see the same pattern of dark patches every time, the “face” people have recognised for thousands of years.
+    It is easy to conclude that the Moon does not spin at all. But if it really did not spin, we would see every side of it during a month.
+  </p>
+
+  <h2 id="spin">The Moon spins once per orbit</h2>
+  <p>
+    The Moon takes a little over 27 days to go round Earth once, measured against the stars. In exactly the same time, it turns once on its
+    axis. Picture walking round a friend while always facing them: to keep your face towards them, you have to turn your body all the way round
+    once for every lap. The Moon does the same thing with Earth. Astronomers call it <strong>synchronous rotation</strong>.
+  </p>
+  <p>
+    If the Moon did not spin, its far side would come into view half a month later. Because its turning and its travelling match, one side
+    always faces us and the other side stays hidden.
+  </p>
+
+  <h2 id="locking">How Earth slowed it down</h2>
+  <p>
+    The match is not a coincidence. Earth’s gravity pulls harder on the near side of the Moon than on the far side, which stretched the young
+    Moon into a slight bulge. While the Moon was spinning faster than it orbited, that bulge was always being dragged slightly out of line
+    with Earth, and gravity kept tugging it back. That tugging used up energy and slowly braked the Moon’s spin, until one spin took exactly
+    as long as one trip around Earth. Then the bulge stayed lined up with Earth, and the spin stopped changing. This is
+    <strong>tidal locking</strong>.
+  </p>
+  <p>
+    The same tides are still at work today. They are also slowly pushing the Moon farther away from Earth, by about 4 centimetres a year.
+  </p>
+
+  <h2 id="dark">There is no dark side</h2>
+  <p>
+    The far side is often called the “dark side”, but that is a misunderstanding. Which half of the Moon is lit depends on where the Sun is,
+    and that changes through the month. At new Moon, when the side facing us is dark, the far side is in full sunlight. Because the Moon
+    spins, the Sun rises and sets on all of it.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li><strong>“The Moon doesn’t spin.”</strong> It spins once every orbit; that is exactly why one face stays towards us.</li>
+    <li><strong>“The far side is always dark.”</strong> It gets as much sunlight as the near side, just never when we can see it.</li>
+    <li><strong>“The Moon’s phases come from its spin.”</strong> Phases come from how much of the sunlit half we can see, not from the Moon turning.</li>
+  </ul>
+</WhyLayout>

@@ -1,0 +1,79 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Choose the <strong>P–T</strong> investigation, which keeps the volume fixed like a sealed popcorn kernel. Turn up the <strong>Temperature (heater)</strong> and watch the <strong>Pressure</strong> rise as the gas particles move faster and hit the walls harder.',
+  'Press <strong>Record point</strong> at several temperatures. The points line up: in a sealed container, hotter gas means higher pressure, which is what builds up inside a heated kernel.',
+  'Try it at home (with an adult): pop a few kernels in a covered pan. Each one waits until it is hot enough, then bursts in a fraction of a second.',
+];
+
+const faq = [
+  {
+    q: 'Why don’t all the kernels pop?',
+    a: 'A kernel needs a tough hull that can hold the steam in until the pressure is high enough. If the hull is cracked, the steam leaks out slowly and the kernel never bursts.',
+  },
+  {
+    q: 'Is the pop the sound of the hull cracking?',
+    a: 'Probably not. By filming popcorn and recording its sound at the same time, researchers found that the pop comes a few thousandths of a second after the hull breaks. They propose that the sound is made by the escaping water vapour.',
+  },
+  {
+    q: 'Why does popcorn jump?',
+    a: 'High-speed video shows that as the starch bursts out, part of it forms a “leg” that presses against the pan and springs the popcorn into the air.',
+  },
+];
+
+const references = [
+  { text: 'Virot E, Ponomarenko A. Popcorn: critical temperature, jump and sound. Journal of the Royal Society Interface 12(104):20141247, 2015.', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4345489/' },
+  { text: 'OpenStax. Chemistry 2e, Section 9.2: Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law.', url: 'https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law' },
+];
+---
+
+<WhyLayout
+  slug="does-popcorn-pop"
+  description="Why does popcorn pop? A clear explanation of how water inside a sealed kernel turns to steam, builds pressure like a pressure cooker and bursts the hull at about 180 °C, plus what makes the pop sound and the jump, with a gas laws simulator."
+  short="Each popcorn kernel has a little water inside a hard, sealed hull. When the kernel is heated past 100 °C, the water starts to boil, but the steam cannot escape, so the pressure inside rises, like in a pressure cooker. At about 180 °C the pressure reaches roughly 10 times normal air pressure and the hull bursts. The soft, hot starch inside puffs out into a fluffy foam and sets. Researchers think the pop you hear is the steam rushing out, not the hull cracking."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="puzzle">The puzzle</h2>
+  <p>
+    A popcorn kernel is small, hard and shiny. Heat it, and nothing seems to happen for a while. Then, in a few hundredths of a second, it
+    bursts, turns inside out into something many times bigger, makes a sharp pop and leaps into the air. What is going on inside?
+  </p>
+
+  <h2 id="inside">A tiny sealed container</h2>
+  <p>
+    Inside each kernel is starch and a small amount of water, wrapped in a tough outer hull. The hull is the key: it is strong and seals the
+    inside, so the kernel works like a tiny pressure vessel.
+  </p>
+
+  <h2 id="pressure">Steam builds up the pressure</h2>
+  <p>
+    Once the kernel passes 100 °C, the water inside starts to boil. In an open pan, the steam would simply drift away. Inside the sealed hull it
+    cannot, so the pressure rises as the kernel gets hotter, just as it does in a pressure cooker. Heated gas in a closed space pushes harder
+    on its walls.
+  </p>
+  <p>
+    Measurements show that almost all popcorn pops at about <strong>180 °C</strong>. By then the pressure inside is around
+    <strong>10 bar</strong>, roughly ten times normal air pressure, which is more than the hull can take. It splits.
+  </p>
+
+  <h2 id="burst">The burst, the jump and the pop</h2>
+  <p>
+    When the hull breaks, the pressure drops suddenly. The hot, softened starch expands into a light foam and sets, so the popped flake ends up
+    about twice as wide as the kernel and far less dense. High-speed video shows that part of the expanding starch forms a “leg” that presses on
+    the pan and springs the popcorn upwards.
+  </p>
+  <p>
+    The pop itself comes a few thousandths of a second after the crack. The researchers who filmed it propose that the sound is made by the
+    pressurised water vapour escaping, rather than by the hull breaking.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li><strong>“Popcorn has air inside that expands.”</strong> It is the water inside, turning to steam, that builds the pressure.</li>
+    <li><strong>“The pop is the shell cracking.”</strong> The evidence points to the escaping steam making the sound.</li>
+    <li><strong>“Popcorn jumps like a rocket from the steam.”</strong> Video shows no rocket effect; it jumps off a springy leg of starch.</li>
+  </ul>
+</WhyLayout>
