@@ -1,0 +1,80 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Open <strong>Lab tests</strong>. One of the four small experiments is a ripening fruit. Press <strong>Normal</strong>, then <strong>Start</strong>, and watch how quickly it ripens with normal hormone levels.',
+  'Now turn the <strong>Ethylene</strong> slider up (or choose the <strong>Ethylene gas</strong> preset) and run it again. The fruit ripens noticeably faster. This is what a paper bag does: it keeps the ethylene the fruit gives off close around it.',
+  'Turn <strong>Ethylene</strong> right down and run it once more. Ripening slows. In <strong>Whole plant</strong>, tap the fruit for a reminder of what ethylene does.',
+  'Try it yourself: buy three green bananas. Put one in a closed paper bag with a ripe apple or banana, one in a paper bag on its own, and leave one in the open. Check them each day. The one sharing a bag with ripe fruit usually turns yellow first.',
+];
+
+const faq = [
+  {
+    q: 'Does it work with other fruit?',
+    a: 'It works with fruits that keep ripening after they are picked, such as bananas, avocados, apples, pears and tomatoes. These fruits make a burst of ethylene as they ripen. Fruits such as grapes, oranges and strawberries make very little ethylene and hardly ripen at all once picked, so a bag does not help them much.',
+  },
+  {
+    q: 'Why does one ripe banana make the others ripen?',
+    a: 'Ripening fruit gives off ethylene gas, and ethylene makes nearby fruit ripen. As those fruits start ripening, they make more ethylene too. In a closed bag the gas builds up, so the whole bunch speeds up together. That is the reason behind the saying that one bad apple spoils the barrel.',
+  },
+  {
+    q: 'How do shops get bananas ripe at the right time?',
+    a: 'Bananas are picked green and shipped while still hard. Before they go on sale, they are often kept in ripening rooms where a controlled amount of ethylene is added to the air, so that they turn yellow on schedule.',
+  },
+];
+
+const references = [
+  { text: 'Clark MA, Douglas M, Choi J. Biology 2e, Section 30.6: Plant Sensory Systems and Responses. OpenStax, 2018.', url: 'https://openstax.org/books/biology-2e/pages/30-6-plant-sensory-systems-and-responses' },
+  { text: 'Maduwanthi SDT, Marapana RAUJ. Induced ripening agents and their effect on fruit quality of banana. International Journal of Food Science, 2019.', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6521425/' },
+];
+---
+
+<WhyLayout
+  slug="does-a-banana-ripen-faster-in-a-paper-bag"
+  description="Why does a banana ripen faster in a paper bag? A clear explanation of ethylene, the gas that makes fruit ripen, why ripe fruit ripens its neighbours, a three-banana experiment and a plant hormones simulator."
+  short="Because ripening fruit gives off a gas called ethylene, and ethylene is a plant hormone that tells fruit to ripen. In the open air the gas drifts away. In a closed paper bag it builds up around the banana, so the banana ripens faster. A ripening banana also makes more ethylene as it goes, so ripe fruit in the bag speeds up the rest. Ethylene switches on the changes we call ripening: starch turns into sugar, and the fruit softens and changes colour."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="puzzle">The puzzle</h2>
+  <p>
+    A paper bag is not warm and has nothing in it. Yet a hard green banana shut inside one turns yellow sooner than one left in the fruit bowl.
+    Pop a ripe apple in the bag too, and it is quicker still. What is going on inside the bag?
+  </p>
+
+  <h2 id="ethylene">A hormone that is a gas</h2>
+  <p>
+    Plants have no nervous system, so they coordinate what they do with chemical messengers called <strong>hormones</strong>. One of them is
+    unusual: <strong>ethylene</strong> (C₂H₄) is a gas. Ripening fruit, ageing leaves and stressed tissues make it, and its best-known job is to
+    make fruit ripen.
+  </p>
+  <p>
+    Ethylene switches on the changes of ripening: it helps turn starch and acids into sugars, which is why a ripe banana tastes so much sweeter
+    than a green one, and the fruit softens and changes colour.
+  </p>
+
+  <h2 id="bag">What the bag does</h2>
+  <p>
+    Out in the open, the ethylene a banana gives off simply drifts away into the room. A closed paper bag traps it, so the gas builds up around
+    the banana, and the more ethylene the banana is surrounded by, the faster it ripens.
+  </p>
+  <p>
+    Bananas, along with fruits such as avocados, apples and tomatoes, belong to a group that keeps ripening after it is picked. As they ripen,
+    they make a big burst of ethylene. So ripening speeds itself up: a banana that starts ripening makes more ethylene, which makes it, and every
+    other fruit in the bag, ripen faster still. That is why adding a ripe apple or banana works so well.
+  </p>
+
+  <h2 id="uses">Using it, and stopping it</h2>
+  <p>
+    Fruit growers use this. Bananas are picked green and shipped hard, then ripened in rooms where ethylene is added to the air. Going the other
+    way, greenhouses use fans and ventilation to remove ethylene.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li><strong>“The bag works by keeping the banana warm.”</strong> It works by trapping a gas, ethylene, that the fruit makes itself.</li>
+    <li><strong>“Any fruit will ripen in a bag.”</strong> Only fruits that keep ripening after picking. Grapes and oranges will not get any riper.</li>
+    <li><strong>“Ripening is the same as rotting.”</strong> Ripening is a planned change controlled by the plant’s own hormones. Rotting is fruit being broken down by microbes, although overripe fruit does rot sooner.</li>
+  </ul>
+</WhyLayout>

@@ -1,0 +1,82 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Press <strong>Reset</strong>, then <strong>Start</strong> with the <strong>Temperature</strong> at <strong>300 K</strong> (about room temperature, 27 °C). Watch the blue particles move and the yellow flashes where a collision makes a reaction happen. When the run finishes, press <strong>Save run &amp; restart</strong> to keep its curve on the graph.',
+  'Set the <strong>Temperature</strong> to <strong>400 K</strong> and run again. The particles move faster, the flashes come more often, and the new curve climbs much more steeply than the saved one.',
+  'Watch the <strong>Energy of particles</strong> graph in the corner as you change the temperature. The shaded tail is the share of particles with enough energy to react. Hotter means a much bigger tail. Colder means a smaller one, and that is what a fridge does to the reactions in food.',
+  'Try it yourself: put one slice of bread in a sealed bag in the fridge and an identical slice in a sealed bag in a warm cupboard. Check them every day (do not open the bags or eat them). Mould usually shows up on the warm slice first.',
+];
+
+const faq = [
+  {
+    q: 'Does the fridge kill germs?',
+    a: 'No. Cold slows bacteria down, it does not kill them, which is why food still goes off in the fridge in the end, just more slowly. Even freezing does not kill most bacteria, but it does stop them growing. Some mould can even grow slowly in a fridge.',
+  },
+  {
+    q: 'What temperature should a fridge be?',
+    a: 'The US Food and Drug Administration recommends keeping a fridge at or below 4 °C (40 °F), and a freezer at −18 °C (0 °F). An inexpensive fridge thermometer is the easiest way to check. This page explains the science; for food safety, follow official advice and the storage instructions on the label.',
+  },
+  {
+    q: 'Why do frozen foods keep for months?',
+    a: 'In a freezer at −18 °C, bacteria stop growing and most reactions become extremely slow. Food stays safe for a very long time, but its quality (taste, texture and colour) still slowly gets worse, which is why frozen food has a “best before” date too.',
+  },
+];
+
+const references = [
+  { text: 'Flowers P, Theopold K, Langley R, Robinson WR. Chemistry 2e, Section 12.2: Factors Affecting Reaction Rates. OpenStax, 2019.', url: 'https://openstax.org/books/chemistry-2e/pages/12-2-factors-affecting-reaction-rates' },
+  { text: 'Flowers P, Theopold K, Langley R, Robinson WR. Chemistry 2e, Section 12.5: Collision Theory. OpenStax, 2019.', url: 'https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory' },
+  { text: 'U.S. Food and Drug Administration. Are You Storing Food Safely? Consumer Updates.', url: 'https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely' },
+];
+---
+
+<WhyLayout
+  slug="does-food-go-off-faster-out-of-the-fridge"
+  description="Why does food go off faster out of the fridge? A clear explanation of how temperature speeds up reactions and bacterial growth, what a fridge really does, a bread experiment and a reaction rates simulator."
+  short="Food goes off because of chemical reactions: the reactions of bacteria and moulds growing on it, and reactions in the food itself. Reactions happen when particles bump into each other hard enough. In warmth, particles move faster, so they collide more often and more of the collisions have enough energy to react. For many reactions, the rate roughly doubles for every 10 °C warmer. A fridge at about 4 °C slows all of this right down, so the same food stays fresh for days instead of hours."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="puzzle">The puzzle</h2>
+  <p>
+    Leave milk on the kitchen counter on a warm day and it soon turns sour. Keep the same milk in the fridge and it lasts for days.
+    It is the same milk. So what is the cold actually doing?
+  </p>
+
+  <h2 id="reactions">Going off is chemistry</h2>
+  <p>
+    Food spoils mostly because tiny living things, bacteria and moulds, grow on it and break it down. Everything a bacterium does, from digesting
+    food to making copies of itself, is done by chemical reactions inside it. Food also changes on its own, through reactions such as browning.
+    So, one way or another, food going off comes down to reactions, and the speed of reactions depends strongly on temperature.
+  </p>
+
+  <h2 id="temperature">Why warmth speeds reactions up</h2>
+  <p>
+    For a reaction to happen, particles have to collide, and the collision has to be energetic enough. The minimum energy needed is called the
+    <strong>activation energy</strong>. Most collisions are too gentle and the particles just bounce apart.
+  </p>
+  <p>
+    When something is warmer, its particles move faster. They collide more often, and, more importantly, a much bigger share of the collisions
+    have enough energy to react. That is why chemists say that for many reactions the rate roughly <strong>doubles for every 10 °C</strong> rise
+    in temperature. It works the other way too: cool something down by 10 °C and many reactions slow to about half their speed.
+  </p>
+
+  <h2 id="fridge">What the fridge does</h2>
+  <p>
+    A kitchen counter might be 20 to 25 °C. A fridge should be at or below 4 °C. That drop of around 20 °C slows many reactions to a fraction of
+    their speed. Bacteria grow and multiply far more slowly, and the food’s own reactions crawl too. The food does not stop changing, it just
+    changes slowly enough that it stays good for days.
+  </p>
+  <p>
+    A freezer, at −18 °C, goes further: bacteria stop growing altogether. But the cold does not kill most of them. When food thaws and warms up,
+    they can start again.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li><strong>“The fridge kills bacteria.”</strong> It only slows them down. Freezing stops their growth, but does not kill most of them either.</li>
+    <li><strong>“If it looks and smells fine, it is fine.”</strong> Not always. Some bacteria that cause food poisoning do not change how food looks, smells or tastes.</li>
+    <li><strong>“A few degrees do not matter.”</strong> They do: because reaction rates rise so quickly with temperature, a fridge that is a few degrees too warm lets food spoil noticeably faster.</li>
+  </ul>
+</WhyLayout>

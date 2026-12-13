@@ -1,0 +1,87 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Choose <strong>Be the bird</strong> and keep the <strong>Tree bark colour</strong> on <strong>Clean forest</strong> (light bark). Press <strong>Start hunting</strong> and click every moth you can spot in 8 seconds. The ones you miss survive and breed.',
+  'Play at least four rounds and watch the percentage of dark moths on the graph. You catch the dark moths more easily on light bark, so the light moths become more common. You are acting out natural selection.',
+  'Switch the bark to <strong>Industrial pollution</strong> (dark bark) and hunt again. Now the light moths stand out, and the dark ones take over. Choose <strong>Watch evolution</strong> and press <strong>Start</strong> to see the same thing over many generations, then try <strong>Recovering</strong>.',
+  'Try it yourself: cut 20 small squares from newspaper and 20 from plain white paper. Scatter them all on a sheet of newspaper and ask a friend to pick up as many as they can in 10 seconds. Count which kind is left: the hidden ones “survive”.',
+];
+
+const faq = [
+  {
+    q: 'Did the moths choose to change colour?',
+    a: 'No. No moth decided to become dark, and soot did not stain them. The dark form came from a random change in a gene (a mutation) that appeared before it was useful. When soot blackened the trees, the dark moths that already existed were simply eaten less, so they had more young, and the dark form spread over generations.',
+  },
+  {
+    q: 'What about chameleons and octopuses, which change colour?',
+    a: 'Some animals can change their colour during their own lives, using special skin cells. But the ability to do it is itself an inherited trait, and it became common in those animals in the same way: over many generations, the ones that could blend in better survived and reproduced more.',
+  },
+  {
+    q: 'Do animals only blend in to hide from predators?',
+    a: 'Hiding from predators is one reason. Predators benefit too: a tiger’s stripes or a snow leopard’s spotted coat help it get close to prey without being seen. Either way, the animals that blend in tend to catch more food or get eaten less, and so leave more offspring.',
+  },
+];
+
+const references = [
+  { text: 'Clark MA, Douglas M, Choi J. Biology 2e, Section 19.3: Adaptive Evolution. OpenStax, 2018.', url: 'https://openstax.org/books/biology-2e/pages/19-3-adaptive-evolution' },
+  { text: 'Cook LM, Grant BS, Saccheri IJ, Mallet J. Selective bird predation on the peppered moth: the last experiment of Michael Majerus. Biology Letters, 2012.', url: 'https://doi.org/10.1098/rsbl.2011.1136' },
+  { text: 'van’t Hof AE, et al. The industrial melanism mutation in British peppered moths is a transposable element. Nature, 2016.', url: 'https://doi.org/10.1038/nature17951' },
+];
+---
+
+<WhyLayout
+  slug="do-animals-blend-in-with-their-surroundings"
+  description="Why do so many animals blend in with their surroundings? A clear explanation of camouflage and natural selection, the peppered moth story, a paper-squares experiment and a natural selection simulator."
+  short="Because of natural selection. In any population, animals vary a little in colour, and many of those differences are inherited. The ones that blend in best are less likely to be spotted by predators (or by their prey), so they survive longer and have more young, which inherit their colours. Over many generations, the colours that blend in become common. No animal decides to change colour: the population changes, because the animals that stand out are the ones that get caught."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="puzzle">The puzzle</h2>
+  <p>
+    Stick insects look like twigs. Arctic hares are white in the snow. Flatfish match the sand they lie on. It looks as if each animal was
+    designed to vanish into its background. How did they all end up so well matched?
+  </p>
+
+  <h2 id="selection">Three ingredients</h2>
+  <p>
+    Natural selection needs just three things, and every population of animals has them:
+  </p>
+  <ul>
+    <li><strong>Variation:</strong> individuals differ from each other, for example in colour.</li>
+    <li><strong>Inheritance:</strong> some of those differences are passed from parents to their young through genes.</li>
+    <li><strong>Different survival:</strong> some variants survive and reproduce more than others in a particular place.</li>
+  </ul>
+  <p>
+    Put those together, and any inherited trait that helps an animal survive and breed becomes more common, generation after generation.
+    Blending in is one of the most useful traits there is: if a bird hunting by sight cannot see you, it cannot eat you.
+  </p>
+
+  <h2 id="moths">The peppered moth</h2>
+  <p>
+    The classic example comes from England. Peppered moths rest on tree trunks during the day, where birds hunt them by sight. The usual form is
+    pale with dark speckles, well hidden on pale, lichen-covered bark. In 1848 a dark form was recorded near Manchester. During the Industrial
+    Revolution, soot killed the lichens and blackened the trees, and the pale moths suddenly stood out. By 1895, about 98% of the moths there
+    were dark.
+  </p>
+  <p>
+    After clean-air laws in the 1950s, the bark grew lighter again, and the pale form came back. A large experiment by Michael Majerus,
+    published in 2012, confirmed that birds eat more of the moths that stand out. Genetic research later traced the dark form to a single
+    mutation that arose around 1819, decades before it became common.
+  </p>
+
+  <h2 id="slow">Change happens to the population</h2>
+  <p>
+    No single moth changed colour. Each moth was born either dark or pale and stayed that way. What changed was how many of each survived to
+    have young. Over many generations, that shifted the whole population. Natural selection can only work with variation that already exists:
+    it picks among the differences that are there; it cannot invent the one an animal “needs”.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li><strong>“Animals change colour because they need to.”</strong> Mutations happen at random. Selection only favours variants that already exist.</li>
+    <li><strong>“Individuals evolve.”</strong> Populations evolve. Individuals only survive or do not.</li>
+    <li><strong>“Survival of the fittest means the strongest.”</strong> Fitness means having more surviving young in a particular place. Sometimes that is the best-hidden, not the strongest.</li>
+  </ul>
+</WhyLayout>

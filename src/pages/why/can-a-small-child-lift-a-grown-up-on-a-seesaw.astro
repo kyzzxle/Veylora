@@ -1,0 +1,88 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Choose <strong>Seesaw: balance the beam</strong> and keep the starting values: <strong>30 kg</strong> at <strong>2 m</strong> on one side and <strong>20 kg</strong> at <strong>3 m</strong> on the other. Before you let go, press the button for your prediction: <strong>Left goes down</strong>, <strong>It balances</strong> or <strong>Right goes down</strong>.',
+  'Work out each side’s turning effect: weight × distance. 30 × 2 = 60 and 20 × 3 = 60. The two are equal, so the lighter load balances the heavier one.',
+  'Now move the lighter load further from the pivot with <strong>Right distance from pivot</strong> (or <strong>Left distance from pivot</strong>, whichever side it is on). Its turning effect grows, and it tips the beam even though it is still the lighter load.',
+  'Try it yourself: balance a ruler on a pencil. Put two coins on one end and one coin on the other. To balance them, the single coin has to sit about twice as far from the pencil as the pair.',
+];
+
+const faq = [
+  {
+    q: 'Does sitting further back make the child heavier?',
+    a: 'No. The child weighs exactly the same wherever they sit. What changes is the turning effect: the same weight turns the seesaw more strongly when it pushes down further from the pivot. That is why a door is easy to open when you push near the handle, and hard to push near the hinges.',
+  },
+  {
+    q: 'How far back would the child need to sit?',
+    a: 'Far enough that weight × distance is equal on both sides. A grown-up three times as heavy as a child, sitting 1 m from the pivot, is balanced by the child sitting 3 m from the pivot. Real seesaws are not that long, which is why a small child usually cannot lift a large adult. But the rule is the same.',
+  },
+  {
+    q: 'Is this the same idea as a lever?',
+    a: 'Yes. A seesaw is a lever: a rigid bar that turns around a point called the pivot or fulcrum. Crowbars, bottle openers and wheelbarrows use the same trick. A small force far from the pivot can move a big load close to it, but the small force has to move further to do it.',
+  },
+];
+
+const references = [
+  { text: 'Urone PP, Hinrichs R. College Physics 2e, Section 9.2: The Second Condition for Equilibrium. OpenStax, 2022.', url: 'https://openstax.org/books/college-physics-2e/pages/9-2-the-second-condition-for-equilibrium' },
+  { text: 'Urone PP, Hinrichs R. College Physics 2e, Section 9.5: Simple Machines. OpenStax, 2022.', url: 'https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines' },
+  { text: 'Urone PP, Hinrichs R, et al. Physics, Section 9.3: Simple Machines. OpenStax, 2020.', url: 'https://openstax.org/books/physics/pages/9-3-simple-machines' },
+];
+---
+
+<WhyLayout
+  slug="can-a-small-child-lift-a-grown-up-on-a-seesaw"
+  description="Why can a small child lift a grown-up on a seesaw? A clear explanation of turning effects (weight × distance), levers and what they trade, a ruler-and-coins experiment and a simple machines simulator."
+  short="Because on a seesaw, what matters is not just how heavy you are but how far from the middle you sit. Each person’s turning effect is their weight multiplied by their distance from the pivot. A light child sitting far out can have the same turning effect as a heavy adult sitting close in, so the seesaw balances, and if the child slides back a little further, their side goes down and the adult goes up. The catch: the child’s end has to move a lot further than the adult’s end."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="puzzle">The puzzle</h2>
+  <p>
+    A grown-up can easily weigh three times as much as a small child. Put them on a seesaw, and you would expect the grown-up’s end to stay down
+    for good. Yet with the right seating, the child can balance the grown-up, or even lift them. How can the lighter person win?
+  </p>
+
+  <h2 id="turning">Turning effect: weight × distance</h2>
+  <p>
+    A seesaw does not just respond to how hard each person pushes down. It responds to how strongly each push <strong>turns</strong> the beam around
+    the pivot in the middle. Physicists call this turning effect a <strong>moment</strong> or <strong>torque</strong>, and for a seesaw it is simply:
+  </p>
+  <p><strong>turning effect = weight × distance from the pivot</strong></p>
+  <p>
+    The same weight turns the beam more strongly the further out it sits. You know this already: a door is easy to push open at the handle, far
+    from the hinges, and very hard to push near the hinges.
+  </p>
+
+  <h2 id="balance">When does it balance?</h2>
+  <p>
+    The seesaw balances when the turning effects on the two sides are equal. A 30 kg load 2 m from the pivot (30 × 2 = 60) balances a 20 kg
+    load 3 m from the pivot (20 × 3 = 60). The lighter load makes up for its smaller weight by sitting further out. If it moves out a little more,
+    its turning effect becomes the bigger one, and its side goes down, lifting the heavier load.
+  </p>
+  <p>
+    So a child a third of an adult’s weight balances the adult by sitting three times as far from the pivot. Most people know this without the
+    maths: the lighter person always slides back to the end.
+  </p>
+
+  <h2 id="catch">The catch: nothing comes for free</h2>
+  <p>
+    A seesaw is a <strong>lever</strong>, one of the simple machines. Levers let a small force move a big load, but they trade force for distance.
+    When the beam tips, the child’s end, far from the pivot, swings through a much bigger distance than the adult’s end close to the pivot.
+    The child gets the help of a smaller force, but has to move further to use it. The work put in is never less than the work you get out.
+  </p>
+
+  <h2 id="everyday">Levers everywhere</h2>
+  <p>
+    The same idea is in a crowbar, where a long handle lets you shift a heavy rock; in a bottle opener; in scissors; and in a wheelbarrow, where
+    the long handles let you lift a load far heavier than you could carry in your arms.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li><strong>“The heavier person always goes down.”</strong> Only if they are at the same distance from the pivot. Distance matters just as much as weight.</li>
+    <li><strong>“Sitting further back makes you heavier.”</strong> Your weight does not change. Your turning effect does.</li>
+    <li><strong>“A lever gives you something for nothing.”</strong> It reduces the force you need, but you have to move further to make up for it.</li>
+  </ul>
+</WhyLayout>

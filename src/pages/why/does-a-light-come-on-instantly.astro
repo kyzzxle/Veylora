@@ -1,0 +1,82 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Choose <strong>Series</strong>. The blue dots moving around the wires are the electrons: faster dots mean more current. Notice that the wires are full of them everywhere, not just near the battery.',
+  'Click a switch on the diagram (or untick <strong>Switch 1 closed</strong>) to open it. Every dot in the loop stops at once, and the bulbs go out. Close it again: all the dots start moving together, all around the loop, at the same moment.',
+  'Raise the <strong>Battery voltage</strong>. The dots speed up and the bulbs glow brighter. Even then, each dot creeps along slowly. The light comes on instantly because every electron in the wire starts moving at once, not because any of them races from the switch to the bulb.',
+  'Try it yourself: line up a row of marbles touching each other in a groove (a ruler with a channel works). Tap the marble at one end. The marble at the far end moves almost straight away, even though the one you tapped hardly moved.',
+];
+
+const faq = [
+  {
+    q: 'So how fast do the electrons really move?',
+    a: 'In an ordinary wire, the electrons drift along at something like a tenth of a millimetre per second (around 10⁻⁴ m/s). Each electron actually darts about very fast, but in random directions, constantly bumping into the atoms of the metal; the slow drift is their overall movement along the wire. What travels quickly is the push itself, a change in the electric field, which spreads along the wire at a large fraction of the speed of light.',
+  },
+  {
+    q: 'Do the electrons from the power station reach my house?',
+    a: 'No. Mains electricity is alternating current (AC): the current changes direction back and forth many times a second. The electrons in your wires mostly just wiggle back and forth where they are. What the power station sends is energy, carried along by the electric field, not a stream of its own electrons.',
+  },
+  {
+    q: 'Is the hosepipe a good comparison?',
+    a: 'Quite good. When a hosepipe is already full of water, turning on the tap makes water come out of the far end almost straight away, even though the water that just left the tap is still back near the start. A wire is always full of free electrons, so the push gets through at once.',
+  },
+];
+
+const references = [
+  { text: 'Urone PP, Hinrichs R. College Physics 2e, Section 20.1: Current. OpenStax, 2022.', url: 'https://openstax.org/books/college-physics-2e/pages/20-1-current' },
+  { text: 'Urone PP, Hinrichs R. College Physics 2e, Section 20.2: Ohm’s Law: Resistance and Simple Circuits. OpenStax, 2022.', url: 'https://openstax.org/books/college-physics-2e/pages/20-2-ohms-law-resistance-and-simple-circuits' },
+  { text: 'Urone PP, Hinrichs R. College Physics 2e, Section 20.5: Alternating Current versus Direct Current. OpenStax, 2022.', url: 'https://openstax.org/books/college-physics-2e/pages/20-5-alternating-current-versus-direct-current' },
+];
+---
+
+<WhyLayout
+  slug="does-a-light-come-on-instantly"
+  description="Why does a light come on the instant you flip the switch? A clear explanation of why electrons drift slowly but the electrical push travels almost at light speed, a marble experiment and a circuits simulator."
+  short="Not because electricity races from the switch to the bulb. The wires are already full of free electrons, all the way round the circuit. When you close the switch, the push spreads along the wire at a large fraction of the speed of light, so every electron in the circuit, including the ones inside the bulb, starts moving at almost the same moment. The electrons themselves crawl: in an ordinary wire they drift at only around a tenth of a millimetre per second."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="puzzle">The puzzle</h2>
+  <p>
+    Flick a light switch, and the bulb on the far side of the room lights up immediately. There is no wait at all. Electricity must be very fast,
+    right? Surprisingly, the electrons that carry the current move incredibly slowly. So how does the light know to come on straight away?
+  </p>
+
+  <h2 id="full">The wires are already full</h2>
+  <p>
+    A metal wire is packed with <strong>free electrons</strong>, electrons that are not tied to any one atom and can move through the metal.
+    They are there all the time, all the way along the wire, through the bulb and back. A circuit does not have to fill up with electricity before
+    it works: it is full already.
+  </p>
+
+  <h2 id="push">A fast push, slow electrons</h2>
+  <p>
+    When you close the switch, the battery (or the mains supply) starts pushing on the electrons. Electrons repel each other, so when some are
+    pushed forward, they push the ones ahead of them, which push the next ones, and so on down the line. This push, which is really a change in
+    the electric field, spreads through the wire at a large fraction of the speed of light: on the order of 100,000 km every second.
+  </p>
+  <p>
+    So within a tiny fraction of a second, electrons all the way round the circuit are moving, including the ones in the bulb’s filament, and
+    the bulb lights up. Yet each electron only <strong>drifts</strong> along slowly, typically around 10⁻⁴ m/s, a tenth of a millimetre per
+    second. At that rate, one electron would take hours to travel through the wiring of a room.
+  </p>
+  <p>
+    It is like a row of marbles touching each other: push the first one, and the last one moves almost at once, though no marble went far.
+  </p>
+
+  <h2 id="home">At home: back and forth</h2>
+  <p>
+    The mains supply in your home is alternating current: the push reverses direction many times every second. The electrons in your wiring
+    mostly just jiggle back and forth on the spot. They never make the journey from the power station, and they do not need to. What reaches the
+    bulb is energy, carried by the electric field.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li><strong>“Electrons zoom from the switch to the bulb.”</strong> They drift extremely slowly. It is the push that travels fast.</li>
+    <li><strong>“The bulb uses up electrons.”</strong> The same electrons go round and round. The bulb turns electrical energy into light and heat; it does not use up charge.</li>
+    <li><strong>“Electricity has to fill the wire first.”</strong> The wire is always full of free electrons, which is why there is no delay.</li>
+  </ul>
+</WhyLayout>

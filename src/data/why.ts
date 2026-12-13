@@ -243,6 +243,41 @@ export const whyArticles: WhyArticle[] = [
     sim: 'earth-science/earthquakes',
     published: '2026-12-13',
   },
+  {
+    slug: 'can-a-small-child-lift-a-grown-up-on-a-seesaw',
+    question: 'Why can a small child lift a grown-up on a seesaw?',
+    teaser: 'On a seesaw, distance matters as much as weight: a light child sitting far from the pivot can out-turn a heavy adult sitting close in.',
+    sim: 'physics/simple-machines',
+    published: '2026-12-13',
+  },
+  {
+    slug: 'does-food-go-off-faster-out-of-the-fridge',
+    question: 'Why does food go off faster out of the fridge?',
+    teaser: 'Spoiling is chemistry, and warmth speeds reactions up: many go about twice as fast for every 10 °C warmer. A fridge slows them right down.',
+    sim: 'chemistry/reaction-rates',
+    published: '2026-12-13',
+  },
+  {
+    slug: 'does-a-banana-ripen-faster-in-a-paper-bag',
+    question: 'Why does a banana ripen faster in a paper bag?',
+    teaser: 'Ripening fruit gives off ethylene, a gas that tells fruit to ripen. A closed bag traps it, so the banana ripens faster.',
+    sim: 'botany/plant-hormones',
+    published: '2026-12-13',
+  },
+  {
+    slug: 'does-a-light-come-on-instantly',
+    question: 'Why does a light come on the instant you flip the switch?',
+    teaser: 'The electrons crawl along slowly, but the wire is already full of them, and the push travels at a large fraction of the speed of light.',
+    sim: 'physics/circuits',
+    published: '2026-12-13',
+  },
+  {
+    slug: 'do-animals-blend-in-with-their-surroundings',
+    question: 'Why do so many animals blend in with their surroundings?',
+    teaser: 'Animals that stand out get caught more often. Over generations, natural selection makes the colours that blend in common.',
+    sim: 'biology/natural-selection',
+    published: '2026-12-13',
+  },
 ];
 
 export const whyUrl = (slug: string) => `/why/${slug}/`;
