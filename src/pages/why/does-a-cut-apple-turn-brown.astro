@@ -1,0 +1,100 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'The simulator shows simpler reactions than the one in an apple, but the key idea is the same. Choose the <strong>Reaction</strong> <strong>Magnesium burning in oxygen</strong> and step through <strong>1 Reactants</strong>, <strong>2 Electron transfer</strong> and <strong>3 Products</strong>.',
+  'Watch the electrons move to oxygen. Oxygen takes electrons from the other substance, so that substance is <strong>oxidized</strong>. In a cut apple, oxygen from the air oxidizes natural chemicals in the fruit in the same way, helped along by an enzyme.',
+  'Tick <strong>Test yourself (hide the answers)</strong> and try another reaction. Use the oxidation states to decide which substance is oxidized and which is reduced, then press <strong>Check</strong>.',
+  'Try it yourself: cut an apple into four slices. Leave one in the open, brush one with lemon juice, drop one in a glass of water and wrap one tightly in cling film. Check them after an hour. The one left open browns most.',
+];
+
+const faq = [
+  {
+    q: 'Is a brown apple safe to eat?',
+    a: 'Yes. The browning on a freshly cut apple is just a colour change in the fruit’s own chemicals. It can make the apple look less appetising and change the taste a little, but it does not mean the apple has gone bad.',
+  },
+  {
+    q: 'Why does lemon juice stop it?',
+    a: 'Lemon juice is acidic, and the browning enzyme works much less well when things are acidic. Lemon juice also contains antioxidants, which react with the products of the enzyme before they can turn brown. Pineapple juice works for the same reasons.',
+  },
+  {
+    q: 'Why do some apples go brown faster than others?',
+    a: 'Different varieties have different amounts of the browning enzyme and of the chemicals it works on, and the amounts also change with how the fruit was grown and how ripe it is. Plant breeders choose some varieties partly because they brown more slowly.',
+  },
+  {
+    q: 'Do other foods do this?',
+    a: 'Yes. Nearly all plants contain the same kind of enzyme, so bananas, potatoes, pears and avocados brown when cut or bruised too. It is not always a problem: the same kind of browning helps give tea, coffee and cocoa their brown colour.',
+  },
+];
+
+const references = [
+  { text: 'McLandsborough L. Why do apple slices turn brown after being cut? Scientific American, 2007.', url: 'https://www.scientificamerican.com/article/experts-why-cut-apples-turn-brown/' },
+  { text: 'Clark MA, Douglas M, Choi J. Biology 2e, Section 6.5: Enzymes. OpenStax, 2018.', url: 'https://openstax.org/books/biology-2e/pages/6-5-enzymes' },
+  { text: 'Flowers P, Theopold K, Langley R, Robinson WR. Chemistry 2e, Section 17.1: Review of Redox Chemistry. OpenStax, 2019.', url: 'https://openstax.org/books/chemistry-2e/pages/17-1-review-of-redox-chemistry' },
+];
+---
+
+<WhyLayout
+  slug="does-a-cut-apple-turn-brown"
+  description="Why does a cut apple turn brown? A clear explanation of enzymatic browning: an enzyme, oxygen from the air and natural chemicals in the fruit, with a four-slice kitchen experiment and a redox simulator."
+  short="Apple cells contain natural chemicals called phenolic compounds, and an enzyme called polyphenol oxidase. In a whole apple they are kept apart and air cannot get in. Cutting or bruising the apple breaks the cells open and lets oxygen in. The enzyme then uses the oxygen to oxidize the phenolic compounds, turning them into colourless substances that quickly react further to make brown pigments. Lemon juice slows it down because the enzyme works poorly in acid."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="puzzle">The puzzle</h2>
+  <p>
+    Slice an apple, leave it on the plate, and within minutes the white flesh starts turning brown. The skin does not change, and an uncut apple can
+    stay white inside for weeks. So what is going on at the cut surface?
+  </p>
+
+  <h2 id="ingredients">Three ingredients</h2>
+  <p>
+    The browning needs three things to come together:
+  </p>
+  <ul>
+    <li><strong>Phenolic compounds</strong>: natural chemicals found in the apple’s flesh.</li>
+    <li><strong>Polyphenol oxidase</strong> (PPO): an enzyme in the apple’s cells. An enzyme is a protein that speeds up a particular chemical reaction.</li>
+    <li><strong>Oxygen</strong>: from the air.</li>
+  </ul>
+  <p>
+    In an uncut apple these do not meet. The cells keep the enzyme and the phenolic compounds in separate places, and the skin keeps most of the
+    air out.
+  </p>
+
+  <h2 id="cut">What cutting does</h2>
+  <p>
+    A knife (or a bruise) breaks open thousands of cells. The enzyme and the phenolic compounds spill out and mix, and oxygen from the air reaches
+    them. Now the enzyme gets to work: it uses oxygen to <strong>oxidize</strong> the phenolic compounds, turning them into substances called
+    <strong>quinones</strong>.
+  </p>
+  <p>
+    Quinones are colourless, so this first step cannot be seen. But they are very reactive. They join up with each other and with proteins in the
+    fruit to build bigger molecules, and those are the brown pigments you see. Because the enzyme does this so quickly, the colour change is called
+    <strong>enzymatic browning</strong>.
+  </p>
+
+  <h2 id="oxidation">What “oxidize” means</h2>
+  <p>
+    In chemistry, a substance is oxidized when it loses electrons, often to oxygen. Oxygen is very good at pulling electrons away from other
+    substances. The same kind of reaction happens when iron rusts or when magnesium burns, but in an apple an enzyme makes it happen quickly at room
+    temperature.
+  </p>
+
+  <h2 id="stop">How to stop it</h2>
+  <p>
+    Since browning needs the enzyme, the phenolic compounds and oxygen, you can slow it by taking away any one of them:
+  </p>
+  <ul>
+    <li><strong>Lemon or pineapple juice</strong>: they are acidic, and the enzyme works poorly in acid. They also contain antioxidants that interfere with the browning reaction.</li>
+    <li><strong>Keep the air out</strong>: cover the slices in water, syrup or cling film, so less oxygen reaches the cut surface.</li>
+    <li><strong>Heat</strong>: briefly cooking apple slices in boiling water destroys the enzyme (but softens the apple).</li>
+  </ul>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li><strong>“Brown means the apple has gone off.”</strong> It is a colour change in the fruit’s own chemicals, not rot. Freshly browned apple is safe to eat.</li>
+    <li><strong>“It is the apple rusting.”</strong> It is an oxidation, like rusting, but there is no iron involved: it is the fruit’s phenolic compounds that react.</li>
+    <li><strong>“Air alone does it.”</strong> Air is needed, but without the enzyme the change would be far slower.</li>
+  </ul>
+</WhyLayout>

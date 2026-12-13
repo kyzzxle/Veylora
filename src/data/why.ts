@@ -208,6 +208,41 @@ export const whyArticles: WhyArticle[] = [
     sim: 'physics/rotational-motion',
     published: '2026-12-11',
   },
+  {
+    slug: 'do-you-lurch-forward-when-a-bus-brakes',
+    question: 'Why do you lurch forward when a bus brakes suddenly?',
+    teaser: 'Nothing pushes you. The brakes slow the bus, but your body keeps going at the speed it had. That is inertia, and it is why seatbelts matter.',
+    sim: 'physics/newtons-laws',
+    published: '2026-12-13',
+  },
+  {
+    slug: 'does-a-bouncing-ball-bounce-lower-each-time',
+    question: 'Why does a bouncy ball bounce lower every time?',
+    teaser: 'Every squash and spring-back turns a little of the ball’s energy into heat and sound, so it never has enough to climb back to where it started.',
+    sim: 'physics/kinetic-potential-energy',
+    published: '2026-12-13',
+  },
+  {
+    slug: 'does-a-cut-apple-turn-brown',
+    question: 'Why does a cut apple turn brown?',
+    teaser: 'Cutting breaks the cells open. An enzyme then uses oxygen from the air to oxidize natural chemicals in the fruit, which build up into brown pigments.',
+    sim: 'chemistry/redox-reactions',
+    published: '2026-12-13',
+  },
+  {
+    slug: 'do-raisins-swell-in-water',
+    question: 'Why do raisins swell up in water?',
+    teaser: 'A raisin is packed with sugar. By osmosis, water moves through its skin towards the side with more dissolved stuff, so the raisin fills up.',
+    sim: 'biology/osmosis',
+    published: '2026-12-13',
+  },
+  {
+    slug: 'does-the-ground-shake-in-an-earthquake',
+    question: 'Why does the ground shake in an earthquake?',
+    teaser: 'Stuck faults bend and store energy for years, then suddenly slip and snap back, sending seismic waves through the ground.',
+    sim: 'earth-science/earthquakes',
+    published: '2026-12-13',
+  },
 ];
 
 export const whyUrl = (slug: string) => `/why/${slug}/`;

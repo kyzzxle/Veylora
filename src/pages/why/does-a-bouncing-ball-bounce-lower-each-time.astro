@@ -1,0 +1,85 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Choose the <strong>Valley (U shape)</strong> track and set <strong>Friction</strong> to <strong>none</strong>. Press play. The ball rolls down, up the other side and back again, reaching the same height every time: no energy is lost.',
+  'Now turn <strong>Friction</strong> up a little. Watch the bars: some energy goes into heat on every trip, and the ball never quite gets back to its starting height. Each swing is a little lower than the one before, just like a bouncing ball.',
+  'Try <strong>Over the hill</strong>. Predict whether the ball will get over, then roll it. With friction on, a hill it would have cleared can become too high, because energy has gone into heat on the way.',
+  'Try it yourself: hold a ball next to a wall or a door and drop it from a marked height. Watch (or film in slow motion) how high it comes back. Then try the same with a different ball, or on carpet instead of a hard floor.',
+];
+
+const faq = [
+  {
+    q: 'Where does the energy go?',
+    a: 'Mostly into heat. Each time the ball squashes against the floor and springs back, the rubber does not spring back perfectly, and some energy warms the ball and the floor a tiny bit. A little more goes into the sound of the bounce, into shaking the floor, and into pushing air out of the way while the ball flies.',
+  },
+  {
+    q: 'Could a ball ever bounce back higher than you dropped it from?',
+    a: 'Not on its own. To come back higher it would need more energy than it started with, and energy cannot appear from nowhere. A ball only goes higher if you add energy, for example by throwing it down hard instead of just letting go.',
+  },
+  {
+    q: 'Why do some balls bounce better than others?',
+    a: 'It depends on how much of the energy the ball and the floor give back when they spring back into shape. A bouncy rubber ball on a hard floor gives back a lot. A ball of modelling clay hardly bounces at all, because almost all of its energy goes into squashing it. Carpet soaks up more energy than a hard floor.',
+  },
+];
+
+const references = [
+  { text: 'Ling SJ, Sanny J, Moebs W. University Physics Volume 1, Section 8.3: Conservation of Energy. OpenStax, 2016.', url: 'https://openstax.org/books/university-physics-volume-1/pages/8-3-conservation-of-energy' },
+  { text: 'Ling SJ, Sanny J, Moebs W. University Physics Volume 1, Section 9.4: Types of Collisions. OpenStax, 2016.', url: 'https://openstax.org/books/university-physics-volume-1/pages/9-4-types-of-collisions' },
+  { text: 'OpenStax. Physics (high school), Section 9.2: Mechanical Energy and Conservation of Energy. OpenStax, 2020.', url: 'https://openstax.org/books/physics/pages/9-2-mechanical-energy-and-conservation-of-energy' },
+];
+---
+
+<WhyLayout
+  slug="does-a-bouncing-ball-bounce-lower-each-time"
+  description="Why does a bouncy ball bounce lower every time? A clear explanation of height energy, movement energy and where the lost energy goes, with a drop test you can do at home and an energy simulator."
+  short="A ball held up high has height energy. As it falls, that turns into movement energy, and when it hits the floor it squashes, then springs back and flies up again, turning movement energy back into height. But the squash-and-spring-back is never perfect: every bounce turns a little of the energy into heat (and a bit into sound). With less energy left, the ball cannot climb back to where it started, so each bounce is lower than the one before. Energy is not destroyed, it just ends up as heat."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="puzzle">The puzzle</h2>
+  <p>
+    Drop a bouncy ball and it springs back up, but not quite as high as where you let go. The next bounce is lower again, and the next lower still,
+    until it is just rattling on the floor. Nothing grabbed it. So why does it keep losing height?
+  </p>
+
+  <h2 id="energy">Height energy and movement energy</h2>
+  <p>
+    When you hold a ball up, it has <strong>gravitational potential energy</strong>: energy stored because of its height. The higher it is, the more
+    it has. When you let go, gravity pulls it down, it speeds up, and the stored energy turns into <strong>kinetic energy</strong>, the energy of
+    movement. Just before it hits the floor it is moving fastest and has almost no height energy left.
+  </p>
+  <p>
+    Energy is never created or destroyed; it only changes form. If none of it were lost on the way, the ball would turn all its movement energy back
+    into height energy as it rose, and come back to exactly where it started.
+  </p>
+
+  <h2 id="squash">What happens in the bounce</h2>
+  <p>
+    When the ball hits the floor, it stops for a moment and squashes. Its movement energy is stored for an instant in the squashed rubber, like in a
+    compressed spring. Then the rubber springs back into shape and pushes the ball up again.
+  </p>
+  <p>
+    But rubber does not spring back perfectly. As it squashes and unsquashes, its molecules rub and jostle, and part of the energy becomes
+    <strong>heat</strong>: the ball and the floor get very slightly warmer. A little energy also goes into the sound of the bounce and into shaking the
+    floor. In physics, a collision where some movement energy is turned into other forms like this is called an <strong>inelastic</strong> collision.
+  </p>
+
+  <h2 id="lower">Less energy, lower bounce</h2>
+  <p>
+    After the bounce, the ball is moving upwards with less movement energy than it had coming down. So it has less to turn back into height, and it
+    stops rising sooner. On the way it also has to push air out of the way, which takes a little more. Every bounce repeats this, so the bounces get
+    lower and lower until there is too little energy left to leave the floor.
+  </p>
+  <p>
+    The total energy has not gone down at all. It has just spread out as heat in the ball, the floor and the air, where it is no use for bouncing.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li><strong>“The energy gets used up.”</strong> It is not destroyed. It turns into heat and sound, which spread out and cannot lift the ball.</li>
+    <li><strong>“Gravity pulls it down harder each time.”</strong> Gravity pulls with the same force every bounce. The ball just has less energy to fight it.</li>
+    <li><strong>“A perfect ball would bounce forever.”</strong> Only with no losses at all, in the bounce or in the air. Every real ball loses some energy.</li>
+  </ul>
+</WhyLayout>

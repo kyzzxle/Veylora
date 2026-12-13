@@ -1,0 +1,89 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Set <strong>Cell type</strong> to <strong>Plant cell</strong> (a grape is made of plant cells). Raise <strong>Inside the cell (starting)</strong> so the cell holds lots of dissolved stuff, like a sugary raisin.',
+  'Under <strong>Solution presets</strong>, press <strong>Distilled water</strong>. Water molecules cross the membrane both ways, but more go in than come out. Watch the <strong>Net water flow</strong> and the <strong>Cell volume</strong> rise.',
+  'Now press <strong>Seawater</strong>. With more dissolved stuff outside than inside, the flow turns round and the cell loses water and shrinks. A raisin in very sugary syrup does the same.',
+  'Try it yourself: put a few raisins in a glass of water and a few in a glass of very sugary water, and leave them overnight. Compare them with dry raisins in the morning. The ones in plain water will be plump; the ones in syrup will barely change.',
+];
+
+const faq = [
+  {
+    q: 'Does a soaked raisin turn back into a grape?',
+    a: 'Not quite. It gets plumper and softer, but drying changes the fruit: the skin wrinkles and toughens, and some of the cells are damaged. A soaked raisin is a puffy raisin, not a fresh grape.',
+  },
+  {
+    q: 'Why does the sugar not come out of the raisin instead?',
+    a: 'Some of it does, slowly, but sugar molecules are far bigger than water molecules and get through the raisin’s skin and cell membranes much less easily. Water moves in much faster than sugar moves out, so the raisin swells.',
+  },
+  {
+    q: 'Is this the same thing that keeps plants upright?',
+    a: 'Yes. Water moving into plant cells by osmosis fills them up until they press firmly against their cell walls. That pressure, called turgor pressure, keeps leaves and stems stiff. When a plant does not get enough water, the cells lose pressure and the plant wilts.',
+  },
+];
+
+const references = [
+  { text: 'Clark MA, Douglas M, Choi J. Biology 2e, Section 5.2: Passive Transport (osmosis and tonicity). OpenStax, 2018.', url: 'https://openstax.org/books/biology-2e/pages/5-2-passive-transport' },
+  { text: 'Clark MA, Douglas M, Choi J. Biology 2e, Section 41.1: Osmoregulation and Osmotic Balance. OpenStax, 2018.', url: 'https://openstax.org/books/biology-2e/pages/41-1-osmoregulation-and-osmotic-balance' },
+  { text: 'JoVE Science Education. Osmosis (with a raisin experiment). JoVE.', url: 'https://www.jove.com/science-education/v/19642/osmosis' },
+];
+---
+
+<WhyLayout
+  slug="do-raisins-swell-in-water"
+  description="Why do raisins swell up in water? A clear explanation of osmosis: how water moves towards the side with more dissolved sugar, with an overnight raisin experiment and an osmosis simulator."
+  short="A raisin is a grape that has been dried, so most of its water has gone and its sugar is packed into a small space. When you put it in plain water, there is far more dissolved sugar inside the raisin than outside. Water moves through the raisin’s skin and cell membranes towards the side with more dissolved stuff, so more water flows in than out. This is called osmosis. The raisin fills up and swells. In very sugary water it barely swells, because the difference is much smaller."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="puzzle">The puzzle</h2>
+  <p>
+    Drop a wrinkly raisin into a glass of water and leave it overnight. By morning it is plump and smooth, almost like a small grape. Nobody pumped
+    water into it. So how does the water get in?
+  </p>
+
+  <h2 id="raisin">A raisin is a packed bag of sugar</h2>
+  <p>
+    A raisin starts as a grape, which is mostly water with sugar dissolved in it. Drying the grape takes most of the water away, but the sugar stays
+    behind. So a raisin has a lot of sugar packed into a small space: it is very <strong>concentrated</strong>. The fruit’s cells are still there, each
+    one wrapped in a thin <strong>membrane</strong>, with the raisin’s skin around the outside.
+  </p>
+
+  <h2 id="osmosis">Osmosis: water moves towards more dissolved stuff</h2>
+  <p>
+    A cell membrane is <strong>selectively permeable</strong>: it lets small water molecules through easily, but holds back bigger dissolved particles
+    like sugar. Water molecules are always jiggling about and crossing the membrane in both directions.
+  </p>
+  <p>
+    When there is more dissolved stuff on one side, water crosses towards that side more often than it crosses back. Overall, water moves from where
+    there is less dissolved stuff to where there is more. This movement of water across a membrane is called <strong>osmosis</strong>, and it needs no
+    pump and no energy from the cell.
+  </p>
+
+  <h2 id="swell">Why the raisin swells</h2>
+  <p>
+    Plain water has almost nothing dissolved in it, and the inside of a raisin is full of sugar. Compared with the raisin, the water is
+    <strong>hypotonic</strong>: it has less dissolved stuff. So water flows into the raisin’s cells much more than it flows out, and the raisin fills up
+    and swells. As the inside gets more watery, the difference shrinks and the flow slows down.
+  </p>
+  <p>
+    Put a raisin in very sugary syrup instead and the outside is much more like the inside, so far less water moves in. In syrup that is more
+    concentrated than the raisin (a <strong>hypertonic</strong> solution), water even moves the other way, out of the raisin.
+  </p>
+
+  <h2 id="everywhere">Osmosis is everywhere</h2>
+  <p>
+    The same process lets plant roots take up water, keeps plant cells firm, and is why fresh water is dangerous for sea creatures and salt water is
+    dangerous for freshwater ones. Your own cells depend on it too: red blood cells swell in pure water and shrink in very salty water, which is why
+    medical drips use a carefully balanced salt solution.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li><strong>“The raisin soaks up water like a sponge.”</strong> A sponge fills its holes with water. A raisin takes water into its cells, drawn in by the sugar inside.</li>
+    <li><strong>“Water moves towards where there is more water.”</strong> It is the other way round: water moves towards the side with more dissolved stuff.</li>
+    <li><strong>“Osmosis needs energy.”</strong> It is passive. The water moves on its own, from the random jiggling of its molecules.</li>
+  </ul>
+</WhyLayout>

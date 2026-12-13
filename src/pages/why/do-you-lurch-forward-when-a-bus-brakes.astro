@@ -1,0 +1,89 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'Set the <strong>Surface</strong> to <strong>Ice</strong> and the <strong>Applied push</strong> to <strong>40 N →</strong>. Press play and let the crate pick up some speed.',
+  'Now press <strong>No push (0 N)</strong>. The push is gone, but the crate keeps sliding. Watch the <strong>Velocity over time</strong> graph: on ice it hardly drops. This is the first law: a moving object keeps moving unless a force stops it.',
+  'Try the same thing on <strong>Carpet</strong>. Friction is a force, so this time the crate slows and stops. In a bus, your seatbelt (or your hands on a rail) is the force that stops you.',
+  'Try it yourself: put a playing card on top of a glass and a coin on the card. Flick the card sideways, fast. The coin does not fly off with the card: it stays where it was and drops into the glass.',
+];
+
+const faq = [
+  {
+    q: 'Is there a force pushing me forwards when the bus brakes?',
+    a: 'No. Nothing pushes you forwards. The brakes slow the bus, and your body simply carries on at the speed it already had until something (the seat, a rail, a seatbelt) pushes back on you. From inside the bus it feels like a push, but to someone standing on the pavement you just keep going while the bus slows down underneath you.',
+  },
+  {
+    q: 'Why am I pushed back into my seat when the bus pulls away?',
+    a: 'It is the same idea the other way round. When the bus speeds up, your body tends to stay where it was. The seat has to push you forwards to bring you up to speed, and you feel that as being pressed back into it.',
+  },
+  {
+    q: 'Why do heavier things lurch more?',
+    a: 'More mass means more inertia: a heavier object is harder to speed up or slow down. To stop a heavy suitcase sliding along the floor of a braking bus needs a bigger force than to stop a light bag, which is why luggage racks have barriers and lorries tie their loads down.',
+  },
+];
+
+const references = [
+  { text: 'Urone PP, Hinrichs R. College Physics 2e, Section 4.2: Newton’s First Law of Motion: Inertia. OpenStax, 2022.', url: 'https://openstax.org/books/college-physics-2e/pages/4-2-newtons-first-law-of-motion-inertia' },
+  { text: 'Ling SJ, Sanny J, Moebs W. University Physics Volume 1, Section 5.2: Newton’s First Law. OpenStax, 2016.', url: 'https://openstax.org/books/university-physics-volume-1/pages/5-2-newtons-first-law' },
+  { text: 'Ling SJ, Sanny J, Moebs W. University Physics Volume 1, Section 6.2: Friction. OpenStax, 2016.', url: 'https://openstax.org/books/university-physics-volume-1/pages/6-2-friction' },
+];
+---
+
+<WhyLayout
+  slug="do-you-lurch-forward-when-a-bus-brakes"
+  description="Why do you lurch forward when a bus brakes suddenly? A clear explanation of inertia and Newton’s first law, why seatbelts work, a coin-and-card experiment and a Newton’s laws simulator."
+  short="Nothing pushes you forwards. When the bus brakes, the brakes slow the bus, but they do not act on you. Your body keeps moving at the speed it already had, because a moving object keeps moving unless a force acts on it. This is called inertia, and it is Newton’s first law. So the bus slows down underneath you while you carry on, until a seat, a handrail or a seatbelt pushes on you and slows you down too."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="puzzle">The puzzle</h2>
+  <p>
+    You are standing on a bus, and the driver brakes hard. You stumble forwards, as if someone had shoved you in the back. But nobody touched you.
+    So what pushed you?
+  </p>
+
+  <h2 id="inertia">Things keep doing what they are doing</h2>
+  <p>
+    Newton’s first law says that an object at rest stays at rest, and an object that is moving keeps moving at the same speed in the same direction,
+    unless a force acts on it. This tendency to keep doing what it is already doing is called <strong>inertia</strong>. The more mass something has,
+    the more inertia it has, and the harder it is to speed it up or slow it down.
+  </p>
+  <p>
+    This was not obvious for a long time. Things around us usually do stop on their own: a ball rolling on grass slows down. But that is because
+    a force, friction, is slowing it. On a smooth, icy surface, where friction is very small, a sliding object goes a very long way.
+  </p>
+
+  <h2 id="bus">What happens on the bus</h2>
+  <p>
+    While the bus drives along steadily, you and the bus move together at the same speed. When the driver brakes, friction between the brakes and
+    the wheels, and between the tyres and the road, slows the bus. But those forces act on the bus, not on you.
+  </p>
+  <p>
+    Your feet are on the floor, so friction slows your feet a little. The rest of your body has nothing holding it back, so it carries on at the
+    speed it had. Your feet slow down while your upper body keeps going, and you tip forwards. You only stop once something pushes back on you:
+    you grab a rail, you bump into a seat, or a seatbelt holds you.
+  </p>
+
+  <h2 id="seatbelts">Why seatbelts matter</h2>
+  <p>
+    In a car that stops suddenly, the same thing happens, only faster. The car stops, but the people inside keep moving forwards at the car’s old
+    speed until something stops them. A seatbelt is there to be that something: it holds the body back across strong parts of it (the hips and chest)
+    and spreads the stopping force out, instead of the person stopping against the dashboard or the windscreen.
+  </p>
+
+  <h2 id="feel">Why it feels like a push</h2>
+  <p>
+    From inside the bus, it really does feel as though a force throws you forwards. That is because you are judging your motion against the bus,
+    and the bus is slowing down. To someone standing on the pavement watching, nothing pushes you at all: you just keep going in a straight line,
+    while the bus slows down around you.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li><strong>“Braking pushes passengers forwards.”</strong> No force pushes you forwards. The bus slows down and you keep going.</li>
+    <li><strong>“Moving things need a force to keep moving.”</strong> They need a force to start, stop or change direction. With no force, they just carry on.</li>
+    <li><strong>“Holding on tight is as good as a seatbelt.”</strong> In a sudden stop the forces can be far bigger than your arms can manage. A seatbelt is built to take them.</li>
+  </ul>
+</WhyLayout>

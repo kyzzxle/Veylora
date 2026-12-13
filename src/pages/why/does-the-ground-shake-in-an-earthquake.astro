@@ -1,0 +1,89 @@
+---
+import WhyLayout from '../../layouts/WhyLayout.astro';
+
+const tryIt = [
+  'In <strong>Explore</strong>, choose <strong>Fault model</strong>. Watch the <strong>Strain</strong> badge climb as the two blocks are slowly pushed past each other while the fault stays stuck.',
+  'Press <strong>Trigger the earthquake now</strong> (or wait for the strain to build up). The fault suddenly slips and the stored energy is released as seismic waves. Try a bigger <strong>Slip when the fault fully breaks</strong> and a longer <strong>Rupture length</strong> for a bigger earthquake.',
+  'Switch <strong>Explore</strong> to <strong>Seismic waves</strong> and compare the <strong>P-wave</strong>, <strong>S-wave</strong> and <strong>Surface wave</strong>. See how the rock moves in each one, and tick <strong>Add a liquid layer</strong> to see which wave cannot get through.',
+  'Try it yourself: hold a ruler or a thin stick at both ends and slowly bend it. It stores energy as it bends, then snaps back (or breaks) suddenly and you feel the jolt. Do it gently, and point it away from faces.',
+];
+
+const faq = [
+  {
+    q: 'Why does the shaking come in more than one jolt?',
+    a: 'Because the slip sends out several kinds of seismic wave that travel at different speeds. P-waves arrive first, often as a sharp jolt or a bang. S-waves arrive next, with a stronger sideways shake. Surface waves, which travel along the ground, arrive last and usually cause the most damage. The farther you are from the earthquake, the bigger the gaps between them.',
+  },
+  {
+    q: 'Can we predict when an earthquake will happen?',
+    a: 'Not exactly. Scientists know where faults are and roughly how fast strain is building up on them, so they can work out how likely a big earthquake is in a region over the coming decades. But no one can yet say on which day a particular fault will slip.',
+  },
+  {
+    q: 'What is an aftershock?',
+    a: 'A smaller earthquake that follows a big one, near the same place. The main slip changes the stresses in the rock around it, and nearby parts of the fault and other faults adjust by slipping too. Aftershocks can go on for weeks, months or even years.',
+  },
+];
+
+const references = [
+  { text: 'U.S. Geological Survey. The 1906 San Francisco Earthquake: Reid’s Elastic Rebound Theory. USGS Earthquake Hazards Program.', url: 'https://earthquake.usgs.gov/earthquakes/events/1906calif/18april/reid.php' },
+  { text: 'U.S. Geological Survey. Earthquake Hazards Program.', url: 'https://www.usgs.gov/programs/earthquake-hazards' },
+  { text: 'Science Education Resource Center (SERC), Carleton College. The History of Elastic Rebound Theory. In the Trenches 8(1).', url: 'https://serc.carleton.edu/nagt/publications/trenches/v8-n1/196287.html' },
+];
+---
+
+<WhyLayout
+  slug="does-the-ground-shake-in-an-earthquake"
+  description="Why does the ground shake in an earthquake? A clear explanation of faults, stored strain and elastic rebound, and the P-, S- and surface waves that shake the ground, with a ruler experiment and an earthquake simulator."
+  short="The Earth’s outer layer is broken into huge plates that slowly move, a few centimetres a year. Where rocks meet along a crack called a fault, friction makes them stick, so instead of sliding they bend and store energy, like a stretched spring. When the strain becomes too much, the fault suddenly slips and the rock snaps back. That sudden release sends out seismic waves through the ground in every direction, and when those waves reach you, the ground shakes."
+  tryIt={tryIt}
+  faq={faq}
+  references={references}
+>
+  <h2 id="puzzle">The puzzle</h2>
+  <p>
+    The ground under our feet feels completely solid and still. Yet in an earthquake it can shake hard enough to knock over buildings, sometimes
+    hundreds of kilometres from where the earthquake started. What could make solid rock move like that?
+  </p>
+
+  <h2 id="plates">Moving plates, stuck faults</h2>
+  <p>
+    The Earth’s outer shell is not one piece. It is broken into huge <strong>tectonic plates</strong> that move very slowly, a few centimetres a year,
+    about as fast as your fingernails grow. Where blocks of rock meet, there are cracks called <strong>faults</strong>.
+  </p>
+  <p>
+    You might expect the rocks on each side of a fault to slide smoothly past each other. But the fault surfaces are rough and pressed together, so
+    friction holds them. Most of the time a fault is <strong>locked</strong>: stuck in place while the rock around it keeps being pushed.
+  </p>
+
+  <h2 id="rebound">Bending, then snapping back</h2>
+  <p>
+    Because the rocks keep being pushed but the fault does not move, the rock on each side slowly bends, a little like a ruler bent between your hands.
+    Bent rock stores energy, called <strong>elastic strain</strong>. Over years, decades or centuries, more and more strain builds up.
+  </p>
+  <p>
+    In the end the stored stress becomes greater than the friction holding the fault. The fault suddenly slips, in a big earthquake by several metres within a few
+    seconds, and the bent rock on each side springs back into shape. This idea is called <strong>elastic rebound</strong>. It was worked out by the
+    geologist Harry Fielding Reid after the great San Francisco earthquake of 1906, from surveys showing how the ground on each side of the San Andreas
+    fault had bent before the earthquake and snapped back during it.
+  </p>
+
+  <h2 id="waves">Waves that shake the ground</h2>
+  <p>
+    The sudden slip releases the stored energy as <strong>seismic waves</strong>, which spread out through the rock in every direction from the place
+    where the slip started (the <strong>focus</strong>). The point on the surface directly above it is the <strong>epicentre</strong>.
+  </p>
+  <ul>
+    <li><strong>P-waves</strong> (primary waves) push and pull the rock in the direction they travel. They are the fastest, about 6 km per second in the crust, and arrive first.</li>
+    <li><strong>S-waves</strong> (secondary waves) shake the rock sideways, across the direction they travel. They are slower, and they cannot pass through liquids.</li>
+    <li><strong>Surface waves</strong> travel along the ground itself, rolling and swaying it. They arrive last and usually do the most damage.</li>
+  </ul>
+  <p>
+    When these waves reach a town, they move the ground under it back and forth and up and down. That is the shaking you feel.
+  </p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li><strong>“The ground cracks open and swallows things.”</strong> Faults slip sideways or up and down; they do not open into deep gaping chasms.</li>
+    <li><strong>“Earthquakes happen because the Earth is hollow or caving in.”</strong> They happen because stuck faults slip and release stored strain.</li>
+    <li><strong>“The shaking comes only from the epicentre.”</strong> The waves spread out from the whole slipping part of the fault, which in a big earthquake can be hundreds of kilometres long.</li>
+  </ul>
+</WhyLayout>
